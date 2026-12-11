@@ -47,7 +47,7 @@ jobs:
           mkdir -p dist
           rsync -a --exclude '.env' --exclude 'tests' --exclude 'storage/logs/*' \
             --exclude 'database/database.sqlite' backend/ dist/backend/
-          cp deploy/activate.sh deploy/pull.sh dist/
+          cp deploy/activate.sh deploy/pull.sh deploy/find-php.sh dist/
           echo "${GITHUB_SHA}" > dist/REVISION
 
       - name: Pousser sur ${{ env.DEPLOY_BRANCH }}

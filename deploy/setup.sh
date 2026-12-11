@@ -30,11 +30,9 @@ cp_api() {
 json_has() { php -r 'exit(str_contains(stream_get_contents(STDIN), $argv[1]) ? 0 : 1);' "$1"; }
 
 step "PHP 8.3 ou plus récent"
-PHP=""
-for c in /opt/alt/php85/usr/bin/php /opt/alt/php84/usr/bin/php /opt/alt/php83/usr/bin/php /usr/local/bin/php /usr/bin/php; do
-  if [ -x "$c" ] && "$c" -r 'exit(version_compare(PHP_VERSION, "8.3.0", ">=") ? 0 : 1);'; then PHP=$c; break; fi
-done
-[ -n "$PHP" ] || fail "aucun PHP >= 8.3 trouvé"
+# (pas de « source <(…) » : le Terminal de cPanel ne le gère pas)
+eval "$(curl -fsSL "https://raw.githubusercontent.com/${GITHUB_REPO}/main/deploy/find-php.sh")"
+[ -n "$PHP" ] || fail "aucun PHP >= 8.3 avec toutes les extensions. ${PHP_MISSING}. Dans cPanel > Sélectionner une version de PHP : choisis 8.4 (ou 8.3), coche les extensions manquantes, puis relance."
 echo "$PHP ($("$PHP" -r 'echo PHP_VERSION;'))"
 
 step "Domaine ${ROOT_DOMAIN}"
