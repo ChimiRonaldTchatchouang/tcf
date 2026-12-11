@@ -1,0 +1,136 @@
+name: Configurer o2switch
+
+# À lancer à la main (onglet Actions) une fois les secrets cPanel créés, puis après tout changement de domaine.
+# Idempotent : ne recrée pas ce qui existe déjà et ne remplace jamais un .env existant.
+on:
+  workflow_dispatch:
+    inputs:
+      root_domain:
+        description: Domaine principal configuré sur l'hébergement
+        default: tcfacile.com
+        required: true
+      subdomain:
+        description: Sous-domaine du staging
+        default: staging
+        required: true
+
+permissions:
+  contents: read
+
+env:
+  APP_DIR: apps/staging
+  REPO_DIR: repositories/cap7-staging
+  DEPLOY_BRANCH: deploy-staging
+  DB_SUFFIX: cap7stg
+
+jobs:
+  provision:
+    runs-on: ubuntu-latest
+    environment: staging
+    env:
+      CPANEL_HOST: ${{ secrets.CPANEL_HOST }}
+      CPANEL_USER: ${{ secrets.CPANEL_USER }}
+      CPANEL_API_TOKEN: ${{ secrets.CPANEL_API_TOKEN }}
+      ROOT_DOMAIN: ${{ inputs.root_domain }}
+      SUBDOMAIN: ${{ inputs.subdomain }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Connexion à cPanel
+        run: |
+          source .github/scripts/cpanel.sh
+          uapi DomainInfo list_domains | jq '{main_domain, addon_domains, sub_domains}'
+          if ! uapi DomainInfo list_domains | jq -e --arg d "$ROOT_DOMAIN" '[.main_domain] + .addon_domains + .parked_domains | index($d)' > /dev/null; then
+            echo "::error::Le domaine $ROOT_DOMAIN n'est pas configuré sur l'hébergement (cPanel > Domaines)."
+            exit 1
+          fi
+
+      - name: Sous-domaine du staging
+        run: |
+          source .github/scripts/cpanel.sh
+          fqdn="${SUBDOMAIN}.${ROOT_DOMAIN}"
+          if uapi DomainInfo list_domains | jq -e --arg d "$fqdn" '.sub_domains | index($d)' > /dev/null; then
+            echo "$fqdn existe déjà."
+          else
+            uapi SubDomain addsubdomain "domain=${SUBDOMAIN}" "rootdomain=${ROOT_DOMAIN}" "dir=${APP_DIR}/public" > /dev/null
+            echo "$fqdn créé, racine ${APP_DIR}/public."
+          fi
+
+      - name: Base MySQL et fichier .env
+        run: |
+          source .github/scripts/cpanel.sh
+          db="${CPANEL_USER}_${DB_SUFFIX}"
+          env_dir="/home/${CPANEL_USER}/${APP_DIR}"
+          if uapi Fileman list_files "dir=${env_dir}" "include_mime=0" 2>/dev/null | jq -e '.[] | select(.file == ".env")' > /dev/null; then
+            echo ".env existe déjà : base et .env laissés tels quels."
+            exit 0
+          fi
+          password=$(openssl rand -base64 33 | tr -d '/+=' | cut -c1-32)
+          app_key="base64:$(openssl rand -base64 32)"
+          echo "::add-mask::${password}"
+          echo "::add-mask::${app_key}"
+          if ! uapi Mysql list_databases | jq -e --arg d "$db" '.[] | select(.database == $d)' > /dev/null; then
+            uapi Mysql create_database "name=${db}" > /dev/null
+          fi
+          if uapi Mysql list_users | jq -e --arg u "$db" '.[] | select(.user == $u)' > /dev/null; then
+            uapi Mysql set_password "user=${db}" "password=${password}" > /dev/null
+          else
+            uapi Mysql create_user "name=${db}" "password=${password}" > /dev/null
+          fi
+          uapi Mysql set_privileges_on_database "user=${db}" "database=${db}" "privileges=ALL PRIVILEGES" > /dev/null
+          content=$(cat <<ENV
+          APP_NAME=Cap7
+          APP_ENV=staging
+          APP_KEY=${app_key}
+          APP_DEBUG=false
+          APP_URL=https://${SUBDOMAIN}.${ROOT_DOMAIN}
+          APP_LOCALE=fr
+          APP_FALLBACK_LOCALE=fr
+          LOG_CHANNEL=daily
+          LOG_LEVEL=info
+          DB_CONNECTION=mysql
+          DB_HOST=localhost
+          DB_PORT=3306
+          DB_DATABASE=${db}
+          DB_USERNAME=${db}
+          DB_PASSWORD=${password}
+          SESSION_DRIVER=database
+          SESSION_SECURE_COOKIE=true
+          QUEUE_CONNECTION=database
+          CACHE_STORE=database
+          MAIL_MAILER=log
+          ENV
+          )
+          uapi Fileman save_file_content "dir=${env_dir}" "file=.env" "content=$(sed 's/^ *//' <<<"$content")" > /dev/null
+          echo "Base ${db} et .env créés."
+
+      - name: Dépôt Git sur le serveur
+        run: |
+          source .github/scripts/cpanel.sh
+          root="/home/${CPANEL_USER}/${REPO_DIR}"
+          if uapi VersionControl retrieve | jq -e --arg r "$root" '.[] | select(.repository_root == $r)' > /dev/null; then
+            echo "Dépôt déjà présent : ${root}"
+          else
+            uapi VersionControl create "type=git" "name=cap7-staging" "repository_root=${root}" \
+              "source_repository={\"remote_name\":\"origin\",\"url\":\"https://github.com/${GITHUB_REPOSITORY}.git\"}" > /dev/null
+            echo "Dépôt cloné dans ${root}"
+          fi
+          uapi VersionControl update "repository_root=${root}" "branch=${DEPLOY_BRANCH}" > /dev/null
+          uapi VersionControlDeployment create "repository_root=${root}" | jq '{deploy_id}'
+
+      - name: Tâche cron (planificateur Laravel)
+        run: |
+          source .github/scripts/cpanel.sh
+          cmd="cd /home/${CPANEL_USER}/${APP_DIR} && \$(cat .php-bin) artisan schedule:run >> /dev/null 2>&1"
+          if api2 Cron listcron | jq -e --arg c "$cmd" '.[] | select(.command == $c)' > /dev/null; then
+            echo "Cron déjà présent."
+          else
+            api2 Cron add_line "command=${cmd}" minute='*' hour='*' day='*' month='*' weekday='*' > /dev/null
+            echo "Cron ajouté (chaque minute)."
+          fi
+
+      - name: Certificat HTTPS
+        run: |
+          source .github/scripts/cpanel.sh
+          uapi SSL start_autossl_check > /dev/null || echo "::warning::AutoSSL non lancé ; à relancer dans cPanel > SSL/TLS Status."
+          echo "Staging : https://${SUBDOMAIN}.${ROOT_DOMAIN} (le certificat peut prendre quelques minutes)."
