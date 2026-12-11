@@ -1,6 +1,8 @@
 #!/usr/bin/env bash
 # Installation du staging sur o2switch, à lancer UNE FOIS depuis cPanel > Terminal (ou en SSH) :
-#   bash <(curl -fsSL https://raw.githubusercontent.com/ChimiRonaldTchatchouang/tcf/main/deploy/setup.sh)
+#   curl -fsSL https://raw.githubusercontent.com/ChimiRonaldTchatchouang/tcf/main/deploy/setup.sh -o ~/setup-tcf.sh
+#   bash ~/setup-tcf.sh
+# (le Terminal de cPanel ne gère pas « bash <(curl …) »).
 # Idempotent : relançable sans risque ; ne remplace jamais un .env existant.
 # Ce script n'affiche aucun mot de passe : le mot de passe MySQL et APP_KEY sont générés ici et écrits dans .env.
 set -euo pipefail
@@ -28,11 +30,9 @@ cp_api() {
 json_has() { php -r 'exit(str_contains(stream_get_contents(STDIN), $argv[1]) ? 0 : 1);' "$1"; }
 
 step "PHP 8.3 ou plus récent"
-PHP=""
-for c in /opt/alt/php85/usr/bin/php /opt/alt/php84/usr/bin/php /opt/alt/php83/usr/bin/php /usr/local/bin/php /usr/bin/php; do
-  if [ -x "$c" ] && "$c" -r 'exit(version_compare(PHP_VERSION, "8.3.0", ">=") ? 0 : 1);'; then PHP=$c; break; fi
-done
-[ -n "$PHP" ] || fail "aucun PHP >= 8.3 trouvé"
+# (pas de « source <(…) » : le Terminal de cPanel ne le gère pas)
+eval "$(curl -fsSL "https://raw.githubusercontent.com/${GITHUB_REPO}/main/deploy/find-php.sh")"
+[ -n "$PHP" ] || fail "aucun PHP >= 8.3 avec toutes les extensions. ${PHP_MISSING}. Dans cPanel > Sélectionner une version de PHP : choisis 8.4 (ou 8.3), coche les extensions manquantes, puis relance."
 echo "$PHP ($("$PHP" -r 'echo PHP_VERSION;'))"
 
 step "Domaine ${ROOT_DOMAIN}"
@@ -41,8 +41,13 @@ json_has "\"${ROOT_DOMAIN}\"" <<<"$domains" || fail "${ROOT_DOMAIN} n'est pas co
 if json_has "\"${FQDN}\"" <<<"$domains"; then
   echo "${FQDN} existe déjà."
 else
-  cp_api SubDomain addsubdomain "domain=${SUBDOMAIN}" "rootdomain=${ROOT_DOMAIN}" "dir=apps/staging/public" >/dev/null
-  echo "${FQDN} créé (racine ~/apps/staging/public)."
+  # Un module interne d'o2switch peut afficher une erreur PHP ici : on vérifie le résultat plutôt que le message.
+  uapi --output=json SubDomain addsubdomain "domain=${SUBDOMAIN}" "rootdomain=${ROOT_DOMAIN}" "dir=apps/staging/public" >/dev/null 2>&1 || true
+  if json_has "\"${FQDN}\"" <<<"$(cp_api DomainInfo list_domains)"; then
+    echo "${FQDN} créé (racine ~/apps/staging/public)."
+  else
+    fail "création automatique de ${FQDN} impossible. Crée-le dans cPanel > Domaines (racine du document : apps/staging/public), puis relance ce script."
+  fi
 fi
 mkdir -p "$APP_DIR"
 
@@ -127,8 +132,13 @@ else
 fi
 
 step "Premier déploiement"
-FORCE=1 /bin/bash "$REPO_DIR/pull.sh"
-tail -n 5 "$HOME/logs/cap7-deploy.log" || true
+if FORCE=1 /bin/bash "$REPO_DIR/pull.sh"; then
+  tail -n 5 "$HOME/logs/cap7-deploy.log" || true
+else
+  echo "Le déploiement a échoué. Fin du journal (~/logs/cap7-deploy.log) :"
+  tail -n 30 "$HOME/logs/cap7-deploy.log" 2>/dev/null || echo "(journal absent)"
+  fail "déploiement interrompu ; envoie ces lignes pour diagnostic."
+fi
 
 step "Certificat HTTPS"
 cp_api SSL start_autossl_check >/dev/null 2>&1 && echo "AutoSSL lancé (quelques minutes)." || echo "À lancer dans cPanel > SSL/TLS Status."

@@ -9,15 +9,13 @@ mkdir -p "$(dirname "$LOG")" "$APP_DIR"
 exec >>"$LOG" 2>&1
 echo "=== $(date -Is) déploiement $(cat REVISION 2>/dev/null || echo '?') vers $APP_DIR"
 
-# PHP 8.3 ou plus récent (chemins CloudLinux d'o2switch, puis PHP par défaut).
-PHP=""
-for candidate in /opt/alt/php85/usr/bin/php /opt/alt/php84/usr/bin/php /opt/alt/php83/usr/bin/php /usr/local/bin/php /usr/bin/php; do
-  if [ -x "$candidate" ] && "$candidate" -r 'exit(version_compare(PHP_VERSION, "8.3.0", ">=") ? 0 : 1);'; then
-    PHP=$candidate
-    break
-  fi
-done
-[ -n "$PHP" ] || { echo "Aucun PHP >= 8.3 trouvé"; exit 1; }
+# shellcheck source=find-php.sh
+source ./find-php.sh
+if [ -z "$PHP" ]; then
+  echo "Aucun PHP >= 8.3 complet. ${PHP_MISSING}"
+  echo "Active les extensions manquantes dans cPanel > Sélectionner une version de PHP."
+  exit 1
+fi
 echo "PHP : $PHP ($("$PHP" -r 'echo PHP_VERSION;'))"
 
 [ -f "$APP_DIR/.env" ] || { echo "Fichier $APP_DIR/.env absent : lancer d'abord deploy/setup.sh"; exit 1; }
