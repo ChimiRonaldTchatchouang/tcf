@@ -16,6 +16,9 @@ class UserSetting extends Model
 
     protected function casts(): array
     {
-        return ['sounds_enabled' => 'boolean', 'haptics_enabled' => 'boolean', 'audio_speed' => 'float'];
+        return [
+            'sounds_enabled' => 'boolean', 'haptics_enabled' => 'boolean', 'audio_speed' => 'float',
+            'email_daily' => 'boolean', 'email_reminders' => 'boolean',
+        ];
     }
 }

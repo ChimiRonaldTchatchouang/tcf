@@ -17,21 +17,8 @@ class HomeController extends Controller
         $today = CarbonImmutable::today();
         $estimates = $user->latestEstimates();
 
-        $week = null;
-        $nextMock = null;
-        if ($plan) {
-            foreach ($plan->schedule_json as $w) {
-                if ($w['starts_on'] <= $today->toDateString()) {
-                    $week = $w;
-                }
-                foreach ($w['mock_exams'] as $m) {
-                    if ($m['due_on'] >= $today->toDateString() && (! $nextMock || $m['due_on'] < $nextMock['due_on'])) {
-                        $nextMock = $m;
-                    }
-                }
-            }
-            $week ??= $plan->schedule_json[0] ?? null;
-        }
+        $week = $plan?->weekOn($today->toDateString());
+        $nextMock = $plan?->nextMockFrom($today->toDateString());
 
         $ee = $user->eeSubmissions()->latest('id')->first();
 

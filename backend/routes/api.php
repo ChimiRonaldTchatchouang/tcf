@@ -28,12 +28,13 @@ Route::prefix('v1')->group(function () {
         Route::post('/logout', [AuthController::class, 'logout'])->middleware('auth:sanctum');
     });
 
-    Route::middleware('auth:sanctum')->group(function () {
+    Route::middleware(['auth:sanctum', 'active'])->group(function () {
         Route::get('/me', [MeController::class, 'show']);
         Route::patch('/me', [MeController::class, 'update']);
         Route::delete('/me', [MeController::class, 'destroy']);
         Route::get('/home', HomeController::class);
         Route::get('/study-plan', [StudyPlanController::class, 'show']);
         Route::post('/study-plan/regenerate', [StudyPlanController::class, 'regenerate']);
+        Route::get('/study-plan/calendar.ics', [StudyPlanController::class, 'calendar']);
     });
 });

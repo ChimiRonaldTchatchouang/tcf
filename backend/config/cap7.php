@@ -9,14 +9,25 @@ return [
 
     // Ordre des niveaux CECR et barème approché par question (somme = 699 sur une session de 39 items).
     'otp' => [
-        // log = aucun envoi réel (tests, staging) ; le fournisseur SMS ou WhatsApp sera branché ici.
-        'driver' => env('OTP_DRIVER', 'log'),
-        // Affiche le code dans la réponse de l'API : jamais en production.
+        // Le code part par e-mail (Resend). Tant que MAIL_MAILER=log (staging sans Resend), l'API renvoie
+        // aussi le code pour pouvoir tester. Jamais en production.
         'expose_code' => (bool) env('OTP_EXPOSE_CODE', env('APP_ENV') !== 'production'),
         'ttl_minutes' => 10,
         'max_attempts' => 5,
         'resend_after_seconds' => 60,
         'max_per_hour' => 3,
+    ],
+
+    // E-mails automatiques (heures locales de l'apprenant).
+    'mail' => [
+        'daily_hour' => 7,
+        'reminder_days' => [2, 5],
+        'reply_to' => env('MAIL_REPLY_TO'),
+        // Couleurs du thème clair de la charte (docs/design/tokens.json) : les e-mails n'ont pas de CSS partagé.
+        'theme' => [
+            'bg' => '#FFFFFF', 'surface' => '#F5F5F7', 'line' => '#E5E5EA', 'ink' => '#1D1D1F',
+            'ink_muted' => '#6E6E73', 'accent' => '#2350E6', 'on_accent' => '#FFFFFF', 'accent_soft' => '#EAF0FF',
+        ],
     ],
 
     'cefr_levels' => ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'],

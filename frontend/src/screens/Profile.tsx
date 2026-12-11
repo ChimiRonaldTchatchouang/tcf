@@ -1,10 +1,10 @@
-import { useMutation, useQueryClient } from '@tanstack/react-query';
-import { LogOut, Trash2 } from 'lucide-react';
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { CalendarPlus, Download, LogOut, Trash2 } from 'lucide-react';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router';
 import { AppShell } from '../components/AppShell';
-import { Button } from '../components/Button';
+import { Button, LinkButton } from '../components/Button';
 import { Card } from '../components/Card';
 import { Choice } from '../components/Choice';
 import { Field } from '../components/Field';
@@ -53,6 +53,13 @@ export function Profile() {
   const user = me.data!;
   const [examDate, setExamDate] = useState(user.exam_date ?? '');
   const [confirmDelete, setConfirmDelete] = useState(false);
+  const [studyTime, setStudyTime] = useState(user.study_time);
+  const plan = useQuery({
+    queryKey: ['study-plan'],
+    queryFn: () =>
+      api<{ calendar: { google_daily: string | null; google_exam: string | null } }>('/study-plan'),
+    retry: false,
+  });
 
   const update = useMutation({
     mutationFn: (patch: Record<string, unknown>) =>
@@ -61,6 +68,7 @@ export function Profile() {
       setMe(fresh);
       setFeedbackSettings(fresh.settings);
       void client.invalidateQueries({ queryKey: ['home'] });
+      void client.invalidateQueries({ queryKey: ['study-plan'] });
     },
   });
 
@@ -83,7 +91,7 @@ export function Profile() {
     <AppShell>
       <header className="flex flex-col gap-1">
         <h1 className="text-title-1 text-ink">{user.first_name}</h1>
-        <p className="text-callout text-ink-muted tabular">{user.phone}</p>
+        <p className="text-callout text-ink-muted">{user.email}</p>
       </header>
 
       <Card className="flex flex-col gap-4">
@@ -116,6 +124,52 @@ export function Profile() {
           {t('profile.save_date')}
         </Button>
         <p className="text-caption text-ink-muted">{t('profile.replan')}</p>
+      </Card>
+
+      <Card className="flex flex-col gap-3">
+        <h2 className="text-title-2 text-ink">{t('profile.agenda')}</h2>
+        <Field
+          id="study-time"
+          type="time"
+          label={t('profile.study_time')}
+          hint={t('profile.study_time_hint')}
+          value={studyTime}
+          onChange={(e) => setStudyTime(e.target.value)}
+          onBlur={() => {
+            if (studyTime && studyTime !== user.study_time)
+              update.mutate({ study_time: studyTime });
+          }}
+          error={update.error instanceof ApiError ? update.error.fieldMessage('study_time') : null}
+        />
+        {plan.data?.calendar.google_daily && (
+          <LinkButton
+            className="bg-bg"
+            href={plan.data.calendar.google_daily}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <CalendarPlus size={20} strokeWidth={1.75} aria-hidden="true" />
+            {t('profile.google_calendar')}
+          </LinkButton>
+        )}
+        {plan.data && (
+          <LinkButton variant="ghost" href="/api/v1/study-plan/calendar.ics" download>
+            <Download size={20} strokeWidth={1.75} aria-hidden="true" />
+            {t('profile.ics')}
+          </LinkButton>
+        )}
+        <Toggle
+          id="email-daily"
+          label={t('profile.email_daily')}
+          checked={user.settings.email_daily}
+          onChange={(v) => update.mutate({ settings: { email_daily: v } })}
+        />
+        <Toggle
+          id="email-reminders"
+          label={t('profile.email_reminders')}
+          checked={user.settings.email_reminders}
+          onChange={(v) => update.mutate({ settings: { email_reminders: v } })}
+        />
       </Card>
 
       <Card className="flex flex-col gap-2">
