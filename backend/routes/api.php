@@ -1,8 +1,12 @@
 <?php
 
+use App\Http\Controllers\Api\AuthController;
 use App\Http\Controllers\Api\DiagnosticController;
 use App\Http\Controllers\Api\HealthController;
+use App\Http\Controllers\Api\HomeController;
+use App\Http\Controllers\Api\MeController;
 use App\Http\Controllers\Api\NclcBandController;
+use App\Http\Controllers\Api\StudyPlanController;
 use Illuminate\Support\Facades\Route;
 
 Route::prefix('v1')->group(function () {
@@ -10,9 +14,26 @@ Route::prefix('v1')->group(function () {
     Route::get('/nclc-bands', NclcBandController::class);
 
     // Diagnostic gratuit, sans compte.
-    Route::prefix('diagnostic')->middleware('throttle:60,1')->group(function () {
+    Route::prefix('diagnostic')->middleware('throttle:diagnostic')->group(function () {
         Route::post('/step', [DiagnosticController::class, 'step']);
         Route::get('/writing', [DiagnosticController::class, 'writing']);
         Route::post('/result', [DiagnosticController::class, 'result']);
+    });
+
+    // Compte : numéro de téléphone, code à 6 chiffres, mot de passe.
+    Route::prefix('auth')->group(function () {
+        Route::post('/otp', [AuthController::class, 'otp'])->middleware('throttle:otp');
+        Route::post('/register', [AuthController::class, 'register'])->middleware('throttle:register');
+        Route::post('/login', [AuthController::class, 'login'])->middleware('throttle:login');
+        Route::post('/logout', [AuthController::class, 'logout'])->middleware('auth:sanctum');
+    });
+
+    Route::middleware('auth:sanctum')->group(function () {
+        Route::get('/me', [MeController::class, 'show']);
+        Route::patch('/me', [MeController::class, 'update']);
+        Route::delete('/me', [MeController::class, 'destroy']);
+        Route::get('/home', HomeController::class);
+        Route::get('/study-plan', [StudyPlanController::class, 'show']);
+        Route::post('/study-plan/regenerate', [StudyPlanController::class, 'regenerate']);
     });
 });

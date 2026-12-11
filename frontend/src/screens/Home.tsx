@@ -1,0 +1,147 @@
+import { useQuery } from '@tanstack/react-query';
+import { CalendarDays, Flame, Ticket } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
+import { AppShell } from '../components/AppShell';
+import { Button } from '../components/Button';
+import { Card } from '../components/Card';
+import { ProgressRing } from '../components/ProgressRing';
+import { SkillBadge } from '../components/SkillBadge';
+import { Skeleton } from '../components/Skeleton';
+import { StatusBanner } from '../components/StatusBanner';
+import { api } from '../lib/api';
+import type { SkillCode } from '../lib/skills';
+
+interface HomeData {
+  first_name: string;
+  target_nclc: number;
+  exam_date: string | null;
+  days_left: number | null;
+  today: {
+    focus: SkillCode[];
+    minutes: number;
+    phase: string | null;
+    week: number | null;
+    available: boolean;
+  };
+  skills: Record<'co' | 'ce' | 'ee', { nclc: number | null } | null>;
+  ee_pending: boolean;
+  streak_days: number;
+  next_mock_exam: { skill: SkillCode; session: number; due_on: string } | null;
+  plan: { weeks: number; realistic: boolean; suggested_target: number | null } | null;
+  pass: { status: 'trial' | 'active' | 'expired' };
+}
+
+export function Home() {
+  const { t, i18n } = useTranslation();
+  const home = useQuery({ queryKey: ['home'], queryFn: () => api<HomeData>('/home') });
+  const date = (iso: string) =>
+    new Date(`${iso}T00:00:00`).toLocaleDateString(i18n.language, {
+      weekday: 'long',
+      day: 'numeric',
+      month: 'long',
+    });
+
+  if (home.isError) {
+    return (
+      <AppShell>
+        <StatusBanner kind="error" onRetry={() => void home.refetch()} />
+      </AppShell>
+    );
+  }
+  if (!home.data) {
+    return (
+      <AppShell>
+        <div className="flex flex-col gap-4" aria-busy="true" aria-label={t('common.loading')}>
+          <Skeleton className="h-10 w-2/3" />
+          <Skeleton className="h-40 w-full" />
+          <Skeleton className="h-32 w-full" />
+        </div>
+      </AppShell>
+    );
+  }
+
+  const d = home.data;
+  return (
+    <AppShell>
+      <header className="flex flex-col gap-1">
+        <h1 className="text-title-1 text-ink">{t('home.hello', { name: d.first_name })}</h1>
+        {d.days_left !== null && (
+          <p className="text-callout text-ink-muted tabular">
+            {t('home.days_left', { count: d.days_left })}
+          </p>
+        )}
+      </header>
+
+      <Card className="flex flex-col gap-3">
+        <h2 className="text-title-2 text-ink">{t('home.today')}</h2>
+        <div className="flex flex-wrap gap-2">
+          {d.today.focus.map((s) => (
+            <SkillBadge key={s} skill={s} full />
+          ))}
+        </div>
+        <p className="text-callout text-ink-muted">
+          {t('home.today_text', { minutes: d.today.minutes })}
+          {d.today.week && ` · ${t('home.week', { n: d.today.week })}`}
+        </p>
+        <Button disabled={!d.today.available}>{t('home.start')}</Button>
+        {!d.today.available && <p className="text-caption text-ink-muted">{t('home.soon')}</p>}
+      </Card>
+
+      <section className="flex flex-col gap-3">
+        <h2 className="text-title-2 text-ink">{t('home.levels', { target: d.target_nclc })}</h2>
+        <Card className="flex justify-around">
+          {(['co', 'ce', 'ee'] as const).map((s) => {
+            const nclc = d.skills[s]?.nclc;
+            const label = d.skills[s] === null ? '?' : nclc === null ? '<4' : undefined;
+            return (
+              <ProgressRing
+                key={s}
+                skill={s}
+                value={nclc ?? 0}
+                label={label}
+                goal={d.target_nclc}
+                size={88}
+              />
+            );
+          })}
+        </Card>
+        {d.ee_pending && <p className="text-caption text-ink-muted">{t('home.ee_pending')}</p>}
+      </section>
+
+      <ul className="flex flex-col gap-3">
+        <li className="flex items-center gap-3 rounded-md bg-surface p-4">
+          <Flame size={24} strokeWidth={1.75} className="shrink-0 text-sun" aria-hidden="true" />
+          <span className="text-body text-ink tabular">
+            {t('home.streak', { count: d.streak_days })}
+          </span>
+        </li>
+        <li className="flex items-center gap-3 rounded-md bg-surface p-4">
+          <CalendarDays
+            size={24}
+            strokeWidth={1.75}
+            className="shrink-0 text-accent"
+            aria-hidden="true"
+          />
+          <span className="text-body text-ink">
+            {d.next_mock_exam
+              ? t('home.next_mock', {
+                  date: date(d.next_mock_exam.due_on),
+                  skill: t(`skills.${d.next_mock_exam.skill}.short`),
+                  n: d.next_mock_exam.session,
+                })
+              : t('home.no_mock')}
+          </span>
+        </li>
+        <li className="flex items-center gap-3 rounded-md bg-surface p-4">
+          <Ticket
+            size={24}
+            strokeWidth={1.75}
+            className="shrink-0 text-ink-muted"
+            aria-hidden="true"
+          />
+          <span className="text-body text-ink">{t(`home.pass.${d.pass.status}`)}</span>
+        </li>
+      </ul>
+    </AppShell>
+  );
+}
