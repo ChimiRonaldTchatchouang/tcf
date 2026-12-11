@@ -1,13 +1,37 @@
 {
-  "app": { "name": "Cap7", "tagline": "Ton cap vers le NCLC 7" },
-  "skills": {
-    "co": { "short": "CO", "name": "Compréhension orale" },
-    "ce": { "short": "CE", "name": "Compréhension écrite" },
-    "ee": { "short": "EE", "name": "Expression écrite" },
-    "eo": { "short": "EO", "name": "Expression orale" }
+  "app": {
+    "name": "Cap7",
+    "tagline": "Ton cap vers le NCLC 7"
   },
-  "tabs": { "home": "Accueil", "practice": "S'entraîner", "exams": "Examens", "profile": "Profil" },
-  "answer": { "correct": "Juste", "wrong": "Pas tout à fait", "selected": "Choisie" },
+  "skills": {
+    "co": {
+      "short": "CO",
+      "name": "Compréhension orale"
+    },
+    "ce": {
+      "short": "CE",
+      "name": "Compréhension écrite"
+    },
+    "ee": {
+      "short": "EE",
+      "name": "Expression écrite"
+    },
+    "eo": {
+      "short": "EO",
+      "name": "Expression orale"
+    }
+  },
+  "tabs": {
+    "home": "Accueil",
+    "practice": "S'entraîner",
+    "exams": "Examens",
+    "profile": "Profil"
+  },
+  "answer": {
+    "correct": "Juste",
+    "wrong": "Pas tout à fait",
+    "selected": "Choisie"
+  },
   "states": {
     "offline": "Tu es hors ligne. Tes réponses seront envoyées au retour du réseau.",
     "error": "Le chargement a échoué.",
@@ -15,7 +39,9 @@
     "locked": "Contenu réservé aux passes",
     "empty": "Rien à revoir aujourd'hui."
   },
-  "ring": { "label": "{{skill}} : NCLC estimé {{value}} sur un objectif de {{goal}}" },
+  "ring": {
+    "label": "{{skill}} : NCLC estimé {{value}} sur un objectif de {{goal}}"
+  },
   "catalogue": {
     "title": "Catalogue de composants",
     "intro": "Tous les éléments de l'interface, construits avec les tokens de la charte.",
@@ -38,5 +64,107 @@
     "question": "Où se trouve la gare ?",
     "nclc_estimated": "NCLC estimé",
     "score": "Score estimé"
+  },
+  "common": {
+    "actions": "Actions",
+    "loading": "Chargement…"
+  },
+  "welcome": {
+    "title": "Ton cap vers le NCLC 7",
+    "subtitle": "Prépare le TCF Canada 15 minutes par jour, avec une feuille de route calée sur la date de ton examen.",
+    "point1": "Diagnostic gratuit de 20 minutes, sans compte.",
+    "point2": "Ton NCLC estimé en compréhension orale et écrite.",
+    "point3": "Un plan semaine par semaine jusqu'à ton examen.",
+    "language": "Langue de l'application",
+    "start": "Commencer mon diagnostic gratuit",
+    "resume": "Reprendre mon diagnostic"
+  },
+  "goal": {
+    "title": "Ton objectif",
+    "exam": "Examen visé",
+    "soon": "Bientôt",
+    "date": "Date de ton examen officiel",
+    "date_hint": "Une date approximative suffit ; tu pourras la changer.",
+    "target": "NCLC visé",
+    "target_hint": "Entrée express : le NCLC 7 dans chaque épreuve donne la plupart des points.",
+    "minutes": "Temps par jour",
+    "minutes_value_one": "{{count}} min",
+    "minutes_value_other": "{{count}} min",
+    "continue": "Continuer"
+  },
+  "diagnostic": {
+    "position": "Question {{n}} sur {{total}}",
+    "progress": "Avancement du diagnostic",
+    "validate": "Valider",
+    "continue": "Continuer",
+    "audio": {
+      "play": "Écouter",
+      "replay": "Réécouter",
+      "stop": "Arrêter",
+      "left_one": "{{count}} écoute restante",
+      "left_other": "{{count}} écoutes restantes",
+      "transcript": "Afficher la transcription"
+    },
+    "feedback": {
+      "wrong": "Pas tout à fait. La bonne réponse était {{answer}}.",
+      "rule": "À retenir :"
+    },
+    "writing": {
+      "title": "Dernière étape : un court texte",
+      "label": "Ton texte ({{min}} à {{max}} mots)",
+      "count_one": "{{count}} mot (attendu : {{min}} à {{max}})",
+      "count_other": "{{count}} mots (attendu : {{min}} à {{max}})",
+      "note": "Ton texte reste sur ton téléphone. Il sera corrigé quand tu auras créé ton compte.",
+      "submit": "Voir mon résultat",
+      "skip": "Passer cette étape"
+    },
+    "title": "Diagnostic"
+  },
+  "result": {
+    "title": "Ton résultat",
+    "disclaimer": "Ces niveaux sont des estimations à partir de 20 questions. Les examens blancs les affineront.",
+    "nclc": "NCLC estimé {{value}}",
+    "range": "entre {{low}} et {{high}}",
+    "score": "Score estimé : {{low}} à {{high}} sur 699",
+    "gap_one": "Il te manque {{count}} niveau pour le NCLC {{target}}.",
+    "gap_other": "Il te manque {{count}} niveaux pour le NCLC {{target}}.",
+    "reached": "Objectif atteint, à confirmer en examen blanc.",
+    "ee_pending_one": "{{count}} mot écrit. Correction après création de ton compte.",
+    "ee_pending_other": "{{count}} mots écrits. Correction après création de ton compte.",
+    "ee_skipped": "Non évaluée. Tu pourras faire une tâche d'écrit après création de ton compte.",
+    "plan_title": "Ta feuille de route",
+    "plan_summary_one": "{{count}} semaine jusqu'à ton examen du {{date}}, avec {{mocks}} examens blancs.",
+    "plan_summary_other": "{{count}} semaines jusqu'à ton examen du {{date}}, avec {{mocks}} examens blancs.",
+    "unrealistic": "L'écart est grand pour cette date. Vise d'abord le NCLC {{target}}, ou repousse ton examen si tu le peux.",
+    "week": "Semaine {{n}}",
+    "weeks": "Semaines {{from}} à {{to}}",
+    "phase": {
+      "foundations": {
+        "title": "Fondations",
+        "text": "Tes points faibles du diagnostic, chaque jour."
+      },
+      "consolidation": {
+        "title": "Consolidation",
+        "text": "Séances mixtes et un examen blanc par semaine."
+      },
+      "simulation": {
+        "title": "Simulation",
+        "text": "Deux examens blancs complets par semaine, en conditions réelles."
+      },
+      "final": {
+        "title": "Dernière ligne droite",
+        "text": "Révision de tes erreurs, un examen blanc à J-4, repos la veille."
+      }
+    },
+    "first_week": "Cette semaine : {{skills}}, {{minutes}} minutes par jour.",
+    "create_account": "Créer mon compte",
+    "restart": "Refaire le diagnostic",
+    "below4": "NCLC estimé : sous le NCLC 4"
+  },
+  "account": {
+    "title": "Créer mon compte",
+    "soon": "La création de compte arrive très bientôt : numéro de téléphone et code par SMS.",
+    "kept": "Ton résultat et ton texte restent gardés sur ce téléphone en attendant.",
+    "back": "Revenir à mon résultat"
   }
 }

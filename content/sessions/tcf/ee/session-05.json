@@ -1,0 +1,165 @@
+{
+  "id": "tcf-ee-s05",
+  "exam": "tcf_canada",
+  "skill": "ee",
+  "number": 5,
+  "title": "Location de matériel, fête de quartier et apprentissage des langues",
+  "duration_seconds": 3600,
+  "content_version": 1,
+  "status": "draft",
+  "modes": [
+    "entrainement",
+    "examen_blanc"
+  ],
+  "nclc_bands": [
+    {
+      "nclc": 10,
+      "min": 16,
+      "max": 20
+    },
+    {
+      "nclc": 9,
+      "min": 14,
+      "max": 15
+    },
+    {
+      "nclc": 8,
+      "min": 12,
+      "max": 13
+    },
+    {
+      "nclc": 7,
+      "min": 10,
+      "max": 11
+    },
+    {
+      "nclc": 6,
+      "min": 7,
+      "max": 9
+    },
+    {
+      "nclc": 5,
+      "min": 6,
+      "max": 6
+    },
+    {
+      "nclc": 4,
+      "min": 4,
+      "max": 5
+    }
+  ],
+  "rubric": {
+    "id": "ee-v1",
+    "criteria": [
+      {
+        "critere": "Réalisation de la tâche",
+        "description": "Respect de la consigne, du type de texte, du destinataire et du nombre de mots."
+      },
+      {
+        "critere": "Cohérence et cohésion",
+        "description": "Organisation des idées, paragraphes, connecteurs logiques."
+      },
+      {
+        "critere": "Étendue lexicale",
+        "description": "Richesse et précision du vocabulaire."
+      },
+      {
+        "critere": "Correction grammaticale",
+        "description": "Morphosyntaxe, conjugaison, accords, orthographe."
+      },
+      {
+        "critere": "Argumentation (tâche 3)",
+        "description": "Synthèse fidèle des deux documents puis point de vue argumenté."
+      }
+    ]
+  },
+  "tasks": [
+    {
+      "id": "tcf-ee-s05-t1",
+      "task_no": 1,
+      "genre": "courriel de demande d'information",
+      "prompt_fr": "Vous voulez faire du camping cet été et vous avez vu qu'une boutique loue du matériel. Écrivez un courriel à la boutique pour demander des informations sur les prix, la durée de location et les conditions. (60 à 120 mots)",
+      "documents": [],
+      "min_words": 60,
+      "max_words": 120,
+      "cefr_target": "A2-B1",
+      "split_hint_fr": null,
+      "expected_points_fr": [
+        "Formules de politesse formelles",
+        "Présentation du projet (dates, nombre de personnes)",
+        "Questions précises (prix, caution, durée, réservation)",
+        "Remerciement et attente d'une réponse"
+      ],
+      "useful_expressions_fr": [
+        "Je souhaiterais obtenir des renseignements sur...",
+        "Pourriez-vous m'indiquer...",
+        "Dans l'attente de votre réponse..."
+      ],
+      "model_answer_fr": "Madame, Monsieur,\n\nJ'ai vu sur votre site que vous louez du matériel de camping et je souhaiterais obtenir quelques renseignements. Avec trois amis, nous prévoyons de camper au parc national de la Mauricie du 12 au 18 juillet. Nous aurions besoin de deux tentes, de quatre sacs de couchage et d'un réchaud.\n\nPourriez-vous m'indiquer le prix de la location pour une semaine ? Faut-il verser une caution ? Enfin, est-il possible de réserver dès maintenant en ligne et de récupérer le matériel la veille du départ ?\n\nJe vous remercie par avance de votre réponse.\n\nCordialement,\nYannick Fotso",
+      "model_answer_words": 98,
+      "rubric_id": "ee-v1"
+    },
+    {
+      "id": "tcf-ee-s05-t2",
+      "task_no": 2,
+      "genre": "compte rendu pour le bulletin d'une association",
+      "prompt_fr": "Vous avez participé à l'organisation de la fête annuelle de votre quartier. Pour le bulletin de l'association des résidents, vous racontez comment s'est déroulée la fête et vous donnez votre avis sur ce qui pourrait être amélioré l'an prochain. (120 à 150 mots)",
+      "documents": [],
+      "min_words": 120,
+      "max_words": 150,
+      "cefr_target": "B1-B2",
+      "split_hint_fr": null,
+      "expected_points_fr": [
+        "Récit structuré de la journée",
+        "Faits concrets (activités, participation)",
+        "Points positifs et négatifs",
+        "Propositions d'amélioration au conditionnel"
+      ],
+      "useful_expressions_fr": [
+        "La journée a commencé par...",
+        "Parmi les moments forts...",
+        "Nous regrettons que...",
+        "L'an prochain, il serait souhaitable de..."
+      ],
+      "model_answer_fr": "Samedi dernier, notre fête de quartier a réuni près de trois cents résidents dans le parc Saint-Joseph. La journée a commencé par un vide-grenier qui a connu un grand succès. À midi, chaque communauté avait préparé des spécialités : on pouvait goûter du ndolé, des pupusas ou une tourtière ! L'après-midi, les enfants ont profité des jeux gonflables pendant que les adultes participaient au tournoi de pétanque.\n\nParmi les moments forts, je retiens le concert de la chorale de l'école, très applaudi. En revanche, nous regrettons le manque d'ombre : beaucoup de personnes âgées sont parties tôt à cause de la chaleur. Les files d'attente au stand des boissons étaient aussi trop longues.\n\nL'an prochain, il serait souhaitable d'installer des tentes et de prévoir deux stands de boissons. Merci encore à tous les bénévoles !",
+      "model_answer_words": 135,
+      "rubric_id": "ee-v1"
+    },
+    {
+      "id": "tcf-ee-s05-t3",
+      "task_no": 3,
+      "genre": "texte argumentatif (synthèse + opinion)",
+      "prompt_fr": "Peut-on vraiment apprendre une langue grâce aux applications ? Lisez les deux documents. Présentez brièvement les deux points de vue (40 à 60 mots), puis donnez votre opinion argumentée (80 à 120 mots). (120 à 180 mots au total)",
+      "documents": [
+        {
+          "titre": "Document 1",
+          "texte": "Les applications rendent l'apprentissage accessible à tous : quelques minutes par jour, n'importe où, pour un prix modique. Les exercices courts et les récompenses entretiennent la motivation. Des millions d'utilisateurs ont ainsi acquis les bases d'une langue étrangère sans jamais mettre les pieds dans une école. — Article d'un site technologique"
+        },
+        {
+          "titre": "Document 2",
+          "texte": "Une application peut enseigner du vocabulaire, mais pas à converser. Parler une langue, c'est savoir improviser, comprendre un accent, oser se tromper devant quelqu'un. Rien ne remplace un professeur qui corrige et une vraie conversation. Les élèves qui n'utilisent que leur téléphone plafonnent rapidement. — Professeure de langue"
+        }
+      ],
+      "min_words": 120,
+      "max_words": 180,
+      "cefr_target": "B2-C1",
+      "split_hint_fr": "Partie 1 : synthèse des deux documents (40 à 60 mots). Partie 2 : point de vue argumenté (80 à 120 mots).",
+      "expected_points_fr": [
+        "Synthèse : accessibilité et motivation vs limites pour l'oral",
+        "Position argumentée",
+        "Exemple (préparation au TCF par exemple)",
+        "Conclusion"
+      ],
+      "useful_expressions_fr": [
+        "Le premier texte vante...",
+        "La seconde auteure nuance...",
+        "Selon moi, ...",
+        "En effet...",
+        "Pour conclure..."
+      ],
+      "model_answer_fr": "Le premier document vante les applications d'apprentissage : accessibles, peu chères et motivantes, elles permettent d'acquérir les bases d'une langue. La professeure, dans le second document, estime au contraire qu'elles n'apprennent pas à converser et que rien ne remplace un enseignant et de vrais échanges.\n\nSelon moi, les applications sont un excellent point de départ, mais elles ne suffisent pas. En effet, elles permettent de pratiquer chaque jour, même dans les transports, ce qui est essentiel pour mémoriser le vocabulaire. Cependant, comme le souligne la professeure, l'oral demande de l'interaction. Quand je me suis préparé à un examen de français, les exercices en ligne m'ont aidé pour la compréhension, mais c'est en discutant avec des collègues que j'ai vraiment progressé en expression. L'idéal est donc de combiner les deux : l'application pour la régularité, la conversation pour la confiance et la spontanéité.",
+      "model_answer_words": 142,
+      "rubric_id": "ee-v1"
+    }
+  ]
+}

@@ -9,9 +9,9 @@ interface Props extends ButtonHTMLAttributes<HTMLButtonElement> {
 }
 
 const variants: Record<Variant, string> = {
-  primary: 'h-13 bg-accent text-on-accent',
-  secondary: 'h-12 bg-surface text-ink',
-  ghost: 'h-12 bg-transparent text-accent',
+  primary: 'min-h-13 py-2 bg-accent text-on-accent',
+  secondary: 'min-h-12 py-2 bg-surface text-ink',
+  ghost: 'min-h-12 py-2 bg-transparent text-accent',
 };
 
 /** Une seule action `primary` par écran (charte). */

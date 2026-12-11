@@ -8,12 +8,14 @@ interface Props {
   goal?: number;
   max?: number;
   size?: number;
+  /** Texte affiché au centre à la place de la valeur (ex. « <4 »). */
+  label?: string;
 }
 
 const STROKE = 10;
 
 /** Motif signature : arc épais aux bouts arrondis qui se remplit vers l'objectif (600 ms, une fois). */
-export function ProgressRing({ skill, value, goal = 7, max = 10, size = 96 }: Props) {
+export function ProgressRing({ skill, value, goal = 7, max = 10, size = 96, label }: Props) {
   const { t } = useTranslation();
   const r = (size - STROKE) / 2;
   const circumference = 2 * Math.PI * r;
@@ -28,7 +30,11 @@ export function ProgressRing({ skill, value, goal = 7, max = 10, size = 96 }: Pr
         height={size}
         viewBox={`0 0 ${size} ${size}`}
         role="img"
-        aria-label={t('ring.label', { skill: t(`skills.${skill}.short`), value, goal })}
+        aria-label={t('ring.label', {
+          skill: t(`skills.${skill}.short`),
+          value: label ?? value,
+          goal,
+        })}
       >
         <circle
           cx={size / 2}
@@ -58,7 +64,7 @@ export function ProgressRing({ skill, value, goal = 7, max = 10, size = 96 }: Pr
           textAnchor="middle"
           className="fill-ink text-title-2 tabular"
         >
-          {value}
+          {label ?? value}
         </text>
       </svg>
       <figcaption className="text-caption text-ink">{t(`skills.${skill}.short`)}</figcaption>
