@@ -38,5 +38,6 @@ Voir [docs/decisions/0002-deploiement-o2switch.md](docs/decisions/0002-deploieme
 Installation, une seule fois, depuis cPanel > Terminal :
 
 ```bash
-bash <(curl -fsSL https://raw.githubusercontent.com/ChimiRonaldTchatchouang/tcf/main/deploy/setup.sh)
+curl -fsSL https://raw.githubusercontent.com/ChimiRonaldTchatchouang/tcf/main/deploy/setup.sh -o ~/setup-tcf.sh
+bash ~/setup-tcf.sh
 ```

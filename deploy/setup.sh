@@ -1,6 +1,8 @@
 #!/usr/bin/env bash
 # Installation du staging sur o2switch, à lancer UNE FOIS depuis cPanel > Terminal (ou en SSH) :
-#   bash <(curl -fsSL https://raw.githubusercontent.com/ChimiRonaldTchatchouang/tcf/main/deploy/setup.sh)
+#   curl -fsSL https://raw.githubusercontent.com/ChimiRonaldTchatchouang/tcf/main/deploy/setup.sh -o ~/setup-tcf.sh
+#   bash ~/setup-tcf.sh
+# (le Terminal de cPanel ne gère pas « bash <(curl …) »).
 # Idempotent : relançable sans risque ; ne remplace jamais un .env existant.
 # Ce script n'affiche aucun mot de passe : le mot de passe MySQL et APP_KEY sont générés ici et écrits dans .env.
 set -euo pipefail
@@ -41,8 +43,13 @@ json_has "\"${ROOT_DOMAIN}\"" <<<"$domains" || fail "${ROOT_DOMAIN} n'est pas co
 if json_has "\"${FQDN}\"" <<<"$domains"; then
   echo "${FQDN} existe déjà."
 else
-  cp_api SubDomain addsubdomain "domain=${SUBDOMAIN}" "rootdomain=${ROOT_DOMAIN}" "dir=apps/staging/public" >/dev/null
-  echo "${FQDN} créé (racine ~/apps/staging/public)."
+  # Un module interne d'o2switch peut afficher une erreur PHP ici : on vérifie le résultat plutôt que le message.
+  uapi --output=json SubDomain addsubdomain "domain=${SUBDOMAIN}" "rootdomain=${ROOT_DOMAIN}" "dir=apps/staging/public" >/dev/null 2>&1 || true
+  if json_has "\"${FQDN}\"" <<<"$(cp_api DomainInfo list_domains)"; then
+    echo "${FQDN} créé (racine ~/apps/staging/public)."
+  else
+    fail "création automatique de ${FQDN} impossible. Crée-le dans cPanel > Domaines (racine du document : apps/staging/public), puis relance ce script."
+  fi
 fi
 mkdir -p "$APP_DIR"
 
