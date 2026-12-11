@@ -21,13 +21,13 @@ class AccountService
      *
      * @param  array<string, mixed>  $data
      */
-    public function register(array $data, string $phone): User
+    public function register(array $data, string $email): User
     {
-        return DB::transaction(function () use ($data, $phone) {
+        return DB::transaction(function () use ($data, $email) {
             $profile = $data['profile'];
             $user = User::query()->create([
-                'phone' => $phone,
-                'phone_verified_at' => now(),
+                'email' => $email,
+                'email_verified_at' => now(),
                 'password' => $data['password'],
                 'first_name' => trim($data['first_name']),
                 'locale' => $data['locale'] ?? 'fr',
@@ -76,7 +76,7 @@ class AccountService
                 $this->regeneratePlan($user);
             }
 
-            return $user;
+            return $user->refresh(); // valeurs par défaut de la base (fuseau, heure de séance)
         });
     }
 

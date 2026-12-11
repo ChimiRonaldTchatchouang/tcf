@@ -6,13 +6,14 @@ import { setLocale, type Locale } from '../../i18n';
 export interface Me {
   id: number;
   first_name: string;
-  phone: string;
+  email: string;
   locale: Locale;
   target_exam: string;
   target_nclc: number;
   exam_date: string | null;
   minutes_per_day: number;
-  settings: { sounds: boolean; haptics: boolean };
+  study_time: string;
+  settings: { sounds: boolean; haptics: boolean; email_daily: boolean; email_reminders: boolean };
 }
 
 /** Utilisateur connecté, ou null. Aligne la langue et les sons de l'app sur le compte. */

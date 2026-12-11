@@ -1,0 +1,76 @@
+<?php
+
+return [
+    'skills' => ['co' => 'compréhension orale', 'ce' => 'compréhension écrite', 'ee' => 'expression écrite', 'eo' => 'expression orale'],
+    'phases' => [
+        'foundations' => 'les bases',
+        'consolidation' => 'la consolidation',
+        'simulation' => 'les examens blancs',
+        'final' => 'la dernière ligne droite',
+    ],
+    'footer' => 'Tu reçois cet e-mail parce que tu prépares le TCF Canada avec Cap7.',
+    'unsubscribe' => 'Ne plus recevoir ces e-mails',
+    'open_app' => 'Ouvrir Cap7',
+    'hello' => 'Bonjour :name,',
+    'tip_title' => 'Le conseil du jour',
+
+    'otp' => [
+        'subject' => 'Ton code Cap7 : :code',
+        'intro' => 'Voici ton code pour créer ton compte Cap7 :',
+        'expires' => 'Il expire dans 10 minutes. Ne le partage avec personne.',
+        'ignore' => 'Si tu n’as rien demandé, ignore simplement cet e-mail.',
+    ],
+
+    'plan' => [
+        'subject_welcome' => 'Ton programme jusqu’au :date',
+        'subject_updated' => 'Ton programme a été recalculé',
+        'intro_welcome' => 'Bienvenue sur Cap7. Voici ton programme pour viser le NCLC :target le :date.',
+        'intro_updated' => 'Tu as changé ton objectif ou ta date : voici ton nouveau programme pour viser le NCLC :target le :date.',
+        'scores' => 'Ton NCLC estimé au diagnostic',
+        'below4' => 'sous 4',
+        'unknown' => 'à mesurer',
+        'ee_pending' => 'Ton texte du diagnostic sera corrigé bientôt : tu recevras ta note par e-mail.',
+        'unrealistic' => 'Ton objectif est ambitieux pour le temps qui reste. Vise d’abord le NCLC :suggested, puis monte.',
+        'weeks' => ':count semaines, :minutes minutes par jour.',
+        'week_line' => 'Semaine :n (à partir du :date) : :phase, :skills',
+        'mock_line' => 'examen blanc :skill le :date',
+        'calendar_title' => 'Mets ton programme dans ton agenda',
+        'calendar_text' => 'Un clic suffit : Google Agenda te rappellera chaque séance.',
+        'calendar_daily' => 'Ajouter mes séances quotidiennes',
+        'calendar_exam' => 'Ajouter le jour de l’examen',
+        'calendar_ics' => 'Autre agenda (Apple, Outlook) : ouvre le fichier programme-cap7.ics joint à cet e-mail.',
+    ],
+
+    'daily' => [
+        'subject' => 'Ta séance du jour : :skills',
+        'intro' => 'Aujourd’hui : :minutes minutes de :skills (semaine :week, :phase).',
+        'days_left' => '{1} Il reste :count jour avant ton examen.|[2,*] Il reste :count jours avant ton examen.',
+        'next_mock' => 'Prochain examen blanc : :skill le :date.',
+        'cta' => 'Commencer ma séance',
+    ],
+
+    'reminder' => [
+        'subject_2' => ':name, ta séance t’attend',
+        'subject_5' => 'On garde ton cap vers le NCLC :target ?',
+        'intro_2' => 'Tu n’as pas pratiqué depuis 2 jours. Même 10 minutes aujourd’hui gardent ta progression.',
+        'intro_5' => 'Cela fait 5 jours. Ton examen est dans :days jours : reprends avec une courte séance, ton plan s’ajuste.',
+        'cta' => 'Reprendre maintenant',
+    ],
+
+    'calendar' => [
+        'daily_title' => 'Cap7 : séance TCF (:minutes min)',
+        'daily_details' => 'Ta séance du jour sur Cap7 : :url',
+        'mock_title' => 'Cap7 : examen blanc de :skill',
+        'mock_details' => 'Conditions réelles : chrono officiel, sans pause. :url',
+        'exam_title' => 'Examen :exam',
+        'exam_details' => 'Pièce d’identité, convocation, arrive en avance. Bonne chance !',
+    ],
+
+    'test' => ['subject' => 'Cap7 : test d’envoi réussi', 'body' => 'Si tu lis ceci, les e-mails de Cap7 partent bien depuis mail.tcfacile.com.'],
+
+    'unsubscribed' => [
+        'title' => 'C’est noté',
+        'daily' => 'Tu ne recevras plus l’e-mail quotidien. Tu peux le réactiver dans ton profil.',
+        'reminders' => 'Tu ne recevras plus de relances. Tu peux les réactiver dans ton profil.',
+    ],
+];

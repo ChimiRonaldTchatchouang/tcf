@@ -3,12 +3,14 @@
 namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
+use App\Mail\PlanMail;
 use App\Models\User;
 use App\Services\Account\AccountService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Mail;
 
 class MeController extends Controller
 {
@@ -20,15 +22,18 @@ class MeController extends Controller
         return [
             'id' => $user->id,
             'first_name' => $user->first_name,
-            'phone' => $user->phone,
+            'email' => $user->email,
             'locale' => $user->locale,
             'target_exam' => $user->target_exam,
             'target_nclc' => $user->target_nclc,
             'exam_date' => $user->exam_date?->toDateString(),
             'minutes_per_day' => $user->minutes_per_day,
+            'study_time' => $user->study_time,
             'settings' => [
                 'sounds' => $settings->sounds_enabled ?? true,
                 'haptics' => $settings->haptics_enabled ?? true,
+                'email_daily' => $settings->email_daily ?? true,
+                'email_reminders' => $settings->email_reminders ?? true,
             ],
         ];
     }
@@ -47,8 +52,11 @@ class MeController extends Controller
             'exam_date' => ['sometimes', 'date', 'after:today', 'before:+2 years'],
             'target_nclc' => ['sometimes', 'integer', 'between:4,10'],
             'minutes_per_day' => ['sometimes', 'in:10,20,30'],
+            'study_time' => ['sometimes', 'date_format:H:i'],
             'settings.sounds' => ['sometimes', 'boolean'],
             'settings.haptics' => ['sometimes', 'boolean'],
+            'settings.email_daily' => ['sometimes', 'boolean'],
+            'settings.email_reminders' => ['sometimes', 'boolean'],
         ]);
 
         $user = $request->user();
@@ -60,10 +68,13 @@ class MeController extends Controller
             $user->settings()->updateOrCreate([], array_filter([
                 'sounds_enabled' => $data['settings']['sounds'] ?? null,
                 'haptics_enabled' => $data['settings']['haptics'] ?? null,
+                'email_daily' => $data['settings']['email_daily'] ?? null,
+                'email_reminders' => $data['settings']['email_reminders'] ?? null,
             ], fn ($v) => $v !== null));
         }
-        if ($replan) {
-            $accounts->regeneratePlan($user);
+        if ($replan && $accounts->regeneratePlan($user) && $user->email) {
+            // Le nouveau programme part aussi par e-mail, avec ses liens d'agenda.
+            Mail::to($user->email)->locale($user->locale)->queue(new PlanMail($user->fresh(), welcome: false));
         }
 
         return response()->json(['user' => self::present($user->fresh())]);

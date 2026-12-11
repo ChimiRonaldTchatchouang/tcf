@@ -3,47 +3,47 @@
 namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
+use App\Mail\PlanMail;
 use App\Models\User;
 use App\Services\Account\AccountService;
 use App\Services\Diagnostic\DiagnosticAssessment;
 use App\Services\Otp\OtpService;
-use App\Services\Otp\PhoneNumber;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Validation\Rules\Password;
 use Illuminate\Validation\ValidationException;
 
 class AuthController extends Controller
 {
-    /** POST /auth/otp : envoie un code (60 s entre deux envois, 3 par heure et par numéro). */
+    /** POST /auth/otp : envoie un code par e-mail (60 s entre deux envois, 3 par heure et par adresse). */
     public function otp(Request $request, OtpService $otp): JsonResponse
     {
-        $request->validate(['phone' => ['required', 'string', 'max:32']]);
-        $phone = $this->phone($request->input('phone'));
+        $email = $this->email($request);
 
-        $wait = 'otp-wait:'.$phone;
-        $hour = 'otp-hour:'.$phone;
+        $wait = 'otp-wait:'.$email;
+        $hour = 'otp-hour:'.$email;
         if (RateLimiter::tooManyAttempts($hour, (int) config('cap7.otp.max_per_hour'))) {
-            throw ValidationException::withMessages(['phone' => __('auth.otp_too_many')])->status(429);
+            throw ValidationException::withMessages(['email' => __('auth.otp_too_many')])->status(429);
         }
         if (RateLimiter::tooManyAttempts($wait, 1)) {
             throw ValidationException::withMessages([
-                'phone' => __('auth.otp_wait', ['seconds' => RateLimiter::availableIn($wait)]),
+                'email' => __('auth.otp_wait', ['seconds' => RateLimiter::availableIn($wait)]),
             ])->status(429);
         }
         RateLimiter::hit($wait, (int) config('cap7.otp.resend_after_seconds'));
         RateLimiter::hit($hour, 3600);
 
-        $code = $otp->issue($phone, app()->getLocale());
+        $code = $otp->issue($email, app()->getLocale());
 
         return response()->json([
-            'phone' => $phone,
-            'exists' => User::query()->where('phone', $phone)->exists(),
+            'email' => $email,
+            'exists' => User::query()->where('email', $email)->exists(),
             'resend_after' => (int) config('cap7.otp.resend_after_seconds'),
-            // Staging seulement : permet de tester sans fournisseur SMS.
-            'debug_code' => config('cap7.otp.expose_code') ? $code : null,
+            // Hors production et sans envoi réel (MAIL_MAILER=log) : permet de tester l'inscription.
+            'debug_code' => config('cap7.otp.expose_code') && config('mail.default') === 'log' ? $code : null,
         ], 202);
     }
 
@@ -51,7 +51,7 @@ class AuthController extends Controller
     public function register(Request $request, OtpService $otp, AccountService $accounts): JsonResponse
     {
         $data = $request->validate([
-            'phone' => ['required', 'string', 'max:32'],
+            'email' => ['required', 'string', 'email', 'max:190'],
             'code' => ['required', 'digits:6'],
             'password' => ['required', 'string', Password::min(8)],
             'first_name' => ['required', 'string', 'max:60'],
@@ -64,15 +64,17 @@ class AuthController extends Controller
             ...($request->filled('diagnostic') ? DiagnosticAssessment::rules('diagnostic.') : []),
         ]);
 
-        $phone = $this->phone($data['phone']);
-        if (User::query()->where('phone', $phone)->exists()) {
-            throw ValidationException::withMessages(['phone' => __('auth.phone_taken')]);
+        $email = $this->email($request);
+        if (User::query()->where('email', $email)->exists()) {
+            throw ValidationException::withMessages(['email' => __('auth.email_taken')]);
         }
-        if (! $otp->verify($phone, $data['code'])) {
+        if (! $otp->verify($email, $data['code'])) {
             throw ValidationException::withMessages(['code' => __('auth.otp_invalid')]);
         }
 
-        $user = $accounts->register($data, $phone);
+        $user = $accounts->register($data, $email);
+        // Programme, NCLC estimés et liens d'agenda : envoyés par la file (cron), juste après l'inscription.
+        Mail::to($user->email)->locale($user->locale)->queue(new PlanMail($user));
         Auth::login($user, remember: true);
         $request->session()->regenerate();
 
@@ -82,14 +84,11 @@ class AuthController extends Controller
     /** POST /auth/login */
     public function login(Request $request): JsonResponse
     {
-        $data = $request->validate([
-            'phone' => ['required', 'string', 'max:32'],
-            'password' => ['required', 'string'],
-        ]);
-        $phone = $this->phone($data['phone']);
+        $data = $request->validate(['password' => ['required', 'string']]);
+        $email = $this->email($request);
 
-        if (! Auth::attempt(['phone' => $phone, 'password' => $data['password']], remember: true)) {
-            throw ValidationException::withMessages(['phone' => __('auth.failed')]);
+        if (! Auth::attempt(['email' => $email, 'password' => $data['password']], remember: true)) {
+            throw ValidationException::withMessages(['email' => __('auth.failed')]);
         }
         $request->session()->regenerate();
 
@@ -106,13 +105,11 @@ class AuthController extends Controller
         return response()->json(null, 204);
     }
 
-    private function phone(string $raw): string
+    /** Adresse validée et normalisée (minuscules, sans espaces) : une seule forme par compte. */
+    private function email(Request $request): string
     {
-        $phone = PhoneNumber::normalize($raw);
-        if (! $phone) {
-            throw ValidationException::withMessages(['phone' => __('auth.phone_invalid')]);
-        }
+        $request->validate(['email' => ['required', 'string', 'email:rfc', 'max:190']]);
 
-        return $phone;
+        return mb_strtolower(trim((string) $request->input('email')));
     }
 }

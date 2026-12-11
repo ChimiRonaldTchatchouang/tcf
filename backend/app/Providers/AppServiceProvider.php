@@ -2,8 +2,6 @@
 
 namespace App\Providers;
 
-use App\Services\Otp\LogOtpSender;
-use App\Services\Otp\OtpSender;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\RateLimiter;
@@ -13,16 +11,14 @@ class AppServiceProvider extends ServiceProvider
 {
     public function register(): void
     {
-        $this->app->singleton(OtpSender::class, fn () => match (config('cap7.otp.driver')) {
-            default => new LogOtpSender,
-        });
+        //
     }
 
     public function boot(): void
     {
         RateLimiter::for('login', fn (Request $request) => [
             Limit::perMinute(5)->by('login:'.$request->ip()),
-            Limit::perMinute(5)->by('login:'.(string) $request->input('phone')),
+            Limit::perMinute(5)->by('login:'.mb_strtolower((string) $request->input('email'))),
         ]);
 
         // Limiteurs nommés : un compteur par usage. Un « throttle:20,1 » anonyme partage

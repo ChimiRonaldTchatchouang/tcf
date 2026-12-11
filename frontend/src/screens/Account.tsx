@@ -5,7 +5,6 @@ import { Navigate, useNavigate, useSearchParams } from 'react-router';
 import { Button } from '../components/Button';
 import { Choice } from '../components/Choice';
 import { Field } from '../components/Field';
-import { fullPhone, PhoneInput } from '../components/PhoneInput';
 import { Screen } from '../components/Screen';
 import { StatusBanner } from '../components/StatusBanner';
 import { useMe, useSetMe, type Me } from '../features/account/useMe';
@@ -15,7 +14,7 @@ import { api, ApiError } from '../lib/api';
 type Mode = 'register' | 'login';
 
 interface OtpResponse {
-  phone: string;
+  email: string;
   exists: boolean;
   resend_after: number;
   debug_code: string | null;
@@ -33,8 +32,7 @@ export function Account() {
   const me = useMe();
   const setMe = useSetMe();
   const [mode, setMode] = useState<Mode>(params.get('mode') === 'login' ? 'login' : 'register');
-  const [prefix, setPrefix] = useState('+237');
-  const [number, setNumber] = useState('');
+  const [email, setEmail] = useState('');
   const [otp, setOtp] = useState<OtpResponse | null>(null);
   const [code, setCode] = useState('');
   const [firstName, setFirstName] = useState('');
@@ -49,7 +47,7 @@ export function Account() {
   }, [countdown]);
 
   const sendCode = useMutation({
-    mutationFn: () => api<OtpResponse>('/auth/otp', { body: { phone: fullPhone(prefix, number) } }),
+    mutationFn: () => api<OtpResponse>('/auth/otp', { body: { email: email.trim() } }),
     onSuccess: (data) => {
       if (data.exists) {
         setMode('login');
@@ -64,7 +62,7 @@ export function Account() {
     mutationFn: () =>
       api<{ user: Me }>('/auth/register', {
         body: {
-          phone: otp?.phone,
+          email: otp?.email,
           code,
           password,
           first_name: firstName,
@@ -83,8 +81,7 @@ export function Account() {
   });
 
   const login = useMutation({
-    mutationFn: () =>
-      api<{ user: Me }>('/auth/login', { body: { phone: fullPhone(prefix, number), password } }),
+    mutationFn: () => api<{ user: Me }>('/auth/login', { body: { email: email.trim(), password } }),
     onSuccess: ({ user }) => {
       setMe(user);
       navigate('/accueil', { replace: true });
@@ -111,21 +108,27 @@ export function Account() {
       <Screen
         title={t('account.login_title')}
         actions={
-          <Button disabled={!number || !password || login.isPending} onClick={() => login.mutate()}>
+          <Button
+            disabled={!email.trim() || !password || login.isPending}
+            onClick={() => login.mutate()}
+          >
             {login.isPending ? t('common.loading') : t('account.login_submit')}
           </Button>
         }
       >
         {switcher}
         {sendCode.data?.exists && <p className="text-callout text-ink">{t('account.already')}</p>}
-        <PhoneInput
-          prefix={prefix}
-          number={number}
-          onChange={(p, n) => {
-            setPrefix(p);
-            setNumber(n);
-          }}
-          error={errorOf(login.error, 'phone')}
+        <Field
+          id="email"
+          type="email"
+          inputMode="email"
+          autoComplete="email"
+          autoCapitalize="none"
+          spellCheck={false}
+          label={t('account.email')}
+          value={email}
+          onChange={(e) => setEmail(e.target.value)}
+          error={errorOf(login.error, 'email')}
         />
         <Field
           id="password"
@@ -147,23 +150,26 @@ export function Account() {
       <Screen
         title={t('account.register_title')}
         actions={
-          <Button disabled={!number || sendCode.isPending} onClick={() => sendCode.mutate()}>
+          <Button disabled={!email.trim() || sendCode.isPending} onClick={() => sendCode.mutate()}>
             {sendCode.isPending ? t('common.loading') : t('account.send_code')}
           </Button>
         }
       >
         {switcher}
-        <p className="text-callout text-ink-muted">{t('account.why_phone')}</p>
-        <PhoneInput
-          prefix={prefix}
-          number={number}
-          onChange={(p, n) => {
-            setPrefix(p);
-            setNumber(n);
-          }}
-          error={errorOf(sendCode.error, 'phone')}
+        <p className="text-callout text-ink-muted">{t('account.why_email')}</p>
+        <Field
+          id="email"
+          type="email"
+          inputMode="email"
+          autoComplete="email"
+          autoCapitalize="none"
+          spellCheck={false}
+          label={t('account.email')}
+          value={email}
+          onChange={(e) => setEmail(e.target.value)}
+          error={errorOf(sendCode.error, 'email')}
         />
-        {sendCode.error && !errorOf(sendCode.error, 'phone') && (
+        {sendCode.error && !errorOf(sendCode.error, 'email') && (
           <StatusBanner kind="error" onRetry={() => sendCode.mutate()} />
         )}
       </Screen>
@@ -184,7 +190,7 @@ export function Account() {
         </Button>
       }
     >
-      <p className="text-body text-ink">{t('account.code_sent', { phone: otp.phone })}</p>
+      <p className="text-body text-ink">{t('account.code_sent', { email: otp.email })}</p>
       {otp.debug_code && (
         <p className="rounded-md bg-surface p-4 text-callout text-ink">
           {t('account.debug_code')} <span className="text-headline tabular">{otp.debug_code}</span>
@@ -225,8 +231,8 @@ export function Account() {
         onChange={(e) => setPassword(e.target.value)}
         error={errorOf(register.error, 'password')}
       />
-      {errorOf(register.error, 'phone') && (
-        <p className="text-callout text-danger">{errorOf(register.error, 'phone')}</p>
+      {errorOf(register.error, 'email') && (
+        <p className="text-callout text-danger">{errorOf(register.error, 'email')}</p>
       )}
       {register.error && !(register.error instanceof ApiError && register.error.status === 422) && (
         <StatusBanner kind="error" onRetry={() => register.mutate()} />

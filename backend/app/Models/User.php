@@ -9,8 +9,8 @@ use Illuminate\Foundation\Auth\User as Authenticatable;
 class User extends Authenticatable
 {
     protected $fillable = [
-        'phone', 'phone_verified_at', 'password', 'first_name', 'locale',
-        'target_exam', 'target_nclc', 'exam_date', 'minutes_per_day',
+        'email', 'email_verified_at', 'phone', 'phone_verified_at', 'password', 'first_name', 'locale', 'timezone',
+        'target_exam', 'target_nclc', 'exam_date', 'minutes_per_day', 'study_time',
     ];
 
     protected $hidden = ['password', 'remember_token'];
@@ -18,7 +18,9 @@ class User extends Authenticatable
     protected function casts(): array
     {
         return [
+            'email_verified_at' => 'datetime',
             'phone_verified_at' => 'datetime',
+            'last_active_at' => 'datetime',
             'password' => 'hashed',
             'exam_date' => 'date',
             'target_nclc' => 'integer',

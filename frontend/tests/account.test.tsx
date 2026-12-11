@@ -18,13 +18,14 @@ const profile = {
 const user = {
   id: 1,
   first_name: 'Awa',
-  phone: '+237677001122',
+  email: 'awa@example.com',
   locale: 'fr',
   target_exam: 'tcf',
   target_nclc: 7,
   exam_date: '2027-03-01',
   minutes_per_day: 20,
-  settings: { sounds: true, haptics: true },
+  study_time: '19:00',
+  settings: { sounds: true, haptics: true, email_daily: true, email_reminders: true },
 };
 
 const home = {
@@ -60,17 +61,17 @@ describe('Compte', () => {
       ...anonymous,
       'POST /auth/otp': () => ({
         status: 202,
-        json: { phone: '+237677001122', exists: false, resend_after: 60, debug_code: '123456' },
+        json: { email: 'awa@example.com', exists: false, resend_after: 60, debug_code: '123456' },
       }),
       'POST /auth/register': () => ({ status: 201, json: { user } }),
       'GET /home': () => ({ json: home }),
     });
     renderAt('/compte');
 
-    await userEvent.type(await screen.findByLabelText('Numéro de téléphone'), '677001122');
+    await userEvent.type(await screen.findByLabelText('Adresse e-mail'), ' awa@example.com ');
     await userEvent.click(screen.getByRole('button', { name: 'Recevoir mon code' }));
 
-    expect(await screen.findByText(/Code envoyé au \+237677001122/)).toBeInTheDocument();
+    expect(await screen.findByText(/Code envoyé à awa@example.com/)).toBeInTheDocument();
     expect(screen.getByText('123456')).toBeInTheDocument();
     expect(screen.getByRole('button', { name: /Renvoyer dans \d+ s/ })).toBeDisabled();
 
@@ -81,24 +82,24 @@ describe('Compte', () => {
 
     expect(await screen.findByRole('heading', { name: 'Bonjour Awa' })).toBeInTheDocument();
     const otp = calls.find((c) => c.route === 'POST /auth/otp');
-    expect(otp?.body).toEqual({ phone: '+237677001122' });
+    expect(otp?.body).toEqual({ email: 'awa@example.com' });
     const register = calls.find((c) => c.route === 'POST /auth/register');
     expect(register?.body).toMatchObject({ code: '123456', first_name: 'Awa', profile });
   });
 
-  it('affiche l’erreur de validation du numéro', async () => {
+  it('affiche l’erreur de validation de l’adresse', async () => {
     updateDiagnostic({ profile });
     mockApi({
       ...anonymous,
       'POST /auth/otp': () => ({
         status: 422,
-        json: { message: 'invalid', errors: { phone: ['Ce numéro n’est pas valide.'] } },
+        json: { message: 'invalid', errors: { email: ['Cette adresse n’est pas valide.'] } },
       }),
     });
     renderAt('/compte');
-    await userEvent.type(await screen.findByLabelText('Numéro de téléphone'), '12');
+    await userEvent.type(await screen.findByLabelText('Adresse e-mail'), 'awa@');
     await userEvent.click(screen.getByRole('button', { name: 'Recevoir mon code' }));
-    expect(await screen.findByText('Ce numéro n’est pas valide.')).toBeInTheDocument();
+    expect(await screen.findByText('Cette adresse n’est pas valide.')).toBeInTheDocument();
   });
 
   it('demande l’objectif avant l’inscription', async () => {
@@ -114,12 +115,12 @@ describe('Compte', () => {
       'GET /home': () => ({ json: home }),
     });
     renderAt('/compte?mode=login');
-    await userEvent.type(await screen.findByLabelText('Numéro de téléphone'), '0677001122');
+    await userEvent.type(await screen.findByLabelText('Adresse e-mail'), 'awa@example.com');
     await userEvent.type(screen.getByLabelText('Mot de passe'), 'motdepasse');
     await userEvent.click(screen.getByRole('button', { name: 'Me connecter' }));
     expect(await screen.findByRole('heading', { name: 'Bonjour Awa' })).toBeInTheDocument();
     expect(calls.find((c) => c.route === 'POST /auth/login')?.body).toEqual({
-      phone: '+237677001122',
+      email: 'awa@example.com',
       password: 'motdepasse',
     });
   });
@@ -177,6 +178,34 @@ describe('Profil', () => {
     expect(
       await screen.findByRole('heading', { name: 'Ton cap vers le NCLC 7' }),
     ).toBeInTheDocument();
+  });
+
+  it('propose l’agenda et règle les e-mails', async () => {
+    const calls = mockApi({
+      ...signedIn,
+      'GET /study-plan': () => ({
+        json: {
+          calendar: {
+            google_daily: 'https://calendar.google.com/calendar/render?action=TEMPLATE',
+            google_exam: null,
+          },
+        },
+      }),
+      'PATCH /me': () => ({ json: { user } }),
+    });
+    renderAt('/profil');
+    const google = await screen.findByRole('link', { name: /Ajouter à Google Agenda/ });
+    expect(google).toHaveAttribute('href', expect.stringContaining('calendar.google.com'));
+    expect(screen.getByRole('link', { name: /Télécharger le programme/ })).toHaveAttribute(
+      'href',
+      '/api/v1/study-plan/calendar.ics',
+    );
+    await userEvent.click(screen.getByRole('switch', { name: 'Relances si je décroche' }));
+    await waitFor(() =>
+      expect(calls.find((c) => c.route === 'PATCH /me')?.body).toEqual({
+        settings: { email_reminders: false },
+      }),
+    );
   });
 
   it('demande confirmation avant de supprimer le compte', async () => {
