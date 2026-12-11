@@ -7,7 +7,7 @@ set -euo pipefail
 
 APP_DIR="${APP_DIR:-$HOME/apps/staging}"
 ENV_FILE="$APP_DIR/.env"
-DEFAULT_FROM="${MAIL_FROM:-bonjour@mail.tcfacile.com}"
+DEFAULT_FROM="${MAIL_FROM:-bonjour@tcfacile.com}"
 
 [ -f "$ENV_FILE" ] || { echo "Fichier $ENV_FILE absent : lance d'abord deploy/setup.sh."; exit 1; }
 cd "$APP_DIR"

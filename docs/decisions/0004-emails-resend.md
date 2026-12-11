@@ -10,8 +10,9 @@ tout passerait par e-mail, depuis le domaine tcfacile.com, avec Resend.
 ## Décision
 
 - Le compte est identifié par l'adresse e-mail ; le code à 6 chiffres part par e-mail. Le téléphone devient facultatif.
-- Envoi via le pilote `resend` de Laravel (`resend/resend-php`), depuis le sous-domaine `mail.tcfacile.com`
-  (Resend conseille un sous-domaine pour isoler la réputation d'envoi). Région eu-west-1.
+- Envoi via le pilote `resend` de Laravel (`resend/resend-php`), depuis le domaine vérifié `tcfacile.com`
+  (expéditeur `bonjour@tcfacile.com`, vérifié le 2026-12-11). Un sous-domaine dédié reste possible plus tard
+  pour isoler la réputation d'envoi.
 - La clé `RESEND_API_KEY` vit dans le `.env` du serveur, écrit par `deploy/configure-mail.sh` (saisie masquée).
   Pas de secret GitHub : le déploiement est en mode pull (ADR 0002).
 - E-mails : code (envoi immédiat), programme à l'inscription et à chaque recalcul (liens « Ajouter à Google Agenda »

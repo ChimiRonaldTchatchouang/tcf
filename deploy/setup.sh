@@ -112,7 +112,7 @@ SESSION_SECURE_COOKIE=true
 QUEUE_CONNECTION=database
 CACHE_STORE=database
 MAIL_MAILER=log
-MAIL_FROM_ADDRESS=bonjour@mail.tcfacile.com
+MAIL_FROM_ADDRESS=bonjour@tcfacile.com
 MAIL_FROM_NAME="Cap7"
 ENV
   umask 022
