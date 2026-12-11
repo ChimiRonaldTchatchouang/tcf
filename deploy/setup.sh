@@ -134,8 +134,13 @@ else
 fi
 
 step "Premier déploiement"
-FORCE=1 /bin/bash "$REPO_DIR/pull.sh"
-tail -n 5 "$HOME/logs/cap7-deploy.log" || true
+if FORCE=1 /bin/bash "$REPO_DIR/pull.sh"; then
+  tail -n 5 "$HOME/logs/cap7-deploy.log" || true
+else
+  echo "Le déploiement a échoué. Fin du journal (~/logs/cap7-deploy.log) :"
+  tail -n 30 "$HOME/logs/cap7-deploy.log" 2>/dev/null || echo "(journal absent)"
+  fail "déploiement interrompu ; envoie ces lignes pour diagnostic."
+fi
 
 step "Certificat HTTPS"
 cp_api SSL start_autossl_check >/dev/null 2>&1 && echo "AutoSSL lancé (quelques minutes)." || echo "À lancer dans cPanel > SSL/TLS Status."
