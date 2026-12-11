@@ -1,7 +1,0 @@
-# Exécuté par cPanel (Git Version Control) après chaque « déploiement ».
-# Le dépôt cloné sur le serveur contient la branche compilée (deploy-staging) : back + front déjà construits.
----
-deployment:
-  tasks:
-    - export APP_DIR=$HOME/apps/staging
-    - /bin/bash ./activate.sh

@@ -49,4 +49,4 @@ Plateforme PWA (domaine : tcfacile.com ; marque et charte : Cap7) de préparatio
 
 ## Déploiement
 
-Ne jamais déployer à la main en production. `main` → GitHub Actions compile, pousse sur la branche `deploy-staging`, puis déclenche le déploiement cPanel (`deploy/.cpanel.yml` → `deploy/activate.sh`). Configuration initiale du serveur : workflow « Configurer o2switch » (voir docs/decisions/0002). Migrations avec `--force` uniquement via ce pipeline.
+Ne jamais déployer à la main en production. `main` → GitHub Actions compile et pousse sur la branche `deploy-staging` ; sur o2switch, un cron lance `deploy/pull.sh` qui récupère la branche et exécute `deploy/activate.sh` (installation initiale : `deploy/setup.sh`, voir docs/decisions/0002). Migrations avec `--force` uniquement via ce pipeline.

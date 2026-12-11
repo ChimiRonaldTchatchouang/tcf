@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Copie la version compilée dans le dossier de l'app puis lance migrations et caches.
-# Lancé par .cpanel.yml depuis la racine du dépôt cloné sur o2switch.
+# Lancé par pull.sh depuis la racine du dépôt cloné sur o2switch.
 set -euo pipefail
 
 APP_DIR=${APP_DIR:?APP_DIR manquant}
@@ -20,7 +20,7 @@ done
 [ -n "$PHP" ] || { echo "Aucun PHP >= 8.3 trouvé"; exit 1; }
 echo "PHP : $PHP ($("$PHP" -r 'echo PHP_VERSION;'))"
 
-[ -f "$APP_DIR/.env" ] || { echo "Fichier $APP_DIR/.env absent : lancer d'abord le workflow « Configurer o2switch »"; exit 1; }
+[ -f "$APP_DIR/.env" ] || { echo "Fichier $APP_DIR/.env absent : lancer d'abord deploy/setup.sh"; exit 1; }
 
 # Code : remplacé ; .env et storage/ : conservés.
 rsync -a --delete --exclude '.env' --exclude '.php-bin' --exclude 'storage/' backend/ "$APP_DIR/"

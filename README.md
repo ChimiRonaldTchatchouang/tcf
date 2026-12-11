@@ -33,4 +33,10 @@ npm run dev                                          # http://localhost:5173/app
 
 ## Déploiement
 
-Voir [docs/decisions/0002-deploiement-o2switch.md](docs/decisions/0002-deploiement-o2switch.md). Résumé : chaque push sur `main` compile et déploie le staging (`staging.tcfacile.com`) via l'API cPanel. Une seule fois au départ : créer les secrets `CPANEL_HOST`, `CPANEL_USER`, `CPANEL_API_TOKEN`, puis lancer le workflow « Configurer o2switch » dans l'onglet Actions.
+Voir [docs/decisions/0002-deploiement-o2switch.md](docs/decisions/0002-deploiement-o2switch.md). Chaque push sur `main` compile l'app dans la branche `deploy-staging` ; le serveur o2switch la récupère seul en une minute environ.
+
+Installation, une seule fois, depuis cPanel > Terminal :
+
+```bash
+bash <(curl -fsSL https://raw.githubusercontent.com/ChimiRonaldTchatchouang/tcf/main/deploy/setup.sh)
+```

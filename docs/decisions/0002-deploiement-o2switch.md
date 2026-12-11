@@ -1,13 +1,12 @@
-# 0002 : Déploiement sur o2switch par l'API cPanel
+# 0002 : Déploiement sur o2switch par récupération côté serveur
 
-Date : 11/12/2026. Statut : adoptée, à valider sur le compte au premier déploiement.
+Date : 11/12/2026. Statut : adoptée, à valider au premier déploiement.
 
-**Contexte.** Hébergement mutualisé o2switch (nœud `rateau`). SSH n'accepte que des adresses IP autorisées, or celles de GitHub Actions changent. L'environnement de développement de Claude ne joint pas cPanel.
+**Contexte.** Hébergement mutualisé o2switch (nœud `rateau`). SSH n'accepte que des adresses IP autorisées (5 au plus), or celles de GitHub Actions changent. Les jetons d'API cPanel sont « expérimentaux » chez o2switch et la création n'est pas proposée sur ce compte. L'environnement de développement de Claude ne joint pas cPanel.
 
-**Décision.**
-1. Le code est compilé dans GitHub Actions (front Vite + `composer install --no-dev`) et poussé sur la branche `deploy-staging`.
-2. Le workflow appelle l'API cPanel (HTTPS, jeton d'API) : `VersionControl::update` récupère la branche dans le dépôt Git du serveur, puis `VersionControlDeployment::create` exécute `.cpanel.yml` → `activate.sh` (copie vers `~/apps/staging`, migrations, seed des données de référence, caches).
-3. Le workflow manuel « Configurer o2switch » prépare le serveur une fois : sous-domaine `staging.tcfacile.com` (racine `~/apps/staging/public`), base MySQL et utilisateur, `.env` (mot de passe et `APP_KEY` générés dans le workflow, jamais affichés), clone Git, cron `schedule:run` chaque minute, AutoSSL.
-4. Secrets GitHub requis : `CPANEL_HOST`, `CPANEL_USER`, `CPANEL_API_TOKEN`. Variable facultative : `STAGING_URL`.
+**Décision : le serveur va chercher le code ; rien n'entre sur le serveur.**
+1. GitHub Actions compile (front Vite + `composer install --no-dev`) et pousse le résultat sur la branche `deploy-staging` (`deploy.yml`).
+2. Sur o2switch, une tâche cron lance chaque minute `pull.sh` : si `deploy-staging` a changé, `git reset` puis `activate.sh` (copie vers `~/apps/staging`, migrations, seed des données de référence, `optimize`). Verrou `flock` contre les chevauchements, journal dans `~/logs/cap7-deploy.log`.
+3. `deploy/setup.sh`, lancé une seule fois depuis cPanel > Terminal (ou SSH), prépare tout avec l'outil `uapi` du compte, sans jeton : sous-domaine `staging.tcfacile.com` (racine `~/apps/staging/public`), base MySQL et utilisateur, `.env` (mot de passe et `APP_KEY` générés sur place, jamais affichés), clone de la branche, cron (`pull.sh` et `schedule:run`), AutoSSL. Il est idempotent.
 
-**Conséquences.** Aucun mot de passe de base de données ne transite par le dépôt ni par le chat. Le serveur clone le dépôt en HTTPS sans identifiant : si le dépôt passe en privé, il faudra ajouter une clé de déploiement (à traiter à ce moment-là). La production (jalon J8) reprendra le même schéma avec `deploy-production` et `~/apps/production`.
+**Conséquences.** Aucun secret GitHub nécessaire pour le staging. Délai de mise en ligne : environ une minute après la fin du build. Si le dépôt passe en privé, `setup.sh` crée une clé de déploiement en lecture seule et affiche la clé publique à ajouter dans GitHub > Deploy keys. La production (J8) reprendra le même schéma avec `deploy-production` et `~/apps/production`.

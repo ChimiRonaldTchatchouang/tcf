@@ -1,6 +1,7 @@
 name: Déploiement
 
-# main → staging. La production sera branchée au jalon J8 (branche deploy-production).
+# main → branche compilée deploy-staging ; le serveur o2switch la récupère seul (cron + deploy/pull.sh).
+# La production sera branchée au jalon J8 (branche deploy-production).
 on:
   push:
     branches: [main]
@@ -15,8 +16,6 @@ permissions:
 
 env:
   DEPLOY_BRANCH: deploy-staging
-  APP_DIR: apps/staging
-  REPO_DIR: repositories/cap7-staging
 
 jobs:
   build:
@@ -48,8 +47,7 @@ jobs:
           mkdir -p dist
           rsync -a --exclude '.env' --exclude 'tests' --exclude 'storage/logs/*' \
             --exclude 'database/database.sqlite' backend/ dist/backend/
-          cp deploy/.cpanel.yml dist/.cpanel.yml
-          cp deploy/activate.sh dist/activate.sh
+          cp deploy/activate.sh deploy/pull.sh dist/
           echo "${GITHUB_SHA}" > dist/REVISION
 
       - name: Pousser sur ${{ env.DEPLOY_BRANCH }}
@@ -62,44 +60,19 @@ jobs:
           git commit -q -m "Build ${GITHUB_SHA::7}"
           git push -q -f "https://x-access-token:${{ github.token }}@github.com/${GITHUB_REPOSITORY}.git" "HEAD:${DEPLOY_BRANCH}"
 
-  release:
-    name: Activer sur o2switch (staging)
+  health:
+    name: Vérifier le staging
     needs: build
     runs-on: ubuntu-latest
-    environment: staging
     steps:
-      - uses: actions/checkout@v4
-      - name: Vérifier les secrets
-        id: check
-        env:
-          HAS_TOKEN: ${{ secrets.CPANEL_API_TOKEN != '' }}
-        run: |
-          if [ "$HAS_TOKEN" != "true" ]; then
-            echo "::warning::Secrets cPanel absents : l'artefact est prêt sur ${DEPLOY_BRANCH}, mais rien n'est déployé."
-            echo "ready=false" >> "$GITHUB_OUTPUT"
-          else
-            echo "ready=true" >> "$GITHUB_OUTPUT"
-          fi
-      - name: Récupérer la branche et déployer (API cPanel)
-        if: steps.check.outputs.ready == 'true'
-        env:
-          CPANEL_HOST: ${{ secrets.CPANEL_HOST }}
-          CPANEL_USER: ${{ secrets.CPANEL_USER }}
-          CPANEL_API_TOKEN: ${{ secrets.CPANEL_API_TOKEN }}
-        run: |
-          source .github/scripts/cpanel.sh
-          root="/home/${CPANEL_USER}/${REPO_DIR}"
-          uapi VersionControl update "repository_root=${root}" "branch=${DEPLOY_BRANCH}" > /dev/null
-          uapi VersionControlDeployment create "repository_root=${root}" | jq '{deploy_id, timestamps}'
-      - name: Vérifier la santé du site
-        if: steps.check.outputs.ready == 'true'
+      - name: Attendre la mise à jour par le serveur (cron chaque minute)
         env:
           STAGING_URL: ${{ vars.STAGING_URL || 'https://staging.tcfacile.com' }}
         run: |
-          for i in $(seq 1 12); do
-            if curl -sf "${STAGING_URL}/api/v1/health" | grep -q '"status":"ok"'; then
-              echo "Staging en ligne."; exit 0
+          for i in $(seq 1 18); do
+            if curl -sf "${STAGING_URL}/app/" -o /dev/null && curl -sf "${STAGING_URL}/api/v1/health" | grep -q '"status":"ok"'; then
+              echo "Staging en ligne : ${STAGING_URL}/app/"; exit 0
             fi
             sleep 10
           done
-          echo "::error::Le staging ne répond pas sur /api/v1/health"; exit 1
+          echo "::warning::Le staging ne répond pas encore. Si deploy/setup.sh n'a pas été lancé sur o2switch, c'est normal."
