@@ -1,0 +1,165 @@
+{
+  "id": "tcf-ee-s19",
+  "exam": "tcf_canada",
+  "skill": "ee",
+  "number": 19,
+  "title": "Invitation au mariage, expérience de bénévole à l'étranger et publicité",
+  "duration_seconds": 3600,
+  "content_version": 1,
+  "status": "draft",
+  "modes": [
+    "entrainement",
+    "examen_blanc"
+  ],
+  "nclc_bands": [
+    {
+      "nclc": 10,
+      "min": 16,
+      "max": 20
+    },
+    {
+      "nclc": 9,
+      "min": 14,
+      "max": 15
+    },
+    {
+      "nclc": 8,
+      "min": 12,
+      "max": 13
+    },
+    {
+      "nclc": 7,
+      "min": 10,
+      "max": 11
+    },
+    {
+      "nclc": 6,
+      "min": 7,
+      "max": 9
+    },
+    {
+      "nclc": 5,
+      "min": 6,
+      "max": 6
+    },
+    {
+      "nclc": 4,
+      "min": 4,
+      "max": 5
+    }
+  ],
+  "rubric": {
+    "id": "ee-v1",
+    "criteria": [
+      {
+        "critere": "Réalisation de la tâche",
+        "description": "Respect de la consigne, du type de texte, du destinataire et du nombre de mots."
+      },
+      {
+        "critere": "Cohérence et cohésion",
+        "description": "Organisation des idées, paragraphes, connecteurs logiques."
+      },
+      {
+        "critere": "Étendue lexicale",
+        "description": "Richesse et précision du vocabulaire."
+      },
+      {
+        "critere": "Correction grammaticale",
+        "description": "Morphosyntaxe, conjugaison, accords, orthographe."
+      },
+      {
+        "critere": "Argumentation (tâche 3)",
+        "description": "Synthèse fidèle des deux documents puis point de vue argumenté."
+      }
+    ]
+  },
+  "tasks": [
+    {
+      "id": "tcf-ee-s19-t1",
+      "task_no": 1,
+      "genre": "réponse à une invitation",
+      "prompt_fr": "Une amie vous invite à son mariage, mais vous ne pourrez pas y assister. Écrivez-lui un message pour la féliciter, vous excuser, expliquer pourquoi vous serez absent(e) et proposer de la voir plus tard. (60 à 120 mots)",
+      "documents": [],
+      "min_words": 60,
+      "max_words": 120,
+      "cefr_target": "A2-B1",
+      "split_hint_fr": null,
+      "expected_points_fr": [
+        "Félicitations",
+        "Excuse et raison de l'absence",
+        "Regret exprimé",
+        "Proposition de rencontre ou de cadeau"
+      ],
+      "useful_expressions_fr": [
+        "Toutes mes félicitations !",
+        "Je suis vraiment désolé(e) de ne pas pouvoir...",
+        "malheureusement, ce jour-là...",
+        "Dès ton retour de voyage de noces..."
+      ],
+      "model_answer_fr": "Ma chère Prisca,\n\nToutes mes félicitations ! J'ai reçu ton faire-part avec une immense joie : Hervé et toi formez un couple magnifique.\n\nJe suis vraiment désolée de ne pas pouvoir être à tes côtés le 12 août. Malheureusement, ce jour-là, je passe mon examen de français pour mon dossier d'immigration, et la date ne peut pas être modifiée. Tu sais à quel point ce projet compte pour moi.\n\nJe penserai très fort à toi ce jour-là. Dès ton retour de voyage de noces, je t'invite au restaurant avec ton mari pour fêter ça et voir toutes les photos !\n\nJe t'embrasse,\nJosiane",
+      "model_answer_words": 103,
+      "rubric_id": "ee-v1"
+    },
+    {
+      "id": "tcf-ee-s19-t2",
+      "task_no": 2,
+      "genre": "témoignage pour une brochure d'organisme",
+      "prompt_fr": "Vous avez participé à une mission de bénévolat à l'étranger. L'organisme vous demande un témoignage pour sa brochure : racontez votre mission et ce qu'elle vous a apporté. (120 à 150 mots)",
+      "documents": [],
+      "min_words": 120,
+      "max_words": 150,
+      "cefr_target": "B1-B2",
+      "split_hint_fr": null,
+      "expected_points_fr": [
+        "Lieu, durée et objet de la mission",
+        "Activités menées",
+        "Difficultés et rencontres",
+        "Apports personnels et invitation à s'engager"
+      ],
+      "useful_expressions_fr": [
+        "En 20.., je suis parti(e)...",
+        "Ma mission consistait à...",
+        "J'ai dû m'adapter à...",
+        "Je recommande cette expérience à..."
+      ],
+      "model_answer_fr": "L'été dernier, je suis parti six semaines au Bénin avec votre organisme pour participer à la rénovation d'une école primaire dans un village près de Parakou.\n\nMa mission consistait à aider les maçons locaux à reconstruire deux salles de classe et à animer des ateliers de lecture pour les enfants l'après-midi. J'ai dû m'adapter à la chaleur, aux coupures d'eau et à une cuisine très épicée, mais l'accueil des habitants a tout rendu facile. Le directeur de l'école m'a même invité au baptême de sa fille !\n\nLe dernier jour, les élèves ont chanté une chanson qu'ils avaient écrite pour nous. Je n'oublierai jamais ce moment.\n\nCette mission m'a appris l'humilité et la patience. J'y suis allé pour aider, mais j'ai reçu bien plus que je n'ai donné. Je recommande cette expérience à tous ceux qui veulent voir le monde autrement.",
+      "model_answer_words": 141,
+      "rubric_id": "ee-v1"
+    },
+    {
+      "id": "tcf-ee-s19-t3",
+      "task_no": 3,
+      "genre": "texte argumentatif (synthèse + opinion)",
+      "prompt_fr": "Faut-il interdire la publicité destinée aux enfants ? Lisez les deux documents. Présentez brièvement les deux points de vue (40 à 60 mots), puis donnez votre opinion argumentée (80 à 120 mots). (120 à 180 mots au total)",
+      "documents": [
+        {
+          "titre": "Document 1",
+          "texte": "Avant huit ans, un enfant ne fait pas la différence entre un programme et une publicité. Les annonceurs le savent et l'exploitent pour vendre des sucreries et des jouets coûteux. Le Québec interdit depuis longtemps la publicité destinée aux moins de treize ans : c'est un modèle à suivre. — Pédiatre"
+        },
+        {
+          "titre": "Document 2",
+          "texte": "La publicité finance une grande partie des programmes pour la jeunesse. L'interdire, c'est condamner ces émissions de qualité. Ce sont aux parents d'éduquer leurs enfants à la consommation, pas à l'État de décider à leur place. De toute façon, les enfants voient des publicités partout sur Internet. — Représentant des annonceurs"
+        }
+      ],
+      "min_words": 120,
+      "max_words": 180,
+      "cefr_target": "B2-C1",
+      "split_hint_fr": "Partie 1 : synthèse des deux documents (40 à 60 mots). Partie 2 : point de vue argumenté (80 à 120 mots).",
+      "expected_points_fr": [
+        "Synthèse : vulnérabilité des enfants vs financement et responsabilité parentale",
+        "Opinion",
+        "Arguments",
+        "Conclusion"
+      ],
+      "useful_expressions_fr": [
+        "Le pédiatre souligne que...",
+        "Le représentant des annonceurs affirme...",
+        "Je suis convaincu(e) que...",
+        "Certes..., mais..."
+      ],
+      "model_answer_fr": "Le pédiatre réclame l'interdiction de la publicité destinée aux enfants, car les plus jeunes ne la distinguent pas des programmes et les annonceurs en profitent ; il cite l'exemple du Québec. Le représentant des annonceurs objecte que la publicité finance les émissions pour la jeunesse et que l'éducation à la consommation revient aux parents.\n\nJe suis convaincue qu'il faut interdire la publicité qui cible les enfants. Un adulte peut prendre du recul face à un message commercial ; un enfant de six ans, non. Il est injuste de laisser des entreprises puissantes manipuler des esprits aussi jeunes, surtout pour vendre des produits trop sucrés. Certes, les parents ont un rôle à jouer, mais ils ne peuvent pas surveiller chaque écran. Quant au financement des émissions, l'exemple québécois prouve qu'il est possible de produire des programmes de qualité sans publicité. Enfin, l'argument d'Internet plaide plutôt pour étendre la règle aux plateformes numériques.",
+      "model_answer_words": 151,
+      "rubric_id": "ee-v1"
+    }
+  ]
+}

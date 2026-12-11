@@ -1,13 +1,37 @@
 {
-  "app": { "name": "Cap7", "tagline": "Your course to CLB 7" },
-  "skills": {
-    "co": { "short": "CO", "name": "Listening" },
-    "ce": { "short": "CE", "name": "Reading" },
-    "ee": { "short": "EE", "name": "Writing" },
-    "eo": { "short": "EO", "name": "Speaking" }
+  "app": {
+    "name": "Cap7",
+    "tagline": "Your course to CLB 7"
   },
-  "tabs": { "home": "Home", "practice": "Practice", "exams": "Exams", "profile": "Profile" },
-  "answer": { "correct": "Correct", "wrong": "Not quite", "selected": "Selected" },
+  "skills": {
+    "co": {
+      "short": "CO",
+      "name": "Listening"
+    },
+    "ce": {
+      "short": "CE",
+      "name": "Reading"
+    },
+    "ee": {
+      "short": "EE",
+      "name": "Writing"
+    },
+    "eo": {
+      "short": "EO",
+      "name": "Speaking"
+    }
+  },
+  "tabs": {
+    "home": "Home",
+    "practice": "Practice",
+    "exams": "Exams",
+    "profile": "Profile"
+  },
+  "answer": {
+    "correct": "Correct",
+    "wrong": "Not quite",
+    "selected": "Selected"
+  },
   "states": {
     "offline": "You are offline. Your answers will be sent when you are back online.",
     "error": "Loading failed.",
@@ -15,7 +39,9 @@
     "locked": "Pass holders only",
     "empty": "Nothing to review today."
   },
-  "ring": { "label": "{{skill}}: estimated CLB {{value}} out of a goal of {{goal}}" },
+  "ring": {
+    "label": "{{skill}}: estimated CLB {{value}} out of a goal of {{goal}}"
+  },
   "catalogue": {
     "title": "Component catalogue",
     "intro": "Every interface element, built with the brand tokens.",
@@ -38,5 +64,107 @@
     "question": "Où se trouve la gare ?",
     "nclc_estimated": "Estimated CLB",
     "score": "Estimated score"
+  },
+  "common": {
+    "actions": "Actions",
+    "loading": "Loading…"
+  },
+  "welcome": {
+    "title": "Your course to CLB 7",
+    "subtitle": "Prepare for the TCF Canada 15 minutes a day, with a plan built around your exam date.",
+    "point1": "Free 20-minute diagnostic, no account needed.",
+    "point2": "Your estimated CLB in listening and reading.",
+    "point3": "A week-by-week plan until your exam.",
+    "language": "App language",
+    "start": "Start my free diagnostic",
+    "resume": "Resume my diagnostic"
+  },
+  "goal": {
+    "title": "Your goal",
+    "exam": "Exam",
+    "soon": "Coming soon",
+    "date": "Date of your official exam",
+    "date_hint": "An approximate date is fine; you can change it later.",
+    "target": "Target CLB",
+    "target_hint": "Express Entry: CLB 7 in every skill gives most of the points.",
+    "minutes": "Time per day",
+    "minutes_value_one": "{{count}} min",
+    "minutes_value_other": "{{count}} min",
+    "continue": "Continue"
+  },
+  "diagnostic": {
+    "position": "Question {{n}} of {{total}}",
+    "progress": "Diagnostic progress",
+    "validate": "Check",
+    "continue": "Continue",
+    "audio": {
+      "play": "Listen",
+      "replay": "Listen again",
+      "stop": "Stop",
+      "left_one": "{{count}} play left",
+      "left_other": "{{count}} plays left",
+      "transcript": "Show the transcript"
+    },
+    "feedback": {
+      "wrong": "Not quite. The right answer was {{answer}}.",
+      "rule": "Remember:"
+    },
+    "writing": {
+      "title": "Last step: a short text",
+      "label": "Your text ({{min}} to {{max}} words)",
+      "count_one": "{{count}} word (expected: {{min}} to {{max}})",
+      "count_other": "{{count}} words (expected: {{min}} to {{max}})",
+      "note": "Your text stays on your phone. It will be marked once you create your account.",
+      "submit": "See my result",
+      "skip": "Skip this step"
+    },
+    "title": "Diagnostic"
+  },
+  "result": {
+    "title": "Your result",
+    "disclaimer": "These levels are estimates based on 20 questions. Mock exams will refine them.",
+    "nclc": "Estimated CLB {{value}}",
+    "range": "between {{low}} and {{high}}",
+    "score": "Estimated score: {{low}} to {{high}} out of 699",
+    "gap_one": "You are {{count}} level away from CLB {{target}}.",
+    "gap_other": "You are {{count}} levels away from CLB {{target}}.",
+    "reached": "Goal reached, to be confirmed in a mock exam.",
+    "ee_pending_one": "{{count}} word written. Marked once you create your account.",
+    "ee_pending_other": "{{count}} words written. Marked once you create your account.",
+    "ee_skipped": "Not assessed. You can do a writing task once you create your account.",
+    "plan_title": "Your plan",
+    "plan_summary_one": "{{count}} week until your exam on {{date}}, with {{mocks}} mock exams.",
+    "plan_summary_other": "{{count}} weeks until your exam on {{date}}, with {{mocks}} mock exams.",
+    "unrealistic": "The gap is large for this date. Aim for CLB {{target}} first, or move your exam if you can.",
+    "week": "Week {{n}}",
+    "weeks": "Weeks {{from}} to {{to}}",
+    "phase": {
+      "foundations": {
+        "title": "Foundations",
+        "text": "Your weak points from the diagnostic, every day."
+      },
+      "consolidation": {
+        "title": "Consolidation",
+        "text": "Mixed sessions and one mock exam a week."
+      },
+      "simulation": {
+        "title": "Simulation",
+        "text": "Two full mock exams a week, in real conditions."
+      },
+      "final": {
+        "title": "Final stretch",
+        "text": "Review your mistakes, a mock exam 4 days before, rest the day before."
+      }
+    },
+    "first_week": "This week: {{skills}}, {{minutes}} minutes a day.",
+    "create_account": "Create my account",
+    "restart": "Take the diagnostic again",
+    "below4": "Estimated CLB: below CLB 4"
+  },
+  "account": {
+    "title": "Create my account",
+    "soon": "Account creation is coming very soon: phone number and SMS code.",
+    "kept": "Your result and your text stay saved on this phone until then.",
+    "back": "Back to my result"
   }
 }

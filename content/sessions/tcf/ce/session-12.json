@@ -1,0 +1,1751 @@
+{
+  "id": "tcf-ce-s12",
+  "exam": "tcf_canada",
+  "skill": "ce",
+  "number": 12,
+  "title": "Session 12",
+  "duration_seconds": 3600,
+  "content_version": 1,
+  "status": "draft",
+  "modes": [
+    "entrainement",
+    "examen_blanc"
+  ],
+  "nclc_bands": [
+    {
+      "nclc": 10,
+      "min": 549,
+      "max": 699
+    },
+    {
+      "nclc": 9,
+      "min": 524,
+      "max": 548
+    },
+    {
+      "nclc": 8,
+      "min": 499,
+      "max": 523
+    },
+    {
+      "nclc": 7,
+      "min": 453,
+      "max": 498
+    },
+    {
+      "nclc": 6,
+      "min": 406,
+      "max": 452
+    },
+    {
+      "nclc": 5,
+      "min": 375,
+      "max": 405
+    },
+    {
+      "nclc": 4,
+      "min": 342,
+      "max": 374
+    }
+  ],
+  "calibration": {
+    "cefr_distribution": {
+      "A1": 4,
+      "A2": 6,
+      "B1": 9,
+      "B2": 10,
+      "C1": 6,
+      "C2": 4
+    },
+    "weights": {
+      "A1": 3,
+      "A2": 9,
+      "B1": 15,
+      "B2": 21,
+      "C1": 26,
+      "C2": 33
+    },
+    "max_score": 699,
+    "difficulty_rank": 12,
+    "notes": "Barème approché non officiel (somme = 699). Le score officiel est calculé par France Éducation international."
+  },
+  "items": [
+    {
+      "id": "tcf-ce-s12-q01",
+      "position": 1,
+      "cefr": "A1",
+      "nclc_hint": "NCLC 1-2",
+      "weight": 3,
+      "document": {
+        "kind": "panneau",
+        "title": null,
+        "source": null,
+        "text": "ATTENTION\nSol glissant",
+        "image": null
+      },
+      "audio": null,
+      "stem": "Que signale ce panneau ?",
+      "choices": [
+        {
+          "label": "A",
+          "text": "Qu'on peut tomber."
+        },
+        {
+          "label": "B",
+          "text": "Que le magasin est fermé."
+        },
+        {
+          "label": "C",
+          "text": "Qu'il est interdit d'entrer."
+        },
+        {
+          "label": "D",
+          "text": "Qu'il faut payer."
+        }
+      ],
+      "answer": "A",
+      "explanation_fr": "« Sol glissant » : risque de chute.",
+      "explanation_en": null,
+      "rule_fr": "La réponse n'est pas écrite telle quelle : déduisez-la des indices (ton, contexte, connecteurs).",
+      "tags": [
+        "inference"
+      ],
+      "author": "claude-contenu-v1",
+      "review_status": "to_review"
+    },
+    {
+      "id": "tcf-ce-s12-q02",
+      "position": 2,
+      "cefr": "A1",
+      "nclc_hint": "NCLC 1-2",
+      "weight": 3,
+      "document": {
+        "kind": "SMS",
+        "title": null,
+        "source": null,
+        "text": "Maman, je dors chez Léa ce soir. Je rentre demain matin. Bisous. Nina",
+        "image": null
+      },
+      "audio": null,
+      "stem": "Où Nina va-t-elle dormir ce soir ?",
+      "choices": [
+        {
+          "label": "A",
+          "text": "À la maison."
+        },
+        {
+          "label": "B",
+          "text": "Chez sa grand-mère."
+        },
+        {
+          "label": "C",
+          "text": "À l'hôtel."
+        },
+        {
+          "label": "D",
+          "text": "Chez son amie Léa."
+        }
+      ],
+      "answer": "D",
+      "explanation_fr": "« Je dors chez Léa ce soir ».",
+      "explanation_en": null,
+      "rule_fr": "Repérez le mot-clé de la question dans le document : la réponse est écrite ou dite telle quelle, souvent reformulée.",
+      "tags": [
+        "info_explicite"
+      ],
+      "author": "claude-contenu-v1",
+      "review_status": "to_review"
+    },
+    {
+      "id": "tcf-ce-s12-q03",
+      "position": 3,
+      "cefr": "A1",
+      "nclc_hint": "NCLC 1-2",
+      "weight": 3,
+      "document": {
+        "kind": "étiquette",
+        "title": null,
+        "source": null,
+        "text": "T-shirt\nTaille : M\nPrix : 15 $\nLavage à 30 °C",
+        "image": null
+      },
+      "audio": null,
+      "stem": "Quelle est la taille du t-shirt ?",
+      "choices": [
+        {
+          "label": "A",
+          "text": "XL."
+        },
+        {
+          "label": "B",
+          "text": "M."
+        },
+        {
+          "label": "C",
+          "text": "S."
+        },
+        {
+          "label": "D",
+          "text": "L."
+        }
+      ],
+      "answer": "B",
+      "explanation_fr": "« Taille : M ».",
+      "explanation_en": null,
+      "rule_fr": "Repérez le mot-clé de la question dans le document : la réponse est écrite ou dite telle quelle, souvent reformulée.",
+      "tags": [
+        "info_explicite"
+      ],
+      "author": "claude-contenu-v1",
+      "review_status": "to_review"
+    },
+    {
+      "id": "tcf-ce-s12-q04",
+      "position": 4,
+      "cefr": "A1",
+      "nclc_hint": "NCLC 1-2",
+      "weight": 3,
+      "document": {
+        "kind": "affiche",
+        "title": null,
+        "source": null,
+        "text": "Cours de guitare\nPour enfants de 8 à 12 ans\nLe mercredi à 16 h",
+        "image": null
+      },
+      "audio": null,
+      "stem": "Pour qui sont les cours ?",
+      "choices": [
+        {
+          "label": "A",
+          "text": "Pour des bébés."
+        },
+        {
+          "label": "B",
+          "text": "Pour des adultes."
+        },
+        {
+          "label": "C",
+          "text": "Pour des personnes âgées."
+        },
+        {
+          "label": "D",
+          "text": "Pour des enfants."
+        }
+      ],
+      "answer": "D",
+      "explanation_fr": "« Pour enfants de 8 à 12 ans ».",
+      "explanation_en": null,
+      "rule_fr": "Repérez le mot-clé de la question dans le document : la réponse est écrite ou dite telle quelle, souvent reformulée.",
+      "tags": [
+        "info_explicite"
+      ],
+      "author": "claude-contenu-v1",
+      "review_status": "to_review"
+    },
+    {
+      "id": "tcf-ce-s12-q05",
+      "position": 5,
+      "cefr": "A2",
+      "nclc_hint": "NCLC 3-4",
+      "weight": 9,
+      "document": {
+        "kind": "courriel",
+        "title": null,
+        "source": null,
+        "text": "Bonjour Monsieur Tremblay,\nJe suis désolée, je ne peux pas venir au rendez-vous de jeudi : ma fille est malade. Est-ce possible de le déplacer à la semaine prochaine ?\nAmina Bello",
+        "image": null
+      },
+      "audio": null,
+      "stem": "Que demande Amina ?",
+      "choices": [
+        {
+          "label": "A",
+          "text": "Un médecin pour sa fille."
+        },
+        {
+          "label": "B",
+          "text": "Des informations sur M. Tremblay."
+        },
+        {
+          "label": "C",
+          "text": "Un nouveau rendez-vous."
+        },
+        {
+          "label": "D",
+          "text": "L'annulation définitive du rendez-vous."
+        }
+      ],
+      "answer": "C",
+      "explanation_fr": "« Est-ce possible de le déplacer à la semaine prochaine ? »",
+      "explanation_en": null,
+      "rule_fr": "Demandez-vous pourquoi le texte a été écrit ou dit : informer, demander, refuser, convaincre, avertir...",
+      "tags": [
+        "intention"
+      ],
+      "author": "claude-contenu-v1",
+      "review_status": "to_review"
+    },
+    {
+      "id": "tcf-ce-s12-q06",
+      "position": 6,
+      "cefr": "A2",
+      "nclc_hint": "NCLC 3-4",
+      "weight": 9,
+      "document": {
+        "kind": "avis",
+        "title": null,
+        "source": null,
+        "text": "Bibliothèque municipale\nNouveau ! Vous pouvez emprunter jusqu'à 10 livres pour 3 semaines. Les DVD : 3 maximum pour une semaine.",
+        "image": null
+      },
+      "audio": null,
+      "stem": "Combien de temps peut-on garder un DVD ?",
+      "choices": [
+        {
+          "label": "A",
+          "text": "Une semaine."
+        },
+        {
+          "label": "B",
+          "text": "Trois semaines."
+        },
+        {
+          "label": "C",
+          "text": "Dix jours."
+        },
+        {
+          "label": "D",
+          "text": "Un mois."
+        }
+      ],
+      "answer": "A",
+      "explanation_fr": "« Les DVD : 3 maximum pour une semaine ».",
+      "explanation_en": null,
+      "rule_fr": "Relisez la phrase précise : les distracteurs reprennent des mots du texte avec un sens différent.",
+      "tags": [
+        "detail"
+      ],
+      "author": "claude-contenu-v1",
+      "review_status": "to_review"
+    },
+    {
+      "id": "tcf-ce-s12-q07",
+      "position": 7,
+      "cefr": "A2",
+      "nclc_hint": "NCLC 3-4",
+      "weight": 9,
+      "document": {
+        "kind": "carte postale",
+        "title": null,
+        "source": null,
+        "text": "Chers amis,\nNous sommes à Gaspé depuis trois jours. Il fait froid, mais les paysages sont magnifiques ! Hier, nous avons vu des baleines. Nous rentrons dimanche.\nMarc et Julie",
+        "image": null
+      },
+      "audio": null,
+      "stem": "Qu'ont-ils vu hier ?",
+      "choices": [
+        {
+          "label": "A",
+          "text": "Des baleines."
+        },
+        {
+          "label": "B",
+          "text": "Un spectacle."
+        },
+        {
+          "label": "C",
+          "text": "Des amis."
+        },
+        {
+          "label": "D",
+          "text": "Des ours."
+        }
+      ],
+      "answer": "A",
+      "explanation_fr": "« Hier, nous avons vu des baleines ».",
+      "explanation_en": null,
+      "rule_fr": "Relisez la phrase précise : les distracteurs reprennent des mots du texte avec un sens différent.",
+      "tags": [
+        "detail"
+      ],
+      "author": "claude-contenu-v1",
+      "review_status": "to_review"
+    },
+    {
+      "id": "tcf-ce-s12-q08",
+      "position": 8,
+      "cefr": "A2",
+      "nclc_hint": "NCLC 3-4",
+      "weight": 9,
+      "document": {
+        "kind": "petite annonce",
+        "title": null,
+        "source": null,
+        "text": "Étudiante sérieuse donne cours de mathématiques à domicile, niveau primaire et secondaire. 25 $/heure. Disponible le soir et le week-end. Tél. : Mariam, 819 555 0147.",
+        "image": null
+      },
+      "audio": null,
+      "stem": "Quand Mariam est-elle disponible ?",
+      "choices": [
+        {
+          "label": "A",
+          "text": "Le lundi uniquement."
+        },
+        {
+          "label": "B",
+          "text": "Le soir et en fin de semaine."
+        },
+        {
+          "label": "C",
+          "text": "Le matin seulement."
+        },
+        {
+          "label": "D",
+          "text": "Tous les après-midi."
+        }
+      ],
+      "answer": "B",
+      "explanation_fr": "« Disponible le soir et le week-end ».",
+      "explanation_en": null,
+      "rule_fr": "Relisez la phrase précise : les distracteurs reprennent des mots du texte avec un sens différent.",
+      "tags": [
+        "detail"
+      ],
+      "author": "claude-contenu-v1",
+      "review_status": "to_review"
+    },
+    {
+      "id": "tcf-ce-s12-q09",
+      "position": 9,
+      "cefr": "A2",
+      "nclc_hint": "NCLC 3-4",
+      "weight": 9,
+      "document": {
+        "kind": "règlement",
+        "title": null,
+        "source": null,
+        "text": "Camping du Lac\n- Arrivée à partir de 14 h\n- Départ avant 11 h\n- Silence entre 23 h et 7 h\n- Feux autorisés uniquement dans les foyers",
+        "image": null
+      },
+      "audio": null,
+      "stem": "Où peut-on faire un feu ?",
+      "choices": [
+        {
+          "label": "A",
+          "text": "Au bord du lac."
+        },
+        {
+          "label": "B",
+          "text": "Partout dans le camping."
+        },
+        {
+          "label": "C",
+          "text": "Dans les foyers prévus."
+        },
+        {
+          "label": "D",
+          "text": "Dans sa tente."
+        }
+      ],
+      "answer": "C",
+      "explanation_fr": "« Feux autorisés uniquement dans les foyers ».",
+      "explanation_en": null,
+      "rule_fr": "Relisez la phrase précise : les distracteurs reprennent des mots du texte avec un sens différent.",
+      "tags": [
+        "detail"
+      ],
+      "author": "claude-contenu-v1",
+      "review_status": "to_review"
+    },
+    {
+      "id": "tcf-ce-s12-q10",
+      "position": 10,
+      "cefr": "A2",
+      "nclc_hint": "NCLC 3-4",
+      "weight": 9,
+      "document": {
+        "kind": "invitation",
+        "title": null,
+        "source": null,
+        "text": "Venez célébrer la retraite de Monique !\nVendredi 28 juin, 17 h, salle de réunion B\nApéritif et gâteau offerts\nMerci de répondre avant le 21 juin à Paul.",
+        "image": null
+      },
+      "audio": null,
+      "stem": "Pourquoi organise-t-on cette fête ?",
+      "choices": [
+        {
+          "label": "A",
+          "text": "Monique se marie."
+        },
+        {
+          "label": "B",
+          "text": "Monique arrête de travailler."
+        },
+        {
+          "label": "C",
+          "text": "Monique a un nouveau poste."
+        },
+        {
+          "label": "D",
+          "text": "C'est l'anniversaire de Monique."
+        }
+      ],
+      "answer": "B",
+      "explanation_fr": "« La retraite de Monique ».",
+      "explanation_en": null,
+      "rule_fr": "Identifiez le lieu, les personnes et ce qu'elles font avant d'écouter ou de lire les propositions.",
+      "tags": [
+        "situation"
+      ],
+      "author": "claude-contenu-v1",
+      "review_status": "to_review"
+    },
+    {
+      "id": "tcf-ce-s12-q11",
+      "position": 11,
+      "cefr": "B1",
+      "nclc_hint": "NCLC 5-6",
+      "weight": 15,
+      "document": {
+        "kind": "article court",
+        "title": null,
+        "source": null,
+        "text": "À Gatineau, des élèves de secondaire ont créé une application qui indique en temps réel les places de stationnement libres pour les personnes handicapées. Leur projet a remporté le premier prix d'un concours provincial d'innovation.",
+        "image": null
+      },
+      "audio": null,
+      "stem": "À quoi sert l'application créée par les élèves ?",
+      "choices": [
+        {
+          "label": "A",
+          "text": "À réserver un taxi."
+        },
+        {
+          "label": "B",
+          "text": "À commander des repas."
+        },
+        {
+          "label": "C",
+          "text": "À trouver des places de stationnement adaptées."
+        },
+        {
+          "label": "D",
+          "text": "À apprendre à conduire."
+        }
+      ],
+      "answer": "C",
+      "explanation_fr": "« Les places de stationnement libres pour les personnes handicapées ».",
+      "explanation_en": null,
+      "rule_fr": "Relisez la phrase précise : les distracteurs reprennent des mots du texte avec un sens différent.",
+      "tags": [
+        "detail"
+      ],
+      "author": "claude-contenu-v1",
+      "review_status": "to_review"
+    },
+    {
+      "id": "tcf-ce-s12-q12",
+      "position": 12,
+      "cefr": "B1",
+      "nclc_hint": "NCLC 5-6",
+      "weight": 15,
+      "document": {
+        "kind": "courriel professionnel",
+        "title": null,
+        "source": null,
+        "text": "Bonjour l'équipe,\nÀ compter du 1er avril, les demandes de vacances devront être faites au moins un mois à l'avance via le portail RH. Les demandes envoyées par courriel ne seront plus acceptées.\nMerci, Sophie (RH)",
+        "image": null
+      },
+      "audio": null,
+      "stem": "Qu'est-ce qui change pour les demandes de vacances ?",
+      "choices": [
+        {
+          "label": "A",
+          "text": "Elles doivent passer par le portail en ligne."
+        },
+        {
+          "label": "B",
+          "text": "Elles sont désormais interdites."
+        },
+        {
+          "label": "C",
+          "text": "Elles se font une semaine à l'avance."
+        },
+        {
+          "label": "D",
+          "text": "Elles se font par téléphone."
+        }
+      ],
+      "answer": "A",
+      "explanation_fr": "« Via le portail RH… par courriel ne seront plus acceptées ».",
+      "explanation_en": null,
+      "rule_fr": "Relisez la phrase précise : les distracteurs reprennent des mots du texte avec un sens différent.",
+      "tags": [
+        "detail"
+      ],
+      "author": "claude-contenu-v1",
+      "review_status": "to_review"
+    },
+    {
+      "id": "tcf-ce-s12-q13",
+      "position": 13,
+      "cefr": "B1",
+      "nclc_hint": "NCLC 5-6",
+      "weight": 15,
+      "document": {
+        "kind": "témoignage",
+        "title": null,
+        "source": null,
+        "text": "J'ai longtemps hésité à acheter une voiture d'occasion sur Internet. Finalement, j'ai fait inspecter le véhicule par un mécanicien avant de payer. Il a trouvé un problème de transmission que le vendeur n'avait pas mentionné. J'ai pu négocier 1 500 $ de moins. – Ahmed",
+        "image": null
+      },
+      "audio": null,
+      "stem": "Qu'a permis l'inspection ?",
+      "choices": [
+        {
+          "label": "A",
+          "text": "D'annuler l'achat."
+        },
+        {
+          "label": "B",
+          "text": "De vendre sa vieille voiture."
+        },
+        {
+          "label": "C",
+          "text": "D'obtenir une réduction du prix."
+        },
+        {
+          "label": "D",
+          "text": "De trouver un autre vendeur."
+        }
+      ],
+      "answer": "C",
+      "explanation_fr": "« J'ai pu négocier 1 500 $ de moins ».",
+      "explanation_en": null,
+      "rule_fr": "Relisez la phrase précise : les distracteurs reprennent des mots du texte avec un sens différent.",
+      "tags": [
+        "detail"
+      ],
+      "author": "claude-contenu-v1",
+      "review_status": "to_review"
+    },
+    {
+      "id": "tcf-ce-s12-q14",
+      "position": 14,
+      "cefr": "B1",
+      "nclc_hint": "NCLC 5-6",
+      "weight": 15,
+      "document": {
+        "kind": "mode d'emploi",
+        "title": null,
+        "source": null,
+        "text": "Pour activer votre nouvelle carte bancaire :\n1. Faites un premier achat avec votre NIP.\n2. Ou appelez le numéro au dos de la carte.\nAttention : la carte ne fonctionnera pas en paiement sans contact avant d'être activée.",
+        "image": null
+      },
+      "audio": null,
+      "stem": "Que faut-il savoir avant l'activation ?",
+      "choices": [
+        {
+          "label": "A",
+          "text": "Le paiement sans contact est impossible."
+        },
+        {
+          "label": "B",
+          "text": "La carte ne fonctionne pas du tout."
+        },
+        {
+          "label": "C",
+          "text": "Il faut aller à la banque."
+        },
+        {
+          "label": "D",
+          "text": "Il faut changer son NIP."
+        }
+      ],
+      "answer": "A",
+      "explanation_fr": "« Ne fonctionnera pas en paiement sans contact avant d'être activée ».",
+      "explanation_en": null,
+      "rule_fr": "Relisez la phrase précise : les distracteurs reprennent des mots du texte avec un sens différent.",
+      "tags": [
+        "detail"
+      ],
+      "author": "claude-contenu-v1",
+      "review_status": "to_review"
+    },
+    {
+      "id": "tcf-ce-s12-q15",
+      "position": 15,
+      "cefr": "B1",
+      "nclc_hint": "NCLC 5-6",
+      "weight": 15,
+      "document": {
+        "kind": "article court",
+        "title": null,
+        "source": null,
+        "text": "Les experts recommandent aux parents de limiter l'usage des écrans chez les enfants de moins de cinq ans à une heure par jour. Ils conseillent aussi de privilégier les contenus éducatifs et de regarder les émissions avec l'enfant pour en discuter.",
+        "image": null
+      },
+      "audio": null,
+      "stem": "Que conseille-t-on aux parents en plus de limiter le temps d'écran ?",
+      "choices": [
+        {
+          "label": "A",
+          "text": "Regarder les émissions avec leur enfant."
+        },
+        {
+          "label": "B",
+          "text": "Acheter une tablette éducative."
+        },
+        {
+          "label": "C",
+          "text": "Supprimer tous les écrans."
+        },
+        {
+          "label": "D",
+          "text": "Laisser l'enfant choisir seul."
+        }
+      ],
+      "answer": "A",
+      "explanation_fr": "« Regarder les émissions avec l'enfant pour en discuter ».",
+      "explanation_en": null,
+      "rule_fr": "Relisez la phrase précise : les distracteurs reprennent des mots du texte avec un sens différent.",
+      "tags": [
+        "detail"
+      ],
+      "author": "claude-contenu-v1",
+      "review_status": "to_review"
+    },
+    {
+      "id": "tcf-ce-s12-q16",
+      "position": 16,
+      "cefr": "B1",
+      "nclc_hint": "NCLC 5-6",
+      "weight": 15,
+      "document": {
+        "kind": "lettre",
+        "title": null,
+        "source": null,
+        "text": "Madame, Monsieur,\nJe vous écris pour me plaindre du bruit causé par les travaux de construction devant mon immeuble, qui commencent chaque jour à 6 h. Le règlement municipal interdit pourtant les travaux bruyants avant 7 h.\nJean Mbarga",
+        "image": null
+      },
+      "audio": null,
+      "stem": "Pourquoi M. Mbarga se plaint-il ?",
+      "choices": [
+        {
+          "label": "A",
+          "text": "La rue est fermée."
+        },
+        {
+          "label": "B",
+          "text": "Les travaux commencent avant l'heure autorisée."
+        },
+        {
+          "label": "C",
+          "text": "Les travaux durent trop longtemps."
+        },
+        {
+          "label": "D",
+          "text": "Les ouvriers sont impolis."
+        }
+      ],
+      "answer": "B",
+      "explanation_fr": "Travaux à 6 h, alors qu'ils sont « interdits… avant 7 h ».",
+      "explanation_en": null,
+      "rule_fr": "La réponse n'est pas écrite telle quelle : déduisez-la des indices (ton, contexte, connecteurs).",
+      "tags": [
+        "inference"
+      ],
+      "author": "claude-contenu-v1",
+      "review_status": "to_review"
+    },
+    {
+      "id": "tcf-ce-s12-q17",
+      "position": 17,
+      "cefr": "B1",
+      "nclc_hint": "NCLC 5-6",
+      "weight": 15,
+      "document": {
+        "kind": "forum",
+        "title": null,
+        "source": null,
+        "text": "Question de Fatou : Je cherche une activité pour rencontrer des gens dans ma nouvelle ville. Des idées ?\nRéponse de Marc : Inscris-toi dans un club de course ! C'est gratuit, on court ensemble deux fois par semaine, et on finit souvent au café. J'y ai rencontré mes meilleurs amis.",
+        "image": null
+      },
+      "audio": null,
+      "stem": "Pourquoi Marc recommande-t-il le club de course ?",
+      "choices": [
+        {
+          "label": "A",
+          "text": "C'est un sport facile."
+        },
+        {
+          "label": "B",
+          "text": "C'est un bon moyen de se faire des amis."
+        },
+        {
+          "label": "C",
+          "text": "On y gagne de l'argent."
+        },
+        {
+          "label": "D",
+          "text": "C'est près de chez Fatou."
+        }
+      ],
+      "answer": "B",
+      "explanation_fr": "« J'y ai rencontré mes meilleurs amis ».",
+      "explanation_en": null,
+      "rule_fr": "Demandez-vous pourquoi le texte a été écrit ou dit : informer, demander, refuser, convaincre, avertir...",
+      "tags": [
+        "intention"
+      ],
+      "author": "claude-contenu-v1",
+      "review_status": "to_review"
+    },
+    {
+      "id": "tcf-ce-s12-q18",
+      "position": 18,
+      "cefr": "B1",
+      "nclc_hint": "NCLC 5-6",
+      "weight": 15,
+      "document": {
+        "kind": "publicité",
+        "title": null,
+        "source": null,
+        "text": "Nouveau service d'autopartage dans votre quartier ! Réservez une voiture à l'heure depuis votre téléphone. Essence et assurance incluses. Inscription gratuite jusqu'au 30 septembre.",
+        "image": null
+      },
+      "audio": null,
+      "stem": "Qu'est-ce qui est compris dans le prix ?",
+      "choices": [
+        {
+          "label": "A",
+          "text": "Le carburant et l'assurance."
+        },
+        {
+          "label": "B",
+          "text": "Un chauffeur."
+        },
+        {
+          "label": "C",
+          "text": "Le lavage de la voiture."
+        },
+        {
+          "label": "D",
+          "text": "Le stationnement à l'aéroport."
+        }
+      ],
+      "answer": "A",
+      "explanation_fr": "« Essence et assurance incluses ».",
+      "explanation_en": null,
+      "rule_fr": "Relisez la phrase précise : les distracteurs reprennent des mots du texte avec un sens différent.",
+      "tags": [
+        "detail"
+      ],
+      "author": "claude-contenu-v1",
+      "review_status": "to_review"
+    },
+    {
+      "id": "tcf-ce-s12-q19",
+      "position": 19,
+      "cefr": "B1",
+      "nclc_hint": "NCLC 5-6",
+      "weight": 15,
+      "document": {
+        "kind": "article court",
+        "title": null,
+        "source": null,
+        "text": "Une entreprise de Laval a décidé de fermer ses bureaux entre Noël et le Jour de l'an, sans toucher aux congés de ses employés. La direction explique que cette pause collective réduit l'épuisement et que, de toute façon, l'activité est très faible à cette période.",
+        "image": null
+      },
+      "audio": null,
+      "stem": "Quelles sont les deux raisons données par la direction ?",
+      "choices": [
+        {
+          "label": "A",
+          "text": "Une demande des clients et une grève."
+        },
+        {
+          "label": "B",
+          "text": "Les économies d'énergie et les travaux."
+        },
+        {
+          "label": "C",
+          "text": "Des vacances obligatoires et une vente."
+        },
+        {
+          "label": "D",
+          "text": "Le repos des employés et la faible activité."
+        }
+      ],
+      "answer": "D",
+      "explanation_fr": "« Réduit l'épuisement… l'activité est très faible ».",
+      "explanation_en": null,
+      "rule_fr": "Relisez la phrase précise : les distracteurs reprennent des mots du texte avec un sens différent.",
+      "tags": [
+        "detail"
+      ],
+      "author": "claude-contenu-v1",
+      "review_status": "to_review"
+    },
+    {
+      "id": "tcf-ce-s12-q20",
+      "position": 20,
+      "cefr": "B2",
+      "nclc_hint": "NCLC 7-8",
+      "weight": 21,
+      "document": {
+        "kind": "article",
+        "title": "La bibliothèque, nouvelle place publique",
+        "source": null,
+        "text": "Les bibliothèques ne se contentent plus de prêter des livres. On y trouve des imprimantes 3D, des cours de francisation, de l'aide pour remplir sa déclaration d'impôts. Pour beaucoup de citoyens, elles sont devenues le dernier lieu public, gratuit et chauffé, où l'on peut rester sans rien acheter.",
+        "image": null
+      },
+      "audio": null,
+      "stem": "Quelle caractéristique des bibliothèques l'article met-il en valeur ?",
+      "choices": [
+        {
+          "label": "A",
+          "text": "Ce sont des lieux accessibles sans obligation de consommer."
+        },
+        {
+          "label": "B",
+          "text": "Elles ferment leurs portes."
+        },
+        {
+          "label": "C",
+          "text": "Elles sont réservées aux étudiants."
+        },
+        {
+          "label": "D",
+          "text": "Elles vendent des livres."
+        }
+      ],
+      "answer": "A",
+      "explanation_fr": "« Où l'on peut rester sans rien acheter ».",
+      "explanation_en": null,
+      "rule_fr": "Cherchez l'idée qui résume tout le document, pas un détail.",
+      "tags": [
+        "idee_principale"
+      ],
+      "author": "claude-contenu-v1",
+      "review_status": "to_review"
+    },
+    {
+      "id": "tcf-ce-s12-q21",
+      "position": 21,
+      "cefr": "B2",
+      "nclc_hint": "NCLC 7-8",
+      "weight": 21,
+      "document": {
+        "kind": "éditorial",
+        "title": null,
+        "source": null,
+        "text": "Chaque hiver, les mêmes images : des routes bloquées, des écoles fermées, des citoyens exaspérés. Et chaque hiver, on fait mine de découvrir la neige. Ce n'est pas la tempête qui est imprévisible, c'est notre manque de préparation qui est devenu prévisible.",
+        "image": null
+      },
+      "audio": null,
+      "stem": "Quel est le ton de l'éditorial ?",
+      "choices": [
+        {
+          "label": "A",
+          "text": "Enthousiaste."
+        },
+        {
+          "label": "B",
+          "text": "Ironique et critique."
+        },
+        {
+          "label": "C",
+          "text": "Nostalgique."
+        },
+        {
+          "label": "D",
+          "text": "Neutre et descriptif."
+        }
+      ],
+      "answer": "B",
+      "explanation_fr": "« On fait mine de découvrir la neige ».",
+      "explanation_en": null,
+      "rule_fr": "Écoutez ou lisez les indices d'attitude : ironie, enthousiasme, réserve, reproche.",
+      "tags": [
+        "ton"
+      ],
+      "author": "claude-contenu-v1",
+      "review_status": "to_review"
+    },
+    {
+      "id": "tcf-ce-s12-q22",
+      "position": 22,
+      "cefr": "B2",
+      "nclc_hint": "NCLC 7-8",
+      "weight": 21,
+      "document": {
+        "kind": "article",
+        "title": null,
+        "source": null,
+        "text": "Le nombre de médecins de famille ne suit pas la croissance de la population. Résultat : plus d'un million de personnes attendent d'être inscrites auprès d'un médecin. Les infirmières praticiennes, qui peuvent diagnostiquer et prescrire, sont présentées comme une partie de la solution.",
+        "image": null
+      },
+      "audio": null,
+      "stem": "Quel rôle l'article attribue-t-il aux infirmières praticiennes ?",
+      "choices": [
+        {
+          "label": "A",
+          "text": "Elles remplacent totalement les médecins."
+        },
+        {
+          "label": "B",
+          "text": "Elles s'occupent uniquement des hôpitaux."
+        },
+        {
+          "label": "C",
+          "text": "Elles créent des listes d'attente."
+        },
+        {
+          "label": "D",
+          "text": "Elles peuvent combler en partie le manque de médecins."
+        }
+      ],
+      "answer": "D",
+      "explanation_fr": "« Présentées comme une partie de la solution ».",
+      "explanation_en": null,
+      "rule_fr": "Relisez la phrase précise : les distracteurs reprennent des mots du texte avec un sens différent.",
+      "tags": [
+        "detail"
+      ],
+      "author": "claude-contenu-v1",
+      "review_status": "to_review"
+    },
+    {
+      "id": "tcf-ce-s12-q23",
+      "position": 23,
+      "cefr": "B2",
+      "nclc_hint": "NCLC 7-8",
+      "weight": 21,
+      "document": {
+        "kind": "courriel professionnel",
+        "title": null,
+        "source": null,
+        "text": "Bonjour Madame Diallo,\nNous avons bien reçu votre plainte concernant le retard de livraison. Après enquête, il apparaît que l'erreur vient de notre entrepôt. En guise d'excuse, nous vous remboursons les frais de livraison et vous offrons un rabais de 15 % sur votre prochaine commande.",
+        "image": null
+      },
+      "audio": null,
+      "stem": "Que reconnaît l'entreprise ?",
+      "choices": [
+        {
+          "label": "A",
+          "text": "Un problème de météo."
+        },
+        {
+          "label": "B",
+          "text": "Sa responsabilité dans le retard."
+        },
+        {
+          "label": "C",
+          "text": "Une faute du transporteur."
+        },
+        {
+          "label": "D",
+          "text": "Une erreur de la cliente."
+        }
+      ],
+      "answer": "B",
+      "explanation_fr": "« L'erreur vient de notre entrepôt ».",
+      "explanation_en": null,
+      "rule_fr": "La réponse n'est pas écrite telle quelle : déduisez-la des indices (ton, contexte, connecteurs).",
+      "tags": [
+        "inference"
+      ],
+      "author": "claude-contenu-v1",
+      "review_status": "to_review"
+    },
+    {
+      "id": "tcf-ce-s12-q24",
+      "position": 24,
+      "cefr": "B2",
+      "nclc_hint": "NCLC 7-8",
+      "weight": 21,
+      "document": {
+        "kind": "critique",
+        "title": null,
+        "source": null,
+        "text": "La nouvelle salle de spectacle est une prouesse architecturale. Son acoustique, en revanche, laisse à désirer : depuis le balcon, les voix des chanteurs arrivent étouffées. On a, semble-t-il, pensé à l'œil avant de penser à l'oreille.",
+        "image": null
+      },
+      "audio": null,
+      "stem": "Que reproche le critique à la salle ?",
+      "choices": [
+        {
+          "label": "A",
+          "text": "D'être trop petite."
+        },
+        {
+          "label": "B",
+          "text": "D'être mal située."
+        },
+        {
+          "label": "C",
+          "text": "D'être trop chère."
+        },
+        {
+          "label": "D",
+          "text": "D'avoir privilégié l'esthétique au détriment du son."
+        }
+      ],
+      "answer": "D",
+      "explanation_fr": "« On a pensé à l'œil avant de penser à l'oreille ».",
+      "explanation_en": null,
+      "rule_fr": "Repérez les marques de jugement (adjectifs, verbes d'opinion, modalisateurs) pour trouver la position de l'auteur ou du locuteur.",
+      "tags": [
+        "opinion"
+      ],
+      "author": "claude-contenu-v1",
+      "review_status": "to_review"
+    },
+    {
+      "id": "tcf-ce-s12-q25",
+      "position": 25,
+      "cefr": "B2",
+      "nclc_hint": "NCLC 7-8",
+      "weight": 21,
+      "document": {
+        "kind": "article",
+        "title": null,
+        "source": null,
+        "text": "Les épiceries « zéro déchet », où l'on vient avec ses propres contenants, connaissent un succès réel mais limité. Leurs clients sont surtout des citadins aisés et sensibilisés. Pour toucher un public plus large, certaines enseignes classiques commencent à proposer des rayons en vrac.",
+        "image": null
+      },
+      "audio": null,
+      "stem": "Quelle limite du modèle zéro déchet l'article souligne-t-il ?",
+      "choices": [
+        {
+          "label": "A",
+          "text": "Il produit plus de déchets."
+        },
+        {
+          "label": "B",
+          "text": "Il est interdit dans certaines villes."
+        },
+        {
+          "label": "C",
+          "text": "Les produits sont de mauvaise qualité."
+        },
+        {
+          "label": "D",
+          "text": "Il attire un public restreint."
+        }
+      ],
+      "answer": "D",
+      "explanation_fr": "« Leurs clients sont surtout des citadins aisés et sensibilisés ».",
+      "explanation_en": null,
+      "rule_fr": "Relisez la phrase précise : les distracteurs reprennent des mots du texte avec un sens différent.",
+      "tags": [
+        "detail"
+      ],
+      "author": "claude-contenu-v1",
+      "review_status": "to_review"
+    },
+    {
+      "id": "tcf-ce-s12-q26",
+      "position": 26,
+      "cefr": "B2",
+      "nclc_hint": "NCLC 7-8",
+      "weight": 21,
+      "document": {
+        "kind": "lettre ouverte",
+        "title": null,
+        "source": null,
+        "text": "Aux dirigeants de l'université,\nAugmenter les frais de scolarité des étudiants internationaux de 30 % en une seule année, c'est envoyer un message clair : vous êtes des sources de revenus avant d'être des étudiants. Nous demandons, à défaut d'un gel, une hausse progressive et annoncée à l'avance.",
+        "image": null
+      },
+      "audio": null,
+      "stem": "Que demandent les auteurs, au minimum ?",
+      "choices": [
+        {
+          "label": "A",
+          "text": "Une baisse des frais."
+        },
+        {
+          "label": "B",
+          "text": "La fermeture de l'université."
+        },
+        {
+          "label": "C",
+          "text": "Une augmentation étalée et prévisible."
+        },
+        {
+          "label": "D",
+          "text": "La gratuité totale."
+        }
+      ],
+      "answer": "C",
+      "explanation_fr": "« À défaut d'un gel, une hausse progressive et annoncée à l'avance ».",
+      "explanation_en": null,
+      "rule_fr": "Demandez-vous pourquoi le texte a été écrit ou dit : informer, demander, refuser, convaincre, avertir...",
+      "tags": [
+        "intention"
+      ],
+      "author": "claude-contenu-v1",
+      "review_status": "to_review"
+    },
+    {
+      "id": "tcf-ce-s12-q27",
+      "position": 27,
+      "cefr": "B2",
+      "nclc_hint": "NCLC 7-8",
+      "weight": 21,
+      "document": {
+        "kind": "article",
+        "title": null,
+        "source": null,
+        "text": "Les canicules sont de plus en plus fréquentes au Québec. Les personnes âgées vivant seules sont les plus vulnérables. Plusieurs villes ont créé des registres permettant à des bénévoles d'appeler ces personnes pendant les vagues de chaleur pour vérifier qu'elles vont bien.",
+        "image": null
+      },
+      "audio": null,
+      "stem": "À quoi servent les registres créés par les villes ?",
+      "choices": [
+        {
+          "label": "A",
+          "text": "À contacter les personnes âgées isolées lors des canicules."
+        },
+        {
+          "label": "B",
+          "text": "À recenser les climatiseurs."
+        },
+        {
+          "label": "C",
+          "text": "À recruter des bénévoles."
+        },
+        {
+          "label": "D",
+          "text": "À mesurer la température."
+        }
+      ],
+      "answer": "A",
+      "explanation_fr": "« Appeler ces personnes pendant les vagues de chaleur ».",
+      "explanation_en": null,
+      "rule_fr": "Relisez la phrase précise : les distracteurs reprennent des mots du texte avec un sens différent.",
+      "tags": [
+        "detail"
+      ],
+      "author": "claude-contenu-v1",
+      "review_status": "to_review"
+    },
+    {
+      "id": "tcf-ce-s12-q28",
+      "position": 28,
+      "cefr": "B2",
+      "nclc_hint": "NCLC 7-8",
+      "weight": 21,
+      "document": {
+        "kind": "article",
+        "title": null,
+        "source": null,
+        "text": "Les jeux vidéo ont mauvaise réputation. Pourtant, plusieurs études montrent que certains jeux améliorent l'attention visuelle et la capacité à gérer plusieurs tâches. Les chercheurs restent prudents : ces effets dépendent fortement du type de jeu et du temps qui y est consacré.",
+        "image": null
+      },
+      "audio": null,
+      "stem": "Quelle précaution les chercheurs prennent-ils ?",
+      "choices": [
+        {
+          "label": "A",
+          "text": "Ils précisent que les effets varient selon le jeu et la durée."
+        },
+        {
+          "label": "B",
+          "text": "Ils recommandent de jouer sans limite."
+        },
+        {
+          "label": "C",
+          "text": "Ils affirment que tous les jeux sont bénéfiques."
+        },
+        {
+          "label": "D",
+          "text": "Ils rejettent toutes les études."
+        }
+      ],
+      "answer": "A",
+      "explanation_fr": "« Ces effets dépendent fortement du type de jeu et du temps ».",
+      "explanation_en": null,
+      "rule_fr": "Relisez la phrase précise : les distracteurs reprennent des mots du texte avec un sens différent.",
+      "tags": [
+        "detail"
+      ],
+      "author": "claude-contenu-v1",
+      "review_status": "to_review"
+    },
+    {
+      "id": "tcf-ce-s12-q29",
+      "position": 29,
+      "cefr": "B2",
+      "nclc_hint": "NCLC 7-8",
+      "weight": 21,
+      "document": {
+        "kind": "chronique",
+        "title": null,
+        "source": null,
+        "text": "On répète aux jeunes de « suivre leur passion ». Le conseil est généreux, mais il suppose qu'on sait déjà ce qui nous passionne. Or, bien souvent, la passion ne précède pas l'engagement : elle en naît. C'est en devenant bon dans quelque chose qu'on finit par l'aimer.",
+        "image": null
+      },
+      "audio": null,
+      "stem": "Quelle idée le chroniqueur avance-t-il ?",
+      "choices": [
+        {
+          "label": "A",
+          "text": "Il faut toujours suivre sa passion."
+        },
+        {
+          "label": "B",
+          "text": "La passion se développe souvent avec la pratique."
+        },
+        {
+          "label": "C",
+          "text": "Les jeunes n'ont pas de passion."
+        },
+        {
+          "label": "D",
+          "text": "Il vaut mieux choisir un métier bien payé."
+        }
+      ],
+      "answer": "B",
+      "explanation_fr": "« La passion ne précède pas l'engagement : elle en naît ».",
+      "explanation_en": null,
+      "rule_fr": "Cherchez l'idée qui résume tout le document, pas un détail.",
+      "tags": [
+        "idee_principale"
+      ],
+      "author": "claude-contenu-v1",
+      "review_status": "to_review"
+    },
+    {
+      "id": "tcf-ce-s12-q30",
+      "position": 30,
+      "cefr": "C1",
+      "nclc_hint": "NCLC 9-10",
+      "weight": 26,
+      "document": {
+        "kind": "essai",
+        "title": null,
+        "source": null,
+        "text": "Le pardon n'est pas l'oubli. Oublier, c'est effacer ; pardonner, c'est se souvenir sans exiger réparation. Le pardon suppose donc la mémoire de l'offense : on ne pardonne que ce qu'on n'a pas oublié. C'est ce qui en fait un acte libre, et non une simple usure du temps.",
+        "image": null
+      },
+      "audio": null,
+      "stem": "Selon l'auteur, qu'est-ce qui distingue le pardon de l'oubli ?",
+      "choices": [
+        {
+          "label": "A",
+          "text": "L'oubli est plus noble que le pardon."
+        },
+        {
+          "label": "B",
+          "text": "Le pardon implique de se souvenir de l'offense."
+        },
+        {
+          "label": "C",
+          "text": "Le pardon exige une réparation."
+        },
+        {
+          "label": "D",
+          "text": "Le pardon est involontaire."
+        }
+      ],
+      "answer": "B",
+      "explanation_fr": "« On ne pardonne que ce qu'on n'a pas oublié ».",
+      "explanation_en": null,
+      "rule_fr": "Cherchez l'idée qui résume tout le document, pas un détail.",
+      "tags": [
+        "idee_principale"
+      ],
+      "author": "claude-contenu-v1",
+      "review_status": "to_review"
+    },
+    {
+      "id": "tcf-ce-s12-q31",
+      "position": 31,
+      "cefr": "C1",
+      "nclc_hint": "NCLC 9-10",
+      "weight": 26,
+      "document": {
+        "kind": "article",
+        "title": null,
+        "source": null,
+        "text": "La généralisation des caisses libre-service a été présentée comme un progrès pour le client. Dans les faits, c'est le client qui effectue gratuitement le travail autrefois rémunéré du caissier. Le gain de temps est réel aux heures creuses ; il l'est beaucoup moins quand la machine réclame sans cesse l'intervention d'un employé.",
+        "image": null
+      },
+      "audio": null,
+      "stem": "Quelle critique principale l'auteur formule-t-il ?",
+      "choices": [
+        {
+          "label": "A",
+          "text": "Les magasins perdent de l'argent."
+        },
+        {
+          "label": "B",
+          "text": "Les caisses libre-service sont trop lentes partout."
+        },
+        {
+          "label": "C",
+          "text": "Le client accomplit un travail non payé."
+        },
+        {
+          "label": "D",
+          "text": "Les caissiers sont mal formés."
+        }
+      ],
+      "answer": "C",
+      "explanation_fr": "« C'est le client qui effectue gratuitement le travail ».",
+      "explanation_en": null,
+      "rule_fr": "Repérez les marques de jugement (adjectifs, verbes d'opinion, modalisateurs) pour trouver la position de l'auteur ou du locuteur.",
+      "tags": [
+        "opinion"
+      ],
+      "author": "claude-contenu-v1",
+      "review_status": "to_review"
+    },
+    {
+      "id": "tcf-ce-s12-q32",
+      "position": 32,
+      "cefr": "C1",
+      "nclc_hint": "NCLC 9-10",
+      "weight": 26,
+      "document": {
+        "kind": "tribune",
+        "title": null,
+        "source": null,
+        "text": "On évalue désormais les universités à l'aune de l'employabilité de leurs diplômés. L'objectif est légitime, mais réducteur. Une université ne forme pas seulement des travailleurs ; elle forme des citoyens capables de penser ce que le marché ne pense pas.",
+        "image": null
+      },
+      "audio": null,
+      "stem": "Que reproche l'auteur à ce critère d'évaluation ?",
+      "choices": [
+        {
+          "label": "A",
+          "text": "Il favorise les étudiants étrangers."
+        },
+        {
+          "label": "B",
+          "text": "Il est illégal."
+        },
+        {
+          "label": "C",
+          "text": "Il est trop difficile à mesurer."
+        },
+        {
+          "label": "D",
+          "text": "Il ignore la mission civique de l'université."
+        }
+      ],
+      "answer": "D",
+      "explanation_fr": "« Elle forme des citoyens capables de penser ce que le marché ne pense pas ».",
+      "explanation_en": null,
+      "rule_fr": "La réponse n'est pas écrite telle quelle : déduisez-la des indices (ton, contexte, connecteurs).",
+      "tags": [
+        "inference"
+      ],
+      "author": "claude-contenu-v1",
+      "review_status": "to_review"
+    },
+    {
+      "id": "tcf-ce-s12-q33",
+      "position": 33,
+      "cefr": "C1",
+      "nclc_hint": "NCLC 9-10",
+      "weight": 26,
+      "document": {
+        "kind": "article scientifique vulgarisé",
+        "title": null,
+        "source": null,
+        "text": "Le microbiote intestinal — les milliards de bactéries qui peuplent notre intestin — fait l'objet d'un engouement considérable. On lui attribue un rôle dans la digestion, l'immunité, voire l'humeur. Si certaines corrélations sont solides, de nombreuses affirmations commerciales devancent largement les preuves scientifiques.",
+        "image": null
+      },
+      "audio": null,
+      "stem": "Quelle mise en garde le texte contient-il ?",
+      "choices": [
+        {
+          "label": "A",
+          "text": "La recherche est terminée."
+        },
+        {
+          "label": "B",
+          "text": "Le microbiote n'a aucun rôle."
+        },
+        {
+          "label": "C",
+          "text": "Le discours commercial dépasse ce que la science a établi."
+        },
+        {
+          "label": "D",
+          "text": "Les bactéries intestinales sont dangereuses."
+        }
+      ],
+      "answer": "C",
+      "explanation_fr": "« De nombreuses affirmations commerciales devancent largement les preuves ».",
+      "explanation_en": null,
+      "rule_fr": "Relisez la phrase précise : les distracteurs reprennent des mots du texte avec un sens différent.",
+      "tags": [
+        "detail"
+      ],
+      "author": "claude-contenu-v1",
+      "review_status": "to_review"
+    },
+    {
+      "id": "tcf-ce-s12-q34",
+      "position": 34,
+      "cefr": "C1",
+      "nclc_hint": "NCLC 9-10",
+      "weight": 26,
+      "document": {
+        "kind": "chronique",
+        "title": null,
+        "source": null,
+        "text": "Il y a quelque chose de paradoxal dans notre manière de voyager. Nous partons pour dépaysement, mais réclamons partout le même confort, la même connexion, les mêmes chaînes de cafés. À force de vouloir retrouver chez l'autre ce que nous avons chez nous, nous rentrons sans être vraiment partis.",
+        "image": null
+      },
+      "audio": null,
+      "stem": "Que signifie « nous rentrons sans être vraiment partis » ?",
+      "choices": [
+        {
+          "label": "A",
+          "text": "Le voyage était trop court."
+        },
+        {
+          "label": "B",
+          "text": "Le voyage n'a pas produit de véritable dépaysement."
+        },
+        {
+          "label": "C",
+          "text": "On n'a pas quitté son pays."
+        },
+        {
+          "label": "D",
+          "text": "Le voyage a été annulé."
+        }
+      ],
+      "answer": "B",
+      "explanation_fr": "On cherche « chez l'autre ce que nous avons chez nous ».",
+      "explanation_en": null,
+      "rule_fr": "Appuyez-vous sur le contexte de la phrase pour déduire le sens du mot ou de l'expression.",
+      "tags": [
+        "vocabulaire"
+      ],
+      "author": "claude-contenu-v1",
+      "review_status": "to_review"
+    },
+    {
+      "id": "tcf-ce-s12-q35",
+      "position": 35,
+      "cefr": "C1",
+      "nclc_hint": "NCLC 9-10",
+      "weight": 26,
+      "document": {
+        "kind": "rapport",
+        "title": null,
+        "source": null,
+        "text": "L'analyse des plaintes reçues par l'ombudsman révèle que la majorité ne porte pas sur les décisions elles-mêmes, mais sur la manière dont elles ont été communiquées : délais non expliqués, lettres incompréhensibles, absence d'interlocuteur. Le rapport recommande de simplifier la langue administrative.",
+        "image": null
+      },
+      "audio": null,
+      "stem": "Quelle est la principale source d'insatisfaction selon le rapport ?",
+      "choices": [
+        {
+          "label": "A",
+          "text": "Le coût des services."
+        },
+        {
+          "label": "B",
+          "text": "Le manque de bureaux."
+        },
+        {
+          "label": "C",
+          "text": "La façon dont l'administration communique."
+        },
+        {
+          "label": "D",
+          "text": "Le contenu des décisions."
+        }
+      ],
+      "answer": "C",
+      "explanation_fr": "« Ne porte pas sur les décisions… mais sur la manière dont elles ont été communiquées ».",
+      "explanation_en": null,
+      "rule_fr": "Cherchez l'idée qui résume tout le document, pas un détail.",
+      "tags": [
+        "idee_principale"
+      ],
+      "author": "claude-contenu-v1",
+      "review_status": "to_review"
+    },
+    {
+      "id": "tcf-ce-s12-q36",
+      "position": 36,
+      "cefr": "C2",
+      "nclc_hint": "NCLC 11-12",
+      "weight": 33,
+      "document": {
+        "kind": "essai littéraire",
+        "title": null,
+        "source": null,
+        "text": "Le style n'est pas un ornement ajouté à la pensée, comme on ajouterait des moulures à un mur. Il est la pensée elle-même, saisie dans le mouvement de sa formulation. Changer une phrase, c'est presque toujours changer ce qu'elle dit.",
+        "image": null
+      },
+      "audio": null,
+      "stem": "Quelle conception du style l'auteur défend-il ?",
+      "choices": [
+        {
+          "label": "A",
+          "text": "Le style ne s'apprend pas."
+        },
+        {
+          "label": "B",
+          "text": "Le style s'oppose à la pensée."
+        },
+        {
+          "label": "C",
+          "text": "Le style est indissociable du contenu."
+        },
+        {
+          "label": "D",
+          "text": "Le style est une décoration secondaire."
+        }
+      ],
+      "answer": "C",
+      "explanation_fr": "« Il est la pensée elle-même ».",
+      "explanation_en": null,
+      "rule_fr": "Cherchez l'idée qui résume tout le document, pas un détail.",
+      "tags": [
+        "idee_principale"
+      ],
+      "author": "claude-contenu-v1",
+      "review_status": "to_review"
+    },
+    {
+      "id": "tcf-ce-s12-q37",
+      "position": 37,
+      "cefr": "C2",
+      "nclc_hint": "NCLC 11-12",
+      "weight": 33,
+      "document": {
+        "kind": "essai philosophique",
+        "title": null,
+        "source": null,
+        "text": "On reproche aux sceptiques de ne rien croire. C'est mal comprendre le doute : il n'est pas un refus de croire, mais une exigence de croire mieux. Le crédule et le dogmatique ont ceci en commun qu'ils ont cessé de chercher ; le sceptique, lui, cherche encore.",
+        "image": null
+      },
+      "audio": null,
+      "stem": "Quel rapprochement l'auteur établit-il ?",
+      "choices": [
+        {
+          "label": "A",
+          "text": "Le dogmatique cherche plus que le sceptique."
+        },
+        {
+          "label": "B",
+          "text": "Le sceptique et le crédule sont identiques."
+        },
+        {
+          "label": "C",
+          "text": "Le crédule et le dogmatique ont tous deux renoncé à chercher."
+        },
+        {
+          "label": "D",
+          "text": "Croire et douter sont la même chose."
+        }
+      ],
+      "answer": "C",
+      "explanation_fr": "« Ont ceci en commun qu'ils ont cessé de chercher ».",
+      "explanation_en": null,
+      "rule_fr": "La réponse n'est pas écrite telle quelle : déduisez-la des indices (ton, contexte, connecteurs).",
+      "tags": [
+        "inference"
+      ],
+      "author": "claude-contenu-v1",
+      "review_status": "to_review"
+    },
+    {
+      "id": "tcf-ce-s12-q38",
+      "position": 38,
+      "cefr": "C2",
+      "nclc_hint": "NCLC 11-12",
+      "weight": 33,
+      "document": {
+        "kind": "critique",
+        "title": null,
+        "source": null,
+        "text": "Le romancier excelle dans l'art de l'ellipse. Ce qu'il tait pèse plus lourd que ce qu'il écrit : une mort survient entre deux chapitres, un amour s'éteint dans un blanc typographique. Le lecteur, convoqué à combler ces silences, devient le complice involontaire de la tragédie.",
+        "image": null
+      },
+      "audio": null,
+      "stem": "Quel effet de l'ellipse le critique souligne-t-il ?",
+      "choices": [
+        {
+          "label": "A",
+          "text": "Elle rend le roman confus."
+        },
+        {
+          "label": "B",
+          "text": "Elle supprime les émotions."
+        },
+        {
+          "label": "C",
+          "text": "Elle raccourcit le livre."
+        },
+        {
+          "label": "D",
+          "text": "Elle engage activement le lecteur dans le récit."
+        }
+      ],
+      "answer": "D",
+      "explanation_fr": "« Le lecteur, convoqué à combler ces silences ».",
+      "explanation_en": null,
+      "rule_fr": "La réponse n'est pas écrite telle quelle : déduisez-la des indices (ton, contexte, connecteurs).",
+      "tags": [
+        "inference"
+      ],
+      "author": "claude-contenu-v1",
+      "review_status": "to_review"
+    },
+    {
+      "id": "tcf-ce-s12-q39",
+      "position": 39,
+      "cefr": "C2",
+      "nclc_hint": "NCLC 11-12",
+      "weight": 33,
+      "document": {
+        "kind": "essai",
+        "title": null,
+        "source": null,
+        "text": "On a fait de la vitesse une valeur en soi. Répondre vite, décider vite, produire vite. Mais certaines choses ne mûrissent qu'avec le temps : une amitié, une œuvre, un jugement. La lenteur n'est pas toujours de la paresse ; elle est parfois la forme que prend le sérieux.",
+        "image": null
+      },
+      "audio": null,
+      "stem": "Que veut montrer l'auteur ?",
+      "choices": [
+        {
+          "label": "A",
+          "text": "La vitesse est toujours néfaste."
+        },
+        {
+          "label": "B",
+          "text": "Il faut décider rapidement."
+        },
+        {
+          "label": "C",
+          "text": "La paresse est une qualité."
+        },
+        {
+          "label": "D",
+          "text": "La lenteur peut être une marque de rigueur."
+        }
+      ],
+      "answer": "D",
+      "explanation_fr": "« Elle est parfois la forme que prend le sérieux ».",
+      "explanation_en": null,
+      "rule_fr": "Repérez les marques de jugement (adjectifs, verbes d'opinion, modalisateurs) pour trouver la position de l'auteur ou du locuteur.",
+      "tags": [
+        "opinion"
+      ],
+      "author": "claude-contenu-v1",
+      "review_status": "to_review"
+    }
+  ]
+}

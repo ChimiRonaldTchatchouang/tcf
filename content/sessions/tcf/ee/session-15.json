@@ -1,0 +1,165 @@
+{
+  "id": "tcf-ee-s15",
+  "exam": "tcf_canada",
+  "skill": "ee",
+  "number": 15,
+  "title": "Voisin bruyant, changement de carrière et intelligence artificielle",
+  "duration_seconds": 3600,
+  "content_version": 1,
+  "status": "draft",
+  "modes": [
+    "entrainement",
+    "examen_blanc"
+  ],
+  "nclc_bands": [
+    {
+      "nclc": 10,
+      "min": 16,
+      "max": 20
+    },
+    {
+      "nclc": 9,
+      "min": 14,
+      "max": 15
+    },
+    {
+      "nclc": 8,
+      "min": 12,
+      "max": 13
+    },
+    {
+      "nclc": 7,
+      "min": 10,
+      "max": 11
+    },
+    {
+      "nclc": 6,
+      "min": 7,
+      "max": 9
+    },
+    {
+      "nclc": 5,
+      "min": 6,
+      "max": 6
+    },
+    {
+      "nclc": 4,
+      "min": 4,
+      "max": 5
+    }
+  ],
+  "rubric": {
+    "id": "ee-v1",
+    "criteria": [
+      {
+        "critere": "Réalisation de la tâche",
+        "description": "Respect de la consigne, du type de texte, du destinataire et du nombre de mots."
+      },
+      {
+        "critere": "Cohérence et cohésion",
+        "description": "Organisation des idées, paragraphes, connecteurs logiques."
+      },
+      {
+        "critere": "Étendue lexicale",
+        "description": "Richesse et précision du vocabulaire."
+      },
+      {
+        "critere": "Correction grammaticale",
+        "description": "Morphosyntaxe, conjugaison, accords, orthographe."
+      },
+      {
+        "critere": "Argumentation (tâche 3)",
+        "description": "Synthèse fidèle des deux documents puis point de vue argumenté."
+      }
+    ]
+  },
+  "tasks": [
+    {
+      "id": "tcf-ee-s15-t1",
+      "task_no": 1,
+      "genre": "lettre courte à un voisin",
+      "prompt_fr": "Depuis quelques semaines, votre voisin du dessus fait beaucoup de bruit tard le soir. Écrivez-lui un message poli pour expliquer le problème et proposer une solution. (60 à 120 mots)",
+      "documents": [],
+      "min_words": 60,
+      "max_words": 120,
+      "cefr_target": "A2-B1",
+      "split_hint_fr": null,
+      "expected_points_fr": [
+        "Ton poli et non agressif",
+        "Description du problème (horaires, nature du bruit)",
+        "Conséquences pour vous",
+        "Proposition de solution ou d'échange"
+      ],
+      "useful_expressions_fr": [
+        "Je me permets de vous écrire...",
+        "Je comprends que..., cependant...",
+        "Serait-il possible de...",
+        "Je reste à votre disposition pour en discuter"
+      ],
+      "model_answer_fr": "Bonjour,\n\nJe suis votre voisine du troisième étage et je me permets de vous écrire au sujet du bruit. Depuis quelques semaines, j'entends régulièrement de la musique forte et des déplacements de meubles après 23 heures, parfois jusqu'à une heure du matin.\n\nJe comprends que chacun a le droit de vivre normalement, cependant je commence mon travail à 6 heures et je dors très mal en ce moment. Serait-il possible de baisser le volume après 22 heures et peut-être de mettre des patins sous les chaises ?\n\nJe reste à votre disposition pour en discuter de vive voix.\n\nBien cordialement,\nAline, appartement 304",
+      "model_answer_words": 103,
+      "rubric_id": "ee-v1"
+    },
+    {
+      "id": "tcf-ee-s15-t2",
+      "task_no": 2,
+      "genre": "article pour un site de reconversion professionnelle",
+      "prompt_fr": "Un site Internet publie des témoignages de personnes qui ont changé de métier. Vous racontez votre propre reconversion : votre ancien métier, les raisons du changement, les difficultés et ce que vous faites aujourd'hui. (120 à 150 mots)",
+      "documents": [],
+      "min_words": 120,
+      "max_words": 150,
+      "cefr_target": "B1-B2",
+      "split_hint_fr": null,
+      "expected_points_fr": [
+        "Situation de départ",
+        "Déclencheur du changement",
+        "Difficultés surmontées",
+        "Situation actuelle et bilan"
+      ],
+      "useful_expressions_fr": [
+        "Pendant dix ans, j'ai été...",
+        "J'ai décidé de tout changer le jour où...",
+        "Les débuts ont été difficiles...",
+        "Aujourd'hui, je ne regrette rien"
+      ],
+      "model_answer_fr": "Pendant dix ans, j'ai été comptable dans une grande entreprise à Douala. J'avais un bon salaire, mais je m'ennuyais profondément devant mes tableaux. J'ai décidé de tout changer le jour où j'ai aidé ma sœur à organiser son mariage : j'ai adoré coordonner les fournisseurs, décorer la salle et voir la joie des invités.\n\nÀ quarante ans, j'ai suivi une formation en organisation d'événements. Les débuts ont été difficiles : mes revenus ont baissé de moitié et certains proches pensaient que je faisais une erreur. La première année, je n'ai organisé que trois mariages.\n\nAujourd'hui, mon entreprise compte deux employés et nous gérons une trentaine d'événements par an. Ma comptabilité m'aide d'ailleurs beaucoup pour établir des budgets ! Je travaille plus qu'avant, mais je ne regrette rien. Mon conseil : préparez votre projet sérieusement, mais osez.",
+      "model_answer_words": 136,
+      "rubric_id": "ee-v1"
+    },
+    {
+      "id": "tcf-ee-s15-t3",
+      "task_no": 3,
+      "genre": "texte argumentatif (synthèse + opinion)",
+      "prompt_fr": "L'intelligence artificielle au travail : menace ou opportunité ? Lisez les deux documents. Présentez brièvement les deux points de vue (40 à 60 mots), puis donnez votre opinion argumentée (80 à 120 mots). (120 à 180 mots au total)",
+      "documents": [
+        {
+          "titre": "Document 1",
+          "texte": "L'intelligence artificielle libère les employés des tâches répétitives : trier des courriels, rédiger des comptes rendus, analyser des tableaux. Elle leur laisse plus de temps pour la créativité et la relation humaine. Comme chaque révolution technique, elle créera de nouveaux métiers que nous ne pouvons pas encore imaginer. — Consultant en innovation"
+        },
+        {
+          "titre": "Document 2",
+          "texte": "Traducteurs, téléconseillers, graphistes : certains métiers voient déjà leurs commandes diminuer. Les nouveaux emplois promis demanderont des compétences très pointues, inaccessibles à ceux qui perdent leur poste. Sans politique de formation ambitieuse, l'intelligence artificielle risque d'accroître le chômage et les inégalités. — Syndicaliste"
+        }
+      ],
+      "min_words": 120,
+      "max_words": 180,
+      "cefr_target": "B2-C1",
+      "split_hint_fr": "Partie 1 : synthèse des deux documents (40 à 60 mots). Partie 2 : point de vue argumenté (80 à 120 mots).",
+      "expected_points_fr": [
+        "Synthèse : gain de temps et nouveaux métiers vs pertes d'emplois et inégalités",
+        "Opinion",
+        "Exemples",
+        "Conclusion avec condition"
+      ],
+      "useful_expressions_fr": [
+        "Le consultant se montre optimiste...",
+        "Le syndicaliste, plus inquiet...",
+        "À mes yeux...",
+        "Tout dépendra de..."
+      ],
+      "model_answer_fr": "Le consultant se montre optimiste : l'intelligence artificielle déchargerait les salariés des tâches répétitives et créerait de nouveaux métiers. Le syndicaliste est plus inquiet : certaines professions perdent déjà des clients, et les emplois créés exigeront des compétences que les travailleurs remplacés n'auront pas forcément.\n\nÀ mes yeux, l'intelligence artificielle est à la fois une menace et une opportunité, et tout dépendra des choix que nous ferons. Dans mon travail de secrétaire médicale, un logiciel transcrit désormais les dictées des médecins : j'ai gagné du temps pour accueillir les patients, ce qui est plus gratifiant. Mais je pense aussi à mes anciennes collègues de centre d'appels, remplacées par des robots conversationnels. Il est donc urgent que les entreprises et les gouvernements financent la formation continue, pour que chacun puisse s'adapter. L'outil n'est ni bon ni mauvais : c'est la manière de l'utiliser qui fera la différence.",
+      "model_answer_words": 146,
+      "rubric_id": "ee-v1"
+    }
+  ]
+}

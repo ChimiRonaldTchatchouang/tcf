@@ -31,6 +31,7 @@ cd "$APP_DIR"
 "$PHP" artisan down --retry=15 || true
 "$PHP" artisan migrate --force
 "$PHP" artisan db:seed --force
+"$PHP" artisan content:import || echo "Contenu : des fichiers ont été refusés (détail ci-dessus) ; le reste est en ligne."
 "$PHP" artisan storage:link || true
 "$PHP" artisan optimize
 "$PHP" artisan up

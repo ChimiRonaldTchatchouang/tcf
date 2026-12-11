@@ -1,0 +1,165 @@
+{
+  "id": "tcf-ee-s10",
+  "exam": "tcf_canada",
+  "skill": "ee",
+  "number": 10,
+  "title": "Report de rendez-vous, festival et travail des étudiants",
+  "duration_seconds": 3600,
+  "content_version": 1,
+  "status": "draft",
+  "modes": [
+    "entrainement",
+    "examen_blanc"
+  ],
+  "nclc_bands": [
+    {
+      "nclc": 10,
+      "min": 16,
+      "max": 20
+    },
+    {
+      "nclc": 9,
+      "min": 14,
+      "max": 15
+    },
+    {
+      "nclc": 8,
+      "min": 12,
+      "max": 13
+    },
+    {
+      "nclc": 7,
+      "min": 10,
+      "max": 11
+    },
+    {
+      "nclc": 6,
+      "min": 7,
+      "max": 9
+    },
+    {
+      "nclc": 5,
+      "min": 6,
+      "max": 6
+    },
+    {
+      "nclc": 4,
+      "min": 4,
+      "max": 5
+    }
+  ],
+  "rubric": {
+    "id": "ee-v1",
+    "criteria": [
+      {
+        "critere": "Réalisation de la tâche",
+        "description": "Respect de la consigne, du type de texte, du destinataire et du nombre de mots."
+      },
+      {
+        "critere": "Cohérence et cohésion",
+        "description": "Organisation des idées, paragraphes, connecteurs logiques."
+      },
+      {
+        "critere": "Étendue lexicale",
+        "description": "Richesse et précision du vocabulaire."
+      },
+      {
+        "critere": "Correction grammaticale",
+        "description": "Morphosyntaxe, conjugaison, accords, orthographe."
+      },
+      {
+        "critere": "Argumentation (tâche 3)",
+        "description": "Synthèse fidèle des deux documents puis point de vue argumenté."
+      }
+    ]
+  },
+  "tasks": [
+    {
+      "id": "tcf-ee-s10-t1",
+      "task_no": 1,
+      "genre": "courriel professionnel court",
+      "prompt_fr": "Vous aviez un rendez-vous avec un conseiller de votre banque jeudi, mais vous ne pouvez plus y aller. Écrivez-lui un courriel pour vous excuser, expliquer pourquoi et proposer un autre moment. (60 à 120 mots)",
+      "documents": [],
+      "min_words": 60,
+      "max_words": 120,
+      "cefr_target": "A2-B1",
+      "split_hint_fr": null,
+      "expected_points_fr": [
+        "Rappel du rendez-vous",
+        "Excuse et justification",
+        "Deux propositions de créneaux",
+        "Formules de politesse"
+      ],
+      "useful_expressions_fr": [
+        "Je devais vous rencontrer...",
+        "Je suis au regret de...",
+        "Serait-il possible de...",
+        "Je reste disponible..."
+      ],
+      "model_answer_fr": "Bonjour Monsieur Lavoie,\n\nNous avions rendez-vous ce jeudi 14 novembre à 10 heures pour discuter de mon projet de prêt automobile. Malheureusement, je suis au regret de devoir annuler : mon employeur m'a demandé de participer à une formation obligatoire ce jour-là, à l'extérieur de la ville.\n\nSerait-il possible de reporter notre rencontre ? Je serais disponible le lundi 18 novembre en fin d'après-midi, ou le mercredi 20 novembre à l'heure qui vous conviendra.\n\nJe vous prie de m'excuser pour ce contretemps et vous remercie de votre compréhension.\n\nCordialement,\nSandrine Abena",
+      "model_answer_words": 91,
+      "rubric_id": "ee-v1"
+    },
+    {
+      "id": "tcf-ee-s10-t2",
+      "task_no": 2,
+      "genre": "article pour un magazine culturel",
+      "prompt_fr": "Vous avez assisté à un festival de musique ou de cinéma. Écrivez un article pour le magazine culturel de votre université : décrivez l'événement, racontez ce que vous avez vu et donnez votre appréciation. (120 à 150 mots)",
+      "documents": [],
+      "min_words": 120,
+      "max_words": 150,
+      "cefr_target": "B1-B2",
+      "split_hint_fr": null,
+      "expected_points_fr": [
+        "Titre accrocheur",
+        "Présentation du festival (lieu, durée, public)",
+        "Récit de moments précis",
+        "Appréciation argumentée"
+      ],
+      "useful_expressions_fr": [
+        "Du... au..., la ville a accueilli...",
+        "Le moment fort fut...",
+        "On regrettera seulement...",
+        "Un rendez-vous à ne pas manquer"
+      ],
+      "model_answer_fr": "Une semaine sous le signe du rythme\n\nDu 8 au 15 juillet, notre ville a vibré au son des musiques africaines et caribéennes. Concerts gratuits en plein air, ateliers de percussion, marché d'artisanat : le festival a attiré des milliers de spectateurs de toutes origines.\n\nJ'ai assisté à trois concerts. Le moment fort fut la performance d'une chanteuse malienne qui, accompagnée d'une simple kora, a captivé la foule dans un silence impressionnant. Le lendemain, un groupe de makossa a fait danser petits et grands jusqu'à minuit.\n\nL'organisation était efficace et les bénévoles très accueillants. On regrettera seulement le prix élevé de la nourriture et le manque de places assises.\n\nMalgré ces détails, ce festival reste une magnifique célébration de la diversité. Un rendez-vous à ne pas manquer l'été prochain !",
+      "model_answer_words": 130,
+      "rubric_id": "ee-v1"
+    },
+    {
+      "id": "tcf-ee-s10-t3",
+      "task_no": 3,
+      "genre": "texte argumentatif (synthèse + opinion)",
+      "prompt_fr": "Les étudiants doivent-ils travailler pendant leurs études ? Lisez les deux documents. Présentez brièvement les deux points de vue (40 à 60 mots), puis donnez votre opinion argumentée (80 à 120 mots). (120 à 180 mots au total)",
+      "documents": [
+        {
+          "titre": "Document 1",
+          "texte": "Travailler pendant ses études, c'est apprendre à gérer son temps, découvrir le monde de l'entreprise et gagner en autonomie. Les recruteurs apprécient les jeunes diplômés qui ont déjà une expérience professionnelle, même dans un emploi sans lien avec leur formation. — Conseillère d'orientation"
+        },
+        {
+          "titre": "Document 2",
+          "texte": "Au-delà de quinze heures de travail par semaine, le taux d'échec aux examens augmente fortement. Beaucoup d'étudiants ne travaillent pas par choix, mais par nécessité, pour payer leur loyer. Ils dorment moins, renoncent à des cours et finissent parfois par abandonner. — Syndicat étudiant"
+        }
+      ],
+      "min_words": 120,
+      "max_words": 180,
+      "cefr_target": "B2-C1",
+      "split_hint_fr": "Partie 1 : synthèse des deux documents (40 à 60 mots). Partie 2 : point de vue argumenté (80 à 120 mots).",
+      "expected_points_fr": [
+        "Synthèse : expérience et autonomie vs risques d'échec et précarité",
+        "Opinion",
+        "Exemple personnel ou observé",
+        "Conclusion"
+      ],
+      "useful_expressions_fr": [
+        "La conseillère souligne...",
+        "Le syndicat met en garde contre...",
+        "J'en suis convaincu(e) : ...",
+        "À condition de..."
+      ],
+      "model_answer_fr": "La conseillère d'orientation voit dans le travail étudiant une expérience formatrice : organisation, autonomie et atout sur le CV. Le syndicat étudiant alerte sur ses dangers : au-delà de quinze heures par semaine, les échecs se multiplient, surtout chez ceux qui travaillent par nécessité.\n\nJe pense qu'un emploi étudiant est bénéfique, à condition qu'il reste limité. Lorsque j'étais à l'université, je travaillais dix heures par semaine à la bibliothèque. Cela m'a appris la ponctualité et m'a permis de payer mes livres sans dépendre entièrement de mes parents. En revanche, une camarade qui travaillait le soir dans un restaurant s'endormait en cours et a dû redoubler. Le problème n'est donc pas le travail lui-même, mais la précarité qui oblige certains à trop travailler. L'État devrait augmenter les bourses pour que chaque étudiant puisse choisir un emploi compatible avec ses études.",
+      "model_answer_words": 139,
+      "rubric_id": "ee-v1"
+    }
+  ]
+}

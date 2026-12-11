@@ -1,0 +1,165 @@
+{
+  "id": "tcf-ee-s16",
+  "exam": "tcf_canada",
+  "skill": "ee",
+  "number": 16,
+  "title": "Sortie entre collègues, objet acheté en ligne et tourisme de masse",
+  "duration_seconds": 3600,
+  "content_version": 1,
+  "status": "draft",
+  "modes": [
+    "entrainement",
+    "examen_blanc"
+  ],
+  "nclc_bands": [
+    {
+      "nclc": 10,
+      "min": 16,
+      "max": 20
+    },
+    {
+      "nclc": 9,
+      "min": 14,
+      "max": 15
+    },
+    {
+      "nclc": 8,
+      "min": 12,
+      "max": 13
+    },
+    {
+      "nclc": 7,
+      "min": 10,
+      "max": 11
+    },
+    {
+      "nclc": 6,
+      "min": 7,
+      "max": 9
+    },
+    {
+      "nclc": 5,
+      "min": 6,
+      "max": 6
+    },
+    {
+      "nclc": 4,
+      "min": 4,
+      "max": 5
+    }
+  ],
+  "rubric": {
+    "id": "ee-v1",
+    "criteria": [
+      {
+        "critere": "Réalisation de la tâche",
+        "description": "Respect de la consigne, du type de texte, du destinataire et du nombre de mots."
+      },
+      {
+        "critere": "Cohérence et cohésion",
+        "description": "Organisation des idées, paragraphes, connecteurs logiques."
+      },
+      {
+        "critere": "Étendue lexicale",
+        "description": "Richesse et précision du vocabulaire."
+      },
+      {
+        "critere": "Correction grammaticale",
+        "description": "Morphosyntaxe, conjugaison, accords, orthographe."
+      },
+      {
+        "critere": "Argumentation (tâche 3)",
+        "description": "Synthèse fidèle des deux documents puis point de vue argumenté."
+      }
+    ]
+  },
+  "tasks": [
+    {
+      "id": "tcf-ee-s16-t1",
+      "task_no": 1,
+      "genre": "courriel d'organisation",
+      "prompt_fr": "Vous organisez une sortie au bowling avec vos collègues pour fêter la fin d'un projet. Écrivez un courriel à l'équipe pour proposer la sortie, donner les détails pratiques et demander qui participera. (60 à 120 mots)",
+      "documents": [],
+      "min_words": 60,
+      "max_words": 120,
+      "cefr_target": "A2-B1",
+      "split_hint_fr": null,
+      "expected_points_fr": [
+        "Motif de la sortie",
+        "Date, heure, lieu, prix",
+        "Organisation (transport, repas)",
+        "Demande de réponse avec date limite"
+      ],
+      "useful_expressions_fr": [
+        "Pour fêter...",
+        "Je vous propose...",
+        "Le rendez-vous est fixé...",
+        "Merci de me répondre avant..."
+      ],
+      "model_answer_fr": "Objet : Sortie bowling vendredi 28 !\n\nBonjour à toute l'équipe,\n\nPour fêter la livraison du projet Horizon, je vous propose une soirée au bowling Le Strike, le vendredi 28 juin à partir de 18 h 30. Le bowling se trouve à quinze minutes du bureau ; ceux qui ont une voiture pourront emmener les autres.\n\nLa partie coûte 12 dollars par personne, location de chaussures comprise. Ensuite, nous pourrons manger une pizza sur place. Notre directrice a généreusement accepté d'offrir les boissons !\n\nMerci de me répondre avant mercredi pour que je puisse réserver les pistes.\n\nÀ bientôt,\nOlivier",
+      "model_answer_words": 100,
+      "rubric_id": "ee-v1"
+    },
+    {
+      "id": "tcf-ee-s16-t2",
+      "task_no": 2,
+      "genre": "courriel au service client",
+      "prompt_fr": "Vous avez acheté un vêtement sur un site Internet. Le produit reçu ne correspond pas à la description. Écrivez au service client pour raconter votre achat, décrire le problème et demander une solution. (120 à 150 mots)",
+      "documents": [],
+      "min_words": 120,
+      "max_words": 150,
+      "cefr_target": "B1-B2",
+      "split_hint_fr": null,
+      "expected_points_fr": [
+        "Références de la commande",
+        "Description de l'écart entre annonce et produit",
+        "Démarches déjà faites",
+        "Demande claire et délai"
+      ],
+      "useful_expressions_fr": [
+        "J'ai passé commande le...",
+        "Or, le produit reçu...",
+        "Contrairement à la description...",
+        "Je souhaiterais être remboursé(e) / obtenir un échange"
+      ],
+      "model_answer_fr": "Madame, Monsieur,\n\nLe 3 novembre, j'ai commandé sur votre site un manteau d'hiver en laine, couleur bleu marine, taille M, au prix de 189 dollars (commande no 58-7731). Je l'ai reçu le 10 novembre.\n\nOr, le produit reçu ne correspond pas du tout à la description. Contrairement à ce qui était indiqué, le manteau n'est pas en laine mais en polyester, la couleur est plutôt grise et la doublure chaude présentée sur les photos est absente. De plus, une couture de la manche est déjà défaite.\n\nJ'ai essayé de vous joindre par téléphone à deux reprises, sans succès. Je souhaiterais donc retourner cet article et être remboursée intégralement, y compris les frais de livraison. Pourriez-vous m'envoyer une étiquette de retour prépayée ?\n\nJe vous remercie de traiter ma demande rapidement.\n\nCordialement,\nMireille Atangana",
+      "model_answer_words": 133,
+      "rubric_id": "ee-v1"
+    },
+    {
+      "id": "tcf-ee-s16-t3",
+      "task_no": 3,
+      "genre": "texte argumentatif (synthèse + opinion)",
+      "prompt_fr": "Faut-il limiter le nombre de touristes dans les sites célèbres ? Lisez les deux documents. Présentez brièvement les deux points de vue (40 à 60 mots), puis donnez votre opinion argumentée (80 à 120 mots). (120 à 180 mots au total)",
+      "documents": [
+        {
+          "titre": "Document 1",
+          "texte": "Chaque été, des milliers de visiteurs envahissent notre vieille ville. Les loyers explosent parce que les appartements sont transformés en locations touristiques, les commerces de proximité disparaissent et les monuments s'abîment. Il est temps d'instaurer des quotas et des réservations obligatoires. — Habitante d'une ville touristique"
+        },
+        {
+          "titre": "Document 2",
+          "texte": "Le tourisme fait vivre des millions de personnes : hôteliers, guides, restaurateurs, artisans. Limiter l'accès aux grands sites, ce serait réserver le voyage aux plus riches, qui pourront payer des billets plus chers. Mieux vaut mieux répartir les visiteurs dans le temps et dans l'espace. — Représentant de l'industrie touristique"
+        }
+      ],
+      "min_words": 120,
+      "max_words": 180,
+      "cefr_target": "B2-C1",
+      "split_hint_fr": "Partie 1 : synthèse des deux documents (40 à 60 mots). Partie 2 : point de vue argumenté (80 à 120 mots).",
+      "expected_points_fr": [
+        "Synthèse : nuisances pour les habitants vs emplois et accès démocratique",
+        "Opinion",
+        "Arguments, propositions",
+        "Conclusion"
+      ],
+      "useful_expressions_fr": [
+        "L'habitante dénonce...",
+        "Le représentant du secteur souligne...",
+        "Je pense pour ma part que...",
+        "Il serait judicieux de..."
+      ],
+      "model_answer_fr": "L'habitante dénonce les effets du tourisme de masse sur sa ville : hausse des loyers, disparition des commerces de quartier et dégradation des monuments. Elle réclame des quotas. Le représentant du secteur touristique rappelle que le tourisme fait vivre de nombreux travailleurs et craint qu'une limitation ne réserve les voyages aux plus riches.\n\nJe pense pour ma part qu'une limitation est nécessaire dans les sites les plus fragiles. Un monument piétiné par des foules finit par être détruit, et une ville où les habitants ne peuvent plus se loger perd son âme. Toutefois, l'argument social est important : les quotas ne doivent pas se transformer en billets hors de prix. Il serait judicieux d'imposer des réservations gratuites ou peu chères, de mieux encadrer les locations touristiques et de faire découvrir des lieux moins connus. Le tourisme peut rester une richesse, à condition de respecter ceux qui vivent sur place toute l'année.",
+      "model_answer_words": 151,
+      "rubric_id": "ee-v1"
+    }
+  ]
+}
