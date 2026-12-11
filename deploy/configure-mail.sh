@@ -7,7 +7,7 @@ set -euo pipefail
 
 APP_DIR="${APP_DIR:-$HOME/apps/staging}"
 ENV_FILE="$APP_DIR/.env"
-FROM="${MAIL_FROM:-bonjour@mail.tcfacile.com}"
+DEFAULT_FROM="${MAIL_FROM:-bonjour@tcfacile.com}"
 
 [ -f "$ENV_FILE" ] || { echo "Fichier $ENV_FILE absent : lance d'abord deploy/setup.sh."; exit 1; }
 cd "$APP_DIR"
@@ -16,6 +16,9 @@ PHP_BIN="$(cat .php-bin 2>/dev/null || command -v php)"
 read -rsp "Colle ta clé API Resend (elle ne s'affiche pas), puis Entrée : " KEY
 echo
 [[ "$KEY" == re_* ]] || { echo "Une clé Resend commence par re_ : rien n'a été modifié."; exit 1; }
+read -rp "Adresse d'expédition, sur le domaine vérifié dans Resend [${DEFAULT_FROM}] : " FROM
+FROM="${FROM:-$DEFAULT_FROM}"
+[[ "$FROM" == *@*.* ]] || { echo "Adresse d'expédition invalide : rien n'a été modifié."; exit 1; }
 read -rp "Adresse qui reçoit les réponses des apprenants (Entrée pour aucune) : " REPLY_TO
 read -rp "Ton adresse, pour recevoir un e-mail de test : " TEST_TO
 

@@ -66,7 +66,7 @@ return [
         'exam_details' => 'ID, notice of attendance, arrive early. Good luck!',
     ],
 
-    'test' => ['subject' => 'Cap7: test email sent', 'body' => 'If you read this, Cap7 emails are leaving mail.tcfacile.com correctly.'],
+    'test' => ['subject' => 'Cap7: test email sent', 'body' => 'If you read this, Cap7 emails are leaving tcfacile.com correctly.'],
 
     'unsubscribed' => [
         'title' => 'Done',

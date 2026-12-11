@@ -66,7 +66,7 @@ return [
         'exam_details' => 'Pièce d’identité, convocation, arrive en avance. Bonne chance !',
     ],
 
-    'test' => ['subject' => 'Cap7 : test d’envoi réussi', 'body' => 'Si tu lis ceci, les e-mails de Cap7 partent bien depuis mail.tcfacile.com.'],
+    'test' => ['subject' => 'Cap7 : test d’envoi réussi', 'body' => 'Si tu lis ceci, les e-mails de Cap7 partent bien depuis tcfacile.com.'],
 
     'unsubscribed' => [
         'title' => 'C’est noté',
