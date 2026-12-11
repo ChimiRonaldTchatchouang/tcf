@@ -8,6 +8,17 @@ return [
     'content_path' => env('CAP7_CONTENT_PATH'),
 
     // Ordre des niveaux CECR et barème approché par question (somme = 699 sur une session de 39 items).
+    'otp' => [
+        // log = aucun envoi réel (tests, staging) ; le fournisseur SMS ou WhatsApp sera branché ici.
+        'driver' => env('OTP_DRIVER', 'log'),
+        // Affiche le code dans la réponse de l'API : jamais en production.
+        'expose_code' => (bool) env('OTP_EXPOSE_CODE', env('APP_ENV') !== 'production'),
+        'ttl_minutes' => 10,
+        'max_attempts' => 5,
+        'resend_after_seconds' => 60,
+        'max_per_hour' => 3,
+    ],
+
     'cefr_levels' => ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'],
     'weights' => ['A1' => 3, 'A2' => 9, 'B1' => 15, 'B2' => 21, 'C1' => 26, 'C2' => 33],
     'distribution' => ['A1' => 4, 'A2' => 6, 'B1' => 9, 'B2' => 10, 'C1' => 6, 'C2' => 4],

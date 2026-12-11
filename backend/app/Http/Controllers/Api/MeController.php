@@ -1,0 +1,82 @@
+<?php
+
+namespace App\Http\Controllers\Api;
+
+use App\Http\Controllers\Controller;
+use App\Models\User;
+use App\Services\Account\AccountService;
+use Illuminate\Http\JsonResponse;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
+
+class MeController extends Controller
+{
+    /** @return array<string, mixed> */
+    public static function present(User $user): array
+    {
+        $settings = $user->settings;
+
+        return [
+            'id' => $user->id,
+            'first_name' => $user->first_name,
+            'phone' => $user->phone,
+            'locale' => $user->locale,
+            'target_exam' => $user->target_exam,
+            'target_nclc' => $user->target_nclc,
+            'exam_date' => $user->exam_date?->toDateString(),
+            'minutes_per_day' => $user->minutes_per_day,
+            'settings' => [
+                'sounds' => $settings->sounds_enabled ?? true,
+                'haptics' => $settings->haptics_enabled ?? true,
+            ],
+        ];
+    }
+
+    public function show(Request $request): JsonResponse
+    {
+        return response()->json(['user' => self::present($request->user())]);
+    }
+
+    /** PATCH /me : profil, objectif, réglages. Un changement de date ou d'objectif recalcule la feuille de route. */
+    public function update(Request $request, AccountService $accounts): JsonResponse
+    {
+        $data = $request->validate([
+            'first_name' => ['sometimes', 'string', 'max:60'],
+            'locale' => ['sometimes', 'in:fr,en'],
+            'exam_date' => ['sometimes', 'date', 'after:today', 'before:+2 years'],
+            'target_nclc' => ['sometimes', 'integer', 'between:4,10'],
+            'minutes_per_day' => ['sometimes', 'in:10,20,30'],
+            'settings.sounds' => ['sometimes', 'boolean'],
+            'settings.haptics' => ['sometimes', 'boolean'],
+        ]);
+
+        $user = $request->user();
+        $user->fill(collect($data)->except('settings')->all());
+        $replan = $user->isDirty(['exam_date', 'target_nclc', 'minutes_per_day']);
+        $user->save();
+
+        if (isset($data['settings'])) {
+            $user->settings()->updateOrCreate([], array_filter([
+                'sounds_enabled' => $data['settings']['sounds'] ?? null,
+                'haptics_enabled' => $data['settings']['haptics'] ?? null,
+            ], fn ($v) => $v !== null));
+        }
+        if ($replan) {
+            $accounts->regeneratePlan($user);
+        }
+
+        return response()->json(['user' => self::present($user->fresh())]);
+    }
+
+    /** DELETE /me : suppression réelle du compte et de toutes ses données. */
+    public function destroy(Request $request): JsonResponse
+    {
+        $user = $request->user();
+        Auth::guard('web')->logout();
+        $request->session()->invalidate();
+        DB::transaction(fn () => $user->delete()); // les tables liées suivent (cascadeOnDelete)
+
+        return response()->json(null, 204);
+    }
+}

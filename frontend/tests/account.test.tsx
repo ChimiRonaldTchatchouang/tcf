@@ -1,0 +1,193 @@
+import { screen, waitFor } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+import {
+  reloadDiagnostic,
+  resetDiagnostic,
+  updateDiagnostic,
+} from '../src/features/diagnostic/store';
+import { setLocale } from '../src/i18n';
+import { mockApi, renderAt } from './render';
+
+const profile = {
+  exam: 'tcf' as const,
+  exam_date: '2027-03-01',
+  target_nclc: 7,
+  minutes_per_day: 20 as const,
+};
+
+const user = {
+  id: 1,
+  first_name: 'Awa',
+  phone: '+237677001122',
+  locale: 'fr',
+  target_exam: 'tcf',
+  target_nclc: 7,
+  exam_date: '2027-03-01',
+  minutes_per_day: 20,
+  settings: { sounds: true, haptics: true },
+};
+
+const home = {
+  first_name: 'Awa',
+  target_nclc: 7,
+  exam_date: '2027-03-01',
+  days_left: 80,
+  today: { focus: ['ce', 'ee'], minutes: 20, phase: 'foundations', week: 1, available: false },
+  skills: { co: { nclc: 6 }, ce: { nclc: 5 }, ee: null },
+  ee_pending: true,
+  streak_days: 0,
+  next_mock_exam: null,
+  plan: { weeks: 11, realistic: true, suggested_target: null },
+  pass: { status: 'trial' },
+};
+
+const anonymous = { 'GET /me': () => ({ status: 401, json: { message: 'Unauthenticated.' } }) };
+const signedIn = { 'GET /me': () => ({ json: { user } }) };
+
+beforeEach(() => {
+  localStorage.clear();
+  reloadDiagnostic();
+  resetDiagnostic(false);
+  setLocale('fr');
+});
+
+afterEach(() => vi.unstubAllGlobals());
+
+describe('Compte', () => {
+  it('crée le compte avec le code reçu et envoie le diagnostic', async () => {
+    updateDiagnostic({ profile });
+    const calls = mockApi({
+      ...anonymous,
+      'POST /auth/otp': () => ({
+        status: 202,
+        json: { phone: '+237677001122', exists: false, resend_after: 60, debug_code: '123456' },
+      }),
+      'POST /auth/register': () => ({ status: 201, json: { user } }),
+      'GET /home': () => ({ json: home }),
+    });
+    renderAt('/compte');
+
+    await userEvent.type(await screen.findByLabelText('Numéro de téléphone'), '677001122');
+    await userEvent.click(screen.getByRole('button', { name: 'Recevoir mon code' }));
+
+    expect(await screen.findByText(/Code envoyé au \+237677001122/)).toBeInTheDocument();
+    expect(screen.getByText('123456')).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /Renvoyer dans \d+ s/ })).toBeDisabled();
+
+    await userEvent.type(screen.getByLabelText('Code à 6 chiffres'), '123456');
+    await userEvent.type(screen.getByLabelText('Ton prénom'), 'Awa');
+    await userEvent.type(screen.getByLabelText('Mot de passe'), 'motdepasse');
+    await userEvent.click(screen.getByRole('button', { name: 'Créer mon compte' }));
+
+    expect(await screen.findByRole('heading', { name: 'Bonjour Awa' })).toBeInTheDocument();
+    const otp = calls.find((c) => c.route === 'POST /auth/otp');
+    expect(otp?.body).toEqual({ phone: '+237677001122' });
+    const register = calls.find((c) => c.route === 'POST /auth/register');
+    expect(register?.body).toMatchObject({ code: '123456', first_name: 'Awa', profile });
+  });
+
+  it('affiche l’erreur de validation du numéro', async () => {
+    updateDiagnostic({ profile });
+    mockApi({
+      ...anonymous,
+      'POST /auth/otp': () => ({
+        status: 422,
+        json: { message: 'invalid', errors: { phone: ['Ce numéro n’est pas valide.'] } },
+      }),
+    });
+    renderAt('/compte');
+    await userEvent.type(await screen.findByLabelText('Numéro de téléphone'), '12');
+    await userEvent.click(screen.getByRole('button', { name: 'Recevoir mon code' }));
+    expect(await screen.findByText('Ce numéro n’est pas valide.')).toBeInTheDocument();
+  });
+
+  it('demande l’objectif avant l’inscription', async () => {
+    mockApi(anonymous);
+    renderAt('/compte');
+    expect(await screen.findByRole('heading', { name: 'Ton objectif' })).toBeInTheDocument();
+  });
+
+  it('connecte un compte existant', async () => {
+    const calls = mockApi({
+      ...anonymous,
+      'POST /auth/login': () => ({ json: { user } }),
+      'GET /home': () => ({ json: home }),
+    });
+    renderAt('/compte?mode=login');
+    await userEvent.type(await screen.findByLabelText('Numéro de téléphone'), '0677001122');
+    await userEvent.type(screen.getByLabelText('Mot de passe'), 'motdepasse');
+    await userEvent.click(screen.getByRole('button', { name: 'Me connecter' }));
+    expect(await screen.findByRole('heading', { name: 'Bonjour Awa' })).toBeInTheDocument();
+    expect(calls.find((c) => c.route === 'POST /auth/login')?.body).toEqual({
+      phone: '+237677001122',
+      password: 'motdepasse',
+    });
+  });
+});
+
+describe('Accueil', () => {
+  it('renvoie vers la bienvenue sans compte', async () => {
+    mockApi(anonymous);
+    renderAt('/accueil');
+    expect(
+      await screen.findByRole('heading', { name: 'Ton cap vers le NCLC 7' }),
+    ).toBeInTheDocument();
+  });
+
+  it('montre les squelettes puis le plan du jour', async () => {
+    mockApi({ ...signedIn, 'GET /home': () => ({ json: home }) });
+    renderAt('/accueil');
+    expect(await screen.findByRole('heading', { name: 'Bonjour Awa' })).toBeInTheDocument();
+    expect(screen.getByText('80 jours avant ton examen')).toBeInTheDocument();
+    expect(screen.getByText('Ton texte du diagnostic attend sa correction.')).toBeInTheDocument();
+    expect(screen.getByText('Essai gratuit en cours')).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Commencer ma séance' })).toBeDisabled();
+    expect(screen.getByRole('navigation')).toBeInTheDocument();
+  });
+
+  it('propose de réessayer en cas d’erreur réseau', async () => {
+    mockApi({ ...signedIn, 'GET /home': () => ({ status: 500, json: {} }) });
+    renderAt('/accueil');
+    expect(await screen.findByRole('button', { name: /Réessayer/ })).toBeInTheDocument();
+  });
+
+  it('dirige la racine vers l’accueil quand le compte est connecté', async () => {
+    mockApi({ ...signedIn, 'GET /home': () => ({ json: home }) });
+    renderAt('/');
+    expect(await screen.findByRole('heading', { name: 'Bonjour Awa' })).toBeInTheDocument();
+  });
+});
+
+describe('Profil', () => {
+  it('change l’objectif et se déconnecte', async () => {
+    const calls = mockApi({
+      ...signedIn,
+      'PATCH /me': (body) => ({ json: { user: { ...user, ...(body as object) } } }),
+      'POST /auth/logout': () => ({ status: 204, json: null }),
+    });
+    renderAt('/profil');
+    expect(await screen.findByRole('heading', { name: 'Awa' })).toBeInTheDocument();
+
+    await userEvent.click(screen.getByRole('button', { name: '8' }));
+    await waitFor(() =>
+      expect(calls.find((c) => c.route === 'PATCH /me')?.body).toEqual({ target_nclc: 8 }),
+    );
+
+    await userEvent.click(screen.getByRole('button', { name: /Me déconnecter/ }));
+    expect(
+      await screen.findByRole('heading', { name: 'Ton cap vers le NCLC 7' }),
+    ).toBeInTheDocument();
+  });
+
+  it('demande confirmation avant de supprimer le compte', async () => {
+    mockApi(signedIn);
+    renderAt('/profil');
+    await userEvent.click(await screen.findByRole('button', { name: /Supprimer mon compte/ }));
+    expect(
+      screen.getByText(
+        'Ton compte et ta progression seront effacés. C’est définitif.'.replace('’', "'"),
+      ),
+    ).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Supprimer définitivement' })).toBeInTheDocument();
+  });
+});

@@ -6,6 +6,8 @@ use Tests\TestCase;
 
 pest()->extend(TestCase::class)
     ->use(RefreshDatabase::class)
+    // Requêtes « venant du front » : Sanctum active la session (cookie), comme en vrai.
+    ->beforeEach(fn () => $this->withHeader('Referer', 'http://localhost/app/'))
     ->in('Feature');
 
 /** Crée une petite banque de questions : $perLevel questions par niveau, bonne réponse A. */

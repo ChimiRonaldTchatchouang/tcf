@@ -14,9 +14,14 @@ export function Welcome() {
   return (
     <Screen
       actions={
-        <Button onClick={() => navigate(started ? '/diagnostic' : '/objectif')}>
-          {started ? t('welcome.resume') : t('welcome.start')}
-        </Button>
+        <>
+          <Button onClick={() => navigate(started ? '/diagnostic' : '/objectif')}>
+            {started ? t('welcome.resume') : t('welcome.start')}
+          </Button>
+          <Button variant="ghost" onClick={() => navigate('/compte?mode=login')}>
+            {t('welcome.login')}
+          </Button>
+        </>
       }
     >
       <img src={`${import.meta.env.BASE_URL}icon.svg`} alt="" width={64} height={64} />

@@ -8,9 +8,7 @@ use App\Models\EeTask;
 use App\Models\Question;
 use App\Services\Diagnostic\AdaptiveDiagnostic;
 use App\Services\Diagnostic\AnswerGrader;
-use App\Services\Diagnostic\ScoreEstimator;
-use App\Services\Planning\PlanGenerator;
-use Carbon\CarbonImmutable;
+use App\Services\Diagnostic\DiagnosticAssessment;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 
@@ -78,41 +76,25 @@ class DiagnosticController extends Controller
     }
 
     /** POST /diagnostic/result : NCLC estimé par épreuve et feuille de route. */
-    public function result(Request $request, ScoreEstimator $estimator, PlanGenerator $planner): JsonResponse
+    public function result(Request $request, DiagnosticAssessment $assessment): JsonResponse
     {
-        $perSkill = (int) config('cap7.diagnostic.items_per_skill');
         $data = $request->validate([
-            'answers' => ['required', 'array'],
-            'answers.co' => ['present', 'array', "max:{$perSkill}"],
-            'answers.ce' => ['present', 'array', "max:{$perSkill}"],
-            'answers.*.*.item' => ['required', 'string', 'max:48'],
-            'answers.*.*.choice' => ['required', 'in:A,B,C,D'],
+            ...DiagnosticAssessment::rules(),
             'profile.exam_date' => ['required', 'date', 'after:today', 'before:+2 years'],
             'profile.target_nclc' => ['required', 'integer', 'between:4,10'],
             'profile.minutes_per_day' => ['required', 'in:10,20,30'],
             'writing.words' => ['nullable', 'integer', 'min:0', 'max:2000'],
         ]);
 
-        $skills = [];
-        foreach (['co', 'ce'] as $skill) {
-            $skills[$skill] = $estimator->estimate($skill, $this->grader->grade($skill, $data['answers'][$skill]));
-        }
-        // L'expression écrite sera corrigée par IA (jalon J5) : pas d'estimation inventée en attendant.
-        $skills['ee'] = ['status' => 'pending', 'words' => $data['writing']['words'] ?? null];
-
         $target = (int) $data['profile']['target_nclc'];
-        $plan = $planner->generate(
-            CarbonImmutable::today(),
-            CarbonImmutable::parse($data['profile']['exam_date']),
-            ['co' => $target, 'ce' => $target, 'ee' => $target],
-            ['co' => $skills['co']['nclc'] ?? 3, 'ce' => $skills['ce']['nclc'] ?? 3, 'ee' => null],
+        $result = $assessment->assess(
+            $data['answers'],
+            $data['profile']['exam_date'],
+            $target,
             (int) $data['profile']['minutes_per_day'],
+            $data['writing']['words'] ?? null,
         );
 
-        return response()->json([
-            'target_nclc' => $target,
-            'skills' => $skills,
-            'plan' => $plan,
-        ]);
+        return response()->json(['target_nclc' => $target, ...$result]);
     }
 }

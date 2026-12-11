@@ -37,7 +37,7 @@ export default defineConfig({
     emptyOutDir: true,
   },
   server: {
-    proxy: { '/api': 'http://localhost:8000' },
+    proxy: { '/api': 'http://localhost:8000', '/sanctum': 'http://localhost:8000' },
   },
   test: {
     environment: 'jsdom',
