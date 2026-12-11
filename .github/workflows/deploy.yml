@@ -1,0 +1,78 @@
+name: Déploiement
+
+# main → branche compilée deploy-staging ; le serveur o2switch la récupère seul (cron + deploy/pull.sh).
+# La production sera branchée au jalon J8 (branche deploy-production).
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-staging
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+env:
+  DEPLOY_BRANCH: deploy-staging
+
+jobs:
+  build:
+    name: Compiler et publier sur la branche deploy-staging
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          extensions: mbstring, intl
+          coverage: none
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: Front
+        working-directory: frontend
+        run: npm ci && npm run build && npm run budget
+
+      - name: Back (sans dépendances de dev)
+        working-directory: backend
+        run: composer install --no-dev --optimize-autoloader --no-interaction --prefer-dist
+
+      - name: Assembler l'artefact
+        run: |
+          mkdir -p dist
+          rsync -a --exclude '.env' --exclude 'tests' --exclude 'storage/logs/*' \
+            --exclude 'database/database.sqlite' backend/ dist/backend/
+          cp deploy/activate.sh deploy/pull.sh dist/
+          echo "${GITHUB_SHA}" > dist/REVISION
+
+      - name: Pousser sur ${{ env.DEPLOY_BRANCH }}
+        working-directory: dist
+        run: |
+          git init -q -b "$DEPLOY_BRANCH"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A -f
+          git commit -q -m "Build ${GITHUB_SHA::7}"
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${GITHUB_REPOSITORY}.git" "HEAD:${DEPLOY_BRANCH}"
+
+  health:
+    name: Vérifier le staging
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Attendre la mise à jour par le serveur (cron chaque minute)
+        env:
+          STAGING_URL: ${{ vars.STAGING_URL || 'https://staging.tcfacile.com' }}
+        run: |
+          for i in $(seq 1 18); do
+            if curl -sf "${STAGING_URL}/app/" -o /dev/null && curl -sf "${STAGING_URL}/api/v1/health" | grep -q '"status":"ok"'; then
+              echo "Staging en ligne : ${STAGING_URL}/app/"; exit 0
+            fi
+            sleep 10
+          done
+          echo "::warning::Le staging ne répond pas encore. Si deploy/setup.sh n'a pas été lancé sur o2switch, c'est normal."
