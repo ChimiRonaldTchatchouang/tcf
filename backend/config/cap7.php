@@ -55,6 +55,20 @@ return [
         // Progression jugée réaliste : au plus 1 NCLC par mois.
         'max_nclc_per_month' => 1.0,
         'focus_skills_per_week' => 2,
-        'sessions_per_skill' => 20,
+        // Sessions 1 à 10 de chaque épreuve : réservées aux examens blancs (jamais vues en entraînement).
+        'sessions_per_skill' => 10,
+    ],
+
+    'practice' => [
+        // L'entraînement puise dans les sessions 11 à 20.
+        'first_session' => 11,
+        // Questions par séance selon le temps choisi par jour.
+        'items_by_minutes' => [10 => 8, 20 => 12, 30 => 16],
+        // Part maximale de révisions (erreurs à revoir) dans une séance du plan.
+        'review_share' => 0.4,
+        // Révision espacée (boîtes de Leitner) : jours avant de revoir une question selon sa boîte.
+        'review_intervals' => [1 => 1, 2 => 3, 3 => 7, 4 => 16, 5 => 35],
+        // Questions à image ou à propositions entendues : pas encore de ressources produites.
+        'exclude_media_items' => true,
     ],
 ];

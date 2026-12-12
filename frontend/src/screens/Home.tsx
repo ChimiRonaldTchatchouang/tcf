@@ -1,6 +1,7 @@
 import { useQuery } from '@tanstack/react-query';
 import { CalendarDays, Flame, Ticket } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
+import { useNavigate } from 'react-router';
 import { AppShell } from '../components/AppShell';
 import { Button } from '../components/Button';
 import { Card } from '../components/Card';
@@ -8,6 +9,8 @@ import { ProgressRing } from '../components/ProgressRing';
 import { SkillBadge } from '../components/SkillBadge';
 import { Skeleton } from '../components/Skeleton';
 import { StatusBanner } from '../components/StatusBanner';
+import { unfinishedSession } from '../features/practice/store';
+import { useStartSession } from '../features/practice/useStartSession';
 import { api } from '../lib/api';
 import type { SkillCode } from '../lib/skills';
 
@@ -22,6 +25,7 @@ interface HomeData {
     phase: string | null;
     week: number | null;
     available: boolean;
+    done: boolean;
   };
   skills: Record<'co' | 'ce' | 'ee', { nclc: number | null } | null>;
   ee_pending: boolean;
@@ -33,6 +37,9 @@ interface HomeData {
 
 export function Home() {
   const { t, i18n } = useTranslation();
+  const navigate = useNavigate();
+  const start = useStartSession();
+  const resume = unfinishedSession();
   const home = useQuery({ queryKey: ['home'], queryFn: () => api<HomeData>('/home') });
   const date = (iso: string) =>
     new Date(`${iso}T00:00:00`).toLocaleDateString(i18n.language, {
@@ -83,8 +90,26 @@ export function Home() {
           {t('home.today_text', { minutes: d.today.minutes })}
           {d.today.week && ` · ${t('home.week', { n: d.today.week })}`}
         </p>
-        <Button disabled={!d.today.available}>{t('home.start')}</Button>
-        {!d.today.available && <p className="text-caption text-ink-muted">{t('home.soon')}</p>}
+        {resume ? (
+          <Button onClick={() => navigate(`/seance/${resume.session.uuid}`)}>
+            {t('practice.resume')}
+          </Button>
+        ) : (
+          <Button
+            disabled={!d.today.available || start.isPending}
+            onClick={() => start.mutate({ kind: 'plan' })}
+          >
+            {start.isPending
+              ? t('common.loading')
+              : d.today.done
+                ? t('home.again')
+                : t('home.start')}
+          </Button>
+        )}
+        {d.today.done && <p className="text-caption text-ink-muted">{t('home.done_today')}</p>}
+        {start.isError && (
+          <StatusBanner kind="error" onRetry={() => start.mutate({ kind: 'plan' })} />
+        )}
       </Card>
 
       <section className="flex flex-col gap-3">

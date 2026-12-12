@@ -1,5 +1,6 @@
 <?php
 
+use App\Models\ExamSession;
 use App\Models\Question;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
@@ -11,12 +12,21 @@ pest()->extend(TestCase::class)
     ->in('Feature');
 
 /** Crée une petite banque de questions : $perLevel questions par niveau, bonne réponse A. */
-function makeQuestionBank(string $skill, int $perLevel = 3, array $levels = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2']): void
+function makeQuestionBank(string $skill, int $perLevel = 3, array $levels = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'], ?int $session = null): void
 {
+    $sessionId = null;
+    if ($session !== null) {
+        $sessionId = sprintf('tcf-%s-s%02d', $skill, $session);
+        ExamSession::query()->firstOrCreate(['id' => $sessionId], [
+            'exam' => 'tcf', 'skill_code' => $skill, 'number' => $session, 'title' => "Session {$session}",
+            'duration_seconds' => 3600, 'status' => 'published',
+        ]);
+    }
     foreach ($levels as $level) {
         for ($i = 1; $i <= $perLevel; $i++) {
             $q = Question::query()->create([
-                'ref' => "test-{$skill}-{$level}-{$i}",
+                'ref' => $session === null ? "test-{$skill}-{$level}-{$i}" : "test-{$skill}-s{$session}-{$level}-{$i}",
+                'exam_session_id' => $sessionId,
                 'skill_code' => $skill,
                 'cefr_level' => $level,
                 'weight' => config('cap7.weights')[$level],

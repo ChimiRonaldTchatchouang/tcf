@@ -1,6 +1,7 @@
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import {
   lazy,
+  useEffect,
   Suspense,
   type ComponentType,
   type LazyExoticComponent,
@@ -9,6 +10,7 @@ import {
 import { createBrowserRouter, Navigate, RouterProvider } from 'react-router';
 import { RequireAuth } from '../features/account/RequireAuth';
 import { useMe } from '../features/account/useMe';
+import { syncPractice } from '../features/practice/store';
 import { Goal } from '../screens/Goal';
 import { Welcome } from '../screens/Welcome';
 
@@ -20,6 +22,13 @@ const Result = lazy(() => import('../screens/Result').then((m) => ({ default: m.
 const Account = lazy(() => import('../screens/Account').then((m) => ({ default: m.Account })));
 const Home = lazy(() => import('../screens/Home').then((m) => ({ default: m.Home })));
 const Profile = lazy(() => import('../screens/Profile').then((m) => ({ default: m.Profile })));
+const Practice = lazy(() => import('../screens/Practice').then((m) => ({ default: m.Practice })));
+const PracticeSession = lazy(() =>
+  import('../screens/PracticeSession').then((m) => ({ default: m.PracticeSession })),
+);
+const PracticeSummary = lazy(() =>
+  import('../screens/PracticeSummary').then((m) => ({ default: m.PracticeSummary })),
+);
 const ComingSoon = lazy(() =>
   import('../screens/ComingSoon').then((m) => ({ default: m.ComingSoon })),
 );
@@ -60,7 +69,9 @@ export const routes = [
   { path: '/diagnostic/resultat', element: page(Result) },
   { path: '/compte', element: page(Account) },
   { path: '/accueil', element: member(<Home />) },
-  { path: '/entrainement', element: member(<ComingSoon tab="practice" />) },
+  { path: '/entrainement', element: member(<Practice />) },
+  { path: '/seance/:uuid', element: member(<PracticeSession />) },
+  { path: '/seance/:uuid/bilan', element: member(<PracticeSummary />) },
   { path: '/examens', element: member(<ComingSoon tab="exams" />) },
   { path: '/profil', element: member(<Profile />) },
   { path: '/catalogue', element: page(Catalogue) },
@@ -73,6 +84,14 @@ const queryClient = new QueryClient({
 });
 
 export function App() {
+  // Réponses faites hors ligne : envoyées au démarrage et à chaque retour du réseau.
+  useEffect(() => {
+    void syncPractice();
+    const onOnline = () => void syncPractice();
+    window.addEventListener('online', onOnline);
+    return () => window.removeEventListener('online', onOnline);
+  }, []);
+
   return (
     <QueryClientProvider client={queryClient}>
       <RouterProvider router={router} />

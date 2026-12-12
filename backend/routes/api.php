@@ -6,6 +6,7 @@ use App\Http\Controllers\Api\HealthController;
 use App\Http\Controllers\Api\HomeController;
 use App\Http\Controllers\Api\MeController;
 use App\Http\Controllers\Api\NclcBandController;
+use App\Http\Controllers\Api\PracticeController;
 use App\Http\Controllers\Api\StudyPlanController;
 use Illuminate\Support\Facades\Route;
 
@@ -36,5 +37,10 @@ Route::prefix('v1')->group(function () {
         Route::get('/study-plan', [StudyPlanController::class, 'show']);
         Route::post('/study-plan/regenerate', [StudyPlanController::class, 'regenerate']);
         Route::get('/study-plan/calendar.ics', [StudyPlanController::class, 'calendar']);
+        Route::get('/practice', [PracticeController::class, 'overview']);
+        Route::post('/practice/sessions', [PracticeController::class, 'start'])->middleware('throttle:practice');
+        Route::get('/practice/sessions/{uuid}', [PracticeController::class, 'show']);
+        Route::post('/practice/sessions/{uuid}/finish', [PracticeController::class, 'finish']);
+        Route::post('/answers/batch', [PracticeController::class, 'batch'])->middleware('throttle:answers');
     });
 });

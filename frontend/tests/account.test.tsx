@@ -33,7 +33,14 @@ const home = {
   target_nclc: 7,
   exam_date: '2027-03-01',
   days_left: 80,
-  today: { focus: ['ce', 'ee'], minutes: 20, phase: 'foundations', week: 1, available: false },
+  today: {
+    focus: ['ce', 'ee'],
+    minutes: 20,
+    phase: 'foundations',
+    week: 1,
+    available: true,
+    done: false,
+  },
   skills: { co: { nclc: 6 }, ce: { nclc: 5 }, ee: null },
   ee_pending: true,
   streak_days: 0,
@@ -142,7 +149,7 @@ describe('Accueil', () => {
     expect(screen.getByText('80 jours avant ton examen')).toBeInTheDocument();
     expect(screen.getByText('Ton texte du diagnostic attend sa correction.')).toBeInTheDocument();
     expect(screen.getByText('Essai gratuit en cours')).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: 'Commencer ma séance' })).toBeDisabled();
+    expect(screen.getByRole('button', { name: 'Commencer ma séance' })).toBeEnabled();
     expect(screen.getByRole('navigation')).toBeInTheDocument();
   });
 
