@@ -1,4 +1,4 @@
-import { CheckCircle2, XCircle } from 'lucide-react';
+import { CheckCircle2, Image as ImageIcon, XCircle } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { AnswerOption, type AnswerState } from '../../components/AnswerOption';
 import { AudioPlayer } from './AudioPlayer';
@@ -9,9 +9,11 @@ interface Props {
   selected: Label | null;
   feedback: Feedback | null;
   onSelect: (label: Label) => void;
+  /** Examen blanc : une seule écoute, lancée automatiquement. */
+  exam?: boolean;
 }
 
-export function QuestionCard({ question, selected, feedback, onSelect }: Props) {
+export function QuestionCard({ question, selected, feedback, onSelect, exam = false }: Props) {
   const { t } = useTranslation();
 
   const stateFor = (label: Label): AnswerState => {
@@ -25,7 +27,36 @@ export function QuestionCard({ question, selected, feedback, onSelect }: Props) 
 
   return (
     <div className="flex flex-col gap-4">
-      {question.audio && <AudioPlayer key={question.item} audio={question.audio} maxPlays={2} />}
+      {question.document?.image &&
+        (question.document.image.url ? (
+          <img
+            src={question.document.image.url}
+            alt={question.document.image.description ?? ''}
+            className="w-full rounded-md bg-surface"
+          />
+        ) : (
+          // Illustration pas encore produite : sa description tient lieu d'image.
+          <figure className="flex items-start gap-3 rounded-md bg-surface p-4 text-body text-ink">
+            <ImageIcon
+              size={24}
+              strokeWidth={1.75}
+              aria-hidden="true"
+              className="shrink-0 text-ink-muted"
+            />
+            <figcaption lang="fr">
+              <span className="sr-only">{t('exam.image')} </span>
+              {question.document.image.description}
+            </figcaption>
+          </figure>
+        ))}
+      {question.audio && (
+        <AudioPlayer
+          key={question.item}
+          audio={question.audio}
+          maxPlays={exam ? 1 : 2}
+          autoPlay={exam}
+        />
+      )}
       {question.document?.text && (
         <article
           lang="fr"
@@ -45,7 +76,7 @@ export function QuestionCard({ question, selected, feedback, onSelect }: Props) 
           <AnswerOption
             key={c.label}
             letter={c.label}
-            text={c.text ?? ''}
+            text={c.text ?? t('exam.spoken_choice', { label: c.label })}
             state={stateFor(c.label)}
             disabled={feedback !== null}
             onSelect={() => onSelect(c.label)}

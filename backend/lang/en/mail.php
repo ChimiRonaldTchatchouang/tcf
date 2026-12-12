@@ -57,6 +57,19 @@ return [
         'cta' => 'Restart now',
     ],
 
+    'score' => [
+        'subject' => ':skill mock exam: estimated NCLC :nclc',
+        'intro' => 'Here is your mark for the :skill mock exam.',
+        'score' => 'Score',
+        'nclc' => 'Estimated NCLC',
+        'reached' => 'NCLC :target goal reached in this skill. Confirm it at the next mock exam.',
+        'gap' => '{1} You are :count level away from NCLC :target.|[2,*] You are :count levels away from NCLC :target.',
+        'below' => 'You are still below NCLC 4: your plan focuses on the basics of this skill.',
+        'correct' => ':correct right answers out of :total',
+        'cta' => 'Review my answers',
+        'disclaimer' => 'Cap7 estimate on an approximate scale: only the real TCF Canada gives an official score.',
+    ],
+
     'calendar' => [
         'daily_title' => 'Cap7: TCF session (:minutes min)',
         'daily_details' => 'Your daily session on Cap7: :url',

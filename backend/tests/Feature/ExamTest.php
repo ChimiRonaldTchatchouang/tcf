@@ -1,0 +1,95 @@
+<?php
+
+use App\Mail\ScoreMail;
+use App\Models\ExamAttempt;
+use App\Models\NclcEstimate;
+use App\Models\Question;
+use App\Models\ReviewItem;
+use App\Models\User;
+use App\Services\Account\AccountService;
+use Database\Seeders\DatabaseSeeder;
+use Illuminate\Support\Facades\Mail;
+
+beforeEach(function () {
+    $this->seed(DatabaseSeeder::class);
+    Mail::fake();
+    // Session 2 de CE : 39 questions (distribution officielle 4/6/9/10/6/4), bonne réponse A.
+    makeQuestionBank('ce', 1, ['A1'], session: 2);
+    Question::query()->delete();
+    foreach (config('cap7.distribution') as $level => $n) {
+        makeQuestionBank('ce', $n, [$level], session: 2);
+    }
+    makeQuestionBank('ce', 1, ['B1'], session: 14); // entraînement : pas un examen blanc
+    $this->user = User::create([
+        'email' => 'awa@example.com', 'password' => 'motdepasse', 'first_name' => 'Awa',
+        'exam_date' => now()->addWeeks(10)->toDateString(), 'target_nclc' => 7, 'minutes_per_day' => 20,
+    ]);
+    $this->user->settings()->create();
+    app(AccountService::class)->regeneratePlan($this->user);
+    $this->actingAs($this->user);
+});
+
+function allAnswers(callable $choice): array
+{
+    return Question::where('exam_session_id', 'tcf-ce-s02')->orderBy('id')->get()
+        ->map(fn ($q) => ['item' => $q->ref, 'choice' => $choice($q)])->all();
+}
+
+it('liste seulement les sessions d’examen blanc', function () {
+    $this->getJson('/api/v1/exams')->assertOk()
+        ->assertJsonCount(1, 'sessions')
+        ->assertJsonPath('sessions.0.id', 'tcf-ce-s02')
+        ->assertJsonPath('sessions.0.best', null);
+    $this->postJson('/api/v1/exams/tcf-ce-s14/start')->assertNotFound();
+});
+
+it('lance un examen blanc sans jamais envoyer les réponses, et le reprend avec le même chrono', function () {
+    $res = $this->postJson('/api/v1/exams/tcf-ce-s02/start')->assertCreated();
+    expect($res->json('questions'))->toHaveCount(39)
+        ->and($res->json('questions.0'))->not->toHaveKeys(['answer', 'explanation'])
+        ->and($res->json('attempt.duration_seconds'))->toBe(3600);
+
+    $this->travel(5)->minutes();
+    $again = $this->postJson('/api/v1/exams/tcf-ce-s02/start');
+    expect($again->json('attempt.uuid'))->toBe($res->json('attempt.uuid'))
+        ->and($again->json('attempt.deadline_at'))->toBe($res->json('attempt.deadline_at'));
+    $this->getJson('/api/v1/exams/attempts/'.$res->json('attempt.uuid'))->assertStatus(409);
+});
+
+it('note l’examen, estime le NCLC, recalcule le plan et envoie la note par e-mail', function () {
+    $uuid = $this->postJson('/api/v1/exams/tcf-ce-s02/start')->json('attempt.uuid');
+    // Tout juste jusqu'au B2 inclus : 4×3 + 6×9 + 9×15 + 10×21 = 411 points.
+    $answers = allAnswers(fn ($q) => in_array($q->cefr_level, ['A1', 'A2', 'B1', 'B2']) ? 'A' : 'B');
+
+    $res = $this->postJson("/api/v1/exams/attempts/{$uuid}/submit", ['answers' => $answers])->assertOk()
+        ->assertJsonPath('attempt.score', 411)
+        ->assertJsonPath('attempt.nclc', 6)
+        ->assertJsonPath('attempt.correct', 29)
+        ->assertJsonPath('attempt.by_level.C1', ['total' => 6, 'correct' => 0]);
+    expect($res->json('review'))->toHaveCount(39)
+        ->and($res->json('review.38'))->toHaveKeys(['answer', 'choice', 'explanation']);
+
+    expect(NclcEstimate::where('source', 'exam')->first()->nclc)->toBe(6)
+        ->and(ReviewItem::count())->toBe(10)
+        ->and($this->user->studyPlans()->count())->toBe(2);
+    Mail::assertQueued(ScoreMail::class, fn ($m) => $m->attempt->score === 411);
+
+    // Une seconde remise ne change rien.
+    $this->postJson("/api/v1/exams/attempts/{$uuid}/submit", ['answers' => allAnswers(fn () => 'A')])->assertJsonPath('attempt.score', 411);
+    $this->getJson('/api/v1/exams')->assertJsonPath('sessions.0.best.score', 411);
+});
+
+it('donne 100 au minimum et marque une remise hors délai', function () {
+    $uuid = $this->postJson('/api/v1/exams/tcf-ce-s02/start')->json('attempt.uuid');
+    $this->travel(65)->minutes();
+    $this->postJson("/api/v1/exams/attempts/{$uuid}/submit", ['answers' => []])
+        ->assertJsonPath('attempt.score', 100)->assertJsonPath('attempt.nclc', null)->assertJsonPath('attempt.late', true);
+});
+
+it('rend l’e-mail de note', function () {
+    $uuid = $this->postJson('/api/v1/exams/tcf-ce-s02/start')->json('attempt.uuid');
+    $this->postJson("/api/v1/exams/attempts/{$uuid}/submit", ['answers' => allAnswers(fn () => 'A')]);
+    $mail = (new ScoreMail($this->user, ExamAttempt::first()))->locale('fr');
+    $mail->assertHasSubject('Examen blanc CE : NCLC 10 estimé');
+    $mail->assertSeeInHtml('Objectif NCLC 7 atteint');
+});

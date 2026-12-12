@@ -8,7 +8,12 @@ export interface Question {
   skill: McqSkill;
   level: string;
   stem: string;
-  document: { kind: string | null; title: string | null; text: string | null } | null;
+  document: {
+    kind: string | null;
+    title: string | null;
+    text: string | null;
+    image?: { url: string | null; description: string | null } | null;
+  } | null;
   audio: {
     url: string | null;
     seconds: number | null;
