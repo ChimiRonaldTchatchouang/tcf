@@ -17,6 +17,9 @@ class DiagnosticQuestionResource extends JsonResource
     {
         $document = $this->document_json;
         $audio = $this->audio_json;
+        $audioUrl = $audio ? self::media($audio['file'] ?? null) : null;
+        // Propositions dites seulement à l'oral (CO 1 à 10), comme au vrai test, dès que l'audio existe.
+        $hideChoices = $this->choices_spoken && $audioUrl !== null;
 
         return [
             'item' => $this->ref,
@@ -34,16 +37,16 @@ class DiagnosticQuestionResource extends JsonResource
                 ] : null,
             ] : null,
             'audio' => $audio ? [
-                // Sans fichier audio publié, le front lit le script en synthèse vocale (ADR 0003).
-                'url' => self::media($audio['file'] ?? null),
+                'url' => $audioUrl,
                 'seconds' => $audio['seconds'] ?? null,
                 'context' => $audio['context'] ?? null,
-                'script' => collect($audio['script'] ?? [])->map(fn ($line) => [
+                // Le script n'est envoyé que s'il n'y a pas de fichier : le front le lit alors en synthèse vocale (ADR 0007).
+                'script' => $audioUrl ? [] : collect($audio['script'] ?? [])->map(fn ($line) => [
                     'voice' => $line['voix'] ?? 'N',
                     'text' => $line['texte'] ?? '',
                 ])->values(),
             ] : null,
-            'choices' => $this->choices->map(fn ($c) => ['label' => $c->label, 'text' => $c->text])->values(),
+            'choices' => $this->choices->map(fn ($c) => ['label' => $c->label, 'text' => $hideChoices ? null : $c->text])->values(),
         ];
     }
 

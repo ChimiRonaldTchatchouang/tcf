@@ -60,3 +60,12 @@ it('importe le vrai contenu du dépôt sans erreur', function () {
 
     expect(Question::where('skill_code', 'ce')->count())->toBeGreaterThan(0);
 });
+
+it('reprend la durée réelle des audios de la CO depuis le manifeste', function () {
+    $this->artisan('content:import')->assertSuccessful();
+
+    $manifest = json_decode(file_get_contents(base_path('../content/media/co-audio.json')), true);
+    $question = Question::where('ref', 'tcf-co-s01-q01')->first();
+
+    expect($question->audio_json['seconds'])->toBe((float) $manifest['items']['tcf-co-s01-q01']['seconds']);
+});

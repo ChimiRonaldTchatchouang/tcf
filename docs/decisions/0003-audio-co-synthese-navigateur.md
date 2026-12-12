@@ -1,6 +1,6 @@
 # 0003 : Audio de la CO lu par la synthèse vocale du navigateur, en attendant les enregistrements
 
-Date : 11/12/2026. Statut : provisoire (jusqu'à la production des fichiers audio).
+Date : 11/12/2026. Statut : remplacé par 0007 (fichiers audio produits le 12/12/2026).
 
 **Contexte.** Les sessions de CO contiennent le script de chaque document (voix F1, F2, H1, H2, N) mais aucun fichier audio n'est encore produit. Le diagnostic (jalon J1) a besoin de questions de CO.
 

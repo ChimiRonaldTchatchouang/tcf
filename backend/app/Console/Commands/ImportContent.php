@@ -34,6 +34,7 @@ class ImportContent extends Command
 
         $errors = 0;
         $imported = 0;
+        $this->audio = $this->audioManifest($root);
 
         foreach (['co', 'ce'] as $skill) {
             foreach (glob("{$root}/sessions/tcf/{$skill}/session-*.json") ?: [] as $file) {
@@ -91,6 +92,27 @@ class ImportContent extends Command
     }
 
     /** @return list<string> */
+    /** Durées réelles des fichiers audio produits (tools/media/co_audio.py), par identifiant de question. */
+    private array $audio = [];
+
+    private function audioManifest(string $root): array
+    {
+        $file = "{$root}/media/co-audio.json";
+        $data = is_file($file) ? json_decode((string) file_get_contents($file), true) : null;
+
+        return is_array($data['items'] ?? null) ? $data['items'] : [];
+    }
+
+    private function withAudioDuration(array $item): ?array
+    {
+        $audio = $item['audio'] ?? null;
+        if (is_array($audio) && isset($this->audio[$item['id']]['seconds'])) {
+            $audio['seconds'] = (float) $this->audio[$item['id']]['seconds'];
+        }
+
+        return $audio;
+    }
+
     private function importMcqSession(string $file, string $skill): array
     {
         $data = json_decode((string) file_get_contents($file), true);
@@ -149,7 +171,7 @@ class ImportContent extends Command
                     'weight' => $item['weight'],
                     'stem_fr' => $item['stem'],
                     'document_json' => $item['document'] ?? null,
-                    'audio_json' => $item['audio'] ?? null,
+                    'audio_json' => $this->withAudioDuration($item),
                     'choices_spoken' => (bool) ($item['choices_spoken'] ?? false),
                     'has_image' => ! empty($item['document']['image']),
                     'explanation_fr' => $item['explanation_fr'] ?? null,

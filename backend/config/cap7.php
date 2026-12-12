@@ -56,8 +56,8 @@ return [
     'diagnostic' => [
         'items_per_skill' => 10,
         'start_level' => 'B1',
-        // Le diagnostic n'utilise pas les items à image ou à propositions entendues (ressources non encore produites).
-        'exclude_image_items' => true,
+        // Items à image ou à propositions entendues : inclus depuis que leurs audios et images existent (ADR 0007).
+        'exclude_image_items' => false,
         // Demi-largeur de la fourchette affichée : round(uncertainty / sqrt(n)).
         'uncertainty' => 120,
         // Probabilité de réussite supposée sur un niveau non testé : écart par niveau, bornes.
@@ -86,7 +86,7 @@ return [
         'review_share' => 0.4,
         // Révision espacée (boîtes de Leitner) : jours avant de revoir une question selon sa boîte.
         'review_intervals' => [1 => 1, 2 => 3, 3 => 7, 4 => 16, 5 => 35],
-        // Questions à image ou à propositions entendues : pas encore de ressources produites.
-        'exclude_media_items' => true,
+        // Questions à image ou à propositions entendues : incluses (audios et images produits, ADR 0007).
+        'exclude_media_items' => false,
     ],
 ];
