@@ -12,7 +12,7 @@ use Illuminate\Support\Facades\Validator;
 use Illuminate\Validation\Rule;
 
 /**
- * Charge le contenu (sessions CO/CE, tâche d'écrit du diagnostic) depuis content/.
+ * Charge le contenu (sessions CO/CE/EE, tâche d'écrit du diagnostic) depuis content/.
  * Chaque fichier est validé ; un fichier invalide est refusé en entier et signalé.
  * Idempotent : rejouable à chaque déploiement.
  */
@@ -45,6 +45,19 @@ class ImportContent extends Command
                     foreach (array_slice($problems, 0, 10) as $p) {
                         $this->line("  - {$p}");
                     }
+                }
+            }
+        }
+
+        foreach (glob("{$root}/sessions/tcf/ee/session-*.json") ?: [] as $file) {
+            $problems = $this->importWritingSession($file);
+            if ($problems === []) {
+                $imported++;
+            } else {
+                $errors++;
+                $this->error('ee/'.basename($file).' refusé :');
+                foreach (array_slice($problems, 0, 10) as $p) {
+                    $this->line("  - {$p}");
                 }
             }
         }
@@ -148,6 +161,74 @@ class ImportContent extends Command
         return [];
     }
 
+    /** @return list<string> Session d'expression écrite : 3 tâches, leurs documents, la grille. */
+    private function importWritingSession(string $file): array
+    {
+        $data = json_decode((string) file_get_contents($file), true);
+        if (! is_array($data)) {
+            return ['JSON illisible'];
+        }
+
+        $validator = Validator::make($data, [
+            'id' => ['required', 'string', 'max:32', 'regex:/^tcf-ee-s\d{2}$/'],
+            'skill' => ['required', Rule::in(['ee'])],
+            'number' => ['required', 'integer', 'between:1,99'],
+            'duration_seconds' => ['required', 'integer', 'min:60'],
+            'rubric.criteria' => ['required', 'array', 'min:1'],
+            'rubric.criteria.*.critere' => ['required', 'string'],
+            'tasks' => ['required', 'array', 'size:3'],
+            'tasks.*.id' => ['required', 'string', 'max:48', 'distinct'],
+            'tasks.*.task_no' => ['required', 'integer', 'between:1,3', 'distinct'],
+            'tasks.*.prompt_fr' => ['required', 'string'],
+            'tasks.*.min_words' => ['required', 'integer', 'min:1'],
+            'tasks.*.max_words' => ['required', 'integer'],
+            'tasks.*.documents' => ['present', 'array'],
+            'tasks.*.documents.*.texte' => ['required', 'string'],
+        ]);
+        $problems = $validator->errors()->all();
+        foreach ($data['tasks'] ?? [] as $i => $task) {
+            if (($task['max_words'] ?? 0) <= ($task['min_words'] ?? 0)) {
+                $problems[] = "tasks.{$i} : max_words doit dépasser min_words";
+            }
+        }
+        if ($problems !== []) {
+            return $problems;
+        }
+
+        DB::transaction(function () use ($data) {
+            ExamSession::query()->updateOrCreate(['id' => $data['id']], [
+                'exam' => 'tcf',
+                'skill_code' => 'ee',
+                'number' => $data['number'],
+                'title' => $data['title'] ?? sprintf('Session %02d', $data['number']),
+                'duration_seconds' => $data['duration_seconds'],
+                'status' => $data['status'] ?? 'draft',
+                'content_version' => $data['content_version'] ?? 1,
+            ]);
+            foreach ($data['tasks'] as $task) {
+                EeTask::query()->updateOrCreate(['ref' => $task['id']], [
+                    'context' => 'session',
+                    'exam_session_id' => $data['id'],
+                    'task_no' => $task['task_no'],
+                    'genre' => $task['genre'] ?? null,
+                    'prompt_fr' => $task['prompt_fr'],
+                    'documents_json' => $task['documents'],
+                    'split_hint_fr' => $task['split_hint_fr'] ?? null,
+                    'min_words' => $task['min_words'],
+                    'max_words' => $task['max_words'],
+                    'cefr_target' => $task['cefr_target'] ?? null,
+                    'expected_points_json' => $task['expected_points_fr'] ?? [],
+                    'useful_expressions_json' => $task['useful_expressions_fr'] ?? [],
+                    'model_answer_fr' => $task['model_answer_fr'] ?? null,
+                    'rubric_version' => $task['rubric_id'] ?? ($data['rubric']['id'] ?? null),
+                    'rubric_json' => $data['rubric']['criteria'],
+                ]);
+            }
+        });
+
+        return [];
+    }
+
     /** @return list<string> */
     private function importDiagnosticWriting(string $file): array
     {
@@ -171,6 +252,7 @@ class ImportContent extends Command
         EeTask::query()->updateOrCreate(['ref' => $data['id']], [
             'context' => 'diagnostic',
             'task_no' => $data['task_no'],
+            'genre' => $data['genre'] ?? null,
             'prompt_fr' => $data['prompt_fr'],
             'min_words' => $data['min_words'],
             'max_words' => $data['max_words'],

@@ -45,7 +45,7 @@ class HomeController extends Controller
                 'score_high' => $estimates[$s]->score_high,
                 'source' => $estimates[$s]->source,
             ] : null]),
-            'ee_pending' => $ee && $ee->status === 'pending',
+            'ee_pending' => $ee && in_array($ee->status, ['pending', 'queued', 'grading'], true),
             'streak_days' => app(Streak::class)->days($user),
             'reviews_due' => collect(SessionBuilder::SKILLS)->sum(fn ($s) => app(SessionBuilder::class)->dueReviews($user, $s)->count()),
             'next_mock_exam' => $nextMock,

@@ -9,6 +9,7 @@ use App\Http\Controllers\Api\MeController;
 use App\Http\Controllers\Api\NclcBandController;
 use App\Http\Controllers\Api\PracticeController;
 use App\Http\Controllers\Api\StudyPlanController;
+use App\Http\Controllers\Api\WritingController;
 use Illuminate\Support\Facades\Route;
 
 Route::prefix('v1')->group(function () {
@@ -46,6 +47,10 @@ Route::prefix('v1')->group(function () {
         Route::post('/exams/{session}/start', [ExamController::class, 'start'])->middleware('throttle:practice');
         Route::post('/exams/attempts/{uuid}/submit', [ExamController::class, 'submit']);
         Route::get('/exams/attempts/{uuid}', [ExamController::class, 'show']);
+        Route::get('/ee/tasks', [WritingController::class, 'index']);
+        Route::get('/ee/tasks/{ref}', [WritingController::class, 'task']);
+        Route::post('/ee/submissions', [WritingController::class, 'submit'])->middleware('throttle:writing');
+        Route::get('/ee/submissions/{uuid}', [WritingController::class, 'show']);
         Route::post('/answers/batch', [PracticeController::class, 'batch'])->middleware('throttle:answers');
     });
 });

@@ -60,7 +60,7 @@ class PlanMail extends Cap7Mail implements ShouldQueue
             'scores' => collect(['co', 'ce', 'ee'])->mapWithKeys(fn ($s) => [$s => isset($estimates[$s])
                 ? ($estimates[$s]->nclc ?? __('mail.plan.below4'))
                 : __('mail.plan.unknown')])->all(),
-            'eePending' => $user->eeSubmissions()->where('status', 'pending')->exists(),
+            'eePending' => $user->eeSubmissions()->whereIn('status', ['pending', 'queued', 'grading'])->exists(),
             'weeks' => $weeks,
             'links' => $links,
         ]);
