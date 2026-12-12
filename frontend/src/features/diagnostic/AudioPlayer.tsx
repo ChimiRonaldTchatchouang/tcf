@@ -89,7 +89,7 @@ export function AudioPlayer({ audio, maxPlays, autoPlay = false }: Props) {
         {t('diagnostic.audio.left', { count: Math.max(0, left) })}
       </p>
       {/* En examen blanc, pas de transcription : ce serait une aide que le vrai test n'offre pas. */}
-      {!autoPlay && (failed || !canSpeak) && (
+      {!autoPlay && (failed || !canSpeak) && audio.script.length > 0 && (
         <details className="text-callout text-ink">
           <summary className="min-h-12 cursor-pointer content-center text-accent">
             {t('diagnostic.audio.transcript')}

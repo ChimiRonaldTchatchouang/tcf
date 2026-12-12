@@ -32,7 +32,9 @@ export function QuestionCard({ question, selected, feedback, onSelect, exam = fa
           <img
             src={question.document.image.url}
             alt={question.document.image.description ?? ''}
-            className="w-full rounded-md bg-surface"
+            width={800}
+            height={560}
+            className="h-auto w-full rounded-md bg-surface"
           />
         ) : (
           // Illustration pas encore produite : sa description tient lieu d'image.

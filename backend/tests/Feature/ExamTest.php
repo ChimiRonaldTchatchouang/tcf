@@ -93,3 +93,20 @@ it('rend l’e-mail de note', function () {
     $mail->assertHasSubject('Examen blanc CE : NCLC 10 estimé');
     $mail->assertSeeInHtml('Objectif NCLC 7 atteint');
 });
+
+it('sert les vrais audios et images de la CO, sans script ni propositions écrites pour Q1 à Q10', function () {
+    $this->artisan('content:import')->assertSuccessful();
+
+    $questions = collect($this->postJson('/api/v1/exams/tcf-co-s01/start')->assertCreated()->json('questions'));
+
+    expect($questions)->toHaveCount(39);
+    $questions->each(function ($q) {
+        expect($q['audio']['url'])->toEndWith("/media/audio/co/{$q['item']}.m4a")
+            ->and($q['audio']['script'])->toBe([])
+            ->and($q['audio']['seconds'])->toBeGreaterThan(5);
+    });
+    $first = $questions->firstWhere('item', 'tcf-co-s01-q01');
+    expect($first['document']['image']['url'])->toEndWith('/media/images/co/tcf-co-s01-q01.webp')
+        ->and(collect($first['choices'])->pluck('text')->filter()->all())->toBe([])
+        ->and(collect($questions->firstWhere('item', 'tcf-co-s01-q11')['choices'])->pluck('text')->filter())->toHaveCount(4);
+});
