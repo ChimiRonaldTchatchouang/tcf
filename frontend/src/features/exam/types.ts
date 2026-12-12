@@ -1,8 +1,11 @@
 import type { Label, McqSkill, Question } from '../diagnostic/types';
+import type { EeSubmission, EeTask } from '../writing/types';
+
+export type ExamSkill = McqSkill | 'ee';
 
 export interface ExamListItem {
   id: string;
-  skill: McqSkill;
+  skill: ExamSkill;
   number: number;
   duration_seconds: number;
   best: { score: number; nclc: number | null; uuid: string } | null;
@@ -17,7 +20,7 @@ export interface ExamList {
 
 export interface AttemptInfo {
   uuid: string;
-  skill: McqSkill;
+  skill: ExamSkill;
   number: number;
   duration_seconds: number;
   deadline_at: string;
@@ -29,6 +32,9 @@ export interface LocalExam {
   attempt: AttemptInfo;
   questions: Question[];
   answers: Record<string, Label>;
+  /** Examen d'EE : les 3 tâches et les textes en cours. */
+  tasks?: EeTask[];
+  texts?: Record<string, string>;
   current: number;
   /** Décalage horloge serveur − horloge du téléphone, en ms. */
   offset: number;
@@ -59,4 +65,20 @@ export interface ExamResult {
     transcript: string | null;
     explanation: string | null;
   }>;
+}
+
+/** Résultat d'un examen blanc d'EE : note quand les 3 corrections sont faites. */
+export interface WritingExamResult {
+  attempt: {
+    uuid: string;
+    skill: 'ee';
+    number: number;
+    status: 'grading' | 'done' | 'failed';
+    score: number | null;
+    nclc: number | null;
+    late: boolean;
+    submitted_at: string;
+    target_nclc: number;
+  };
+  submissions: EeSubmission[];
 }

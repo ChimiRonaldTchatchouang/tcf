@@ -33,8 +33,15 @@ const Exams = lazy(() => import('../screens/Exams').then((m) => ({ default: m.Ex
 const ExamIntro = lazy(() =>
   import('../screens/ExamIntro').then((m) => ({ default: m.ExamIntro })),
 );
-const ExamRunner = lazy(() =>
-  import('../screens/ExamRunner').then((m) => ({ default: m.ExamRunner })),
+const ExamRoute = lazy(() =>
+  import('../screens/ExamRoute').then((m) => ({ default: m.ExamRoute })),
+);
+const Writing = lazy(() => import('../screens/Writing').then((m) => ({ default: m.Writing })));
+const WritingTask = lazy(() =>
+  import('../screens/WritingTask').then((m) => ({ default: m.WritingTask })),
+);
+const WritingResult = lazy(() =>
+  import('../screens/WritingResult').then((m) => ({ default: m.WritingResult })),
 );
 const ExamResult = lazy(() =>
   import('../screens/ExamResult').then((m) => ({ default: m.ExamResult })),
@@ -82,7 +89,10 @@ export const routes = [
   { path: '/examens', element: member(<Exams />) },
   { path: '/examens/:session/consignes', element: member(<ExamIntro />) },
   { path: '/examens/resultat/:uuid', element: member(<ExamResult />) },
-  { path: '/examen/:uuid', element: member(<ExamRunner />) },
+  { path: '/examen/:uuid', element: member(<ExamRoute />) },
+  { path: '/ee', element: member(<Writing />) },
+  { path: '/ee/correction/:uuid', element: member(<WritingResult />) },
+  { path: '/ee/:ref', element: member(<WritingTask />) },
   { path: '/profil', element: member(<Profile />) },
   { path: '/catalogue', element: page(Catalogue) },
   { path: '*', element: <Navigate to="/bienvenue" replace /> },

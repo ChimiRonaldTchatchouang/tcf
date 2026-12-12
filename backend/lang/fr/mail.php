@@ -70,6 +70,16 @@ return [
         'disclaimer' => 'Estimation Cap7 sur un barème approché : seul le vrai TCF Canada donne un score officiel.',
     ],
 
+    'ee' => [
+        'subject' => 'Ta production écrite est corrigée : :score/20',
+        'intro' => 'Ta production écrite est corrigée.',
+        'intro_task' => 'Ta production écrite (tâche :task) est corrigée.',
+        'steps' => 'Pour progresser',
+        'cta' => 'Voir la correction détaillée',
+        'empty' => 'Ton texte était vide : écris au moins le nombre de mots demandé pour être noté.',
+        'disclaimer' => 'Correction automatique par IA, sur la grille du TCF Canada : seul le vrai test donne une note officielle.',
+    ],
+
     'calendar' => [
         'daily_title' => 'Cap7 : séance TCF (:minutes min)',
         'daily_details' => 'Ta séance du jour sur Cap7 : :url',

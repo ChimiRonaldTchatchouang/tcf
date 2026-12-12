@@ -8,8 +8,10 @@ use App\Models\NclcEstimate;
 use App\Models\StudyPlan;
 use App\Models\User;
 use App\Services\Diagnostic\DiagnosticAssessment;
+use App\Services\Writing\WritingService;
 use App\Support\Words;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Str;
 
 class AccountService
 {
@@ -62,10 +64,15 @@ class AccountService
                 }
                 $this->storePlan($user, $result['plan']);
 
-                if ($text !== '') {
+                $task = EeTask::query()->where('context', 'diagnostic')->first();
+                if ($text !== '' && $task) {
+                    // Correction par IA en file d'attente ; la note arrive par e-mail.
+                    app(WritingService::class)->submit($user, $task, $text, 'diagnostic');
+                } elseif ($text !== '') {
+                    // Pas de consigne importée : le texte est gardé, sans correction possible.
                     EeSubmission::query()->create([
+                        'uuid' => (string) Str::uuid(),
                         'user_id' => $user->id,
-                        'ee_task_id' => EeTask::query()->where('context', 'diagnostic')->value('id'),
                         'context' => 'diagnostic',
                         'text' => $text,
                         'word_count' => Words::count($text),

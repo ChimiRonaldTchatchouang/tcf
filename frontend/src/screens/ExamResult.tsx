@@ -8,8 +8,12 @@ import { ProgressRing } from '../components/ProgressRing';
 import { Screen } from '../components/Screen';
 import { Skeleton } from '../components/Skeleton';
 import { StatusBanner } from '../components/StatusBanner';
-import type { ExamResult as Result } from '../features/exam/types';
+import type {
+  ExamResult as Result,
+  WritingExamResult as WritingResult,
+} from '../features/exam/types';
 import { api } from '../lib/api';
+import { WritingExamResult } from './WritingExamResult';
 
 /** Résultat d'un examen blanc : score, NCLC estimé, détail par niveau et correction de chaque question. */
 export function ExamResult() {
@@ -18,7 +22,7 @@ export function ExamResult() {
   const navigate = useNavigate();
   const result = useQuery({
     queryKey: ['exam-result', uuid],
-    queryFn: () => api<Result>(`/exams/attempts/${uuid}`),
+    queryFn: () => api<Result | WritingResult>(`/exams/attempts/${uuid}`),
     // Un résultat remis ne change plus : inutile de le recharger.
     staleTime: Infinity,
   });
@@ -41,7 +45,9 @@ export function ExamResult() {
     );
   }
 
-  const { attempt: a, review } = result.data;
+  if (result.data.attempt.skill === 'ee') return <WritingExamResult uuid={uuid} />;
+
+  const { attempt: a, review } = result.data as Result;
   const gap = a.nclc === null ? null : a.target_nclc - a.nclc;
 
   return (

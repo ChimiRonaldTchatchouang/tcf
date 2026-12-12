@@ -30,6 +30,19 @@ return [
         ],
     ],
 
+    // Correction de l'expression écrite par l'API Claude (clé dans .env : ANTHROPIC_API_KEY).
+    'ai' => [
+        // claude | fake (correction factice : tests et développement sans clé).
+        'driver' => env('AI_DRIVER', 'claude'),
+        'key' => env('ANTHROPIC_API_KEY'),
+        'model' => env('ANTHROPIC_MODEL', 'claude-opus-5-5'),
+        'effort' => env('ANTHROPIC_EFFORT', 'medium'),
+        'max_tokens' => (int) env('ANTHROPIC_MAX_TOKENS', 16000),
+        'timeout' => (int) env('ANTHROPIC_TIMEOUT', 150),
+        // Corrections par apprenant et par jour (le diagnostic et les examens blancs comptent).
+        'daily_limit' => (int) env('EE_DAILY_LIMIT', 10),
+    ],
+
     'cefr_levels' => ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'],
     'weights' => ['A1' => 3, 'A2' => 9, 'B1' => 15, 'B2' => 21, 'C1' => 26, 'C2' => 33],
     'distribution' => ['A1' => 4, 'A2' => 6, 'B1' => 9, 'B2' => 10, 'C1' => 6, 'C2' => 4],

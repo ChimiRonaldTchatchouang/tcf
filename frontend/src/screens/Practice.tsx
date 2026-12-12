@@ -1,5 +1,5 @@
 import { useQuery } from '@tanstack/react-query';
-import { History, PlayCircle, RotateCcw } from 'lucide-react';
+import { History, PenLine, PlayCircle, RotateCcw } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router';
 import { AppShell } from '../components/AppShell';
@@ -84,6 +84,15 @@ export function Practice() {
               </Card>
             ))}
           </section>
+
+          <Card className="flex flex-col gap-3">
+            <SkillBadge skill="ee" full />
+            <p className="text-callout text-ink-muted">{t('practice.writing_text')}</p>
+            <Button variant="secondary" className="bg-bg" onClick={() => navigate('/ee')}>
+              <PenLine size={20} strokeWidth={1.75} aria-hidden="true" />
+              {t('practice.writing_open')}
+            </Button>
+          </Card>
 
           <Card className="flex flex-col gap-3">
             <h2 className="text-headline text-ink">{t('practice.reviews_title')}</h2>

@@ -1,13 +1,14 @@
 import { useMutation } from '@tanstack/react-query';
-import { Headphones, Lock, Timer, EyeOff } from 'lucide-react';
+import { EyeOff, Headphones, Lock, PenLine, Timer } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { useNavigate, useParams } from 'react-router';
 import { Button } from '../components/Button';
 import { Screen } from '../components/Screen';
 import { StatusBanner } from '../components/StatusBanner';
 import type { Question } from '../features/diagnostic/types';
-import { saveExam } from '../features/exam/store';
+import { getExam, saveExam } from '../features/exam/store';
 import type { AttemptInfo } from '../features/exam/types';
+import type { EeTask } from '../features/writing/types';
 import { api } from '../lib/api';
 import { playFeedback } from '../lib/feedback';
 import { speechAvailable } from '../lib/speech';
@@ -17,18 +18,23 @@ export function ExamIntro() {
   const { t } = useTranslation();
   const { session = '' } = useParams();
   const navigate = useNavigate();
-  const skill = session.includes('-co-') ? 'co' : 'ce';
+  const skill = session.includes('-co-') ? 'co' : session.includes('-ee-') ? 'ee' : 'ce';
   const minutes = skill === 'co' ? 35 : 60;
 
   const start = useMutation({
     mutationFn: () =>
-      api<{ attempt: AttemptInfo; questions: Question[] }>(`/exams/${session}/start`, {
-        method: 'POST',
-      }),
-    onSuccess: ({ attempt, questions }) => {
+      api<{ attempt: AttemptInfo; questions?: Question[]; tasks?: EeTask[] }>(
+        `/exams/${session}/start`,
+        { method: 'POST' },
+      ),
+    onSuccess: ({ attempt, questions, tasks }) => {
+      // Reprise d'un examen d'EE déjà commencé sur ce téléphone : on garde les textes.
+      const previous = getExam(attempt.uuid);
       saveExam({
         attempt,
-        questions,
+        questions: questions ?? [],
+        tasks,
+        texts: previous?.texts ?? {},
         answers: {},
         current: 0,
         offset: Date.parse(attempt.server_now) - Date.now(),
@@ -42,6 +48,7 @@ export function ExamIntro() {
     { icon: Timer, text: t('exam.rule_time', { minutes }) },
     { icon: Lock, text: t('exam.rule_pause') },
     ...(skill === 'co' ? [{ icon: Headphones, text: t('exam.rule_audio') }] : []),
+    ...(skill === 'ee' ? [{ icon: PenLine, text: t('exam.rule_writing') }] : []),
     { icon: EyeOff, text: t('exam.rule_feedback') },
   ];
 

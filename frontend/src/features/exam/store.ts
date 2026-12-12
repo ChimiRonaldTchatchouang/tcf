@@ -25,6 +25,14 @@ export function answerExam(uuid: string, item: string, label: Label): LocalExam 
   return next;
 }
 
+export function writeExam(uuid: string, ref: string, text: string): LocalExam | null {
+  const exam = getExam(uuid);
+  if (!exam) return null;
+  const next = { ...exam, texts: { ...exam.texts, [ref]: text } };
+  save(KEY, next);
+  return next;
+}
+
 export function moveExam(uuid: string, current: number): LocalExam | null {
   const exam = getExam(uuid);
   if (!exam) return null;

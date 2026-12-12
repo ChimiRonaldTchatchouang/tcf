@@ -12,6 +12,7 @@ import { StatusBanner } from '../components/StatusBanner';
 import { useMe, useSetMe, type Me } from '../features/account/useMe';
 import { resetDiagnostic } from '../features/diagnostic/store';
 import { resetPractice } from '../features/practice/store';
+import { clearDrafts } from '../features/writing/drafts';
 import { setLocale, type Locale } from '../i18n';
 import { api, ApiError } from '../lib/api';
 import { setFeedbackSettings } from '../lib/feedback';
@@ -78,6 +79,7 @@ export function Profile() {
     setMe(null);
     client.removeQueries({ queryKey: ['home'] });
     resetPractice();
+    clearDrafts();
     if (method === 'DELETE') resetDiagnostic(false);
     navigate('/bienvenue', { replace: true });
   };

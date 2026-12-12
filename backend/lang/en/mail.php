@@ -70,6 +70,16 @@ return [
         'disclaimer' => 'Cap7 estimate on an approximate scale: only the real TCF Canada gives an official score.',
     ],
 
+    'ee' => [
+        'subject' => 'Your writing has been marked: :score/20',
+        'intro' => 'Your writing has been marked.',
+        'intro_task' => 'Your writing (task :task) has been marked.',
+        'steps' => 'To improve',
+        'cta' => 'See the detailed feedback',
+        'empty' => 'Your text was empty: write at least the required number of words to get a mark.',
+        'disclaimer' => 'Automatic AI marking on the TCF Canada grid: only the real test gives an official mark.',
+    ],
+
     'calendar' => [
         'daily_title' => 'Cap7: TCF session (:minutes min)',
         'daily_details' => 'Your daily session on Cap7: :url',
