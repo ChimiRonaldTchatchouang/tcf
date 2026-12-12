@@ -3,6 +3,8 @@
 namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
+use App\Services\Practice\SessionBuilder;
+use App\Services\Practice\Streak;
 use Carbon\CarbonImmutable;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -32,8 +34,10 @@ class HomeController extends Controller
                 'minutes' => $user->minutes_per_day,
                 'phase' => $week['phase'] ?? null,
                 'week' => $week['week'] ?? null,
-                // Les séances d'entraînement arrivent au jalon J3.
-                'available' => false,
+                'available' => true,
+                'skill' => app(SessionBuilder::class)->planSkill($user),
+                'done' => $user->practiceSessions()->whereNotNull('finished_at')
+                    ->where('finished_at', '>=', now($user->timezone ?: 'Africa/Douala')->startOfDay()->utc())->exists(),
             ],
             'skills' => collect(['co', 'ce', 'ee'])->mapWithKeys(fn ($s) => [$s => isset($estimates[$s]) ? [
                 'nclc' => $estimates[$s]->nclc,
@@ -42,7 +46,8 @@ class HomeController extends Controller
                 'source' => $estimates[$s]->source,
             ] : null]),
             'ee_pending' => $ee && $ee->status === 'pending',
-            'streak_days' => 0,
+            'streak_days' => app(Streak::class)->days($user),
+            'reviews_due' => collect(SessionBuilder::SKILLS)->sum(fn ($s) => app(SessionBuilder::class)->dueReviews($user, $s)->count()),
             'next_mock_exam' => $nextMock,
             'plan' => $plan ? ['weeks' => $plan->weeks, 'realistic' => $plan->realistic, 'suggested_target' => $plan->suggested_target] : null,
             // Paiement et passes : jalon J6.

@@ -11,6 +11,7 @@ import { Field } from '../components/Field';
 import { StatusBanner } from '../components/StatusBanner';
 import { useMe, useSetMe, type Me } from '../features/account/useMe';
 import { resetDiagnostic } from '../features/diagnostic/store';
+import { resetPractice } from '../features/practice/store';
 import { setLocale, type Locale } from '../i18n';
 import { api, ApiError } from '../lib/api';
 import { setFeedbackSettings } from '../lib/feedback';
@@ -76,6 +77,7 @@ export function Profile() {
     await api(path, { method });
     setMe(null);
     client.removeQueries({ queryKey: ['home'] });
+    resetPractice();
     if (method === 'DELETE') resetDiagnostic(false);
     navigate('/bienvenue', { replace: true });
   };

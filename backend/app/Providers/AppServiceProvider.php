@@ -23,8 +23,9 @@ class AppServiceProvider extends ServiceProvider
 
         // Limiteurs nommés : un compteur par usage. Un « throttle:20,1 » anonyme partage
         // sa clé (IP) avec les autres routes : les 21 appels du diagnostic bloquaient l'envoi du code.
-        foreach (['diagnostic' => 60, 'otp' => 20, 'register' => 10] as $name => $perMinute) {
-            RateLimiter::for($name, fn (Request $request) => Limit::perMinute($perMinute)->by($name.':'.$request->ip()));
+        foreach (['diagnostic' => 60, 'otp' => 20, 'register' => 10, 'practice' => 30, 'answers' => 60] as $name => $perMinute) {
+            RateLimiter::for($name, fn (Request $request) => Limit::perMinute($perMinute)
+                ->by($name.':'.($request->user()?->getAuthIdentifier() ?? $request->ip())));
         }
     }
 }

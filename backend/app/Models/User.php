@@ -48,6 +48,22 @@ class User extends Authenticatable
         return $this->hasMany(EeSubmission::class);
     }
 
+    public function practiceSessions(): HasMany
+    {
+        return $this->hasMany(PracticeSession::class);
+    }
+
+    public function answers(): HasMany
+    {
+        return $this->hasMany(Answer::class);
+    }
+
+    /** Date du jour dans le fuseau de l'apprenant. */
+    public function localToday(): string
+    {
+        return now($this->timezone ?: 'Africa/Douala')->toDateString();
+    }
+
     public function settings(): HasOne
     {
         return $this->hasOne(UserSetting::class);
