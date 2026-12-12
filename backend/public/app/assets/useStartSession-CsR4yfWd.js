@@ -1,0 +1,1 @@
+import{t as e}from"./useMutation-BwgbNbSk.js";import{I as t,p as n,w as r}from"./index-CuwDTQQa.js";function i(){let i=t();return e({mutationFn:e=>r(`/practice/sessions`,{body:e}),onSuccess:({session:e,questions:t})=>{n(e,t),i(`/seance/${e.uuid}`)}})}export{i as t};

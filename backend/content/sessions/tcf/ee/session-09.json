@@ -1,0 +1,165 @@
+{
+  "id": "tcf-ee-s09",
+  "exam": "tcf_canada",
+  "skill": "ee",
+  "number": 9,
+  "title": "Recommandation de film, souvenir d'enfance et sport à l'école",
+  "duration_seconds": 3600,
+  "content_version": 1,
+  "status": "draft",
+  "modes": [
+    "entrainement",
+    "examen_blanc"
+  ],
+  "nclc_bands": [
+    {
+      "nclc": 10,
+      "min": 16,
+      "max": 20
+    },
+    {
+      "nclc": 9,
+      "min": 14,
+      "max": 15
+    },
+    {
+      "nclc": 8,
+      "min": 12,
+      "max": 13
+    },
+    {
+      "nclc": 7,
+      "min": 10,
+      "max": 11
+    },
+    {
+      "nclc": 6,
+      "min": 7,
+      "max": 9
+    },
+    {
+      "nclc": 5,
+      "min": 6,
+      "max": 6
+    },
+    {
+      "nclc": 4,
+      "min": 4,
+      "max": 5
+    }
+  ],
+  "rubric": {
+    "id": "ee-v1",
+    "criteria": [
+      {
+        "critere": "Réalisation de la tâche",
+        "description": "Respect de la consigne, du type de texte, du destinataire et du nombre de mots."
+      },
+      {
+        "critere": "Cohérence et cohésion",
+        "description": "Organisation des idées, paragraphes, connecteurs logiques."
+      },
+      {
+        "critere": "Étendue lexicale",
+        "description": "Richesse et précision du vocabulaire."
+      },
+      {
+        "critere": "Correction grammaticale",
+        "description": "Morphosyntaxe, conjugaison, accords, orthographe."
+      },
+      {
+        "critere": "Argumentation (tâche 3)",
+        "description": "Synthèse fidèle des deux documents puis point de vue argumenté."
+      }
+    ]
+  },
+  "tasks": [
+    {
+      "id": "tcf-ee-s09-t1",
+      "task_no": 1,
+      "genre": "message amical (recommandation)",
+      "prompt_fr": "Vous avez vu un film qui vous a beaucoup plu. Écrivez un message à un ami pour lui raconter rapidement l'histoire et lui conseiller d'aller le voir. (60 à 120 mots)",
+      "documents": [],
+      "min_words": 60,
+      "max_words": 120,
+      "cefr_target": "A2-B1",
+      "split_hint_fr": null,
+      "expected_points_fr": [
+        "Titre et genre du film",
+        "Résumé bref sans tout dévoiler",
+        "Raisons de l'enthousiasme",
+        "Conseil ou proposition d'y aller ensemble"
+      ],
+      "useful_expressions_fr": [
+        "Je viens de voir...",
+        "Ça raconte l'histoire de...",
+        "Ce qui m'a plu, c'est...",
+        "Il faut absolument que tu..."
+      ],
+      "model_answer_fr": "Salut Ibrahim,\n\nHier soir, je suis allée voir « Le Dernier Train pour Kribi » et j'ai adoré ! Ça raconte l'histoire d'un vieux conducteur de train qui doit faire son dernier voyage avant la fermeture de la ligne. Pendant le trajet, il rencontre une jeune fille qui fuit sa famille, et une belle amitié naît entre eux. Je ne te dis pas la fin !\n\nLes paysages sont magnifiques, les acteurs sont très justes et la musique m'a donné des frissons. J'ai ri et pleuré dans la même heure.\n\nIl faut absolument que tu le voies. Je veux bien y retourner avec toi samedi !\n\nBisous,\nLaure",
+      "model_answer_words": 108,
+      "rubric_id": "ee-v1"
+    },
+    {
+      "id": "tcf-ee-s09-t2",
+      "task_no": 2,
+      "genre": "texte pour un recueil de souvenirs",
+      "prompt_fr": "Votre association de quartier prépare un livret intitulé « Souvenirs d'enfance ». Racontez un souvenir d'enfance heureux et décrivez les personnes et le lieu associés à ce souvenir. (120 à 150 mots)",
+      "documents": [],
+      "min_words": 120,
+      "max_words": 150,
+      "cefr_target": "B1-B2",
+      "split_hint_fr": null,
+      "expected_points_fr": [
+        "Cadre (âge, lieu, époque) à l'imparfait",
+        "Événement au passé composé",
+        "Description des personnes et du lieu",
+        "Ce que ce souvenir représente aujourd'hui"
+      ],
+      "useful_expressions_fr": [
+        "Quand j'avais... ans...",
+        "Chaque dimanche, nous...",
+        "Ce jour-là...",
+        "Aujourd'hui encore, quand je..."
+      ],
+      "model_answer_fr": "Quand j'avais huit ans, je passais mes grandes vacances chez ma grand-mère, dans un petit village près de Dschang. Sa maison en terre rouge était entourée de caféiers, et le soir, toute la famille se réunissait dans la cour autour du feu.\n\nMa grand-mère était une petite femme énergique, qui riait fort et connaissait mille contes. Un soir d'orage, l'électricité a été coupée. Au lieu de nous coucher, elle a allumé une lampe à pétrole et nous a raconté l'histoire de la tortue qui voulait voler. Mes cousins et moi l'écoutions, la bouche ouverte, pendant que la pluie tambourinait sur le toit de tôle.\n\nAujourd'hui encore, quand j'entends la pluie, je pense à sa voix. C'est elle qui m'a donné le goût des histoires, et c'est peut-être pour cela que je suis devenu enseignant.",
+      "model_answer_words": 134,
+      "rubric_id": "ee-v1"
+    },
+    {
+      "id": "tcf-ee-s09-t3",
+      "task_no": 3,
+      "genre": "texte argumentatif (synthèse + opinion)",
+      "prompt_fr": "Faut-il augmenter les heures de sport à l'école ? Lisez les deux documents. Présentez brièvement les deux points de vue (40 à 60 mots), puis donnez votre opinion argumentée (80 à 120 mots). (120 à 180 mots au total)",
+      "documents": [
+        {
+          "titre": "Document 1",
+          "texte": "Le manque d'activité physique chez les jeunes est devenu un problème de santé publique : surpoids, troubles du sommeil, difficultés de concentration. Une heure de sport par jour à l'école améliorerait non seulement leur santé, mais aussi leurs résultats scolaires, comme le montrent plusieurs études. — Médecin du sport"
+        },
+        {
+          "titre": "Document 2",
+          "texte": "Les programmes sont déjà surchargés et les élèves ont du mal à maîtriser le français et les mathématiques. Ajouter des heures de sport, c'est en retirer à d'autres matières. Par ailleurs, beaucoup d'écoles n'ont ni gymnase ni terrain. L'activité physique peut se pratiquer en dehors de l'école, dans les clubs. — Enseignant de mathématiques"
+        }
+      ],
+      "min_words": 120,
+      "max_words": 180,
+      "cefr_target": "B2-C1",
+      "split_hint_fr": "Partie 1 : synthèse des deux documents (40 à 60 mots). Partie 2 : point de vue argumenté (80 à 120 mots).",
+      "expected_points_fr": [
+        "Synthèse : santé et réussite vs programmes et infrastructures",
+        "Opinion",
+        "Arguments et exemples",
+        "Proposition éventuelle"
+      ],
+      "useful_expressions_fr": [
+        "Le médecin estime que...",
+        "L'enseignant, pour sa part...",
+        "J'estime que...",
+        "D'autant plus que..."
+      ],
+      "model_answer_fr": "Le médecin du sport plaide pour une heure de sport quotidienne à l'école, car le manque d'activité nuit à la santé des jeunes et à leur concentration. L'enseignant de mathématiques s'y oppose : selon lui, les programmes sont déjà trop chargés, les infrastructures manquent et le sport peut se pratiquer en club.\n\nJ'estime qu'il faut augmenter la place du sport à l'école. D'abord, tous les enfants n'ont pas accès à un club : l'inscription coûte cher et les parents n'ont pas toujours le temps de les accompagner. L'école est donc le seul lieu où le sport est garanti pour tous. Ensuite, bouger aide réellement à apprendre : après une récréation active, les élèves sont plus attentifs. Certes, le manque de gymnases est un vrai problème, mais on peut organiser des activités simples dans la cour, comme la course ou la danse. Investir dans le sport, c'est investir dans la réussite.",
+      "model_answer_words": 150,
+      "rubric_id": "ee-v1"
+    }
+  ]
+}

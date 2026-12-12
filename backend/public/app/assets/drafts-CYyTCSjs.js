@@ -1,0 +1,1 @@
+import{S as e,g as t,x as n}from"./index-CuwDTQQa.js";var r=`cap7.writing.v1`;function i(e){return n(r,{})[e]??{text:``,clientUuid:t()}}function a(t,i){e(r,{...n(r,{}),[t]:i})}function o(t){let i=n(r,{});delete i[t],e(r,i)}function s(){e(r,{})}export{a as i,s as n,i as r,o as t};

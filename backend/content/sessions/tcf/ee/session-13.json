@@ -1,0 +1,165 @@
+{
+  "id": "tcf-ee-s13",
+  "exam": "tcf_canada",
+  "skill": "ee",
+  "number": 13,
+  "title": "Bienvenue à un collègue, journée ratée et voitures électriques",
+  "duration_seconds": 3600,
+  "content_version": 1,
+  "status": "draft",
+  "modes": [
+    "entrainement",
+    "examen_blanc"
+  ],
+  "nclc_bands": [
+    {
+      "nclc": 10,
+      "min": 16,
+      "max": 20
+    },
+    {
+      "nclc": 9,
+      "min": 14,
+      "max": 15
+    },
+    {
+      "nclc": 8,
+      "min": 12,
+      "max": 13
+    },
+    {
+      "nclc": 7,
+      "min": 10,
+      "max": 11
+    },
+    {
+      "nclc": 6,
+      "min": 7,
+      "max": 9
+    },
+    {
+      "nclc": 5,
+      "min": 6,
+      "max": 6
+    },
+    {
+      "nclc": 4,
+      "min": 4,
+      "max": 5
+    }
+  ],
+  "rubric": {
+    "id": "ee-v1",
+    "criteria": [
+      {
+        "critere": "Réalisation de la tâche",
+        "description": "Respect de la consigne, du type de texte, du destinataire et du nombre de mots."
+      },
+      {
+        "critere": "Cohérence et cohésion",
+        "description": "Organisation des idées, paragraphes, connecteurs logiques."
+      },
+      {
+        "critere": "Étendue lexicale",
+        "description": "Richesse et précision du vocabulaire."
+      },
+      {
+        "critere": "Correction grammaticale",
+        "description": "Morphosyntaxe, conjugaison, accords, orthographe."
+      },
+      {
+        "critere": "Argumentation (tâche 3)",
+        "description": "Synthèse fidèle des deux documents puis point de vue argumenté."
+      }
+    ]
+  },
+  "tasks": [
+    {
+      "id": "tcf-ee-s13-t1",
+      "task_no": 1,
+      "genre": "message de bienvenue",
+      "prompt_fr": "Un nouveau collègue arrive lundi dans votre équipe. Écrivez-lui un message pour lui souhaiter la bienvenue, lui donner des informations pratiques sur le premier jour et lui proposer votre aide. (60 à 120 mots)",
+      "documents": [],
+      "min_words": 60,
+      "max_words": 120,
+      "cefr_target": "A2-B1",
+      "split_hint_fr": null,
+      "expected_points_fr": [
+        "Accueil chaleureux",
+        "Informations pratiques (heure, lieu, personne à voir)",
+        "Conseils utiles (stationnement, repas)",
+        "Offre d'aide"
+      ],
+      "useful_expressions_fr": [
+        "Toute l'équipe est ravie de...",
+        "Lundi, présente-toi à...",
+        "Petit conseil :",
+        "N'hésite pas à..."
+      ],
+      "model_answer_fr": "Bonjour Thomas,\n\nToute l'équipe est ravie de t'accueillir lundi ! Pour ton premier jour, présente-toi à 8 h 30 à l'accueil du bâtiment B : je viendrai te chercher et je te ferai visiter les locaux. Le matin, tu rencontreras le service informatique pour obtenir ton ordinateur et ton badge.\n\nPetit conseil : le stationnement est souvent complet après 8 h 15, donc arrive un peu en avance ou prends le bus 42, qui s'arrête juste devant. Pour le dîner, il y a une cafétéria au rez-de-chaussée, mais beaucoup d'entre nous apportent leur repas.\n\nN'hésite pas à m'écrire si tu as des questions d'ici là.\n\nÀ lundi,\nMariam",
+      "model_answer_words": 108,
+      "rubric_id": "ee-v1"
+    },
+    {
+      "id": "tcf-ee-s13-t2",
+      "task_no": 2,
+      "genre": "récit humoristique pour un blog",
+      "prompt_fr": "Sur votre blog, vous racontez une journée où tout s'est mal passé. Racontez les événements et dites comment la journée s'est finalement terminée. (120 à 150 mots)",
+      "documents": [],
+      "min_words": 120,
+      "max_words": 150,
+      "cefr_target": "B1-B2",
+      "split_hint_fr": null,
+      "expected_points_fr": [
+        "Récit chronologique avec connecteurs temporels",
+        "Enchaînement d'incidents",
+        "Ton personnel, éventuellement humoristique",
+        "Fin de l'histoire et morale"
+      ],
+      "useful_expressions_fr": [
+        "Tout a commencé quand...",
+        "Comme si cela ne suffisait pas...",
+        "C'est alors que...",
+        "Finalement..."
+      ],
+      "model_answer_fr": "Tout a commencé quand mon réveil n'a pas sonné. Il était 7 h 40 et j'avais un rendez-vous important à 8 h 30 ! Je me suis habillé en vitesse, mais, en sortant, je me suis aperçu que j'avais mis deux chaussettes de couleurs différentes. Pas le temps de me changer.\n\nComme si cela ne suffisait pas, mon bus est tombé en panne au milieu du trajet. J'ai couru sous la pluie jusqu'au bureau et je suis arrivé trempé, avec vingt minutes de retard. C'est alors que la secrétaire m'a annoncé, en souriant, que la réunion avait été reportée au lendemain… par un courriel envoyé la veille au soir, que je n'avais pas lu.\n\nFinalement, j'ai passé la journée à préparer tranquillement mon dossier, et le lendemain, la réunion s'est très bien passée. Morale de l'histoire : lisez vos courriels avant de dormir !",
+      "model_answer_words": 144,
+      "rubric_id": "ee-v1"
+    },
+    {
+      "id": "tcf-ee-s13-t3",
+      "task_no": 3,
+      "genre": "texte argumentatif (synthèse + opinion)",
+      "prompt_fr": "La voiture électrique est-elle la solution pour l'environnement ? Lisez les deux documents. Présentez brièvement les deux points de vue (40 à 60 mots), puis donnez votre opinion argumentée (80 à 120 mots). (120 à 180 mots au total)",
+      "documents": [
+        {
+          "titre": "Document 1",
+          "texte": "Une voiture électrique n'émet aucun gaz d'échappement en roulant. Dans une province comme le Québec, où l'électricité provient presque entièrement de barrages hydroélectriques, son bilan carbone est bien meilleur que celui d'une voiture à essence. Les aides publiques à l'achat sont donc pleinement justifiées. — Ministère de l'Environnement (communiqué)"
+        },
+        {
+          "titre": "Document 2",
+          "texte": "La fabrication des batteries exige des métaux rares, extraits dans des conditions souvent désastreuses pour l'environnement et les travailleurs. Remplacer chaque voiture à essence par une électrique ne réglera ni les embouteillages ni l'étalement urbain. La vraie solution, c'est d'avoir moins de voitures. — Militant écologiste"
+        }
+      ],
+      "min_words": 120,
+      "max_words": 180,
+      "cefr_target": "B2-C1",
+      "split_hint_fr": "Partie 1 : synthèse des deux documents (40 à 60 mots). Partie 2 : point de vue argumenté (80 à 120 mots).",
+      "expected_points_fr": [
+        "Synthèse : bilan carbone favorable vs coût des batteries et modèle de mobilité",
+        "Opinion",
+        "Arguments",
+        "Conclusion"
+      ],
+      "useful_expressions_fr": [
+        "Le ministère met en avant...",
+        "Le militant estime pour sa part...",
+        "Selon moi, la voiture électrique est...",
+        "mais elle ne saurait..."
+      ],
+      "model_answer_fr": "Le ministère présente la voiture électrique comme un progrès écologique majeur, surtout lorsque l'électricité est d'origine hydraulique, et justifie ainsi les aides à l'achat. Le militant écologiste en souligne les limites : l'extraction des métaux des batteries pollue, et ce type de véhicule ne règle ni la congestion ni l'étalement des villes.\n\nSelon moi, la voiture électrique est une étape utile, mais elle ne saurait être la solution unique. Pour ceux qui habitent à la campagne ou qui n'ont pas d'autre choix que la voiture, elle permet de réduire nettement la pollution. Cependant, je partage l'avis du militant : si chaque ménage possède encore deux véhicules, même électriques, nos villes resteront saturées. Il faut donc investir en priorité dans les transports en commun, le vélo et l'autopartage, et réserver les aides publiques aux personnes qui ont réellement besoin d'une voiture. L'enjeu n'est pas seulement de changer de moteur, mais de changer nos habitudes.",
+      "model_answer_words": 153,
+      "rubric_id": "ee-v1"
+    }
+  ]
+}

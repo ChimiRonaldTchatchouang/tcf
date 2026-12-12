@@ -1,0 +1,38 @@
+#!/usr/bin/env bash
+# Copie la version compilée dans le dossier de l'app puis lance migrations et caches.
+# Lancé par pull.sh depuis la racine du dépôt cloné sur o2switch.
+set -euo pipefail
+
+APP_DIR=${APP_DIR:?APP_DIR manquant}
+LOG="$HOME/logs/cap7-deploy.log"
+mkdir -p "$(dirname "$LOG")" "$APP_DIR"
+exec >>"$LOG" 2>&1
+echo "=== $(date -Is) déploiement $(cat REVISION 2>/dev/null || echo '?') vers $APP_DIR"
+
+# shellcheck source=find-php.sh
+source ./find-php.sh
+if [ -z "$PHP" ]; then
+  echo "Aucun PHP >= 8.3 complet. ${PHP_MISSING}"
+  echo "Active les extensions manquantes dans cPanel > Sélectionner une version de PHP."
+  exit 1
+fi
+echo "PHP : $PHP ($("$PHP" -r 'echo PHP_VERSION;'))"
+
+[ -f "$APP_DIR/.env" ] || { echo "Fichier $APP_DIR/.env absent : lancer d'abord deploy/setup.sh"; exit 1; }
+
+# Code : remplacé ; .env et storage/ : conservés.
+rsync -a --delete --exclude '.env' --exclude '.php-bin' --exclude 'storage/' backend/ "$APP_DIR/"
+rsync -a --ignore-existing backend/storage/ "$APP_DIR/storage/"
+cp REVISION "$APP_DIR/REVISION"
+# Chemin du PHP retenu, réutilisé par la tâche cron.
+echo "$PHP" > "$APP_DIR/.php-bin"
+
+cd "$APP_DIR"
+"$PHP" artisan down --retry=15 || true
+"$PHP" artisan migrate --force
+"$PHP" artisan db:seed --force
+"$PHP" artisan content:import || echo "Contenu : des fichiers ont été refusés (détail ci-dessus) ; le reste est en ligne."
+"$PHP" artisan storage:link || true
+"$PHP" artisan optimize
+"$PHP" artisan up
+echo "=== terminé"

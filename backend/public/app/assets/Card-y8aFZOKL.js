@@ -1,0 +1,1 @@
+import{j as e,q as t}from"./index-CuwDTQQa.js";var n=t();function r({className:t,...r}){return(0,n.jsx)(`div`,{className:e(`rounded-md bg-surface p-4`,t),...r})}export{r as t};

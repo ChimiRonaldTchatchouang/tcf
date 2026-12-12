@@ -1,0 +1,165 @@
+{
+  "id": "tcf-ee-s18",
+  "exam": "tcf_canada",
+  "skill": "ee",
+  "number": 18,
+  "title": "Proposition d'activité, découverte culinaire et jeunes en politique",
+  "duration_seconds": 3600,
+  "content_version": 1,
+  "status": "draft",
+  "modes": [
+    "entrainement",
+    "examen_blanc"
+  ],
+  "nclc_bands": [
+    {
+      "nclc": 10,
+      "min": 16,
+      "max": 20
+    },
+    {
+      "nclc": 9,
+      "min": 14,
+      "max": 15
+    },
+    {
+      "nclc": 8,
+      "min": 12,
+      "max": 13
+    },
+    {
+      "nclc": 7,
+      "min": 10,
+      "max": 11
+    },
+    {
+      "nclc": 6,
+      "min": 7,
+      "max": 9
+    },
+    {
+      "nclc": 5,
+      "min": 6,
+      "max": 6
+    },
+    {
+      "nclc": 4,
+      "min": 4,
+      "max": 5
+    }
+  ],
+  "rubric": {
+    "id": "ee-v1",
+    "criteria": [
+      {
+        "critere": "Réalisation de la tâche",
+        "description": "Respect de la consigne, du type de texte, du destinataire et du nombre de mots."
+      },
+      {
+        "critere": "Cohérence et cohésion",
+        "description": "Organisation des idées, paragraphes, connecteurs logiques."
+      },
+      {
+        "critere": "Étendue lexicale",
+        "description": "Richesse et précision du vocabulaire."
+      },
+      {
+        "critere": "Correction grammaticale",
+        "description": "Morphosyntaxe, conjugaison, accords, orthographe."
+      },
+      {
+        "critere": "Argumentation (tâche 3)",
+        "description": "Synthèse fidèle des deux documents puis point de vue argumenté."
+      }
+    ]
+  },
+  "tasks": [
+    {
+      "id": "tcf-ee-s18-t1",
+      "task_no": 1,
+      "genre": "message sur un réseau de parents",
+      "prompt_fr": "Vous proposez aux parents de l'école de votre enfant d'organiser un système de marche collective pour accompagner les enfants à l'école. Écrivez un message sur le groupe des parents pour présenter votre idée. (60 à 120 mots)",
+      "documents": [],
+      "min_words": 60,
+      "max_words": 120,
+      "cefr_target": "A2-B1",
+      "split_hint_fr": null,
+      "expected_points_fr": [
+        "Présentation de l'idée",
+        "Fonctionnement (trajets, horaires, rotation)",
+        "Avantages",
+        "Appel aux volontaires"
+      ],
+      "useful_expressions_fr": [
+        "J'ai une proposition à vous faire...",
+        "Le principe est simple :",
+        "Cela permettrait de...",
+        "Qui serait partant ?"
+      ],
+      "model_answer_fr": "Bonjour à tous les parents,\n\nJ'ai une proposition à vous faire : pourquoi ne pas organiser un « autobus pédestre » pour aller à l'école ? Le principe est simple : chaque matin, un parent accompagne à pied un groupe d'enfants du quartier en suivant un trajet fixe, avec des arrêts à des heures précises. Par exemple, départ du parc Laurier à 7 h 50, arrêt rue Saint-Denis à 7 h 55, arrivée à l'école à 8 h 05.\n\nChaque parent volontaire ne marcherait qu'une fois toutes les deux semaines. Cela réduirait les embouteillages devant l'école et les enfants feraient de l'exercice.\n\nQui serait partant ? Répondez ici avant vendredi !\n\nAïcha, maman de Lina (2e année)",
+      "model_answer_words": 117,
+      "rubric_id": "ee-v1"
+    },
+    {
+      "id": "tcf-ee-s18-t2",
+      "task_no": 2,
+      "genre": "article pour un blog culinaire",
+      "prompt_fr": "Vous tenez un blog sur la cuisine. Racontez la première fois que vous avez goûté un plat d'une autre culture : les circonstances, la description du plat, vos impressions. (120 à 150 mots)",
+      "documents": [],
+      "min_words": 120,
+      "max_words": 150,
+      "cefr_target": "B1-B2",
+      "split_hint_fr": null,
+      "expected_points_fr": [
+        "Circonstances (lieu, personnes)",
+        "Description du plat (aspect, goût, odeurs)",
+        "Réactions et évolution des impressions",
+        "Conclusion personnelle"
+      ],
+      "useful_expressions_fr": [
+        "La première fois que j'ai goûté...",
+        "Le plat se présentait sous la forme de...",
+        "Au début, j'étais méfiant(e)...",
+        "Depuis, ..."
+      ],
+      "model_answer_fr": "La première fois que j'ai goûté la poutine, c'était le soir de mon arrivée à Montréal, en plein mois de janvier. Mon cousin m'attendait à l'aéroport et, avant même de passer chez lui, il m'a emmené dans un petit restaurant ouvert toute la nuit.\n\nLe plat se présentait sous la forme d'une montagne de frites recouvertes de morceaux de fromage blanc et d'une épaisse sauce brune. Au début, j'étais méfiant : le fromage faisait un drôle de bruit sous les dents, « squick squick », et l'ensemble me semblait bien lourd.\n\nPourtant, après la troisième bouchée, j'ai compris. Dans le froid de l'hiver, ce mélange chaud et salé était exactement ce dont j'avais besoin ! Mon cousin riait de me voir finir l'assiette.\n\nDepuis, j'ai même inventé ma propre version, avec une sauce aux arachides inspirée de la cuisine camerounaise. Je vous donne la recette la semaine prochaine !",
+      "model_answer_words": 149,
+      "rubric_id": "ee-v1"
+    },
+    {
+      "id": "tcf-ee-s18-t3",
+      "task_no": 3,
+      "genre": "texte argumentatif (synthèse + opinion)",
+      "prompt_fr": "Faut-il abaisser le droit de vote à 16 ans ? Lisez les deux documents. Présentez brièvement les deux points de vue (40 à 60 mots), puis donnez votre opinion argumentée (80 à 120 mots). (120 à 180 mots au total)",
+      "documents": [
+        {
+          "titre": "Document 1",
+          "texte": "À seize ans, on peut travailler, payer des impôts et conduire dans certains pays. Les jeunes sont directement concernés par les décisions sur le climat, l'éducation ou le logement. Les laisser voter les encouragerait à s'intéresser à la vie publique et à prendre très tôt l'habitude de participer. — Association de jeunes"
+        },
+        {
+          "titre": "Document 2",
+          "texte": "À seize ans, la plupart des adolescents vivent encore chez leurs parents et n'ont pas l'expérience nécessaire pour juger des programmes politiques complexes. Ils seraient aussi plus facilement influencés par leur entourage ou par les réseaux sociaux. Il vaut mieux renforcer l'éducation civique que modifier l'âge du vote. — Professeur de droit"
+        }
+      ],
+      "min_words": 120,
+      "max_words": 180,
+      "cefr_target": "B2-C1",
+      "split_hint_fr": "Partie 1 : synthèse des deux documents (40 à 60 mots). Partie 2 : point de vue argumenté (80 à 120 mots).",
+      "expected_points_fr": [
+        "Synthèse : responsabilités et intérêt vs maturité et influence",
+        "Opinion",
+        "Arguments",
+        "Conclusion"
+      ],
+      "useful_expressions_fr": [
+        "Selon l'association...",
+        "Le professeur considère au contraire...",
+        "Je suis plutôt favorable / opposé(e) à...",
+        "D'une part..., d'autre part..."
+      ],
+      "model_answer_fr": "L'association de jeunes défend le vote à seize ans : à cet âge, on a déjà des responsabilités et on est directement concerné par les grandes décisions publiques ; voter tôt favoriserait l'engagement. Le professeur de droit s'y oppose, estimant que les adolescents manquent d'expérience, qu'ils sont facilement influençables et qu'il vaut mieux renforcer l'éducation civique.\n\nJe suis plutôt favorable au vote à seize ans. D'une part, l'argument de la maturité me semble fragile : beaucoup d'adultes votent sans connaître les programmes, et l'on ne leur retire pas ce droit pour autant. D'autre part, les jeunes ont montré, notamment avec les marches pour le climat, qu'ils savent se mobiliser sur des sujets d'avenir. Je reconnais toutefois qu'une telle réforme n'a de sens que si l'école prépare réellement les élèves : comprendre les institutions, analyser une information, débattre. Abaisser l'âge du vote et renforcer l'éducation civique ne s'opposent donc pas ; ils se complètent.",
+      "model_answer_words": 153,
+      "rubric_id": "ee-v1"
+    }
+  ]
+}
