@@ -29,8 +29,15 @@ const PracticeSession = lazy(() =>
 const PracticeSummary = lazy(() =>
   import('../screens/PracticeSummary').then((m) => ({ default: m.PracticeSummary })),
 );
-const ComingSoon = lazy(() =>
-  import('../screens/ComingSoon').then((m) => ({ default: m.ComingSoon })),
+const Exams = lazy(() => import('../screens/Exams').then((m) => ({ default: m.Exams })));
+const ExamIntro = lazy(() =>
+  import('../screens/ExamIntro').then((m) => ({ default: m.ExamIntro })),
+);
+const ExamRunner = lazy(() =>
+  import('../screens/ExamRunner').then((m) => ({ default: m.ExamRunner })),
+);
+const ExamResult = lazy(() =>
+  import('../screens/ExamResult').then((m) => ({ default: m.ExamResult })),
 );
 const Catalogue = lazy(() =>
   import('../screens/Catalogue').then((m) => ({ default: m.Catalogue })),
@@ -72,7 +79,10 @@ export const routes = [
   { path: '/entrainement', element: member(<Practice />) },
   { path: '/seance/:uuid', element: member(<PracticeSession />) },
   { path: '/seance/:uuid/bilan', element: member(<PracticeSummary />) },
-  { path: '/examens', element: member(<ComingSoon tab="exams" />) },
+  { path: '/examens', element: member(<Exams />) },
+  { path: '/examens/:session/consignes', element: member(<ExamIntro />) },
+  { path: '/examens/resultat/:uuid', element: member(<ExamResult />) },
+  { path: '/examen/:uuid', element: member(<ExamRunner />) },
   { path: '/profil', element: member(<Profile />) },
   { path: '/catalogue', element: page(Catalogue) },
   { path: '*', element: <Navigate to="/bienvenue" replace /> },

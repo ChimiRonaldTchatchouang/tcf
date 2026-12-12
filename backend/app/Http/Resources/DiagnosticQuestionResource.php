@@ -27,10 +27,15 @@ class DiagnosticQuestionResource extends JsonResource
                 'kind' => $document['kind'] ?? null,
                 'title' => $document['title'] ?? null,
                 'text' => $document['text'] ?? null,
+                // Illustration (CO 1 à 4) : fichier s'il est publié, sinon sa description lue à l'écran.
+                'image' => isset($document['image']) ? [
+                    'url' => self::media($document['image']['file'] ?? null),
+                    'description' => $document['image']['description'] ?? null,
+                ] : null,
             ] : null,
             'audio' => $audio ? [
-                // Les fichiers audio ne sont pas encore produits : le front lit alors le script en synthèse vocale.
-                'url' => null,
+                // Sans fichier audio publié, le front lit le script en synthèse vocale (ADR 0003).
+                'url' => self::media($audio['file'] ?? null),
                 'seconds' => $audio['seconds'] ?? null,
                 'context' => $audio['context'] ?? null,
                 'script' => collect($audio['script'] ?? [])->map(fn ($line) => [
@@ -40,5 +45,15 @@ class DiagnosticQuestionResource extends JsonResource
             ] : null,
             'choices' => $this->choices->map(fn ($c) => ['label' => $c->label, 'text' => $c->text])->values(),
         ];
+    }
+
+    /** URL publique d'un média produit (public/media/…), ou null tant qu'il n'existe pas. */
+    public static function media(?string $file): ?string
+    {
+        if (! $file || str_contains($file, '..') || ! is_file(public_path('media/'.$file))) {
+            return null;
+        }
+
+        return asset('media/'.$file);
     }
 }

@@ -8,10 +8,11 @@ import type { Question } from './types';
 interface Props {
   audio: NonNullable<Question['audio']>;
   maxPlays: number;
+  autoPlay?: boolean;
 }
 
 /** Lecteur de la CO : nombre d'écoutes limité ; fichier audio si disponible, sinon synthèse vocale. */
-export function AudioPlayer({ audio, maxPlays }: Props) {
+export function AudioPlayer({ audio, maxPlays, autoPlay = false }: Props) {
   const { t } = useTranslation();
   const [plays, setPlays] = useState(0);
   const [playing, setPlaying] = useState(false);
@@ -47,6 +48,20 @@ export function AudioPlayer({ audio, maxPlays }: Props) {
     }
   };
 
+  // Examen blanc : l'audio part tout seul, une fois, comme au vrai test.
+  const started = useRef(false);
+  useEffect(() => {
+    if (autoPlay && !started.current && canSpeak) {
+      const id = window.setTimeout(() => {
+        started.current = true;
+        void play();
+      }, 400);
+      return () => window.clearTimeout(id);
+    }
+    // play est recréée à chaque rendu ; on ne veut lancer qu'une fois.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [autoPlay, canSpeak]);
+
   const stop = () => {
     stopSpeech();
     element.current?.pause();
@@ -67,10 +82,14 @@ export function AudioPlayer({ audio, maxPlays }: Props) {
           {plays === 0 ? t('diagnostic.audio.play') : t('diagnostic.audio.replay')}
         </Button>
       )}
+      {autoPlay && (failed || !canSpeak) && (
+        <p className="text-callout text-danger">{t('exam.audio_failed')}</p>
+      )}
       <p className="text-caption text-ink-muted" aria-live="polite">
         {t('diagnostic.audio.left', { count: Math.max(0, left) })}
       </p>
-      {(failed || !canSpeak) && (
+      {/* En examen blanc, pas de transcription : ce serait une aide que le vrai test n'offre pas. */}
+      {!autoPlay && (failed || !canSpeak) && (
         <details className="text-callout text-ink">
           <summary className="min-h-12 cursor-pointer content-center text-accent">
             {t('diagnostic.audio.transcript')}

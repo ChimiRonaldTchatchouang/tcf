@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Api\AuthController;
 use App\Http\Controllers\Api\DiagnosticController;
+use App\Http\Controllers\Api\ExamController;
 use App\Http\Controllers\Api\HealthController;
 use App\Http\Controllers\Api\HomeController;
 use App\Http\Controllers\Api\MeController;
@@ -41,6 +42,10 @@ Route::prefix('v1')->group(function () {
         Route::post('/practice/sessions', [PracticeController::class, 'start'])->middleware('throttle:practice');
         Route::get('/practice/sessions/{uuid}', [PracticeController::class, 'show']);
         Route::post('/practice/sessions/{uuid}/finish', [PracticeController::class, 'finish']);
+        Route::get('/exams', [ExamController::class, 'index']);
+        Route::post('/exams/{session}/start', [ExamController::class, 'start'])->middleware('throttle:practice');
+        Route::post('/exams/attempts/{uuid}/submit', [ExamController::class, 'submit']);
+        Route::get('/exams/attempts/{uuid}', [ExamController::class, 'show']);
         Route::post('/answers/batch', [PracticeController::class, 'batch'])->middleware('throttle:answers');
     });
 });

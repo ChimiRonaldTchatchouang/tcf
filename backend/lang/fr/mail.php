@@ -57,6 +57,19 @@ return [
         'cta' => 'Reprendre maintenant',
     ],
 
+    'score' => [
+        'subject' => 'Examen blanc :skill : NCLC :nclc estimé',
+        'intro' => 'Voici ta note à l’examen blanc de :skill.',
+        'score' => 'Score',
+        'nclc' => 'NCLC estimé',
+        'reached' => 'Objectif NCLC :target atteint sur cette épreuve. Confirme-le au prochain examen blanc.',
+        'gap' => '{1} Il te manque :count niveau pour le NCLC :target.|[2,*] Il te manque :count niveaux pour le NCLC :target.',
+        'below' => 'Tu es encore sous le NCLC 4 : ton plan insiste sur les bases de cette épreuve.',
+        'correct' => ':correct bonnes réponses sur :total',
+        'cta' => 'Revoir mes réponses',
+        'disclaimer' => 'Estimation Cap7 sur un barème approché : seul le vrai TCF Canada donne un score officiel.',
+    ],
+
     'calendar' => [
         'daily_title' => 'Cap7 : séance TCF (:minutes min)',
         'daily_details' => 'Ta séance du jour sur Cap7 : :url',
