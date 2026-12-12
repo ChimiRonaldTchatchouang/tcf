@@ -3,15 +3,17 @@
 namespace App\Mail;
 
 use App\Models\EeSubmission;
+use App\Models\EoSubmission;
 use App\Models\User;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Mail\Mailables\Content;
 use Illuminate\Mail\Mailables\Envelope;
 
-/** Note d'une production écrite (entraînement ou diagnostic) : note /20, NCLC estimé, 3 conseils. */
+/** Note d'une production écrite ou orale (entraînement, diagnostic) : note /20, NCLC estimé, 3 conseils. */
 class EeGradedMail extends Cap7Mail implements ShouldQueue
 {
-    public function __construct(public User $user, public EeSubmission $submission)
+    /** @param string $skill ee | eo */
+    public function __construct(public User $user, public EeSubmission|EoSubmission $submission, public string $skill = 'ee')
     {
         $this->recipient = $user;
     }
@@ -19,7 +21,7 @@ class EeGradedMail extends Cap7Mail implements ShouldQueue
     public function envelope(): Envelope
     {
         return new Envelope(
-            subject: __('mail.ee.subject', ['score' => $this->submission->score_20]),
+            subject: __("mail.{$this->skill}.subject", ['score' => $this->submission->score_20]),
             replyTo: $this->replyToAddress(),
         );
     }
@@ -33,11 +35,12 @@ class EeGradedMail extends Cap7Mail implements ShouldQueue
             ...$this->common(),
             'user' => $this->user,
             'submission' => $s,
+            'skill' => $this->skill,
             'taskNo' => $s->task?->task_no,
             'nclc' => $s->nclc ?? __('mail.plan.below4'),
-            'summary' => $feedback['summary'] ?? __('mail.ee.empty'),
+            'summary' => $feedback['summary'] ?? __("mail.{$this->skill}.empty"),
             'steps' => $feedback['next_steps'] ?? [],
-            'resultUrl' => rtrim((string) config('app.url'), '/').'/app/ee/correction/'.$s->uuid,
+            'resultUrl' => rtrim((string) config('app.url'), '/')."/app/{$this->skill}/correction/".$s->uuid,
         ]);
     }
 }

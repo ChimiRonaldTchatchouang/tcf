@@ -14,7 +14,7 @@
 </td>
 </tr></table>
 <p style="margin:16px 0 8px;">{{ $verdict }}</p>
-@if ($attempt->skill_code !== 'ee')
+@if (! in_array($attempt->skill_code, ['ee', 'eo'], true))
 <p style="margin:0 0 8px;font-size:15px;color:{{ $theme['ink_muted'] }};font-variant-numeric:tabular-nums;">
 {{ __('mail.score.correct', ['correct' => $attempt->correct, 'total' => 39]) }}
 @foreach ($levels as $level => $l) · {{ $level }} {{ $l['correct'] }}/{{ $l['total'] }}@endforeach

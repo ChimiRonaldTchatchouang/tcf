@@ -48,6 +48,11 @@ class User extends Authenticatable
         return $this->hasMany(EeSubmission::class);
     }
 
+    public function eoSubmissions(): HasMany
+    {
+        return $this->hasMany(EoSubmission::class);
+    }
+
     public function practiceSessions(): HasMany
     {
         return $this->hasMany(PracticeSession::class);

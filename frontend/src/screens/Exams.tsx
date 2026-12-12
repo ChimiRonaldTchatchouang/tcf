@@ -60,7 +60,7 @@ export function Exams() {
               </p>
             </Card>
           )}
-          {(['co', 'ce', 'ee'] as const).map((skill) => {
+          {(['co', 'ce', 'ee', 'eo'] as const).map((skill) => {
             const sessions = list.data.sessions.filter((s) => s.skill === skill);
             if (sessions.length === 0) return null;
             return (
@@ -82,10 +82,13 @@ export function Exams() {
                                 aria-hidden="true"
                                 className="mr-1 inline text-success"
                               />
-                              {t(s.skill === 'ee' ? 'exam.best_ee' : 'exam.best', {
-                                score: s.best.score,
-                                nclc: s.best.nclc ?? '<4',
-                              })}
+                              {t(
+                                s.skill === 'ee' || s.skill === 'eo' ? 'exam.best_ee' : 'exam.best',
+                                {
+                                  score: s.best.score,
+                                  nclc: s.best.nclc ?? '<4',
+                                },
+                              )}
                             </>
                           ) : s.in_progress ? (
                             t('exam.in_progress')
@@ -124,7 +127,6 @@ export function Exams() {
               </section>
             );
           })}
-          <p className="text-callout text-ink-muted">{t('exam.soon_eo')}</p>
         </>
       )}
     </AppShell>

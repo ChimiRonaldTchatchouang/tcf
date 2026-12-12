@@ -41,3 +41,8 @@ export function speakScript(lines: ScriptLine[], rate = 1): Promise<void> {
 export function stopSpeech(): void {
   if (speechAvailable()) window.speechSynthesis.cancel();
 }
+
+/** L'examinateur parle (une voix). Rend la main à la fin de la phrase. */
+export function speakLine(text: string): Promise<void> {
+  return speakScript([{ voice: 'F1', text }]);
+}

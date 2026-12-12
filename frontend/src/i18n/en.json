@@ -259,7 +259,9 @@
     "score_one": "{{count}} right answer out of {{total}}",
     "score_other": "{{count}} right answers out of {{total}}",
     "writing_text": "Write a TCF task and get detailed feedback in under 2 minutes.",
-    "writing_open": "Practise writing"
+    "writing_open": "Practise writing",
+    "speaking_text": "Talk with a voice examiner, then get your mark and tips.",
+    "speaking_open": "Practise speaking"
   },
   "exam": {
     "intro": "Take a full session in real conditions: official timer, no pause. Your mark also arrives by e-mail.",
@@ -311,7 +313,6 @@
     "audio_failed": "The audio could not play on this phone. Move on to the next question; try another browser (Chrome) for the next exam.",
     "no_audio": "This browser cannot play listening audio. Open Cap7 in Chrome to take this exam.",
     "best_ee": "Best mark {{score}}/20 · NCLC {{nclc}}",
-    "soon_eo": "Speaking: mock exams with a voice examiner in a coming update.",
     "rule_writing": "3 tasks to write in any order. The word counter helps you; no spell checker or dictionary.",
     "writing_title": "Writing",
     "tasks_nav": "Tasks",
@@ -320,7 +321,10 @@
     "confirm_writing_one": "{{count}} task is empty and will score 0. Hand in anyway?",
     "confirm_writing_other": "{{count}} tasks are empty and will score 0. Hand in anyway?",
     "writing_grading": "Marking in progress",
-    "writing_grading_hint": "Your 3 texts are marked one by one, usually within a few minutes. Your mark also arrives by e-mail: you can leave this screen."
+    "writing_grading_hint": "Your 3 texts are marked one by one, usually within a few minutes. Your mark also arrives by e-mail: you can leave this screen.",
+    "rule_speaking": "3 tasks in a row with a voice examiner. Speak somewhere quiet; your voice is transcribed for marking.",
+    "rule_time_eo": "{{minutes}} minutes of speaking in total, each task with its own timer (2 minutes of preparation for task 2).",
+    "speaking_grading_hint": "Your 3 speaking tasks are marked one by one, usually within a few minutes. Your mark also arrives by e-mail: you can leave this screen."
   },
   "writing": {
     "title": "Writing",
@@ -385,5 +389,56 @@
     "my_text": "My text",
     "model_answer": "Sample answer",
     "disclaimer": "Automatic AI marking on the TCF Canada grid. Only the real test gives an official mark."
+  },
+  "speaking": {
+    "title": "Speaking",
+    "intro": "Pick a task: the examiner talks to you and you answer out loud. Your browser transcribes your voice, then it is marked.",
+    "no_stt": "Your browser cannot transcribe speech. Open Cap7 in Chrome (Android) or Safari (iPhone) for speaking.",
+    "groups": {
+      "t1": "Task 1: guided interview",
+      "t1_hint": "2 minutes, no preparation. Talk about yourself, your life, your plans.",
+      "t2": "Task 2: interaction",
+      "t2_hint": "5 min 30, after 2 minutes of preparation. Ask questions to the examiner, who plays a role.",
+      "t3": "Task 3: point of view",
+      "t3_hint": "4 min 30, no preparation. Give your opinion on a topic and defend it."
+    },
+    "timing_zero": "No preparation · {{speak}} of speaking.",
+    "timing_one": "{{prep}} min of preparation · {{speak}} of speaking.",
+    "timing_other": "{{prep}} min of preparation · {{speak}} of speaking.",
+    "mic_explain": "Cap7 will ask for microphone access. Your voice is only used to transcribe what you say; the audio is not recorded.",
+    "begin": "Start",
+    "prep": "Preparation",
+    "talk": "Speaking time",
+    "notes": "Your notes (just for you)",
+    "my_notes": "My notes",
+    "ready": "I'm ready, let's start",
+    "examiner": "Examiner",
+    "you": "You",
+    "nothing_heard": "Nothing heard",
+    "mic_denied": "The microphone is blocked. Allow it in your browser settings, then reload the page.",
+    "your_turn": "Your turn to speak",
+    "thinking": "The examiner is thinking…",
+    "examiner_speaking": "The examiner is speaking",
+    "speak_now": "Speak now, we're listening.",
+    "hearing": "We can hear you.",
+    "done_turn": "I've finished answering",
+    "finish_task": "End the task",
+    "examiner_more": "Avez-vous autre chose à ajouter ?",
+    "examiner_repeat": "Pardon, pouvez-vous répéter votre question ?",
+    "result_title": "Feedback on task {{n}}",
+    "again": "Do this task again",
+    "words_spoken_one": "{{count}} word spoken",
+    "words_spoken_other": "{{count}} words spoken",
+    "empty": "We heard nothing: the mark is 0. Check your microphone and speak for the whole time.",
+    "improved": "Improved sample answer",
+    "my_exchange": "My exchange (transcribed)",
+    "exam_progress": "Speaking · task {{n}} of {{total}}",
+    "stt_network": "Transcription is not responding: check your internet connection. Keep talking, we are retrying.",
+    "criteria": {
+      "task": "Task completion",
+      "fluency": "Fluency",
+      "lexicon": "Vocabulary",
+      "grammar": "Grammar"
+    }
   }
 }

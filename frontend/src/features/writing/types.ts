@@ -66,3 +66,14 @@ export interface WritingOverview {
 export function isFinal(status: EeStatus): boolean {
   return status === 'done' || status === 'failed';
 }
+
+/** Ce qu'il faut pour afficher une correction (écrit ou oral). */
+export interface GradedProduction {
+  score_20: number | null;
+  nclc: number | null;
+  word_count: number;
+  text: string;
+  feedback: EeFeedback | null;
+  turns?: Array<{ role: 'examiner' | 'candidate'; text: string }>;
+  task: { model_answer: string | null } | null;
+}

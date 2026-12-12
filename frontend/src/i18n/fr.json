@@ -259,7 +259,9 @@
     "score_one": "{{count}} bonne réponse sur {{total}}",
     "score_other": "{{count}} bonnes réponses sur {{total}}",
     "writing_text": "Rédige une tâche du TCF et reçois une correction détaillée en moins de 2 minutes.",
-    "writing_open": "S'entraîner à l'écrit"
+    "writing_open": "S'entraîner à l'écrit",
+    "speaking_text": "Parle avec un examinateur vocal, puis reçois ta note et des conseils.",
+    "speaking_open": "S'entraîner à l'oral"
   },
   "exam": {
     "intro": "Passe une session complète en conditions réelles : chrono officiel, sans pause. Ta note arrive aussi par e-mail.",
@@ -311,7 +313,6 @@
     "audio_failed": "L'audio n'a pas pu être lu sur ce téléphone. Note la question et passe à la suivante ; essaie un autre navigateur (Chrome) pour le prochain examen.",
     "no_audio": "Ce navigateur ne sait pas lire l'audio de la compréhension orale. Ouvre Cap7 dans Chrome pour passer cet examen.",
     "best_ee": "Meilleure note {{score}}/20 · NCLC {{nclc}}",
-    "soon_eo": "Expression orale : examens blancs avec examinateur vocal dans une prochaine mise à jour.",
     "rule_writing": "3 tâches à rédiger dans l'ordre que tu veux. Le compteur de mots t'aide ; aucun correcteur ni dictionnaire.",
     "writing_title": "Expression écrite",
     "tasks_nav": "Tâches",
@@ -320,7 +321,10 @@
     "confirm_writing_one": "{{count}} tâche est vide et vaudra 0. Remettre quand même ?",
     "confirm_writing_other": "{{count}} tâches sont vides et vaudront 0. Remettre quand même ?",
     "writing_grading": "Correction en cours",
-    "writing_grading_hint": "Tes 3 textes sont corrigés un par un, en général en quelques minutes. Ta note arrive aussi par e-mail : tu peux quitter cet écran."
+    "writing_grading_hint": "Tes 3 textes sont corrigés un par un, en général en quelques minutes. Ta note arrive aussi par e-mail : tu peux quitter cet écran.",
+    "rule_speaking": "3 tâches à la suite avec un examinateur vocal. Parle dans un endroit calme ; ta voix est transcrite pour la correction.",
+    "rule_time_eo": "{{minutes}} minutes de parole au total, chaque tâche avec son propre chrono (2 minutes de préparation pour la tâche 2).",
+    "speaking_grading_hint": "Tes 3 prises de parole sont corrigées une par une, en général en quelques minutes. Ta note arrive aussi par e-mail : tu peux quitter cet écran."
   },
   "writing": {
     "title": "Expression écrite",
@@ -385,5 +389,56 @@
     "my_text": "Mon texte",
     "model_answer": "Exemple de réponse",
     "disclaimer": "Correction automatique par IA sur la grille du TCF Canada. Seul le vrai test donne une note officielle."
+  },
+  "speaking": {
+    "title": "Expression orale",
+    "intro": "Choisis une tâche : l'examinateur te parle, tu réponds à voix haute. Ta voix est transcrite par ton navigateur, puis corrigée.",
+    "no_stt": "Ton navigateur ne sait pas transcrire la voix. Ouvre Cap7 dans Chrome (Android) ou Safari (iPhone) pour l'oral.",
+    "groups": {
+      "t1": "Tâche 1 : entretien dirigé",
+      "t1_hint": "2 minutes, sans préparation. Parle de toi, de ta vie, de tes projets.",
+      "t2": "Tâche 2 : interaction",
+      "t2_hint": "5 min 30, après 2 minutes de préparation. Pose des questions à l'examinateur, qui joue un rôle.",
+      "t3": "Tâche 3 : point de vue",
+      "t3_hint": "4 min 30, sans préparation. Donne ton avis sur un sujet et défends-le."
+    },
+    "timing_zero": "Pas de préparation · {{speak}} de parole.",
+    "timing_one": "{{prep}} min de préparation · {{speak}} de parole.",
+    "timing_other": "{{prep}} min de préparation · {{speak}} de parole.",
+    "mic_explain": "Cap7 va te demander l'accès au micro. Ta voix sert uniquement à transcrire ce que tu dis ; l'audio n'est pas enregistré.",
+    "begin": "Commencer",
+    "prep": "Préparation",
+    "talk": "Temps de parole",
+    "notes": "Tes notes (seulement pour toi)",
+    "my_notes": "Mes notes",
+    "ready": "Je suis prêt, on commence",
+    "examiner": "Examinateur",
+    "you": "Toi",
+    "nothing_heard": "Rien entendu",
+    "mic_denied": "Le micro est bloqué. Autorise-le dans les réglages du navigateur, puis recharge la page.",
+    "your_turn": "À toi de parler",
+    "thinking": "L'examinateur réfléchit…",
+    "examiner_speaking": "L'examinateur parle",
+    "speak_now": "Parle maintenant, on t'écoute.",
+    "hearing": "On t'entend.",
+    "done_turn": "J'ai fini de répondre",
+    "finish_task": "Terminer la tâche",
+    "examiner_more": "Avez-vous autre chose à ajouter ?",
+    "examiner_repeat": "Pardon, pouvez-vous répéter votre question ?",
+    "result_title": "Correction de la tâche {{n}}",
+    "again": "Recommencer cette tâche",
+    "words_spoken_one": "{{count}} mot prononcé",
+    "words_spoken_other": "{{count}} mots prononcés",
+    "empty": "Nous n'avons rien entendu : la note est 0. Vérifie ton micro et parle pendant tout le temps prévu.",
+    "improved": "Exemple de réponse améliorée",
+    "my_exchange": "Mon échange (transcrit)",
+    "exam_progress": "Expression orale · tâche {{n}} sur {{total}}",
+    "stt_network": "La transcription ne répond pas : vérifie ta connexion internet. Continue de parler, on réessaie.",
+    "criteria": {
+      "task": "Réalisation de la tâche",
+      "fluency": "Aisance et débit",
+      "lexicon": "Vocabulaire",
+      "grammar": "Grammaire"
+    }
   }
 }

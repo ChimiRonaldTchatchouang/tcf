@@ -5,15 +5,22 @@ namespace App\Services\Writing;
 use Illuminate\Support\Facades\Validator;
 
 /**
- * Schéma de la correction attendue de l'IA, et sa validation. Le schéma JSON est envoyé en
+ * Schéma de la correction attendue de l'IA (écrit et oral), et sa validation. Le schéma JSON est envoyé en
  * « structured output » ; la validation ici vérifie en plus les bornes que le schéma ne porte pas.
  */
 class Feedback
 {
+    /** Critères de l'écrit. */
     public const CRITERIA = ['task', 'coherence', 'lexicon', 'grammar'];
 
-    /** @return array<string, mixed> */
-    public static function schema(): array
+    /** Critères de l'oral. */
+    public const SPEAKING_CRITERIA = ['task', 'fluency', 'lexicon', 'grammar'];
+
+    /**
+     * @param  list<string>  $keys
+     * @return array<string, mixed>
+     */
+    public static function schema(array $keys = self::CRITERIA): array
     {
         $str = ['type' => 'string'];
 
@@ -30,7 +37,7 @@ class Feedback
                         'additionalProperties' => false,
                         'required' => ['key', 'score', 'comment'],
                         'properties' => [
-                            'key' => ['type' => 'string', 'enum' => self::CRITERIA],
+                            'key' => ['type' => 'string', 'enum' => $keys],
                             'score' => ['type' => 'integer', 'description' => 'De 0 à 5.'],
                             'comment' => $str,
                         ],
@@ -57,11 +64,12 @@ class Feedback
      * Vérifie et normalise la correction. Rejette ce qui est incomplet plutôt que de deviner.
      *
      * @param  array<string, mixed>|null  $data
+     * @param  list<string>  $keys
      * @return array<string, mixed>
      *
      * @throws GradingFailed
      */
-    public static function validate(?array $data): array
+    public static function validate(?array $data, array $keys = self::CRITERIA): array
     {
         if ($data === null) {
             throw new GradingFailed('invalid_output');
@@ -69,7 +77,7 @@ class Feedback
         $v = Validator::make($data, [
             'score_20' => ['required', 'integer', 'between:0,20'],
             'criteria' => ['required', 'array', 'size:4'],
-            'criteria.*.key' => ['required', 'distinct', 'in:'.implode(',', self::CRITERIA)],
+            'criteria.*.key' => ['required', 'distinct', 'in:'.implode(',', $keys)],
             'criteria.*.score' => ['required', 'integer', 'between:0,5'],
             'criteria.*.comment' => ['required', 'string', 'max:1200'],
             'summary' => ['required', 'string', 'max:1500'],
@@ -96,7 +104,7 @@ class Feedback
                 'key' => $key,
                 'score' => (int) $criteria[$key]['score'],
                 'comment' => $criteria[$key]['comment'],
-            ], self::CRITERIA),
+            ], $keys),
             'summary' => $data['summary'],
             'strengths' => array_values($data['strengths']),
             'annotations' => array_map(fn ($a) => [
