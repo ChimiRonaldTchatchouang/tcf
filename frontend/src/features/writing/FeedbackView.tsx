@@ -2,10 +2,18 @@ import { CheckCircle2, Lightbulb, PenLine } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { Card } from '../../components/Card';
 import { ProgressRing } from '../../components/ProgressRing';
-import type { EeSubmission } from './types';
+import type { GradedProduction } from './types';
 
 /** Correction détaillée : note /20, NCLC estimé, 4 critères, erreurs annotées, version améliorée, conseils. */
-export function FeedbackView({ submission, target }: { submission: EeSubmission; target: number }) {
+export function FeedbackView({
+  submission,
+  target,
+  skill = 'ee',
+}: {
+  submission: GradedProduction;
+  target: number;
+  skill?: 'ee' | 'eo';
+}) {
   const { t } = useTranslation();
   const f = submission.feedback;
   const s = submission;
@@ -14,7 +22,7 @@ export function FeedbackView({ submission, target }: { submission: EeSubmission;
     <div className="flex flex-col gap-5">
       <div className="flex items-center gap-5">
         <ProgressRing
-          skill="ee"
+          skill={skill}
           value={s.nclc ?? 3}
           goal={target}
           label={s.nclc === null ? '<4' : undefined}
@@ -24,12 +32,18 @@ export function FeedbackView({ submission, target }: { submission: EeSubmission;
             {t('writing.score', { score: s.score_20 })}
           </p>
           <p className="text-callout text-ink-muted tabular">
-            {t('writing.words_written', { count: s.word_count })}
+            {t(skill === 'eo' ? 'speaking.words_spoken' : 'writing.words_written', {
+              count: s.word_count,
+            })}
           </p>
         </div>
       </div>
 
-      {!f && <p className="text-body text-ink">{t('writing.empty_text')}</p>}
+      {!f && (
+        <p className="text-body text-ink">
+          {t(skill === 'eo' ? 'speaking.empty' : 'writing.empty_text')}
+        </p>
+      )}
 
       {f && (
         <>
@@ -41,7 +55,9 @@ export function FeedbackView({ submission, target }: { submission: EeSubmission;
               {f.criteria.map((c) => (
                 <li key={c.key} className="flex flex-col gap-1 px-4 py-3">
                   <div className="flex items-center justify-between gap-3">
-                    <span className="text-headline text-ink">{t(`writing.criteria.${c.key}`)}</span>
+                    <span className="text-headline text-ink">
+                      {t(`${skill === 'eo' ? 'speaking' : 'writing'}.criteria.${c.key}`)}
+                    </span>
                     <span className="text-headline text-ink tabular">
                       {t('writing.out_of_5', { score: c.score })}
                     </span>
@@ -115,7 +131,7 @@ export function FeedbackView({ submission, target }: { submission: EeSubmission;
           <details className="rounded-md bg-surface p-4">
             <summary className="flex min-h-12 cursor-pointer items-center gap-2 text-headline text-ink">
               <PenLine size={20} strokeWidth={1.75} aria-hidden="true" />
-              {t('writing.improved')}
+              {t(skill === 'eo' ? 'speaking.improved' : 'writing.improved')}
             </summary>
             <p lang="fr" className="mt-2 whitespace-pre-line text-body text-ink">
               {f.improved_version}
@@ -126,11 +142,24 @@ export function FeedbackView({ submission, target }: { submission: EeSubmission;
 
       <details className="rounded-md bg-surface p-4">
         <summary className="flex min-h-12 cursor-pointer items-center text-headline text-ink">
-          {t('writing.my_text')}
+          {t(s.turns ? 'speaking.my_exchange' : 'writing.my_text')}
         </summary>
-        <p lang="fr" className="mt-2 whitespace-pre-line text-body text-ink">
-          {s.text || '—'}
-        </p>
+        {s.turns ? (
+          <ol className="mt-2 flex flex-col gap-2">
+            {s.turns.map((turn, i) => (
+              <li key={i} lang="fr" className="text-body text-ink">
+                <strong>
+                  {turn.role === 'examiner' ? t('speaking.examiner') : t('speaking.you')} :
+                </strong>{' '}
+                {turn.text || '—'}
+              </li>
+            ))}
+          </ol>
+        ) : (
+          <p lang="fr" className="mt-2 whitespace-pre-line text-body text-ink">
+            {s.text || '—'}
+          </p>
+        )}
       </details>
 
       {s.task?.model_answer && (

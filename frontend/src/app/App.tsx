@@ -40,6 +40,13 @@ const Writing = lazy(() => import('../screens/Writing').then((m) => ({ default: 
 const WritingTask = lazy(() =>
   import('../screens/WritingTask').then((m) => ({ default: m.WritingTask })),
 );
+const Speaking = lazy(() => import('../screens/Speaking').then((m) => ({ default: m.Speaking })));
+const SpeakingTask = lazy(() =>
+  import('../screens/SpeakingTask').then((m) => ({ default: m.SpeakingTask })),
+);
+const SpeakingResult = lazy(() =>
+  import('../screens/SpeakingResult').then((m) => ({ default: m.SpeakingResult })),
+);
 const WritingResult = lazy(() =>
   import('../screens/WritingResult').then((m) => ({ default: m.WritingResult })),
 );
@@ -93,6 +100,9 @@ export const routes = [
   { path: '/ee', element: member(<Writing />) },
   { path: '/ee/correction/:uuid', element: member(<WritingResult />) },
   { path: '/ee/:ref', element: member(<WritingTask />) },
+  { path: '/eo', element: member(<Speaking />) },
+  { path: '/eo/correction/:uuid', element: member(<SpeakingResult />) },
+  { path: '/eo/:ref', element: member(<SpeakingTask />) },
   { path: '/profil', element: member(<Profile />) },
   { path: '/catalogue', element: page(Catalogue) },
   { path: '*', element: <Navigate to="/bienvenue" replace /> },

@@ -3,6 +3,7 @@
 namespace App\Console\Commands;
 
 use App\Models\EeTask;
+use App\Models\EoTask;
 use App\Models\ExamSession;
 use App\Models\Question;
 use App\Support\ContentPath;
@@ -12,7 +13,7 @@ use Illuminate\Support\Facades\Validator;
 use Illuminate\Validation\Rule;
 
 /**
- * Charge le contenu (sessions CO/CE/EE, tâche d'écrit du diagnostic) depuis content/.
+ * Charge le contenu (sessions CO/CE/EE/EO, tâche d'écrit du diagnostic) depuis content/.
  * Chaque fichier est validé ; un fichier invalide est refusé en entier et signalé.
  * Idempotent : rejouable à chaque déploiement.
  */
@@ -56,6 +57,19 @@ class ImportContent extends Command
             } else {
                 $errors++;
                 $this->error('ee/'.basename($file).' refusé :');
+                foreach (array_slice($problems, 0, 10) as $p) {
+                    $this->line("  - {$p}");
+                }
+            }
+        }
+
+        foreach (glob("{$root}/sessions/tcf/eo/session-*.json") ?: [] as $file) {
+            $problems = $this->importSpeakingSession($file);
+            if ($problems === []) {
+                $imported++;
+            } else {
+                $errors++;
+                $this->error('eo/'.basename($file).' refusé :');
                 foreach (array_slice($problems, 0, 10) as $p) {
                     $this->line("  - {$p}");
                 }
@@ -221,6 +235,73 @@ class ImportContent extends Command
                     'useful_expressions_json' => $task['useful_expressions_fr'] ?? [],
                     'model_answer_fr' => $task['model_answer_fr'] ?? null,
                     'rubric_version' => $task['rubric_id'] ?? ($data['rubric']['id'] ?? null),
+                    'rubric_json' => $data['rubric']['criteria'],
+                ]);
+            }
+        });
+
+        return [];
+    }
+
+    /** @return list<string> Session d'expression orale : 3 tâches, l'examinateur (consigne, relances, fiche de rôle). */
+    private function importSpeakingSession(string $file): array
+    {
+        $data = json_decode((string) file_get_contents($file), true);
+        if (! is_array($data)) {
+            return ['JSON illisible'];
+        }
+
+        $validator = Validator::make($data, [
+            'id' => ['required', 'string', 'max:32', 'regex:/^tcf-eo-s\d{2}$/'],
+            'skill' => ['required', Rule::in(['eo'])],
+            'number' => ['required', 'integer', 'between:1,99'],
+            'duration_seconds' => ['required', 'integer', 'min:60'],
+            'rubric.criteria' => ['required', 'array', 'min:1'],
+            'tasks' => ['required', 'array', 'size:3'],
+            'tasks.*.id' => ['required', 'string', 'max:48', 'distinct'],
+            'tasks.*.task_no' => ['required', 'integer', 'between:1,3', 'distinct'],
+            'tasks.*.kind' => ['required', Rule::in(['entretien_dirige', 'interaction', 'point_de_vue'])],
+            'tasks.*.prompt_fr' => ['required', 'string'],
+            'tasks.*.prep_seconds' => ['required', 'integer', 'min:0'],
+            'tasks.*.speak_seconds' => ['required', 'integer', 'min:30'],
+            'tasks.*.examiner.opening_fr' => ['required', 'string'],
+            'tasks.*.examiner.follow_ups_fr' => ['present', 'array'],
+        ]);
+        $problems = $validator->errors()->all();
+        foreach ($data['tasks'] ?? [] as $i => $task) {
+            if (($task['kind'] ?? '') === 'interaction' && empty($task['examiner']['role_card_fr'])) {
+                $problems[] = "tasks.{$i} : fiche de rôle (role_card_fr) manquante pour l'interaction";
+            }
+        }
+        if ($problems !== []) {
+            return $problems;
+        }
+
+        DB::transaction(function () use ($data) {
+            ExamSession::query()->updateOrCreate(['id' => $data['id']], [
+                'exam' => 'tcf',
+                'skill_code' => 'eo',
+                'number' => $data['number'],
+                'title' => $data['title'] ?? sprintf('Session %02d', $data['number']),
+                'duration_seconds' => $data['duration_seconds'],
+                'status' => $data['status'] ?? 'draft',
+                'content_version' => $data['content_version'] ?? 1,
+            ]);
+            foreach ($data['tasks'] as $task) {
+                EoTask::query()->updateOrCreate(['ref' => $task['id']], [
+                    'exam_session_id' => $data['id'],
+                    'task_no' => $task['task_no'],
+                    'kind' => $task['kind'],
+                    'name_fr' => $task['name_fr'] ?? null,
+                    'prompt_fr' => $task['prompt_fr'],
+                    'prep_seconds' => $task['prep_seconds'],
+                    'speak_seconds' => $task['speak_seconds'],
+                    'opening_fr' => $task['examiner']['opening_fr'],
+                    'role_card_fr' => $task['examiner']['role_card_fr'] ?? null,
+                    'follow_ups_json' => $task['examiner']['follow_ups_fr'],
+                    'expected_points_json' => $task['expected_points_fr'] ?? [],
+                    'useful_expressions_json' => $task['useful_expressions_fr'] ?? [],
+                    'cefr_target' => $task['cefr_target'] ?? null,
                     'rubric_json' => $data['rubric']['criteria'],
                 ]);
             }

@@ -41,6 +41,11 @@ return [
         'timeout' => (int) env('ANTHROPIC_TIMEOUT', 150),
         // Corrections par apprenant et par jour (le diagnostic et les examens blancs comptent).
         'daily_limit' => (int) env('EE_DAILY_LIMIT', 10),
+        'daily_limit_eo' => (int) env('EO_DAILY_LIMIT', 10),
+        // L'examinateur de l'oral répond à voix haute : effort bas pour répondre en quelques secondes.
+        'examiner_effort' => env('ANTHROPIC_EXAMINER_EFFORT', 'low'),
+        // Répliques de l'examinateur par tâche d'interaction (garde-fou de coût).
+        'examiner_max_turns' => 30,
     ],
 
     'cefr_levels' => ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'],

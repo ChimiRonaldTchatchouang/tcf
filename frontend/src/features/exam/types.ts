@@ -1,7 +1,8 @@
 import type { Label, McqSkill, Question } from '../diagnostic/types';
+import type { EoSubmission, EoTask, Recording } from '../speaking/types';
 import type { EeSubmission, EeTask } from '../writing/types';
 
-export type ExamSkill = McqSkill | 'ee';
+export type ExamSkill = McqSkill | 'ee' | 'eo';
 
 export interface ExamListItem {
   id: string;
@@ -35,6 +36,9 @@ export interface LocalExam {
   /** Examen d'EE : les 3 tâches et les textes en cours. */
   tasks?: EeTask[];
   texts?: Record<string, string>;
+  /** Examen d'EO : les 3 tâches et ce qui a été dit. */
+  speakingTasks?: EoTask[];
+  recordings?: Record<string, Recording>;
   current: number;
   /** Décalage horloge serveur − horloge du téléphone, en ms. */
   offset: number;
@@ -67,11 +71,11 @@ export interface ExamResult {
   }>;
 }
 
-/** Résultat d'un examen blanc d'EE : note quand les 3 corrections sont faites. */
+/** Résultat d'un examen blanc d'EE ou d'EO : note quand les 3 corrections sont faites. */
 export interface WritingExamResult {
   attempt: {
     uuid: string;
-    skill: 'ee';
+    skill: 'ee' | 'eo';
     number: number;
     status: 'grading' | 'done' | 'failed';
     score: number | null;
@@ -80,5 +84,5 @@ export interface WritingExamResult {
     submitted_at: string;
     target_nclc: number;
   };
-  submissions: EeSubmission[];
+  submissions: Array<EeSubmission | EoSubmission>;
 }

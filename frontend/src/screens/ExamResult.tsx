@@ -27,7 +27,7 @@ export function ExamResult() {
     staleTime: Infinity,
   });
 
-  if (result.isError) {
+  if (result.isError && !result.data) {
     return (
       <Screen>
         <StatusBanner kind="error" onRetry={() => void result.refetch()} />
@@ -45,7 +45,8 @@ export function ExamResult() {
     );
   }
 
-  if (result.data.attempt.skill === 'ee') return <WritingExamResult uuid={uuid} />;
+  if (result.data.attempt.skill === 'ee' || result.data.attempt.skill === 'eo')
+    return <WritingExamResult uuid={uuid} />;
 
   const { attempt: a, review } = result.data as Result;
   const gap = a.nclc === null ? null : a.target_nclc - a.nclc;

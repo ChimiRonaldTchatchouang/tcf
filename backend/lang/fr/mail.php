@@ -80,6 +80,14 @@ return [
         'disclaimer' => 'Correction automatique par IA, sur la grille du TCF Canada : seul le vrai test donne une note officielle.',
     ],
 
+    'eo' => [
+        'subject' => 'Ta prise de parole est corrigée : :score/20',
+        'intro' => 'Ta prise de parole est corrigée.',
+        'intro_task' => 'Ta prise de parole (tâche :task) est corrigée.',
+        'empty' => 'Nous n’avons rien entendu : vérifie ton micro et parle pendant tout le temps prévu.',
+        'disclaimer' => 'Correction automatique par IA à partir de la transcription de ta voix : seul le vrai test donne une note officielle.',
+    ],
+
     'calendar' => [
         'daily_title' => 'Cap7 : séance TCF (:minutes min)',
         'daily_details' => 'Ta séance du jour sur Cap7 : :url',

@@ -1,5 +1,6 @@
 import { load, save } from '../../lib/storage';
 import type { Label } from '../diagnostic/types';
+import type { Recording } from '../speaking/types';
 import type { LocalExam } from './types';
 
 const KEY = 'cap7.exam.v1';
@@ -29,6 +30,18 @@ export function writeExam(uuid: string, ref: string, text: string): LocalExam | 
   const exam = getExam(uuid);
   if (!exam) return null;
   const next = { ...exam, texts: { ...exam.texts, [ref]: text } };
+  save(KEY, next);
+  return next;
+}
+
+export function recordExam(uuid: string, recording: Recording, current: number): LocalExam | null {
+  const exam = getExam(uuid);
+  if (!exam) return null;
+  const next = {
+    ...exam,
+    current,
+    recordings: { ...exam.recordings, [recording.task]: recording },
+  };
   save(KEY, next);
   return next;
 }

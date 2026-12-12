@@ -1,7 +1,7 @@
 @extends('mail.layout')
 @section('body')
 <p style="margin:0 0 12px;">{{ __('mail.hello', ['name' => $user->first_name]) }}</p>
-<p style="margin:0 0 16px;">{{ $taskNo ? __('mail.ee.intro_task', ['task' => $taskNo]) : __('mail.ee.intro') }}</p>
+<p style="margin:0 0 16px;">{{ $taskNo ? __("mail.{$skill}.intro_task", ['task' => $taskNo]) : __("mail.{$skill}.intro") }}</p>
 <table role="presentation" cellpadding="0" cellspacing="0" width="100%"><tr>
 <td style="padding:16px;background:{{ $theme['surface'] }};border-radius:12px;text-align:center;width:50%;">
 <div style="font-size:13px;color:{{ $theme['ink_muted'] }};">{{ __('mail.score.score') }}</div>
@@ -21,5 +21,5 @@
 </ol>
 @endif
 @include('mail.button', ['href' => $resultUrl, 'label' => __('mail.ee.cta')])
-<p style="margin:0;font-size:15px;color:{{ $theme['ink_muted'] }};">{{ __('mail.ee.disclaimer') }}</p>
+<p style="margin:0;font-size:15px;color:{{ $theme['ink_muted'] }};">{{ __("mail.{$skill}.disclaimer") }}</p>
 @endsection

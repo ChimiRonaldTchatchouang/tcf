@@ -80,6 +80,14 @@ return [
         'disclaimer' => 'Automatic AI marking on the TCF Canada grid: only the real test gives an official mark.',
     ],
 
+    'eo' => [
+        'subject' => 'Your speaking has been marked: :score/20',
+        'intro' => 'Your speaking has been marked.',
+        'intro_task' => 'Your speaking (task :task) has been marked.',
+        'empty' => 'We heard nothing: check your microphone and speak for the whole time.',
+        'disclaimer' => 'Automatic AI marking from the transcript of your voice: only the real test gives an official mark.',
+    ],
+
     'calendar' => [
         'daily_title' => 'Cap7: TCF session (:minutes min)',
         'daily_details' => 'Your daily session on Cap7: :url',

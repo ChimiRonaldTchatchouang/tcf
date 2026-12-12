@@ -37,13 +37,13 @@ class ScoreMail extends Cap7Mail implements ShouldQueue
             'user' => $this->user,
             'skill' => __('mail.skills.'.$a->skill_code),
             'attempt' => $a,
-            'max' => $a->skill_code === 'ee' ? 20 : config('cap7.max_score'),
+            'max' => in_array($a->skill_code, ['ee', 'eo'], true) ? 20 : config('cap7.max_score'),
             'nclc' => $a->nclc ?? __('mail.plan.below4'),
             'verdict' => $gap === null ? __('mail.score.below')
                 : ($gap <= 0 ? __('mail.score.reached', ['target' => $this->user->target_nclc])
                 : trans_choice('mail.score.gap', $gap, ['count' => $gap, 'target' => $this->user->target_nclc])),
             'resultUrl' => rtrim((string) config('app.url'), '/').'/app/examens/resultat/'.$a->uuid,
-            'cta' => $a->skill_code === 'ee' ? __('mail.ee.cta') : __('mail.score.cta'),
+            'cta' => in_array($a->skill_code, ['ee', 'eo'], true) ? __('mail.ee.cta') : __('mail.score.cta'),
             'levels' => collect($a->by_level_json ?? [])->sortKeys()->all(),
         ]);
     }

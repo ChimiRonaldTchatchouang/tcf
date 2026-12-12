@@ -6,14 +6,19 @@ use App\Http\Controllers\Controller;
 use App\Http\Resources\DiagnosticQuestionResource;
 use App\Http\Resources\EeSubmissionResource;
 use App\Http\Resources\EeTaskResource;
+use App\Http\Resources\EoSubmissionResource;
+use App\Http\Resources\EoTaskResource;
 use App\Mail\ScoreMail;
 use App\Models\EeSubmission;
 use App\Models\EeTask;
+use App\Models\EoSubmission;
+use App\Models\EoTask;
 use App\Models\ExamAttempt;
 use App\Models\ExamSession;
 use App\Models\Question;
 use App\Services\Account\AccountService;
 use App\Services\Exam\ExamGrader;
+use App\Services\Speaking\SpeakingService;
 use App\Services\Writing\WritingService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -27,8 +32,8 @@ use Illuminate\Support\Str;
  */
 class ExamController extends Controller
 {
-    /** Épreuves passées en examen blanc (EO : jalon J7). */
-    public const SKILLS = ['co', 'ce', 'ee'];
+    /** Épreuves passées en examen blanc. */
+    public const SKILLS = ['co', 'ce', 'ee', 'eo'];
 
     /** GET /exams : sessions réservées aux examens blancs, avec le meilleur résultat et le prochain prévu. */
     public function index(Request $request): JsonResponse
@@ -84,15 +89,17 @@ class ExamController extends Controller
                 'exam_session_id' => $exam->id,
                 'skill_code' => $exam->skill_code,
                 'started_at' => now(),
-                'deadline_at' => now()->addSeconds($exam->duration_seconds),
+                'deadline_at' => now()->addSeconds($this->allowedSeconds($exam)),
             ]);
 
-        $payload = $exam->skill_code === 'ee'
-            ? ['tasks' => EeTaskResource::collection(EeTask::query()->where('exam_session_id', $exam->id)->orderBy('task_no')->get())]
+        $payload = match ($exam->skill_code) {
+            'ee' => ['tasks' => EeTaskResource::collection(EeTask::query()->where('exam_session_id', $exam->id)->orderBy('task_no')->get())],
+            'eo' => ['tasks' => EoTaskResource::collection(EoTask::query()->where('exam_session_id', $exam->id)->orderBy('task_no')->get())],
             // Sans réponse ni explication : elles ne sont envoyées qu'après la remise.
-            : ['questions' => DiagnosticQuestionResource::collection(
+            default => ['questions' => DiagnosticQuestionResource::collection(
                 Question::query()->with('choices')->where('exam_session_id', $exam->id)->orderBy('position')->get()
-            )];
+            )],
+        };
 
         return response()->json([
             'attempt' => [
@@ -108,11 +115,14 @@ class ExamController extends Controller
     }
 
     /** POST /exams/attempts/{uuid}/submit : remise (une seule fois), note, NCLC estimé, e-mail. */
-    public function submit(Request $request, string $uuid, ExamGrader $grader, AccountService $accounts, WritingService $writing): JsonResponse
+    public function submit(Request $request, string $uuid, ExamGrader $grader, AccountService $accounts, WritingService $writing, SpeakingService $speaking): JsonResponse
     {
         $attempt = $this->find($request, $uuid);
         if ($attempt->skill_code === 'ee') {
             return $this->submitWriting($request, $attempt, $writing);
+        }
+        if ($attempt->skill_code === 'eo') {
+            return $this->submitSpeaking($request, $attempt, $speaking);
         }
         $data = $request->validate([
             'answers' => ['present', 'array', 'max:39'],
@@ -159,13 +169,44 @@ class ExamController extends Controller
         return $this->show($request, $attempt->uuid);
     }
 
+    /** Remise de l'examen blanc d'EO : transcription des 3 tâches, corrigées en file d'attente. */
+    private function submitSpeaking(Request $request, ExamAttempt $attempt, SpeakingService $speaking): JsonResponse
+    {
+        $data = $request->validate([
+            'recordings' => ['present', 'array', 'max:3'],
+            'recordings.*.task' => ['required', 'string', 'max:48'],
+            'recordings.*.turns' => ['present', 'array', 'max:80'],
+            'recordings.*.turns.*.role' => ['required', 'in:examiner,candidate'],
+            'recordings.*.turns.*.text' => ['present', 'nullable', 'string', 'max:5000'],
+            'recordings.*.speaking_seconds' => ['required', 'integer', 'min:0', 'max:900'],
+            'recordings.*.confidence' => ['nullable', 'numeric', 'between:0,1'],
+        ]);
+        $user = $request->user();
+
+        DB::transaction(function () use ($attempt, $data, $user, $speaking) {
+            $locked = ExamAttempt::query()->lockForUpdate()->find($attempt->id);
+            if ($locked->submitted_at !== null) {
+                return;
+            }
+            $given = collect($data['recordings'])->keyBy('task');
+            $now = now();
+            $locked->update(['submitted_at' => $now, 'late' => $now->greaterThan($locked->deadline_at->copy()->addMinutes(2))]);
+            foreach (EoTask::query()->where('exam_session_id', $locked->exam_session_id)->orderBy('task_no')->get() as $task) {
+                $r = $given->get($task->ref);
+                $speaking->submit($user, $task, $r['turns'] ?? [], (int) ($r['speaking_seconds'] ?? 0), $r['confidence'] ?? null, 'exam', attempt: $locked);
+            }
+        });
+
+        return $this->show($request, $attempt->uuid);
+    }
+
     /** GET /exams/attempts/{uuid} : résultat et correction détaillée (après remise seulement). */
     public function show(Request $request, string $uuid): JsonResponse
     {
         $attempt = $this->find($request, $uuid);
         abort_if($attempt->submitted_at === null, 409, __('exam.not_submitted'));
-        if ($attempt->skill_code === 'ee') {
-            return $this->showWriting($request, $attempt);
+        if (in_array($attempt->skill_code, ['ee', 'eo'], true)) {
+            return $this->showProduction($request, $attempt);
         }
         $en = app()->getLocale() === 'en';
         $given = $attempt->answers()->get()->keyBy('question_id');
@@ -199,15 +240,18 @@ class ExamController extends Controller
         ]);
     }
 
-    private function showWriting(Request $request, ExamAttempt $attempt): JsonResponse
+    /** Résultat d'un examen d'écrit ou d'oral : note quand les 3 tâches sont corrigées. */
+    private function showProduction(Request $request, ExamAttempt $attempt): JsonResponse
     {
-        $subs = EeSubmission::query()->with('task')->where('exam_attempt_id', $attempt->id)->get()->sortBy('task.task_no')->values();
-        $final = $subs->every(fn (EeSubmission $s) => $s->isFinal());
+        $eo = $attempt->skill_code === 'eo';
+        $subs = ($eo ? EoSubmission::query() : EeSubmission::query())
+            ->with('task')->where('exam_attempt_id', $attempt->id)->get()->sortBy('task.task_no')->values();
+        $final = $subs->every(fn ($s) => $s->isFinal());
 
         return response()->json([
             'attempt' => [
                 'uuid' => $attempt->uuid,
-                'skill' => 'ee',
+                'skill' => $attempt->skill_code,
                 'number' => $attempt->examSession->number,
                 // grading : corrections en cours ; done : note disponible ; failed : aucune tâche n'a pu être corrigée.
                 'status' => $attempt->score !== null ? 'done' : ($final ? 'failed' : 'grading'),
@@ -217,8 +261,18 @@ class ExamController extends Controller
                 'submitted_at' => $attempt->submitted_at->toIso8601String(),
                 'target_nclc' => $request->user()->target_nclc,
             ],
-            'submissions' => EeSubmissionResource::collection($subs),
+            'submissions' => $eo ? EoSubmissionResource::collection($subs) : EeSubmissionResource::collection($subs),
         ]);
+    }
+
+    /** Oral : 12 min de parole, plus la préparation de la tâche 2 et les transitions entre tâches. */
+    private function allowedSeconds(ExamSession $exam): int
+    {
+        if ($exam->skill_code !== 'eo') {
+            return $exam->duration_seconds;
+        }
+
+        return $exam->duration_seconds + (int) EoTask::query()->where('exam_session_id', $exam->id)->sum('prep_seconds') + 180;
     }
 
     private function find(Request $request, string $uuid): ExamAttempt

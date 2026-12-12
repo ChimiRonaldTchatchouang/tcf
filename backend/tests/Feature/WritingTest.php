@@ -9,6 +9,7 @@ use App\Models\ExamAttempt;
 use App\Models\ExamSession;
 use App\Models\NclcEstimate;
 use App\Models\User;
+use App\Services\Ai\ClaudeClient;
 use App\Services\Writing\ClaudeWritingGrader;
 use App\Services\Writing\Feedback;
 use App\Services\Writing\GradingFailed;
@@ -243,7 +244,7 @@ it('appelle l’API Claude avec le schéma, l’effort, la réflexion adaptative
     ]))]));
     $stack->push(Middleware::history($history));
 
-    $result = (new ClaudeWritingGrader(new GuzzleClient(['handler' => $stack])))->grade($task, 'Mon texte', 2, 'en');
+    $result = (new ClaudeWritingGrader(new ClaudeClient(new GuzzleClient(['handler' => $stack]))))->grade($task, 'Mon texte', 2, 'en');
 
     expect($result['feedback']['score_20'])->toBe(12)
         ->and($result['input_tokens'])->toBe(1200)
@@ -268,7 +269,7 @@ it('signale un refus du modèle et une sortie invalide', function () {
         'content' => [['type' => 'text', 'text' => $text]], 'stop_reason' => $stop, 'stop_sequence' => null,
         'usage' => ['input_tokens' => 1, 'output_tokens' => 1],
     ]));
-    $grader = fn (Response $r) => new ClaudeWritingGrader(new GuzzleClient(['handler' => HandlerStack::create(new MockHandler([$r]))]));
+    $grader = fn (Response $r) => new ClaudeWritingGrader(new ClaudeClient(new GuzzleClient(['handler' => HandlerStack::create(new MockHandler([$r]))])));
 
     expect(fn () => $grader($reply('refusal', ''))->grade($task, 'x', 1, 'fr'))->toThrow(GradingFailed::class, 'refused');
     expect(fn () => $grader($reply('end_turn', '{"score_20": 25}'))->grade($task, 'x', 1, 'fr'))->toThrow(GradingFailed::class, 'invalid_output');
@@ -277,7 +278,7 @@ it('signale un refus du modèle et une sortie invalide', function () {
 it('refuse de corriger sans clé d’API', function () {
     makeWritingSession(11);
     config(['cap7.ai.key' => null]);
-    expect(fn () => (new ClaudeWritingGrader)->grade(EeTask::first(), 'x', 1, 'fr'))->toThrow(GradingFailed::class, 'unavailable');
+    expect(fn () => (new ClaudeWritingGrader(new ClaudeClient))->grade(EeTask::first(), 'x', 1, 'fr'))->toThrow(GradingFailed::class, 'unavailable');
 });
 
 it('corrige aussi l’écrit du diagnostic après l’inscription', function () {

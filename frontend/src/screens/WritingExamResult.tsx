@@ -24,7 +24,7 @@ export function WritingExamResult({ uuid }: { uuid: string }) {
 
   return (
     <Screen
-      title={t('exam.result_title', { skill: t('skills.ee.name'), n: a.number })}
+      title={t('exam.result_title', { skill: t(`skills.${a.skill}.name`), n: a.number })}
       actions={<Button onClick={() => navigate('/examens')}>{t('exam.back_list')}</Button>}
     >
       {a.status === 'grading' && (
@@ -39,7 +39,9 @@ export function WritingExamResult({ uuid }: { uuid: string }) {
             className="animate-spin text-accent motion-reduce:animate-none"
           />
           <p className="text-headline text-ink">{t('exam.writing_grading')}</p>
-          <p className="text-callout text-ink-muted">{t('exam.writing_grading_hint')}</p>
+          <p className="text-callout text-ink-muted">
+            {t(a.skill === 'eo' ? 'exam.speaking_grading_hint' : 'exam.writing_grading_hint')}
+          </p>
         </div>
       )}
       {a.status === 'failed' && (
@@ -51,7 +53,7 @@ export function WritingExamResult({ uuid }: { uuid: string }) {
         <>
           <div className="flex items-center gap-5">
             <ProgressRing
-              skill="ee"
+              skill={a.skill}
               value={a.nclc ?? 3}
               goal={a.target_nclc}
               label={a.nclc === null ? '<4' : undefined}
@@ -80,7 +82,7 @@ export function WritingExamResult({ uuid }: { uuid: string }) {
               </summary>
               <div className="mt-3">
                 {s.status === 'done' ? (
-                  <FeedbackView submission={s} target={a.target_nclc} />
+                  <FeedbackView submission={s} target={a.target_nclc} skill={a.skill} />
                 ) : (
                   <p className="text-callout text-ink">{t('writing.errors.unavailable')}</p>
                 )}
