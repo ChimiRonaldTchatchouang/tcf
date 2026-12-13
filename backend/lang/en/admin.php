@@ -11,4 +11,7 @@ return [
     'no_account' => 'No account with this address. The person must create an account first.',
     'suspended_account' => 'This account is suspended. Reactivate it first.',
     'ai_key_missing' => 'The AI provider key is not set: a retry would fail again.',
+    'message_no_recipient' => 'No recipient for this choice.',
+    'message_confirm' => 'Type the number of recipients (:count) to confirm.',
+    'export_columns' => ['No.', 'Date', 'First name', 'Email', 'Amount (XAF)', 'Source', 'Start', 'End', 'Revoked on', 'Granted by', 'Note'],
 ];

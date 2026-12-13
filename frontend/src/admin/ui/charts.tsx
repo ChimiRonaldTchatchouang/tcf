@@ -9,7 +9,11 @@ import { NS } from '../i18n';
  * traits fins, grille discrète, info-bulle au survol et vue en tableau. Couleur = token de la charte.
  */
 
-type Point = { date: string; value: number };
+type Point = {
+  date: string;
+  value: number;
+  /** Libellé affiché à la place de la date (ex. un mois). */ label?: string;
+};
 type Tone = 'accent' | 'skill-co' | 'skill-ce' | 'skill-ee' | 'skill-eo';
 
 const STROKE: Record<Tone, string> = {
@@ -85,7 +89,7 @@ function Frame({
             <tbody>
               {points.map((p) => (
                 <tr key={p.date} className="border-t border-line">
-                  <td className="py-1">{fmtDayShort(p.date)}</td>
+                  <td className="py-1">{p.label ?? fmtDayShort(p.date)}</td>
                   <td className="py-1 text-right">{format(p.value)}</td>
                 </tr>
               ))}
@@ -149,7 +153,7 @@ function XLabels({ points, x, H }: { points: Point[]; x: (i: number) => number; 
           textAnchor={i === 0 ? 'start' : i === points.length - 1 ? 'end' : 'middle'}
           className="fill-ink-muted text-caption"
         >
-          {fmtDayShort(points[i]!.date)}
+          {points[i]!.label ?? fmtDayShort(points[i]!.date)}
         </text>
       ))}
     </g>
@@ -171,7 +175,7 @@ function Tooltip({
       className="pointer-events-none absolute top-0 -translate-x-1/2 rounded-sm bg-ink px-3 py-2 text-caption text-bg shadow-float"
       style={{ left }}
     >
-      <span className="block">{fmtDayShort(point.date)}</span>
+      <span className="block">{point.label ?? fmtDayShort(point.date)}</span>
       <span className="block text-headline tabular">{format(point.value)}</span>
     </div>
   );

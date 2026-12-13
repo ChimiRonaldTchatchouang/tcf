@@ -99,6 +99,7 @@ export interface Copy {
 }
 
 export interface UserDetail {
+  passes: PassRow[];
   user: UserRow & {
     locale: string;
     timezone: string;
@@ -345,4 +346,80 @@ export interface AuditData extends Paged<{
   created_at: string | null;
 }> {
   actions: string[];
+}
+
+export interface Remaining {
+  ends_at: string | null;
+  unlimited: boolean;
+  /** Jours restants (arrondis au-dessus) ; négatif : expiré depuis N jours. */
+  days_left: number | null;
+  state: 'active' | 'expiring' | 'expired' | 'none';
+}
+
+export interface FinanceOverview {
+  currency: 'XAF';
+  offer: { price_xaf: number; days: number };
+  summary: {
+    month_xaf: number;
+    prev_month_xaf: number;
+    total_xaf: number;
+    passes: number;
+    offered: number;
+    paying_learners: number;
+    per_learner_xaf: number;
+    refunded_xaf: number;
+    refunded: number;
+    active: number;
+    expiring_7d: number;
+  };
+  series: Array<{ date: string; amount_xaf: number; passes: number }>;
+  by_source: Array<{ source: string; passes: number; amount_xaf: number }>;
+}
+
+export type FinanceLearners = Paged<
+  Remaining & {
+    user: { id: number; first_name: string; email: string } | null;
+    email: string | null;
+    passes: number;
+    total_xaf: number;
+    first_at: string | null;
+    last_at: string | null;
+  }
+>;
+
+export interface SubscriptionsPage extends Paged<
+  Remaining & {
+    user: { id: number; first_name: string; email: string; status: string };
+    since: string | null;
+    passes: number;
+    total_xaf: number;
+  }
+> {
+  counts: { active: number; expiring: number; expired: number };
+}
+
+export interface PassRow {
+  id: number;
+  amount_xaf: number;
+  source: string;
+  starts_at: string | null;
+  ends_at: string | null;
+  revoked_at: string | null;
+  created_at: string | null;
+  note: string | null;
+}
+
+export type Audience = 'user' | 'all' | 'active' | 'none' | 'expiring' | 'expired' | 'inactive';
+export type Cta = 'none' | 'app' | 'offer' | 'exams';
+
+export interface MessagesPage extends Paged<{
+  id: number;
+  audience: Audience;
+  user: { id: number; first_name: string; email: string } | null;
+  subject: string;
+  recipients: number;
+  sent_by: string | null;
+  created_at: string | null;
+}> {
+  audiences: Record<Exclude<Audience, 'user'>, number>;
 }

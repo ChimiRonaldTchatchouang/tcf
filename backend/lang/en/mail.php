@@ -104,6 +104,7 @@ return [
         'title' => 'Done',
         'daily' => 'You will no longer get the daily email. You can turn it back on in your profile.',
         'reminders' => 'You will no longer get reminders. You can turn them back on in your profile.',
+        'news' => 'You will no longer get news from the Cap7 team. Emails about your account will still arrive.',
     ],
 
     'signature' => [
@@ -146,5 +147,13 @@ return [
         ],
         'account_found' => 'Account found: :email',
         'account_missing' => 'No account with this address yet.',
+    ],
+
+    'message' => [
+        'cta' => [
+            'app' => 'Open Cap7',
+            'offer' => 'See the offer',
+            'exams' => 'Take a mock exam',
+        ],
     ],
 ];

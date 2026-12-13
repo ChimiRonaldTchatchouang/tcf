@@ -8,7 +8,9 @@ import { Gate } from './Gate';
 import { AdminsScreen } from './screens/Admins';
 import { AiScreen } from './screens/Ai';
 import { ContentScreen } from './screens/Content';
+import { ComposeScreen } from './screens/Compose';
 import { EmailsScreen } from './screens/Emails';
+import { FinancesScreen } from './screens/Finances';
 import { OverviewScreen } from './screens/Overview';
 import { RequestsScreen } from './screens/Requests';
 import { SessionScreen } from './screens/Session';
@@ -77,6 +79,8 @@ export default function AdminRoot() {
         <Route path="candidats" element={<UsersScreen />} />
         <Route path="candidats/:id" element={<UserScreen selfEmail={session.data.email} />} />
         <Route path="demandes" element={<RequestsScreen />} />
+        <Route path="finances" element={<FinancesScreen />} />
+        <Route path="emails/ecrire" element={<ComposeScreen />} />
         <Route path="contenu" element={<ContentScreen />} />
         <Route path="contenu/:id" element={<SessionScreen />} />
         <Route path="ia" element={<AiScreen />} />

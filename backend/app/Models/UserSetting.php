@@ -18,7 +18,7 @@ class UserSetting extends Model
     {
         return [
             'sounds_enabled' => 'boolean', 'haptics_enabled' => 'boolean', 'audio_speed' => 'float',
-            'email_daily' => 'boolean', 'email_reminders' => 'boolean',
+            'email_daily' => 'boolean', 'email_reminders' => 'boolean', 'email_news' => 'boolean',
         ];
     }
 }

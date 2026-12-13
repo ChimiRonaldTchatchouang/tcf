@@ -19,7 +19,7 @@ export function Pills<T extends string>({
       role="radiogroup"
       aria-label={label}
       className={cx(
-        'inline-flex max-w-full flex-wrap gap-1 rounded-full p-1',
+        'inline-flex max-w-full gap-1 overflow-x-auto rounded-full p-1',
         tone === 'surface' ? 'bg-surface' : tone === 'bg' ? 'bg-bg' : 'bg-bg/15',
       )}
     >
@@ -33,7 +33,7 @@ export function Pills<T extends string>({
             aria-checked={active}
             onClick={() => onChange(o.value)}
             className={cx(
-              'min-h-12 rounded-full px-4 text-callout transition-colors duration-[120ms]',
+              'min-h-12 shrink-0 rounded-full px-4 text-callout whitespace-nowrap transition-colors duration-[120ms]',
               tone === 'ink'
                 ? active
                   ? 'bg-bg text-ink'

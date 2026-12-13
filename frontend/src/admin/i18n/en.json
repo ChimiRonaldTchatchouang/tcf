@@ -8,7 +8,8 @@
     "ai": "AI grading",
     "emails": "Emails",
     "system": "System",
-    "admins": "Access"
+    "admins": "Access",
+    "finances": "Finances"
   },
   "top": {
     "search": "Find a learner (email or first name)",
@@ -209,7 +210,8 @@
     "confirmEmail": "Account address",
     "deleteConfirm": "Delete for good",
     "deleted": "Account deleted.",
-    "self": "This is your account: these actions do not apply to you."
+    "self": "This is your account: these actions do not apply to you.",
+    "write": "Write"
   },
   "content": {
     "title": "Content and sessions",
@@ -308,13 +310,22 @@
       "reminder_2": "2-day reminder",
       "reminder_5": "5-day reminder",
       "plan": "Study plan",
-      "scores": "Scores"
+      "scores": "Scores",
+      "message": "Team message"
     },
     "col": {
       "date": "Sent",
       "kind": "Type",
       "learner": "Learner"
-    }
+    },
+    "write": "Write an email",
+    "queued_one": "Email on its way to {{count}} recipient. It leaves within a minute.",
+    "queued_other": "Emails on their way to {{count}} recipients, 2 per second.",
+    "history": "Team emails",
+    "historyHint": "What you wrote to a learner or a group.",
+    "historyEmpty": "No email written yet.",
+    "recipients_one": "{{count}} recipient",
+    "recipients_other": "{{count}} recipients"
   },
   "system": {
     "title": "System",
@@ -393,7 +404,14 @@
     "grantTitle": "Activate full access for {{name}}?",
     "grantText": "Mock exams open right away for 1 month (added after any current access). A confirmation email goes to the learner.",
     "revokeTitle": "Remove access for {{name}}?",
-    "revokeText": "Mock exams lock right away. Use it after an activation mistake or a refund."
+    "revokeText": "Mock exams lock right away. Use it after an activation mistake or a refund.",
+    "amount": "Amount received (XAF)",
+    "amountHint": "Leave empty for the offer price. Enter 0 for free access.",
+    "history": "Payment history",
+    "period": "{{from}} to {{to}}",
+    "periodOpen": "Since {{from}}, no end date",
+    "revokedOn": "Revoked on {{date}}",
+    "free": "Free"
   },
   "requests": {
     "title": "Requests",
@@ -433,5 +451,119 @@
     "rejectText": "Use it when the payment cannot be found. Remember to tell the person on WhatsApp.",
     "markDone": "Mark handled",
     "reopen": "Back to handle"
+  },
+  "finances": {
+    "title": "Finances",
+    "viewLabel": "View",
+    "accounts": "Accounts",
+    "subscriptions": "Subscriptions",
+    "thisMonth": "Revenue this month",
+    "activeSubs": "Active subscriptions",
+    "total": "Total revenue",
+    "payingLearners": "Paying learners",
+    "perLearner": "Per learner",
+    "offerNote": "Current offer: {{price}} for {{days}} days. Amounts entered at activation until online payment is live.",
+    "vsPrev": "Last month: {{amount}}",
+    "passes": "Passes sold",
+    "expiring_one": "{{count}} access ends within 7 days",
+    "expiring_other": "{{count}} accesses end within 7 days",
+    "offered": "Free accesses",
+    "offeredNote": "Granted at 0 XAF, not revenue",
+    "refunded": "Revoked or refunded",
+    "refundedNote_one": "{{count}} pass revoked, not revenue",
+    "refundedNote_other": "{{count}} passes revoked, not revenue",
+    "chart": "Revenue per month (XAF)",
+    "chartHint": "Last 12 months, revoked passes excluded.",
+    "learners": "Figures per learner",
+    "learnersHint": "Total paid, passes and remaining access. Deleted accounts stay, under their email.",
+    "export": "Export (spreadsheet)",
+    "search": "Search a learner",
+    "sort": "Sort by",
+    "sortTotal": "Total paid",
+    "sortLast": "Last payment",
+    "sortPasses": "Number of passes",
+    "emptyLearners": "No payment recorded yet.",
+    "deleted": "Deleted account",
+    "col": {
+      "total": "Total paid",
+      "passes": "Passes",
+      "last": "Last payment",
+      "since": "Since",
+      "end": "End"
+    },
+    "subsTitle": "Subscriptions",
+    "subsState": "State",
+    "subsHint": {
+      "active": "Current access, soonest to end first.",
+      "expiring": "To follow up: access ends within 7 days.",
+      "expired": "Access ended less than 60 days ago."
+    },
+    "states": {
+      "active": "Active",
+      "expiring": "Ending within 7 days",
+      "expired": "Expired"
+    },
+    "emptySubs": {
+      "active": "No active subscription.",
+      "expiring": "No access ends within 7 days.",
+      "expired": "No recently expired access."
+    },
+    "writeGroup": "Write to this group",
+    "writeOne": "Write to {{name}}",
+    "unlimited": "No end date",
+    "daysLeft_one": "{{count}} day left",
+    "daysLeft_other": "{{count}} days left",
+    "expiredSince_one": "Expired {{count}} day ago",
+    "expiredSince_other": "Expired {{count}} days ago"
+  },
+  "compose": {
+    "title": "Write an email",
+    "to": "Recipients",
+    "one": "This learner",
+    "group": "A group",
+    "groups": {
+      "user": "One learner",
+      "all": "All learners",
+      "active": "Current subscribers",
+      "expiring": "Access ending within 7 days",
+      "expired": "Access expired",
+      "none": "Never subscribed",
+      "inactive": "Inactive for 7 days"
+    },
+    "groupsHint": {
+      "all": "All active accounts",
+      "active": "Full access running",
+      "expiring": "Follow up to renew",
+      "expired": "Paid, access ended",
+      "none": "Free tests only",
+      "inactive": "Not seen for 7 days or more"
+    },
+    "oneNote": "Service email: it is sent even if the person turned off news.",
+    "groupNote": "Never to suspended accounts or admins. Each email has an unsubscribe link, honoured for later sends.",
+    "message": "Message",
+    "subject": "Subject",
+    "body": "Text",
+    "bodyPlaceholder": "Hello {prenom},\n\nYour message…",
+    "bodyHint": "{prenom} is replaced by each learner's first name. An empty line starts a new paragraph. The Cap7 logo and signature are added.",
+    "cta": "Button at the bottom",
+    "ctas": {
+      "none": "No button",
+      "app": "Open Cap7",
+      "offer": "See the offer",
+      "exams": "Take a mock exam"
+    },
+    "preview": "Preview",
+    "test": "Send me a test",
+    "testSent": "Test sent to {{email}}.",
+    "previewOf": "Preview: “{{subject}}”",
+    "send": "Send",
+    "sendTo_one": "Send to {{count}} person",
+    "sendTo_other": "Send to {{count}} people",
+    "confirmTitle_one": "Send to {{count}} person?",
+    "confirmTitle_other": "Send to {{count}} people?",
+    "confirmOne": "“{{subject}}” goes to {{email}}.",
+    "confirmGroup": "“{{subject}}” goes to the group “{{group}}”. A sent email cannot be recalled.",
+    "typeCount": "Type the number of recipients ({{count}}) to confirm",
+    "confirm": "Send now"
   }
 }

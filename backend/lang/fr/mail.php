@@ -104,6 +104,7 @@ return [
         'title' => 'C’est noté',
         'daily' => 'Tu ne recevras plus l’e-mail quotidien. Tu peux le réactiver dans ton profil.',
         'reminders' => 'Tu ne recevras plus de relances. Tu peux les réactiver dans ton profil.',
+        'news' => 'Tu ne recevras plus les nouvelles de l’équipe Cap7. Les e-mails liés à ton compte continuent d’arriver.',
     ],
 
     'signature' => [
@@ -146,5 +147,13 @@ return [
         ],
         'account_found' => 'Compte trouvé : :email',
         'account_missing' => 'Aucun compte avec cette adresse pour l’instant.',
+    ],
+
+    'message' => [
+        'cta' => [
+            'app' => 'Ouvrir Cap7',
+            'offer' => 'Voir l’offre',
+            'exams' => 'Passer un examen blanc',
+        ],
     ],
 ];
