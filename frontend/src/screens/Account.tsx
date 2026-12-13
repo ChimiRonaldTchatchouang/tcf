@@ -1,11 +1,10 @@
 import { useMutation } from '@tanstack/react-query';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { Eye, EyeOff } from 'lucide-react';
 import { Navigate, useNavigate, useSearchParams } from 'react-router';
 import { Button } from '../components/Button';
-import { Choice } from '../components/Choice';
 import { Field } from '../components/Field';
-import { Screen } from '../components/Screen';
 import { AuthLayout } from '../components/AuthLayout';
 import { StatusBanner } from '../components/StatusBanner';
 import { useMe, useSetMe, type Me } from '../features/account/useMe';
@@ -38,6 +37,7 @@ export function Account() {
   const [code, setCode] = useState('');
   const [firstName, setFirstName] = useState('');
   const [password, setPassword] = useState('');
+  const [reveal, setReveal] = useState(false);
   const [countdown, setCountdown] = useState(0);
   const diagnostic = getDiagnostic();
 
@@ -93,165 +93,172 @@ export function Account() {
   // L'inscription a besoin de l'objectif (date d'examen) : on le demande d'abord.
   if (mode === 'register' && !diagnostic.profile) return <Navigate to="/objectif" replace />;
 
-  const switcher = (
-    <div className="flex gap-3" role="group" aria-label={t('account.mode')}>
-      <Choice selected={mode === 'register'} onSelect={() => setMode('register')}>
-        {t('account.register')}
-      </Choice>
-      <Choice selected={mode === 'login'} onSelect={() => setMode('login')}>
-        {t('account.login')}
-      </Choice>
-    </div>
+  const showPassword = (
+    <button
+      type="button"
+      onClick={() => setReveal((v) => !v)}
+      aria-pressed={reveal}
+      aria-label={t(reveal ? 'account.hide_password' : 'account.show_password')}
+      className="flex size-12 items-center justify-center text-ink-muted"
+    >
+      {reveal ? (
+        <EyeOff size={20} strokeWidth={1.75} aria-hidden />
+      ) : (
+        <Eye size={20} strokeWidth={1.75} aria-hidden />
+      )}
+    </button>
+  );
+
+  const switchTo = (next: Mode) => (
+    <p className="flex flex-wrap items-center justify-center gap-x-1">
+      {t(next === 'login' ? 'account.have_account' : 'account.no_account')}{' '}
+      <button
+        type="button"
+        onClick={() => setMode(next)}
+        className="min-h-12 px-1 text-headline text-accent"
+      >
+        {t(next === 'login' ? 'account.to_login' : 'account.to_register')}
+      </button>
+    </p>
   );
 
   if (mode === 'login') {
     return (
-      <AuthLayout>
-        <Screen
-          inPanel
-          title={t('account.login_title')}
-          actions={
-            <Button
-              disabled={!email.trim() || !password || login.isPending}
-              onClick={() => login.mutate()}
-            >
-              {login.isPending ? t('common.loading') : t('account.login_submit')}
-            </Button>
-          }
-        >
-          {switcher}
-          {sendCode.data?.exists && <p className="text-callout text-ink">{t('account.already')}</p>}
-          <Field
-            id="email"
-            type="email"
-            inputMode="email"
-            autoComplete="email"
-            autoCapitalize="none"
-            spellCheck={false}
-            label={t('account.email')}
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-            error={errorOf(login.error, 'email')}
-          />
-          <Field
-            id="password"
-            type="password"
-            autoComplete="current-password"
-            label={t('account.password')}
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-          />
-          {login.error && !(login.error instanceof ApiError && login.error.status === 422) && (
-            <StatusBanner kind="error" onRetry={() => login.mutate()} />
-          )}
-        </Screen>
+      <AuthLayout
+        title={t('account.login_title')}
+        lead={t('account.login_lead')}
+        footer={switchTo('register')}
+        actions={
+          <Button
+            disabled={!email.trim() || !password || login.isPending}
+            onClick={() => login.mutate()}
+          >
+            {login.isPending ? t('common.loading') : t('account.login_submit')}
+          </Button>
+        }
+      >
+        {sendCode.data?.exists && <p className="text-callout text-ink">{t('account.already')}</p>}
+        <Field
+          id="email"
+          type="email"
+          inputMode="email"
+          autoComplete="email"
+          autoCapitalize="none"
+          spellCheck={false}
+          label={t('account.email')}
+          value={email}
+          onChange={(e) => setEmail(e.target.value)}
+          error={errorOf(login.error, 'email')}
+        />
+        <Field
+          id="password"
+          type={reveal ? 'text' : 'password'}
+          autoComplete="current-password"
+          label={t('account.password')}
+          value={password}
+          onChange={(e) => setPassword(e.target.value)}
+          trailing={showPassword}
+        />
+        {login.error && !(login.error instanceof ApiError && login.error.status === 422) && (
+          <StatusBanner kind="error" onRetry={() => login.mutate()} />
+        )}
       </AuthLayout>
     );
   }
 
   if (!otp) {
     return (
-      <AuthLayout>
-        <Screen
-          inPanel
-          title={t('account.register_title')}
-          actions={
-            <Button
-              disabled={!email.trim() || sendCode.isPending}
-              onClick={() => sendCode.mutate()}
-            >
-              {sendCode.isPending ? t('common.loading') : t('account.send_code')}
-            </Button>
-          }
-        >
-          {switcher}
-          <p className="text-callout text-ink-muted">{t('account.why_email')}</p>
-          <Field
-            id="email"
-            type="email"
-            inputMode="email"
-            autoComplete="email"
-            autoCapitalize="none"
-            spellCheck={false}
-            label={t('account.email')}
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-            error={errorOf(sendCode.error, 'email')}
-          />
-          {sendCode.error && !errorOf(sendCode.error, 'email') && (
-            <StatusBanner kind="error" onRetry={() => sendCode.mutate()} />
-          )}
-        </Screen>
+      <AuthLayout
+        title={t('account.register_title')}
+        lead={t('account.why_email')}
+        footer={switchTo('login')}
+        actions={
+          <Button disabled={!email.trim() || sendCode.isPending} onClick={() => sendCode.mutate()}>
+            {sendCode.isPending ? t('common.loading') : t('account.send_code')}
+          </Button>
+        }
+      >
+        <Field
+          id="email"
+          type="email"
+          inputMode="email"
+          autoComplete="email"
+          autoCapitalize="none"
+          spellCheck={false}
+          label={t('account.email')}
+          value={email}
+          onChange={(e) => setEmail(e.target.value)}
+          error={errorOf(sendCode.error, 'email')}
+        />
+        {sendCode.error && !errorOf(sendCode.error, 'email') && (
+          <StatusBanner kind="error" onRetry={() => sendCode.mutate()} />
+        )}
       </AuthLayout>
     );
   }
 
   return (
-    <AuthLayout>
-      <Screen
-        inPanel
-        title={t('account.verify_title')}
-        actions={
-          <Button
-            disabled={
-              code.length !== 6 || !firstName.trim() || password.length < 8 || register.isPending
-            }
-            onClick={() => register.mutate()}
-          >
-            {register.isPending ? t('common.loading') : t('account.create')}
-          </Button>
-        }
-      >
-        <p className="text-body text-ink">{t('account.code_sent', { email: otp.email })}</p>
-        {otp.debug_code && (
-          <p className="rounded-md bg-surface p-4 text-callout text-ink">
-            {t('account.debug_code')}{' '}
-            <span className="text-headline tabular">{otp.debug_code}</span>
-          </p>
-        )}
-        <Field
-          id="code"
-          label={t('account.code')}
-          inputMode="numeric"
-          autoComplete="one-time-code"
-          maxLength={6}
-          value={code}
-          onChange={(e) => setCode(e.target.value.replace(/\D/g, ''))}
-          error={errorOf(register.error, 'code')}
-        />
+    <AuthLayout
+      title={t('account.verify_title')}
+      lead={t('account.code_sent', { email: otp.email })}
+      actions={
         <Button
-          variant="ghost"
-          disabled={countdown > 0 || sendCode.isPending}
-          onClick={() => sendCode.mutate()}
+          disabled={
+            code.length !== 6 || !firstName.trim() || password.length < 8 || register.isPending
+          }
+          onClick={() => register.mutate()}
         >
-          {countdown > 0 ? t('account.resend_in', { count: countdown }) : t('account.resend')}
+          {register.isPending ? t('common.loading') : t('account.create')}
         </Button>
-        <Field
-          id="first-name"
-          label={t('account.first_name')}
-          autoComplete="given-name"
-          value={firstName}
-          onChange={(e) => setFirstName(e.target.value)}
-          error={errorOf(register.error, 'first_name')}
-        />
-        <Field
-          id="new-password"
-          type="password"
-          autoComplete="new-password"
-          label={t('account.password')}
-          hint={t('account.password_hint')}
-          value={password}
-          onChange={(e) => setPassword(e.target.value)}
-          error={errorOf(register.error, 'password')}
-        />
-        {errorOf(register.error, 'email') && (
-          <p className="text-callout text-danger">{errorOf(register.error, 'email')}</p>
-        )}
-        {register.error &&
-          !(register.error instanceof ApiError && register.error.status === 422) && (
-            <StatusBanner kind="error" onRetry={() => register.mutate()} />
-          )}
-      </Screen>
+      }
+    >
+      {otp.debug_code && (
+        <p className="rounded-md bg-bg p-4 text-callout text-ink">
+          {t('account.debug_code')} <span className="text-headline tabular">{otp.debug_code}</span>
+        </p>
+      )}
+      <Field
+        id="code"
+        label={t('account.code')}
+        inputMode="numeric"
+        autoComplete="one-time-code"
+        maxLength={6}
+        value={code}
+        onChange={(e) => setCode(e.target.value.replace(/\D/g, ''))}
+        error={errorOf(register.error, 'code')}
+      />
+      <Button
+        variant="ghost"
+        disabled={countdown > 0 || sendCode.isPending}
+        onClick={() => sendCode.mutate()}
+      >
+        {countdown > 0 ? t('account.resend_in', { count: countdown }) : t('account.resend')}
+      </Button>
+      <Field
+        id="first-name"
+        label={t('account.first_name')}
+        autoComplete="given-name"
+        value={firstName}
+        onChange={(e) => setFirstName(e.target.value)}
+        error={errorOf(register.error, 'first_name')}
+      />
+      <Field
+        id="new-password"
+        type={reveal ? 'text' : 'password'}
+        autoComplete="new-password"
+        label={t('account.password')}
+        hint={t('account.password_hint')}
+        value={password}
+        onChange={(e) => setPassword(e.target.value)}
+        error={errorOf(register.error, 'password')}
+        trailing={showPassword}
+      />
+      {errorOf(register.error, 'email') && (
+        <p className="text-callout text-danger">{errorOf(register.error, 'email')}</p>
+      )}
+      {register.error && !(register.error instanceof ApiError && register.error.status === 422) && (
+        <StatusBanner kind="error" onRetry={() => register.mutate()} />
+      )}
     </AuthLayout>
   );
 }
