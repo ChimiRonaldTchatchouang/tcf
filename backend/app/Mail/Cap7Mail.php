@@ -3,6 +3,7 @@
 namespace App\Mail;
 
 use App\Models\User;
+use App\Support\Contact;
 use Illuminate\Mail\Mailable;
 use Illuminate\Mail\Mailables\Address;
 use Illuminate\Mail\Mailables\Headers;
@@ -46,10 +47,32 @@ abstract class Cap7Mail extends Mailable
     /** @return array<string, mixed> */
     protected function common(): array
     {
+        $base = rtrim((string) config('app.url'), '/');
+
         return [
             'theme' => config('cap7.mail.theme'),
-            'appUrl' => rtrim((string) config('app.url'), '/').'/app/',
+            'appUrl' => $base.'/app/',
             'unsubscribeUrl' => $this->unsubscribeUrl(),
+            'signature' => self::signature($base),
+        ];
+    }
+
+    /** Signature commune : logo, téléphone, WhatsApp, e-mail et un mot d'encouragement (change chaque jour). */
+    public static function signature(string $base): array
+    {
+        $words = __('mail.signature.encouragements');
+        $words = is_array($words) && $words !== [] ? $words : [''];
+
+        return [
+            'logo' => $base.'/brand/cap7-mark-96.png',
+            'wordmark' => $base.'/brand/cap7-wordmark-400.png',
+            'site' => $base,
+            'phone' => Contact::phone(),
+            'phone_href' => Contact::phoneHref(),
+            'whatsapp' => Contact::whatsapp(),
+            'whatsapp_href' => Contact::whatsappUrl(),
+            'email' => Contact::email(),
+            'encouragement' => $words[now()->dayOfYear % count($words)],
         ];
     }
 

@@ -50,8 +50,8 @@ class HomeController extends Controller
             'reviews_due' => collect(SessionBuilder::SKILLS)->sum(fn ($s) => app(SessionBuilder::class)->dueReviews($user, $s)->count()),
             'next_mock_exam' => $nextMock,
             'plan' => $plan ? ['weeks' => $plan->weeks, 'realistic' => $plan->realistic, 'suggested_target' => $plan->suggested_target] : null,
-            // Paiement et passes : jalon J6.
-            'pass' => ['status' => 'trial'],
+            // Accès complet (offre unique, activé par l'admin en attendant le paiement automatique).
+            'pass' => $user->accessState(),
         ]);
     }
 }

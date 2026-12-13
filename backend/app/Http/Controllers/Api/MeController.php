@@ -35,6 +35,7 @@ class MeController extends Controller
                 'email_daily' => $settings->email_daily ?? true,
                 'email_reminders' => $settings->email_reminders ?? true,
             ],
+            'access' => $user->accessState(),
         ];
     }
 

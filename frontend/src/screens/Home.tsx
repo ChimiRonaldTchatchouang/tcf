@@ -1,5 +1,5 @@
 import { useQuery } from '@tanstack/react-query';
-import { CalendarDays, Flame, Ticket } from 'lucide-react';
+import { CalendarDays, ChevronRight, Flame, Ticket } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router';
 import { AppShell } from '../components/AppShell';
@@ -32,7 +32,7 @@ interface HomeData {
   streak_days: number;
   next_mock_exam: { skill: SkillCode; session: number; due_on: string } | null;
   plan: { weeks: number; realistic: boolean; suggested_target: number | null } | null;
-  pass: { status: 'trial' | 'active' | 'expired' };
+  pass: { status: 'none' | 'active' | 'expired'; ends_at: string | null };
 }
 
 export function Home() {
@@ -157,14 +157,35 @@ export function Home() {
               : t('home.no_mock')}
           </span>
         </li>
-        <li className="flex items-center gap-3 rounded-md bg-surface p-4">
-          <Ticket
-            size={24}
-            strokeWidth={1.75}
-            className="shrink-0 text-ink-muted"
-            aria-hidden="true"
-          />
-          <span className="text-body text-ink">{t(`home.pass.${d.pass.status}`)}</span>
+        <li>
+          <button
+            type="button"
+            onClick={() => navigate('/offre')}
+            className="flex min-h-12 w-full items-center gap-3 rounded-md bg-surface p-4 text-left"
+          >
+            <Ticket
+              size={24}
+              strokeWidth={1.75}
+              className={`shrink-0 ${d.pass.status === 'active' ? 'text-success' : 'text-ink-muted'}`}
+              aria-hidden="true"
+            />
+            <span className="flex-1 text-body text-ink">
+              {d.pass.status === 'active' && d.pass.ends_at
+                ? t('home.pass.active_until', {
+                    date: new Date(d.pass.ends_at).toLocaleDateString(i18n.language, {
+                      day: 'numeric',
+                      month: 'long',
+                    }),
+                  })
+                : t(`home.pass.${d.pass.status}`)}
+            </span>
+            <ChevronRight
+              size={20}
+              strokeWidth={1.75}
+              className="text-ink-muted"
+              aria-hidden="true"
+            />
+          </button>
         </li>
       </ul>
     </AppShell>

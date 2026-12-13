@@ -98,6 +98,85 @@ beforeEach(() => {
 
 afterEach(() => vi.unstubAllGlobals());
 
+const access = {
+  status: 'none',
+  ends_at: null,
+  since: null,
+  locked: true,
+  price_xaf: 3000,
+  days: 30,
+  orange_money: '6 95 85 09 56',
+  whatsapp_url: 'https://wa.me/237688862707?text=Bonjour',
+  contact_url: 'http://localhost/contact',
+};
+
+const lockedList = {
+  sessions: [
+    {
+      id: 'tcf-co-s01',
+      skill: 'co',
+      number: 1,
+      duration_seconds: 2100,
+      best: null,
+      in_progress: null,
+      planned_on: null,
+    },
+  ],
+  next: null,
+  access,
+};
+
+describe('Accès complet', () => {
+  it('montre les examens avec un cadenas et mène à l’offre', async () => {
+    mockApi({ ...signedIn, 'GET /exams': () => ({ json: lockedList }) });
+    renderAt('/examens');
+    expect(await screen.findByText('Examens blancs verrouillés')).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Session 1 · Verrouillé' })).toBeInTheDocument();
+    await userEvent.click(
+      screen.getByRole('button', { name: 'Débloquer l’accès complet'.replace('’', "'") }),
+    );
+    expect(await screen.findByText('Comment payer')).toBeInTheDocument();
+    expect(screen.getByText('6 95 85 09 56')).toBeInTheDocument();
+    expect(screen.getByText('pour 1 mois')).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: /Envoyer ma preuve sur WhatsApp/ })).toHaveAttribute(
+      'href',
+      access.whatsapp_url,
+    );
+  });
+
+  it('affiche l’offre quand l’accès est déjà actif', async () => {
+    mockApi({
+      ...signedIn,
+      'GET /exams': () => ({
+        json: {
+          ...lockedList,
+          access: { ...access, locked: false, status: 'active', ends_at: '2027-01-12T10:00:00Z' },
+        },
+      }),
+    });
+    renderAt('/offre');
+    expect(await screen.findByText('Ton accès complet est actif')).toBeInTheDocument();
+    expect(screen.getByText(/Valable jusqu'au 12 janvier 2027/)).toBeInTheDocument();
+  });
+
+  it('affiche une erreur réseau sur l’offre', async () => {
+    mockApi({ ...signedIn, 'GET /exams': () => ({ status: 500, json: {} }) });
+    renderAt('/offre');
+    expect(await screen.findByRole('alert')).toBeInTheDocument();
+  });
+
+  it('renvoie vers l’offre si le serveur refuse de lancer l’examen', async () => {
+    mockApi({
+      ...signedIn,
+      'POST /exams/tcf-ce-s02/start': () => ({ status: 402, json: { message: 'locked' } }),
+      'GET /exams': () => ({ json: lockedList }),
+    });
+    renderAt('/examens/tcf-ce-s02/consignes');
+    await userEvent.click(await screen.findByRole('button', { name: "Commencer l'examen" }));
+    expect(await screen.findByText('Comment payer')).toBeInTheDocument();
+  });
+});
+
 describe('Examens blancs', () => {
   it('liste les sessions avec le meilleur score et l’examen prévu', async () => {
     mockApi({
@@ -125,6 +204,7 @@ describe('Examens blancs', () => {
             },
           ],
           next: { skill: 'ce', session: 2, due_on: '2027-01-10' },
+          access: { ...access, locked: false, status: 'active' },
         },
       }),
     });

@@ -21,6 +21,7 @@ class UserController extends Controller
             'q' => ['nullable', 'string', 'max:190'],
             'status' => ['nullable', 'in:active,suspended'],
             'role' => ['nullable', 'in:learner,admin'],
+            'access' => ['nullable', 'in:active,none'],
             'activity' => ['nullable', 'in:today,week,month,inactive7,never'],
             'exam_within' => ['nullable', 'integer', 'in:30,60,90'],
             'target_nclc' => ['nullable', 'integer', 'between:4,10'],
@@ -35,6 +36,11 @@ class UserController extends Controller
             })
             ->when($data['status'] ?? null, fn (Builder $q, $v) => $q->where('status', $v))
             ->when($data['role'] ?? null, fn (Builder $q, $v) => $q->where('role', $v))
+            ->when($data['access'] ?? null, function (Builder $q, string $v) {
+                $current = fn ($p) => $p->whereNull('revoked_at')->where('starts_at', '<=', now())
+                    ->where(fn ($w) => $w->whereNull('ends_at')->orWhere('ends_at', '>', now()));
+                $v === 'active' ? $q->whereHas('passes', $current) : $q->whereDoesntHave('passes', $current);
+            })
             ->when($data['target_nclc'] ?? null, fn (Builder $q, $v) => $q->where('target_nclc', $v))
             ->when($data['exam_within'] ?? null, fn (Builder $q, $v) => $q->whereBetween('exam_date', [now()->toDateString(), now()->addDays((int) $v)->toDateString()]))
             ->when($data['activity'] ?? null, fn (Builder $q, $v) => match ($v) {
@@ -176,6 +182,7 @@ class UserController extends Controller
             'exam_date' => $u->exam_date?->toDateString(),
             'created_at' => $u->created_at?->toIso8601String(),
             'last_active_at' => $u->last_active_at?->toIso8601String(),
+            'access' => $u->accessState(),
         ];
     }
 

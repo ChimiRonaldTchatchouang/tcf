@@ -105,4 +105,46 @@ return [
         'daily' => 'You will no longer get the daily email. You can turn it back on in your profile.',
         'reminders' => 'You will no longer get reminders. You can turn them back on in your profile.',
     ],
+
+    'signature' => [
+        'team' => 'The Cap7 team',
+        'tagline' => 'TCF Canada preparation, aiming for CLB 7',
+        'phone' => 'Phone',
+        'whatsapp' => 'Message us on WhatsApp',
+        'encouragements' => [
+            'Every session counts: 20 minutes today bring you closer to CLB 7.',
+            'Your Canada plan moves forward with every exercise. Keep going, you are on track.',
+            'Progress shows over time: stay consistent and the result will follow.',
+            'A mistake understood today is a point won on exam day.',
+            'You do not need to be perfect, only consistent. We move forward together.',
+        ],
+    ],
+
+    'access' => [
+        'subject' => 'Your Cap7 full access is active',
+        'intro' => 'Good news: your full access is active. The 20 mock exams per skill are open, in real conditions.',
+        'until' => 'Your access is valid until :date.',
+        'unlimited' => 'Your access has no time limit.',
+        'advice' => 'Our advice: take a first mock exam this week, then follow your plan.',
+        'cta' => 'Open my mock exams',
+    ],
+
+    'contact' => [
+        'ack_subject' => 'We received your message',
+        'ack_payment_subject' => 'We received your proof of payment',
+        'ack_intro' => 'Thank you for your message. We answer within 24 hours, often much sooner.',
+        'ack_payment' => 'Thank you. We are checking your Orange Money payment and will activate your access within 24 hours. You will get a confirmation email.',
+        'ack_account' => 'Remember to create your account with this same email address if you have not yet: that is the account we activate.',
+        'cta_account' => 'Create my account',
+        'team_subject' => 'New :kind request: :name',
+        'team_intro' => 'A new request came in through the website. Handle it from the admin area.',
+        'team_cta' => 'Open requests',
+        'kinds' => ['payment' => 'proof of payment', 'question' => 'question', 'whatsapp' => 'WhatsApp contact'],
+        'fields' => [
+            'name' => 'Name', 'email' => 'Email', 'phone' => 'Phone', 'payer_phone' => 'Paying number',
+            'transaction_ref' => 'Reference', 'amount_xaf' => 'Amount (FCFA)', 'message' => 'Message', 'proof' => 'Screenshot attached',
+        ],
+        'account_found' => 'Account found: :email',
+        'account_missing' => 'No account with this address yet.',
+    ],
 ];

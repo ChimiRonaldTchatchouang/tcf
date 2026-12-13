@@ -20,6 +20,7 @@ use App\Services\Account\AccountService;
 use App\Services\Exam\ExamGrader;
 use App\Services\Speaking\SpeakingService;
 use App\Services\Writing\WritingService;
+use App\Support\Contact;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -71,6 +72,16 @@ class ExamController extends Controller
         return response()->json([
             'sessions' => $sessions,
             'next' => $planned->sortBy('due_on')->first(),
+            // Examens visibles mais verrouillés (cadenas) tant que l'accès complet n'est pas activé.
+            'access' => [
+                ...$user->accessState(),
+                'locked' => ! $user->hasFullAccess(),
+                'price_xaf' => (int) config('cap7.offer.price_xaf'),
+                'days' => (int) config('cap7.offer.days'),
+                'orange_money' => Contact::orangeMoney(),
+                'whatsapp_url' => Contact::whatsappUrl(__('exam.unlock_whatsapp', ['email' => $user->email])),
+                'contact_url' => url('/contact'),
+            ],
         ]);
     }
 
@@ -78,6 +89,7 @@ class ExamController extends Controller
     public function start(Request $request, string $session): JsonResponse
     {
         $user = $request->user();
+        abort_unless($user->hasFullAccess(), 402, __('exam.locked'));
         $exam = ExamSession::query()->whereIn('skill_code', self::SKILLS)
             ->where('number', '<=', config('cap7.plan.sessions_per_skill'))->findOrFail($session);
 

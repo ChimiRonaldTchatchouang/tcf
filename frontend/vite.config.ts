@@ -35,6 +35,11 @@ export default defineConfig({
   build: {
     outDir: '../backend/public/app',
     emptyOutDir: true,
+    // manifest.json : le site public (Blade) y lit le nom versionné de sa feuille de style site.css.
+    manifest: 'manifest.json',
+    rollupOptions: {
+      input: { index: 'index.html', site: 'src/styles/site.css' },
+    },
   },
   server: {
     proxy: { '/api': 'http://localhost:8000', '/sanctum': 'http://localhost:8000' },

@@ -137,6 +137,7 @@ it('note 0 une prise de parole où rien n’a été entendu', function () {
 it('fait passer l’examen blanc d’oral : 3 tâches, moyenne, note par e-mail', function () {
     makeSpeakingSession(1);
     speaker();
+    grantAccess(auth()->user());
     $start = $this->postJson('/api/v1/exams/tcf-eo-s01/start')->assertCreated()->assertJsonCount(3, 'tasks')->assertJsonPath('tasks.1.kind', 'interaction');
     $uuid = $start->json('attempt.uuid');
     // 12 min de parole + 2 min de préparation + 3 min de transitions.

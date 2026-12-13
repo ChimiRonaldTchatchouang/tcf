@@ -19,6 +19,7 @@ const ACTIVITY = ['all', 'today', 'week', 'month', 'inactive7', 'never'] as cons
 const EXAM = ['all', '30', '60', '90'] as const;
 const SORT = ['recent', 'active', 'exam_date'] as const;
 const STATUS = ['all', 'active', 'suspended'] as const;
+const ACCESS = ['all', 'active', 'none'] as const;
 
 export function UsersScreen() {
   const { t } = useTranslation(NS);
@@ -29,6 +30,7 @@ export function UsersScreen() {
     activity: get('activity'),
     exam_within: get('exam_within'),
     status: get('status'),
+    access: get('access'),
     sort: get('sort', 'recent'),
     page: Number(params.get('page') ?? 1),
   };
@@ -49,6 +51,7 @@ export function UsersScreen() {
           activity: filters.activity === 'all' ? null : filters.activity,
           exam_within: filters.exam_within === 'all' ? null : filters.exam_within,
           status: filters.status === 'all' ? null : filters.status,
+          access: filters.access === 'all' ? null : filters.access,
           sort: filters.sort,
           page: filters.page,
         })}`,
@@ -73,7 +76,7 @@ export function UsersScreen() {
           tone="bg"
           options={ACTIVITY.map((v) => ({ value: v, label: t(`users.activityOptions.${v}`) }))}
         />
-        <div className="grid grid-cols-1 gap-3 sm:grid-cols-3 lg:max-w-content">
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:max-w-admin lg:grid-cols-4">
           <Select
             label={t('users.examWithin')}
             value={filters.exam_within}
@@ -87,6 +90,15 @@ export function UsersScreen() {
             options={STATUS.map((v) => ({
               value: v,
               label: v === 'all' ? t('common.all') : t(`status.${v}`),
+            }))}
+          />
+          <Select
+            label={t('access.filter')}
+            value={filters.access}
+            onChange={(v) => set('access', v)}
+            options={ACCESS.map((v) => ({
+              value: v,
+              label: v === 'all' ? t('common.all') : t(`access.status.${v}`),
             }))}
           />
           <Select
@@ -161,6 +173,7 @@ function UserTable({ rows }: { rows: UserRow[] }) {
             <th className="pb-2 font-medium">{t('users.col.exam')}</th>
             <th className="pb-2 font-medium">{t('users.col.nclc')}</th>
             <th className="pb-2 font-medium">{t('users.col.last')}</th>
+            <th className="pb-2 font-medium">{t('access.col')}</th>
             <th className="pb-2 font-medium">{t('users.col.status')}</th>
           </tr>
         </thead>
@@ -193,6 +206,9 @@ function UserTable({ rows }: { rows: UserRow[] }) {
               <td className="py-3 pr-3">
                 {u.last_active_at ? fmtRelative(u.last_active_at) : t('users.never')}
               </td>
+              <td className="py-3 pr-3">
+                <AccessTag access={u.access} />
+              </td>
               <td className="py-3">
                 <StatusTag status={u.status} />
               </td>
@@ -215,6 +231,7 @@ function UserTable({ rows }: { rows: UserRow[] }) {
                 <span className="truncate text-caption text-ink-muted">{u.email}</span>
                 <span className="flex flex-wrap items-center gap-2 text-caption">
                   <StatusTag status={u.status} />
+                  <AccessTag access={u.access} />
                   <span className="text-ink-muted">
                     {u.last_active_at ? fmtRelative(u.last_active_at) : t('users.never')}
                   </span>
@@ -231,5 +248,17 @@ function UserTable({ rows }: { rows: UserRow[] }) {
         ))}
       </ul>
     </>
+  );
+}
+
+export function AccessTag({ access }: { access: UserRow['access'] }) {
+  const { t } = useTranslation(NS);
+  return (
+    <StatusTag
+      status={
+        access.status === 'active' ? 'active' : access.status === 'expired' ? 'warning' : 'draft'
+      }
+      label={t(`access.status.${access.status}`)}
+    />
   );
 }

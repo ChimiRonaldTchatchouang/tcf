@@ -105,4 +105,46 @@ return [
         'daily' => 'Tu ne recevras plus l’e-mail quotidien. Tu peux le réactiver dans ton profil.',
         'reminders' => 'Tu ne recevras plus de relances. Tu peux les réactiver dans ton profil.',
     ],
+
+    'signature' => [
+        'team' => 'L’équipe Cap7',
+        'tagline' => 'Préparation au TCF Canada, objectif NCLC 7',
+        'phone' => 'Tél.',
+        'whatsapp' => 'Écrire sur WhatsApp',
+        'encouragements' => [
+            'Chaque séance compte : 20 minutes aujourd’hui te rapprochent du NCLC 7.',
+            'Ton projet Canada avance à chaque exercice. Continue, tu es sur la bonne voie.',
+            'Les progrès se voient sur la durée : reste régulier, le résultat suivra.',
+            'Une erreur comprise aujourd’hui, c’est un point gagné le jour de l’examen.',
+            'Tu n’as pas besoin d’être parfait, seulement d’être régulier. On avance ensemble.',
+        ],
+    ],
+
+    'access' => [
+        'subject' => 'Ton accès complet Cap7 est activé',
+        'intro' => 'Bonne nouvelle : ton accès complet est activé. Les 20 examens blancs par épreuve sont ouverts, en conditions réelles.',
+        'until' => 'Ton accès est valable jusqu’au :date.',
+        'unlimited' => 'Ton accès est valable sans limite de durée.',
+        'advice' => 'Notre conseil : passe un premier examen blanc cette semaine, puis suis le programme de ton plan.',
+        'cta' => 'Ouvrir mes examens blancs',
+    ],
+
+    'contact' => [
+        'ack_subject' => 'Nous avons bien reçu ton message',
+        'ack_payment_subject' => 'Nous avons bien reçu ta preuve de paiement',
+        'ack_intro' => 'Merci pour ton message. Nous te répondons sous 24 heures, souvent bien plus vite.',
+        'ack_payment' => 'Merci. Nous vérifions ton paiement Orange Money et activons ton accès sous 24 heures. Tu recevras un e-mail de confirmation.',
+        'ack_account' => 'Pense à créer ton compte avec cette même adresse e-mail si ce n’est pas encore fait : c’est lui que nous activons.',
+        'cta_account' => 'Créer mon compte',
+        'team_subject' => 'Nouvelle demande :kind : :name',
+        'team_intro' => 'Une nouvelle demande est arrivée par le site. Traite-la depuis l’espace administrateur.',
+        'team_cta' => 'Ouvrir les demandes',
+        'kinds' => ['payment' => 'preuve de paiement', 'question' => 'question', 'whatsapp' => 'contact WhatsApp'],
+        'fields' => [
+            'name' => 'Nom', 'email' => 'E-mail', 'phone' => 'Téléphone', 'payer_phone' => 'Numéro qui a payé',
+            'transaction_ref' => 'Référence', 'amount_xaf' => 'Montant (FCFA)', 'message' => 'Message', 'proof' => 'Capture jointe',
+        ],
+        'account_found' => 'Compte trouvé : :email',
+        'account_missing' => 'Aucun compte avec cette adresse pour l’instant.',
+    ],
 ];

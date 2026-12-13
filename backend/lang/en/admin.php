@@ -3,6 +3,8 @@
 return [
     'forbidden' => 'Admins only.',
     'verify_required' => 'Confirm it is you with the code sent by email.',
+    'request_not_pending' => 'This request has already been handled.',
+    'request_no_account' => 'No account with this email address: ask the person to create one, or pick the account.',
     'not_self' => 'This action cannot target your own account.',
     'confirm_email_mismatch' => 'The address does not match this account.',
     'revoke_first' => 'Remove the admin role from this account first.',
