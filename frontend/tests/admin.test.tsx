@@ -1,0 +1,246 @@
+import { screen, waitFor, within } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+import { setLocale } from '../src/i18n';
+import { mockApi, renderAt } from './render';
+
+const verified = {
+  admin: true,
+  verified: true,
+  first_name: 'Chimi',
+  email: 'chef@example.com',
+  verify_ttl_minutes: 240,
+};
+
+const windows = { today: 1, week: 3, month: 9 };
+const skill = {
+  week: { count: 120, success_rate: 0.62, avg_score_20: null },
+  learners: 10,
+  at_target: 4,
+  distribution: { '3': 0, '4': 1, '5': 2, '6': 3, '7': 3, '8': 1, '9': 0, '10': 0 },
+};
+const overview = {
+  kpis: {
+    users: { total: 48, ...windows },
+    active: windows,
+    practice: windows,
+    exams: windows,
+    ee: windows,
+    eo: windows,
+  },
+  series: Array.from({ length: 30 }, (_, i) => ({
+    date: `2026-11-${String(i + 1).padStart(2, '0')}`,
+    signups: i % 3,
+    active: 5 + (i % 4),
+  })),
+  skills: { co: skill, ce: skill, ee: skill, eo: skill },
+  progression: {
+    co: { learners: 3, avg_gain: 1.2 },
+    ce: { learners: 0, avg_gain: null },
+    ee: { learners: 0, avg_gain: null },
+    eo: { learners: 0, avg_gain: null },
+  },
+  alerts: {
+    failed_jobs: 2,
+    corrections_failed: 0,
+    corrections_stuck: 0,
+    cron_stale: false,
+    ai_key_missing: true,
+  },
+};
+
+const userRow = {
+  id: 7,
+  first_name: 'Awa',
+  email: 'awa@example.com',
+  role: 'learner',
+  status: 'suspended',
+  target_exam: 'tcf',
+  target_nclc: 7,
+  exam_date: '2027-03-01',
+  created_at: '2026-12-01T10:00:00Z',
+  last_active_at: null,
+  nclc: { ce: 6 },
+};
+
+beforeEach(() => setLocale('fr'));
+afterEach(() => vi.unstubAllGlobals());
+
+describe('Espace admin', () => {
+  it('demande la connexion à un visiteur', async () => {
+    mockApi({
+      'GET /admin/session': () => ({ status: 401, json: { message: 'Unauthenticated.' } }),
+    });
+    renderAt('/admin');
+    expect(await screen.findByRole('heading', { name: 'Connecte-toi' })).toBeInTheDocument();
+    expect(screen.getByLabelText('Mot de passe')).toBeInTheDocument();
+  });
+
+  it('refuse un compte candidat', async () => {
+    mockApi({
+      'GET /admin/session': () => ({ json: { ...verified, admin: false, verified: false } }),
+    });
+    renderAt('/admin');
+    expect(
+      await screen.findByRole('heading', { name: "Ce compte n'est pas administrateur" }),
+    ).toBeInTheDocument();
+  });
+
+  it('envoie le code puis ouvre l’espace admin', async () => {
+    let session = { ...verified, verified: false };
+    const calls = mockApi({
+      'GET /admin/session': () => ({ json: session }),
+      'POST /admin/auth/code': () => ({
+        status: 202,
+        json: { sent_to: 'chef@example.com', debug_code: '123456' },
+      }),
+      'POST /admin/auth/verify': () => {
+        session = verified;
+        return { json: { verified: true } };
+      },
+      'GET /admin/overview': () => ({ json: overview }),
+    });
+    renderAt('/admin');
+    await userEvent.click(await screen.findByRole('button', { name: 'Recevoir le code' }));
+    expect(await screen.findByText(/Code de test/)).toHaveTextContent('123456');
+    await userEvent.type(screen.getByLabelText('Code à 6 chiffres'), '123456');
+    await userEvent.click(screen.getByRole('button', { name: "Ouvrir l'espace admin" }));
+    expect(await screen.findByRole('heading', { name: 'Bonjour, Chimi' })).toBeInTheDocument();
+    expect(calls.find((c) => c.route === 'POST /admin/auth/verify')?.body).toEqual({
+      code: '123456',
+    });
+  });
+
+  it('affiche la vue d’ensemble avec ses alertes', async () => {
+    mockApi({
+      'GET /admin/session': () => ({ json: verified }),
+      'GET /admin/overview': () => ({ json: overview }),
+    });
+    renderAt('/admin');
+    expect(await screen.findByRole('heading', { name: "Vue d'ensemble" })).toBeInTheDocument();
+    expect(screen.getByText('Tâches échouées')).toBeInTheDocument();
+    expect(screen.getByText('Clé IA absente : corrections indisponibles')).toBeInTheDocument();
+    expect(screen.getAllByText('NCLC 7 atteint : 4 / 10')).toHaveLength(4);
+    expect(screen.getByRole('img', { name: 'Candidats actifs par jour' })).toBeInTheDocument();
+    await userEvent.click(screen.getByRole('radio', { name: 'Inscriptions' }));
+    expect(screen.getByRole('img', { name: 'Inscriptions par jour' })).toBeInTheDocument();
+  });
+
+  it('affiche l’état d’erreur et réessaie', async () => {
+    let fail = true;
+    mockApi({
+      'GET /admin/session': () => ({ json: verified }),
+      'GET /admin/overview': () => (fail ? { status: 500, json: {} } : { json: overview }),
+    });
+    renderAt('/admin');
+    const retry = await screen.findByRole('button', { name: 'Réessayer' });
+    fail = false;
+    await userEvent.click(retry);
+    expect(await screen.findByRole('heading', { name: 'Bonjour, Chimi' })).toBeInTheDocument();
+  });
+
+  it('liste les candidats et gère la liste vide', async () => {
+    mockApi({
+      'GET /admin/session': () => ({ json: verified }),
+      'GET /admin/users?sort=recent&page=1': () => ({
+        json: { data: [userRow], meta: { page: 1, pages: 1, total: 1 } },
+      }),
+      'GET /admin/users?q=zzz&sort=recent&page=1': () => ({
+        json: { data: [], meta: { page: 1, pages: 1, total: 0 } },
+      }),
+    });
+    const { router } = renderAt('/admin/candidats');
+    expect((await screen.findAllByText('awa@example.com')).length).toBeGreaterThan(0);
+    expect(screen.getAllByText('Suspendu').length).toBeGreaterThan(0);
+    await router.navigate('/admin/candidats?q=zzz');
+    expect(await screen.findByText('Aucun résultat avec ces filtres.')).toBeInTheDocument();
+  });
+
+  it('suspend un candidat après confirmation', async () => {
+    const detail = {
+      user: {
+        ...userRow,
+        status: 'active',
+        locale: 'fr',
+        timezone: 'Africa/Douala',
+        minutes_per_day: 20,
+        study_time: '19:00',
+        suspended_at: null,
+        settings: { email_daily: true, email_reminders: false },
+      },
+      estimates: [
+        { skill: 'ce', source: 'diagnostic', nclc: 6, score: 400, at: '2026-12-01T10:00:00Z' },
+      ],
+      plan: null,
+      totals: { answers: 10, success_rate: 0.5, practice_sessions: 1, exams: 0, ee: 0, eo: 0 },
+      practice: [],
+      exams: [],
+      writing: [],
+      speaking: [],
+    };
+    const calls = mockApi({
+      'GET /admin/session': () => ({ json: verified }),
+      'GET /admin/users/7': () => ({ json: detail }),
+      'POST /admin/users/7/suspend': () => ({
+        json: { user: { ...userRow, status: 'suspended' } },
+      }),
+    });
+    renderAt('/admin/candidats/7');
+    expect(await screen.findByRole('heading', { name: 'Awa', level: 1 })).toBeInTheDocument();
+    expect(screen.getByText("Aucun examen blanc pour l'instant.")).toBeInTheDocument();
+    await userEvent.click(screen.getByRole('button', { name: 'Suspendre' }));
+    await userEvent.type(screen.getByLabelText(/Motif/), 'test');
+    const dialog = screen.getByRole('dialog');
+    await userEvent.click(within(dialog).getByRole('button', { name: 'Suspendre' }));
+    await waitFor(() =>
+      expect(calls.find((c) => c.route === 'POST /admin/users/7/suspend')?.body).toEqual({
+        reason: 'test',
+      }),
+    );
+  });
+
+  it('bloque la relance des corrections sans clé IA', async () => {
+    const ai = {
+      provider: {
+        driver: 'claude',
+        key_configured: false,
+        model: 'claude-opus-5-5',
+        last_success_at: null,
+        daily_limit_ee: 10,
+        daily_limit_eo: 10,
+      },
+      queues: {
+        ee: { pending: 0, queued: 0, grading: 0, done: 0, failed: 3 },
+        eo: { pending: 0, queued: 0, grading: 0, done: 0, failed: 0 },
+      },
+      failed_reasons: { unavailable: 3 },
+      cost: {
+        month_usd: 0,
+        month_xaf: 0,
+        today_usd: 0,
+        copies_month: 0,
+        avg_per_copy_usd: null,
+        usd_to_xaf: 600,
+        series: overview.series.map((s) => ({
+          date: s.date,
+          copies: 0,
+          input_tokens: 0,
+          output_tokens: 0,
+          usd: 0,
+        })),
+      },
+      transcription: { avg_confidence: null, near_empty: 0, total: 0 },
+    };
+    mockApi({
+      'GET /admin/session': () => ({ json: verified }),
+      'GET /admin/ai': () => ({ json: ai }),
+      'GET /admin/ai/submissions?kind=ee&status=failed&page=1': () => ({
+        json: { data: [], meta: { page: 1, pages: 1, total: 0 } },
+      }),
+    });
+    renderAt('/admin/ia');
+    expect(await screen.findByText(/Clé absente/)).toBeInTheDocument();
+    expect(
+      screen.getByRole('button', { name: /Relancer toutes les copies en échec/ }),
+    ).toBeDisabled();
+  });
+});

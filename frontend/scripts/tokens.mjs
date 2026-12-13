@@ -31,6 +31,8 @@ for (const group of t.type.groups) {
 theme.push('  --spacing: 4px;');
 // Largeur maximale du contenu sur ordinateur (charte : 640 px, centré).
 theme.push('  --container-content: 640px;');
+// Espace administrateur (ordinateur d'abord) : tableaux et graphiques, centré, 1280 px max.
+theme.push('  --container-admin: 1280px;');
 for (const r of t.radius.tokens) theme.push(`  --${r.name}: ${r.value};`);
 for (const s of t.shadow.tokens) theme.push(`  --${s.name}: ${s.value};`);
 
