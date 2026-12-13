@@ -1,25 +1,33 @@
 name: Déploiement
 
-# main → branche compilée deploy-staging ; le serveur o2switch la récupère seul (cron + deploy/pull.sh).
-# La production sera branchée au jalon J8 (branche deploy-production).
+# main → branche compilée deploy-staging (automatique) ; le serveur o2switch la récupère seul (cron + deploy/pull.sh).
+# Production : bouton « Run workflow » (cible production) → branche deploy-production → tcfacile.com (ADR 0010).
 on:
   push:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      target:
+        description: Environnement
+        type: choice
+        options: [staging, production]
+        default: staging
 
 concurrency:
-  group: deploy-staging
+  group: deploy-${{ inputs.target || 'staging' }}
   cancel-in-progress: false
 
 permissions:
   contents: write
 
 env:
-  DEPLOY_BRANCH: deploy-staging
+  TARGET: ${{ inputs.target || 'staging' }}
+  DEPLOY_BRANCH: deploy-${{ inputs.target || 'staging' }}
+  SITE_URL: ${{ (inputs.target || 'staging') == 'production' && 'https://tcfacile.com' || (vars.STAGING_URL || 'https://staging.tcfacile.com') }}
 
 jobs:
   build:
-    name: Compiler et publier sur la branche deploy-staging
+    name: Compiler et publier sur la branche ${{ inputs.target && format('deploy-{0}', inputs.target) || 'deploy-staging' }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -62,18 +70,16 @@ jobs:
           git push -q -f "https://x-access-token:${{ github.token }}@github.com/${GITHUB_REPOSITORY}.git" "HEAD:${DEPLOY_BRANCH}"
 
   health:
-    name: Vérifier le staging
+    name: Vérifier le site (${{ inputs.target || 'staging' }})
     needs: build
     runs-on: ubuntu-latest
     steps:
       - name: Attendre la mise à jour par le serveur (cron chaque minute)
-        env:
-          STAGING_URL: ${{ vars.STAGING_URL || 'https://staging.tcfacile.com' }}
         run: |
           for i in $(seq 1 18); do
-            if curl -sf "${STAGING_URL}/app/" -o /dev/null && curl -sf "${STAGING_URL}/api/v1/health" | grep -q '"status":"ok"'; then
-              echo "Staging en ligne : ${STAGING_URL}/app/"; exit 0
+            if curl -sf "${SITE_URL}/app/" -o /dev/null && curl -sf "${SITE_URL}/api/v1/health" | grep -q '"status":"ok"'; then
+              echo "${TARGET} en ligne : ${SITE_URL}/app/"; exit 0
             fi
             sleep 10
           done
-          echo "::warning::Le staging ne répond pas encore. Si deploy/setup.sh n'a pas été lancé sur o2switch, c'est normal."
+          echo "::warning::${TARGET} ne répond pas encore. Si « bash ~/setup-tcf.sh ${TARGET} » n'a pas été lancé sur o2switch, c'est normal."
