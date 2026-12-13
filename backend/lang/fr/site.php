@@ -51,13 +51,17 @@ return [
             'offline' => 'Fonctionne hors ligne',
             'momo' => 'Paiement Orange Money',
         ],
-        'preview' => [
-            'label' => 'Aperçu de l’application',
-            'title' => 'Ton NCLC estimé',
-            'target' => 'Objectif NCLC 7',
-            'note' => 'Données d’exemple',
-            'today' => 'Séance du jour : 20 min de CO et EE',
+        'chips' => [
+            'exams' => '20 examens blancs par épreuve',
+            'offline' => 'Marche même hors ligne',
         ],
+        'photo_hero' => 'Deux candidats révisent ensemble, carnets et ordinateur sur la table.',
+        'photo_features' => 'Une candidate souriante.',
+        'photo_steps' => 'Un conseiller accompagne une candidate à son bureau.',
+        'photo_final' => 'Deux jeunes adultes souriants, prêts pour la suite.',
+        'features_lead' => 'Tout est pensé pour les candidats du Cameroun : petit forfait, petite connexion, gros objectif.',
+        'faq_lead' => 'Les réponses rapides aux questions qu’on nous pose le plus. Une autre question ? Écris-nous.',
+        'faq_cta' => 'Poser une question',
 
         'skills_title' => 'Les 4 épreuves, travaillées comme le jour J',
         'skills_lead' => 'Chaque épreuve a son entraînement, sa correction et ses 20 examens blancs.',
@@ -120,6 +124,8 @@ return [
 
     'tips' => [
         'title' => 'Conseils et FAQ',
+        'open_all' => 'Touche un thème pour l’ouvrir.',
+        'photo' => 'Une candidate rit pendant sa révision.',
         'lead' => 'Tout ce qu’il faut savoir pour préparer le TCF Canada : le format, les méthodes qui marchent et les outils de langue à maîtriser.',
         'toc' => 'Sommaire',
         'sections' => [
@@ -352,7 +358,12 @@ return [
     ],
 
     'contact' => [
-        'title' => 'Contact et paiement',
+        'eyebrow' => 'Contact et paiement',
+        'title' => 'Parle-nous, on te répond vite.',
+        'photo' => 'Un conseiller répond aux questions d’une candidate.',
+        'pay_aside' => 'Payer en 4 étapes',
+        'faq_title' => 'Questions fréquentes',
+        'faq_lead' => 'Paiement, activation, contenu : les réponses en un coup d’œil.',
         'lead' => 'Une question, ou prêt à débloquer les examens blancs ? Nous répondons sous 24 heures, souvent bien plus vite.',
         'channels' => [
             'whatsapp' => 'WhatsApp',
@@ -430,6 +441,7 @@ return [
         'tagline' => 'Préparation au TCF Canada pour viser le NCLC 7, pensée pour les candidats du Cameroun.',
         'pages' => 'Pages',
         'contact' => 'Nous joindre',
+        'photos' => 'Photos d’illustration : les personnes photographiées ne sont pas des élèves de Cap7.',
         'disclaimer' => 'Cap7 est un service indépendant de préparation. Il n’est lié ni à France Éducation international, qui organise le TCF Canada, ni au gouvernement du Canada. Les scores affichés dans l’application sont des estimations.',
         'rights' => '© :year Cap7 · tcfacile.com',
     ],

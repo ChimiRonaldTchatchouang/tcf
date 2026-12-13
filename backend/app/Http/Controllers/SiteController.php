@@ -69,6 +69,8 @@ class SiteController extends Controller
             'period' => self::period(),
             'kind' => $request->query('sujet') === 'question' ? 'question' : 'payment',
             'sent' => session('sent'),
+            // Questions de paiement et d'activation en tête : c'est ce qu'on vient chercher ici.
+            'faq' => array_values(array_intersect_key($this->faq(), array_flip([3, 2, 1, 4, 6]))),
         ]);
     }
 

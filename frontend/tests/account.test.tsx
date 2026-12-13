@@ -115,6 +115,17 @@ describe('Compte', () => {
     expect(await screen.findByRole('heading', { name: 'Ton objectif' })).toBeInTheDocument();
   });
 
+  it('affiche le panneau de marque à côté du formulaire de connexion', async () => {
+    mockApi(anonymous);
+    renderAt('/compte?mode=login');
+    expect(
+      await screen.findByRole('heading', { name: 'Content de te revoir' }),
+    ).toBeInTheDocument();
+    const aside = screen.getByRole('complementary', { name: 'Cap7, préparation au TCF Canada' });
+    expect(aside).toHaveTextContent('20 examens blancs par épreuve');
+    expect(screen.getByAltText('Deux jeunes adultes souriants.')).toBeInTheDocument();
+  });
+
   it('connecte un compte existant', async () => {
     const calls = mockApi({
       ...anonymous,
