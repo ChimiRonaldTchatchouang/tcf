@@ -79,7 +79,7 @@ export function ExamResult() {
       </p>
       {a.late && <p className="text-callout text-ink-muted">{t('exam.late')}</p>}
 
-      <Card className="flex flex-col gap-2">
+      <Card tone="accent" className="flex flex-col gap-2">
         <h2 className="text-headline text-ink">{t('practice.by_level')}</h2>
         {Object.entries(a.by_level)
           .sort(([x], [y]) => x.localeCompare(y))

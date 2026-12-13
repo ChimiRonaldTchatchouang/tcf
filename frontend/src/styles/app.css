@@ -42,3 +42,133 @@
     opacity: 0.5;
   }
 }
+
+/*
+  Blocs colorés (ADR 0011) : même principe que <x-site.tone> sur le site.
+  Fond doux au repos ; fond plein au survol (souris) ou au focus clavier pour les blocs `tone-hover`.
+  Les couleurs du texte sont redéfinies dans le bloc : les enfants gardent text-ink, text-ink-muted,
+  text-warning… et restent lisibles (≥ 4,5:1, mesuré dans les deux thèmes) dans les deux états.
+  `tone-reset` (boutons) rétablit l'encre et les fonds de la charte.
+*/
+.tone {
+  background-color: var(--tone-soft);
+  color: var(--color-ink);
+  --color-ink-muted: color-mix(in oklab, var(--cap-ink) 80%, var(--tone-soft));
+  --color-surface: color-mix(in oklab, var(--cap-bg) 60%, var(--tone-soft));
+  --color-line: color-mix(in oklab, var(--cap-ink) 16%, var(--tone-soft));
+  --color-accent: color-mix(in oklab, var(--cap-accent) 80%, var(--cap-ink));
+  --color-success: color-mix(in oklab, var(--cap-success) 80%, var(--cap-ink));
+  --color-warning: color-mix(in oklab, var(--cap-warning) 75%, var(--cap-ink));
+  --color-danger: color-mix(in oklab, var(--cap-danger) 75%, var(--cap-ink));
+  transition-property: background-color, color, transform;
+  transition-duration: 200ms;
+  transition-timing-function: ease-out;
+}
+
+.tone-accent {
+  --tone-soft: var(--cap-accent-soft);
+  --tone-deep: var(--cap-accent-deep);
+}
+.tone-sun {
+  --tone-soft: var(--cap-sun-soft);
+  --tone-deep: var(--cap-sun-deep);
+}
+.tone-co {
+  --tone-soft: var(--cap-skill-co-soft);
+  --tone-deep: var(--cap-skill-co-deep);
+}
+.tone-ce {
+  --tone-soft: var(--cap-skill-ce-soft);
+  --tone-deep: var(--cap-skill-ce-deep);
+}
+.tone-ee {
+  --tone-soft: var(--cap-skill-ee-soft);
+  --tone-deep: var(--cap-skill-ee-deep);
+}
+.tone-eo {
+  --tone-soft: var(--cap-skill-eo-soft);
+  --tone-deep: var(--cap-skill-eo-deep);
+}
+
+/* Fond plein : tout le texte et les icônes passent en on-deep. */
+.tone-hover:focus-visible,
+.tone-hover:has(:focus-visible) {
+  background-color: var(--tone-deep);
+  --color-ink: var(--cap-on-deep);
+  --color-ink-muted: color-mix(in oklab, var(--cap-on-deep) 86%, var(--tone-deep));
+  --color-surface: color-mix(in oklab, var(--cap-on-deep) 16%, var(--tone-deep));
+  --color-line: color-mix(in oklab, var(--cap-on-deep) 30%, var(--tone-deep));
+  --color-accent: var(--cap-on-deep);
+  --color-sun: var(--cap-on-deep);
+  --color-success: var(--cap-on-deep);
+  --color-warning: var(--cap-on-deep);
+  --color-danger: var(--cap-on-deep);
+  --color-skill-co: var(--cap-on-deep);
+  --color-skill-ce: var(--cap-on-deep);
+  --color-skill-ee: var(--cap-on-deep);
+  --color-skill-eo: var(--cap-on-deep);
+  outline-color: var(--cap-accent);
+}
+
+/* Survol seulement avec une souris (pas d'état collé au doigt sur mobile), avec un léger soulèvement. */
+@media (hover: hover) {
+  .tone-hover:hover {
+    background-color: var(--tone-deep);
+    --color-ink: var(--cap-on-deep);
+    --color-ink-muted: color-mix(in oklab, var(--cap-on-deep) 86%, var(--tone-deep));
+    --color-surface: color-mix(in oklab, var(--cap-on-deep) 16%, var(--tone-deep));
+    --color-line: color-mix(in oklab, var(--cap-on-deep) 30%, var(--tone-deep));
+    --color-accent: var(--cap-on-deep);
+    --color-sun: var(--cap-on-deep);
+    --color-success: var(--cap-on-deep);
+    --color-warning: var(--cap-on-deep);
+    --color-danger: var(--cap-on-deep);
+    --color-skill-co: var(--cap-on-deep);
+    --color-skill-ce: var(--cap-on-deep);
+    --color-skill-ee: var(--cap-on-deep);
+    --color-skill-eo: var(--cap-on-deep);
+    transform: translateY(-2px);
+  }
+}
+
+/* Bloc entièrement cliquable : petit enfoncement au toucher. */
+.tone-press:active {
+  transform: scale(0.98);
+}
+
+/* Boutons posés dans un bloc coloré : encre et fonds de la charte, quel que soit l'état du bloc. */
+.tone-reset {
+  --color-ink: var(--cap-ink);
+  --color-ink-muted: var(--cap-ink-muted);
+  --color-surface: var(--cap-surface);
+  --color-line: var(--cap-line);
+}
+
+/* Entrée des écrans : les blocs montent de 6 px en fondu, l'un après l'autre (≤ 250 ms au total). */
+@keyframes cap-rise {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+.rise-in > * {
+  animation: cap-rise 160ms ease-out backwards;
+}
+.rise-in > :nth-child(2) {
+  animation-delay: 20ms;
+}
+.rise-in > :nth-child(3) {
+  animation-delay: 40ms;
+}
+.rise-in > :nth-child(4) {
+  animation-delay: 60ms;
+}
+.rise-in > :nth-child(n + 5) {
+  animation-delay: 80ms;
+}
+
+/* Ligne d'une liste colorée : change de couleur sans se soulever. */
+.tone-row.tone-hover:hover {
+  transform: none;
+}

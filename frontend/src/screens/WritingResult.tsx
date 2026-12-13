@@ -10,6 +10,7 @@ import { useMe } from '../features/account/useMe';
 import { FeedbackView } from '../features/writing/FeedbackView';
 import { isFinal, type EeSubmission } from '../features/writing/types';
 import { api } from '../lib/api';
+import { toneClass } from '../lib/tone';
 
 /** Correction d'une production : attente (la correction prend en général moins d'une minute), puis détail. */
 export function WritingResult() {
@@ -58,7 +59,7 @@ export function WritingResult() {
       {s && !isFinal(s.status) && (
         <div
           role="status"
-          className="flex flex-col items-center gap-3 rounded-md bg-surface p-6 text-center"
+          className={`flex flex-col items-center gap-3 rounded-lg p-6 text-center ${toneClass('ee', { hover: false })}`}
         >
           <Loader2
             size={24}

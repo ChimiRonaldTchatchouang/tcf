@@ -11,6 +11,7 @@ import type { EoSubmission } from '../features/speaking/types';
 import { FeedbackView } from '../features/writing/FeedbackView';
 import { isFinal } from '../features/writing/types';
 import { api } from '../lib/api';
+import { toneClass } from '../lib/tone';
 
 /** Correction d'une prise de parole : attente, puis détail (comme l'écrit, avec l'échange transcrit). */
 export function SpeakingResult() {
@@ -54,7 +55,7 @@ export function SpeakingResult() {
       {s && !isFinal(s.status) && (
         <div
           role="status"
-          className="flex flex-col items-center gap-3 rounded-md bg-surface p-6 text-center"
+          className={`flex flex-col items-center gap-3 rounded-lg p-6 text-center ${toneClass('eo', { hover: false })}`}
         >
           <Loader2
             size={24}

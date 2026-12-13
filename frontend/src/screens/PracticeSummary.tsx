@@ -63,7 +63,7 @@ export function PracticeSummary() {
         <p className="text-callout text-ink-muted">{t('practice.saved_offline')}</p>
       )}
 
-      <Card className="flex flex-col gap-2">
+      <Card tone="accent" className="flex flex-col gap-2">
         <h2 className="text-headline text-ink">{t('practice.by_level')}</h2>
         {levels.map((level) => {
           const items = local.answers.filter((a) => byItem.get(a.item)?.level === level);

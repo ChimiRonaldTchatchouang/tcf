@@ -11,6 +11,7 @@ import type { SpeakingOverview } from '../features/speaking/types';
 import { api } from '../lib/api';
 import { sttAvailable } from '../lib/stt';
 import { useOnline } from '../lib/useOnline';
+import { toneClass } from '../lib/tone';
 
 /** Expression orale en entraînement : tâches 1, 2 et 3 avec un examinateur vocal, corrigées par IA. */
 export function Speaking() {
@@ -56,18 +57,22 @@ export function Speaking() {
                 {t(`speaking.groups.t${g.task_no}_hint`)}
               </p>
               {g.tasks.length === 0 ? (
-                <p className="rounded-md bg-surface p-4 text-callout text-ink-muted">
+                <p
+                  className={`rounded-lg p-4 text-callout text-ink-muted ${toneClass('eo', { hover: false })}`}
+                >
                   {t('writing.none')}
                 </p>
               ) : (
-                <ul className="flex flex-col divide-y divide-line rounded-md bg-surface">
+                <ul
+                  className={`flex flex-col divide-y divide-line overflow-hidden rounded-lg ${toneClass('eo', { hover: false })}`}
+                >
                   {g.tasks.map((task) => {
                     const pending = task.last && !['done', 'failed'].includes(task.last.status);
                     return (
                       <li key={task.ref}>
                         <Link
                           to={pending ? `/eo/correction/${task.last!.uuid}` : `/eo/${task.ref}`}
-                          className="flex min-h-12 items-center gap-3 px-4 py-3"
+                          className={`flex min-h-12 items-center gap-3 px-4 py-3 ${toneClass('eo', { row: true, press: true })}`}
                         >
                           <span className="flex flex-1 flex-col gap-1">
                             <span lang="fr" className="line-clamp-2 text-body text-ink">
