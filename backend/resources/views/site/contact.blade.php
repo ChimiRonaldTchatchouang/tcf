@@ -35,18 +35,23 @@
 
     {{-- Canaux : trois cartes --}}
     <ul class="grid gap-4 md:grid-cols-3">
-        <li><a href="{{ Contact::whatsappUrl() }}" rel="noopener" class="flex h-full flex-col gap-4 rounded-lg bg-surface p-5 hover:bg-line md:p-6">
-            <span class="flex size-12 items-center justify-center rounded-full bg-success-soft text-success"><x-icon name="message-circle" /></span>
-            <span class="flex flex-col gap-1"><span class="text-callout text-ink-muted">{{ __($c.'channels.whatsapp') }}</span><span class="text-title-2 text-ink tabular">{{ Contact::whatsapp() }}</span><span class="text-callout text-ink-muted">{{ __($c.'channels.whatsapp_text') }}</span></span>
-        </a></li>
-        <li><a href="{{ Contact::phoneHref() }}" class="flex h-full flex-col gap-4 rounded-lg bg-surface p-5 hover:bg-line md:p-6">
-            <span class="flex size-12 items-center justify-center rounded-full bg-accent-soft text-accent"><x-icon name="phone" /></span>
-            <span class="flex flex-col gap-1"><span class="text-callout text-ink-muted">{{ __($c.'channels.phone') }}</span><span class="text-title-2 text-ink tabular">{{ Contact::phone() }}</span><span class="text-callout text-ink-muted">{{ __($c.'channels.phone_text') }}</span></span>
-        </a></li>
-        <li><a href="mailto:{{ Contact::email() }}" class="flex h-full flex-col gap-4 rounded-lg bg-surface p-5 hover:bg-line md:p-6">
-            <span class="flex size-12 items-center justify-center rounded-full bg-accent-soft text-accent"><x-icon name="mail" /></span>
-            <span class="flex min-w-0 flex-col gap-1"><span class="text-callout text-ink-muted">{{ __($c.'channels.email') }}</span><span class="text-title-2 break-all text-ink">{{ Contact::email() }}</span><span class="text-callout text-ink-muted">{{ __($c.'channels.email_text') }}</span></span>
-        </a></li>
+        @foreach ([
+            ['eo', Contact::whatsappUrl(), 'message-circle', 'whatsapp', Contact::whatsapp(), true],
+            ['accent', Contact::phoneHref(), 'phone', 'phone', Contact::phone(), true],
+            ['co', 'mailto:'.Contact::email(), 'mail', 'email', Contact::email(), false],
+        ] as [$tone, $href, $icon, $key, $value, $tabular])
+        <li class="flex">
+            <x-site.tone as="a" :tone="$tone" :href="$href" class="relative flex w-full flex-col gap-4 p-5 md:p-6" :rel="$key === 'whatsapp' ? 'noopener' : null">
+                <span class="flex size-12 items-center justify-center rounded-full bg-bg text-ink"><x-icon :name="$icon" /></span>
+                <span class="absolute top-5 right-5 flex size-10 items-center justify-center rounded-full border-2 border-current transition-transform duration-[200ms] group-hover/tone:-rotate-45" aria-hidden="true"><x-icon name="arrow-right" :size="20" /></span>
+                <span class="flex min-w-0 flex-col gap-1">
+                    <span class="text-callout">{{ __($c.'channels.'.$key) }}</span>
+                    <span class="text-title-2 break-all {{ $tabular ? 'tabular' : '' }}">{{ $value }}</span>
+                    <span class="text-callout">{{ __($c.'channels.'.$key.'_text') }}</span>
+                </span>
+            </x-site.tone>
+        </li>
+        @endforeach
     </ul>
 
     <div class="grid grid-cols-1 gap-10 lg:grid-cols-12 [&>*]:min-w-0">
@@ -135,13 +140,13 @@
     </div>
 
     {{-- FAQ du paiement : titre à gauche, accordéon à droite --}}
-    <section class="grid gap-8 rounded-lg bg-surface p-5 md:p-10 lg:grid-cols-12" aria-labelledby="contact-faq-title">
+    <section class="grid gap-8 lg:grid-cols-12" aria-labelledby="contact-faq-title">
         <div class="flex flex-col items-start gap-3 lg:col-span-4">
             <h2 id="contact-faq-title" class="text-title-1 text-ink">{{ __($c.'faq_title') }}</h2>
             <p class="text-body text-ink-muted">{{ __($c.'faq_lead') }}</p>
             <x-site.button :href="route('site.tips').'#faq'" variant="ghost" icon="arrow-right">{{ __('site.cta.tips') }}</x-site.button>
         </div>
-        <div class="rounded-lg bg-bg px-5 md:px-8 lg:col-span-8">
+        <div class="lg:col-span-8">
             @include('site.faq', ['items' => $faq, 'openFirst' => true])
         </div>
     </section>

@@ -26,6 +26,8 @@
     @endif
     {{-- Effets (fondu au défilement, parallaxe) seulement si le navigateur sait les faire et si la personne n'a pas demandé moins d'animations. --}}
     <script>
+        // Thème : clair par défaut, jamais celui du téléphone ; nuit seulement si la personne l'a choisie (clé partagée avec l'app).
+        try { if (localStorage.getItem('cap7.theme') === 'dark') document.documentElement.dataset.theme = 'dark'; } catch (e) {}
         if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('fx');
     </script>
 </head>
@@ -48,6 +50,11 @@
         </nav>
 
         <div class="flex items-center gap-2">
+            <button type="button" data-theme-toggle aria-pressed="false" aria-label="{{ __('site.nav.theme') }}" title="{{ __('site.nav.theme') }}"
+                    class="flex size-12 items-center justify-center rounded-full text-bg transition-colors duration-[200ms] hover:bg-ink-muted">
+                <x-icon name="moon" class="theme-moon" />
+                <x-icon name="sun" class="theme-sun" />
+            </button>
             <a href="/app/compte?mode=login" class="hidden min-h-12 items-center gap-2 rounded-full bg-bg px-5 text-headline text-ink transition-transform duration-[200ms] hover:-translate-y-0.5 sm:flex"><x-icon name="user-round" :size="20" />{{ __('site.nav.app') }}</a>
             <details class="group md:hidden">
                 <summary class="flex size-12 items-center justify-center rounded-full bg-bg text-ink" aria-label="{{ __('site.nav.menu') }}">
@@ -142,6 +149,21 @@
 </footer>
 
 @include('site.whatsapp')
+<script>
+    // Bascule jour / nuit (même clé que l'app : le choix suit la personne de la vitrine à l'app).
+    (function () {
+        var root = document.documentElement;
+        document.querySelectorAll('[data-theme-toggle]').forEach(function (button) {
+            button.setAttribute('aria-pressed', root.dataset.theme === 'dark' ? 'true' : 'false');
+            button.addEventListener('click', function () {
+                var dark = root.dataset.theme !== 'dark';
+                if (dark) root.dataset.theme = 'dark'; else delete root.dataset.theme;
+                try { localStorage.setItem('cap7.theme', dark ? 'dark' : 'light'); } catch (e) {}
+                button.setAttribute('aria-pressed', dark ? 'true' : 'false');
+            });
+        });
+    })();
+</script>
 <script>
     // Fondu à l'entrée et à la sortie de l'écran, parallaxe douce des photos (≥ 768 px). Transformations seules : fluide même sur petit téléphone.
     (function () {

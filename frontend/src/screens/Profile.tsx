@@ -16,6 +16,7 @@ import { clearDrafts } from '../features/writing/drafts';
 import { setLocale, type Locale } from '../i18n';
 import { api, ApiError } from '../lib/api';
 import { setFeedbackSettings } from '../lib/feedback';
+import { getTheme, setTheme } from '../lib/theme';
 
 function Toggle({
   id,
@@ -56,6 +57,7 @@ export function Profile() {
   const [examDate, setExamDate] = useState(user.exam_date ?? '');
   const [confirmDelete, setConfirmDelete] = useState(false);
   const [studyTime, setStudyTime] = useState(user.study_time);
+  const [dark, setDark] = useState(() => getTheme() === 'dark');
   const plan = useQuery({
     queryKey: ['study-plan'],
     queryFn: () =>
@@ -186,6 +188,15 @@ export function Profile() {
             English
           </Choice>
         </div>
+        <Toggle
+          id="dark-theme"
+          label={t('profile.dark_theme')}
+          checked={dark}
+          onChange={(v) => {
+            setTheme(v ? 'dark' : 'light');
+            setDark(v);
+          }}
+        />
         <Toggle
           id="sounds"
           label={t('profile.sounds')}

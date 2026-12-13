@@ -36,17 +36,11 @@ theme.push('  --container-admin: 1280px;');
 for (const r of t.radius.tokens) theme.push(`  --${r.name}: ${r.value};`);
 for (const s of t.shadow.tokens) theme.push(`  --${s.name}: ${s.value};`);
 
+// Thème clair par défaut, quel que soit le réglage du téléphone (choix de chimi) ; nuit seulement si data-theme="dark".
 const css = `/* Fichier généré par scripts/tokens.mjs : ne pas modifier à la main. */
 :root {
 ${light.join('\n')}
   color-scheme: light;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme='light']) {
-${dark.map((l) => '  ' + l).join('\n')}
-    color-scheme: dark;
-  }
 }
 
 :root[data-theme='dark'] {

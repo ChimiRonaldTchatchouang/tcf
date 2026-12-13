@@ -8,6 +8,7 @@ import { ProgressRing } from '../components/ProgressRing';
 import { SkillBadge } from '../components/SkillBadge';
 import { Skeleton } from '../components/Skeleton';
 import { StatusBanner } from '../components/StatusBanner';
+import { getTheme, setTheme, type Theme } from '../lib/theme';
 import { TabBar, type Tab } from '../components/TabBar';
 import { setLocale, type Locale } from '../i18n';
 import type { SkillCode } from '../lib/skills';
@@ -32,8 +33,6 @@ const TYPE_STYLES: Array<[string, string]> = [
   ['callout', 'text-callout'],
   ['caption', 'text-caption'],
 ];
-
-type Theme = 'light' | 'dark';
 
 function Section({ title, children }: { title: string; children: ReactNode }) {
   return (
@@ -77,17 +76,13 @@ function Segmented<T extends string>({
 
 export function Catalogue() {
   const { t, i18n } = useTranslation();
-  const [theme, setTheme] = useState<Theme>(() => {
-    const forced = document.documentElement.dataset.theme;
-    if (forced === 'dark' || forced === 'light') return forced;
-    return window.matchMedia?.('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-  });
+  const [theme, setThemeState] = useState<Theme>(getTheme);
   const [tab, setTab] = useState<Tab>('home');
   const [picked, setPicked] = useState<number | null>(null);
 
   const changeTheme = (next: Theme) => {
-    document.documentElement.dataset.theme = next;
     setTheme(next);
+    setThemeState(next);
   };
 
   return (

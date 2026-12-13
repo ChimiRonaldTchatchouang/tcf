@@ -6,6 +6,12 @@
     <meta name="theme-color" content="#2350E6" />
     <link rel="icon" type="image/svg+xml" href="/app/icon.svg" />
     <title>Cap7</title>
+    <script>
+      try {
+        if (localStorage.getItem('cap7.theme') === 'dark')
+          document.documentElement.dataset.theme = 'dark';
+      } catch (e) {}
+    </script>
   </head>
   <body>
     <div id="root"></div>

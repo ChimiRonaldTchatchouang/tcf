@@ -82,3 +82,16 @@ it('affiche la navigation flottante, le grand bloc du pied de page et des effets
     $this->post(route('site.whatsapp'), ['name' => 'Awa', 'phone' => '690000000', 'need' => 'question'])
         ->assertRedirectContains('wa.me/237688862707');
 });
+
+it('colore les cartes avec les tons de la charte et propose un thème nuit manuel, clair par défaut', function () {
+    $this->seed(DatabaseSeeder::class);
+    $this->get('/')->assertOk()
+        ->assertSee('bg-skill-co-soft', false)
+        ->assertSee('hover:bg-skill-co-deep', false)
+        ->assertSee('780')
+        ->assertSee('data-theme-toggle', false)
+        ->assertSee("localStorage.getItem('cap7.theme') === 'dark'", false)
+        ->assertDontSee('prefers-color-scheme', false);
+    $this->get('/contact')->assertOk()->assertSee('bg-skill-eo-soft', false);
+    $this->get('/conseils')->assertOk()->assertSee('bg-sun-soft', false);
+});

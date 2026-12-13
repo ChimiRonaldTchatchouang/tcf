@@ -47,6 +47,22 @@
     </div>
 </section>
 
+{{-- Cap7 en chiffres : cartes pleines à gros chiffres (chiffres réels du produit, jamais d'avis ni de score sur une photo) --}}
+<section class="mx-auto w-full max-w-admin px-5 pb-14 md:px-8" aria-label="{{ __('site.home.stats.label') }}">
+    <div class="grid gap-4 md:grid-cols-2 lg:grid-cols-12">
+        <figure class="relative min-h-72 overflow-hidden rounded-lg bg-surface md:row-span-2 lg:col-span-5">
+            <x-site.photo name="sourire" :alt="__('site.home.stats.photo')" sizes="(min-width: 1024px) 520px, (min-width: 768px) 50vw, 100vw" fill />
+        </figure>
+        @foreach ([['exams', '#offre', 'bg-accent-deep text-on-deep hover:bg-ink hover:text-bg', 'lg:col-span-7'], ['audios', route('site.tips').'#comprehension', 'bg-skill-eo-soft text-ink hover:bg-skill-eo-deep hover:text-on-deep', 'lg:col-span-4'], ['free', '/app/objectif', 'bg-sun-soft text-ink hover:bg-sun-deep hover:text-on-deep', 'lg:col-span-3']] as [$key, $href, $colors, $span])
+        <a href="{{ $href }}" class="group/stat relative flex min-h-44 flex-col justify-end gap-2 rounded-lg p-6 transition-colors duration-[200ms] {{ $colors }} {{ $span }}">
+            <span class="absolute top-5 right-5 flex size-12 items-center justify-center rounded-full border-2 border-current transition-transform duration-[200ms] group-hover/stat:-rotate-45" aria-hidden="true"><x-icon name="arrow-right" :size="20" /></span>
+            <span class="text-display tabular">{{ __('site.home.stats.'.$key.'.value') }}</span>
+            <span class="max-w-xs text-headline">{{ __('site.home.stats.'.$key.'.text') }}</span>
+        </a>
+        @endforeach
+    </div>
+</section>
+
 {{-- Les 4 épreuves --}}
 <section class="mx-auto flex w-full max-w-admin flex-col gap-8 px-5 pb-14 md:px-8" aria-labelledby="skills-title">
     <div class="flex max-w-content flex-col gap-2">
@@ -55,15 +71,15 @@
     </div>
     <ul class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         @foreach (__('site.home.skills') as $skill => $s)
-        <li class="flex flex-col gap-3 rounded-lg bg-surface p-5">
+        <x-site.tone as="li" :tone="$skill" class="flex flex-col gap-3 p-5">
             <span class="flex size-12 items-center justify-center rounded-full bg-bg {{ $text[$skill] }}"><x-icon :name="$skillIcon[$skill]" /></span>
             <div class="flex flex-col gap-1">
-                <p class="text-caption {{ $text[$skill] }}">{{ strtoupper($skill) }}</p>
-                <h3 class="text-headline text-ink">{{ $s['name'] }}</h3>
+                <p class="text-caption">{{ strtoupper($skill) }}</p>
+                <h3 class="text-headline">{{ $s['name'] }}</h3>
             </div>
-            <p class="text-callout text-ink-muted">{{ $s['text'] }}</p>
-            <p class="mt-auto flex items-center gap-2 text-caption text-ink tabular"><x-icon name="timer" :size="20" class="text-ink-muted" />{{ $s['meta'] }}</p>
-        </li>
+            <p class="text-callout">{{ $s['text'] }}</p>
+            <p class="mt-auto flex items-center gap-2 text-caption tabular"><x-icon name="timer" :size="20" />{{ $s['meta'] }}</p>
+        </x-site.tone>
         @endforeach
     </ul>
 </section>
@@ -80,14 +96,14 @@
             <figure class="mx-auto aspect-4/5 w-full max-w-xs overflow-hidden rounded-lg lg:order-2 lg:max-w-none">
                 <x-site.photo name="candidate" :alt="__('site.home.photo_features')" sizes="(min-width: 1024px) 340px, 320px" />
             </figure>
-            @foreach ([array_slice($features, 0, 2), array_slice($features, 2)] as $col => $group)
+            @foreach ([array_slice($features, 0, 2), array_values(array_slice($features, 2))] as $col => $group)
             <ul class="grid gap-4 sm:grid-cols-2 lg:grid-cols-1 {{ $col === 0 ? 'lg:order-1' : 'lg:order-3' }}">
-                @foreach ($group as $f)
-                <li class="flex flex-col gap-3 rounded-md border border-ink-muted p-5">
-                    <span class="flex size-12 items-center justify-center rounded-full bg-accent-soft text-accent"><x-icon :name="$f['icon']" /></span>
+                @foreach ($group as $i => $f)
+                <x-site.tone as="li" :tone="['accent', 'sun', 'eo', 'co'][$col * 2 + $i]" class="flex flex-col gap-3 p-5">
+                    <span class="flex size-12 items-center justify-center rounded-full bg-bg text-ink"><x-icon :name="$f['icon']" /></span>
                     <h3 class="text-headline">{{ $f['title'] }}</h3>
-                    <p class="text-callout text-line">{{ $f['text'] }}</p>
-                </li>
+                    <p class="text-callout">{{ $f['text'] }}</p>
+                </x-site.tone>
                 @endforeach
             </ul>
             @endforeach
@@ -104,13 +120,13 @@
         <h2 id="steps-title" class="text-title-1 text-ink">{{ __('site.home.steps_title') }}</h2>
         <ol class="flex flex-col gap-3">
             @foreach (__('site.home.steps') as $i => $step)
-            <li class="flex gap-4 rounded-lg bg-surface p-5">
-                <span class="flex size-12 shrink-0 items-center justify-center rounded-full bg-accent-soft text-title-2 text-ink tabular" aria-hidden="true">{{ $i + 1 }}</span>
+            <x-site.tone as="li" :tone="['accent', 'sun', 'eo'][$i]" class="flex gap-4 p-5">
+                <span class="flex size-12 shrink-0 items-center justify-center rounded-full bg-bg text-title-2 text-ink tabular" aria-hidden="true">{{ $i + 1 }}</span>
                 <div class="flex flex-col gap-1">
-                    <h3 class="text-headline text-ink">{{ $step['title'] }}</h3>
-                    <p class="text-callout text-ink-muted">{{ $step['text'] }}</p>
+                    <h3 class="text-headline">{{ $step['title'] }}</h3>
+                    <p class="text-callout">{{ $step['text'] }}</p>
                 </div>
-            </li>
+            </x-site.tone>
             @endforeach
         </ol>
     </div>
@@ -160,41 +176,41 @@
         <p class="text-body text-ink-muted">{{ __('site.home.price_lead') }}</p>
     </div>
     <div class="grid gap-4 md:grid-cols-2">
-        <div class="flex flex-col gap-4 rounded-md border border-line p-6">
-            <h3 class="flex items-center gap-2 text-title-2 text-ink"><x-icon name="lock-open" class="text-success" />{{ __('site.home.free_title') }}</h3>
-            <p class="text-display text-ink tabular">0 FCFA</p>
+        <x-site.tone tone="eo" class="flex flex-col gap-4 p-6">
+            <h3 class="flex items-center gap-2 text-title-2"><x-icon name="lock-open" />{{ __('site.home.free_title') }}</h3>
+            <p class="text-display tabular">0 FCFA</p>
             <ul class="flex flex-col gap-3">
                 @foreach (__('site.home.free') as $line)
-                <li class="flex items-start gap-3 text-body text-ink"><x-icon name="check" class="text-success" />{{ $line }}</li>
+                <li class="flex items-start gap-3 text-body"><x-icon name="check" />{{ $line }}</li>
                 @endforeach
             </ul>
-        </div>
-        <div class="flex flex-col gap-4 rounded-md bg-accent-soft p-6">
-            <h3 class="flex items-center gap-2 text-title-2 text-ink"><x-icon name="graduation-cap" class="text-accent" />{{ __('site.home.paid_name') }}</h3>
-            <p class="flex flex-wrap items-baseline gap-x-2 text-ink">
+        </x-site.tone>
+        <x-site.tone tone="accent" class="flex flex-col gap-4 p-6">
+            <h3 class="flex items-center gap-2 text-title-2"><x-icon name="graduation-cap" />{{ __('site.home.paid_name') }}</h3>
+            <p class="flex flex-wrap items-baseline gap-x-2">
                 <span class="text-display tabular">{{ Contact::price() }}</span>
-                <span class="text-body text-ink-muted">{{ __('site.home.paid_period', ['period' => SiteController::period()]) }}</span>
+                <span class="text-body">{{ __('site.home.paid_period', ['period' => SiteController::period()]) }}</span>
             </p>
             <ul class="flex flex-col gap-3">
                 @foreach (__('site.home.paid') as $line)
-                <li class="flex items-start gap-3 text-body text-ink"><x-icon name="check" class="text-accent" />{{ $line }}</li>
+                <li class="flex items-start gap-3 text-body"><x-icon name="check" />{{ $line }}</li>
                 @endforeach
             </ul>
-            <p class="flex items-center gap-2 text-callout text-ink"><x-icon name="wallet" :size="20" class="text-ink-muted" />{{ __('site.home.paid_how') }} {{ __('site.home.no_auto') }}</p>
+            <p class="flex items-center gap-2 text-callout"><x-icon name="wallet" :size="20" />{{ __('site.home.paid_how') }} {{ __('site.home.no_auto') }}</p>
             <x-site.button :href="route('site.contact')" variant="on-surface" icon="arrow-right" class="mt-auto">{{ __('site.cta.unlock') }}</x-site.button>
-        </div>
+        </x-site.tone>
     </div>
 </section>
 
 {{-- FAQ : titre à gauche, accordéon à droite --}}
-<section class="bg-surface py-14" aria-labelledby="faq-title">
+<section class="py-14" aria-labelledby="faq-title">
     <div class="mx-auto grid w-full max-w-admin gap-8 px-5 md:px-8 lg:grid-cols-12">
         <div class="flex flex-col items-start gap-4 lg:col-span-4">
             <h2 id="faq-title" class="text-title-1 text-ink">{{ __('site.home.faq_title') }}</h2>
             <p class="text-body text-ink-muted">{{ __('site.home.faq_lead') }}</p>
-            <x-site.button :href="route('site.contact')" variant="on-surface" icon="message-circle">{{ __('site.home.faq_cta') }}</x-site.button>
+            <x-site.button :href="route('site.contact')" variant="secondary" icon="message-circle">{{ __('site.home.faq_cta') }}</x-site.button>
         </div>
-        <div class="flex flex-col gap-6 rounded-lg bg-bg px-5 pb-5 md:px-8 lg:col-span-8">
+        <div class="flex flex-col gap-4 lg:col-span-8">
             @include('site.faq', ['items' => array_slice($faq, 0, 5), 'openFirst' => true])
             <x-site.button :href="route('site.tips').'#faq'" variant="ghost" icon="arrow-right" class="self-start">{{ __('site.cta.tips') }}</x-site.button>
         </div>
@@ -209,8 +225,8 @@
             <p class="text-body text-ink-muted">{{ __('site.home.final_lead') }}</p>
             <x-site.button href="/app/objectif" icon="arrow-right">{{ __('site.cta.start') }}</x-site.button>
         </div>
-        <figure class="aspect-4/3 md:aspect-auto">
-            <x-site.photo name="ensemble" :alt="__('site.home.photo_final')" sizes="(min-width: 768px) 50vw, 100vw" />
+        <figure class="relative aspect-4/3 md:aspect-auto md:min-h-80">
+            <x-site.photo name="ensemble" :alt="__('site.home.photo_final')" sizes="(min-width: 768px) 50vw, 100vw" fill />
         </figure>
     </div>
 </section>
