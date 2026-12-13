@@ -47,7 +47,6 @@ export function AuthLayout({ children }: { children: ReactNode }) {
               </li>
             ))}
           </ul>
-          <p className="text-caption text-line">{t('account.aside.credit')}</p>
         </div>
       </aside>
       <div className="lg:flex lg:flex-col lg:justify-center">{children}</div>

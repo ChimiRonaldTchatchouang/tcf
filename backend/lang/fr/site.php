@@ -441,7 +441,7 @@ return [
         'tagline' => 'Préparation au TCF Canada pour viser le NCLC 7, pensée pour les candidats du Cameroun.',
         'pages' => 'Pages',
         'contact' => 'Nous joindre',
-        'photos' => 'Photos d’illustration : Freepik. Les personnes photographiées ne sont pas des élèves de Cap7.',
+        'photos' => 'Photos d’illustration : les personnes photographiées ne sont pas des élèves de Cap7.',
         'disclaimer' => 'Cap7 est un service indépendant de préparation. Il n’est lié ni à France Éducation international, qui organise le TCF Canada, ni au gouvernement du Canada. Les scores affichés dans l’application sont des estimations.',
         'rights' => '© :year Cap7 · tcfacile.com',
     ],

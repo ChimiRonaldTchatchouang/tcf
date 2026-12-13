@@ -54,7 +54,7 @@ it('illustre le site avec les photos optimisées et des accordéons, crédit com
         ->assertSee('/images/site/etudiants-640.webp', false)
         ->assertSee('fetchpriority="high"', false)
         ->assertSee('<details', false)
-        ->assertSee('Photos d’illustration : Freepik.');
+        ->assertSee('Photos d’illustration : les personnes photographiées');
     // Les photos de banque d'images ne doivent jamais illustrer les vrais résultats.
     $results = str($home->getContent())->between('id="results-title"', 'id="offre"');
     expect((string) $results)->not->toContain('/images/site/');
