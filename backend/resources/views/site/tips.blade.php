@@ -44,14 +44,14 @@
             <ul class="grid gap-3 sm:grid-cols-2">
                 @foreach (__($t.'format.rows') as $skill => [$name, $format, $duration])
                 @php($band = $bands->get($skill))
-                <li class="flex flex-col gap-3 rounded-md border border-line p-4">
-                    <h3 class="flex items-center gap-2 text-headline text-ink"><span class="size-2.5 shrink-0 rounded-full {{ $dot[$skill] }}" aria-hidden="true"></span>{{ $name }}</h3>
+                <x-site.tone as="li" :tone="$skill" class="flex flex-col gap-3 p-4">
+                    <h3 class="text-headline">{{ $name }}</h3>
                     <dl class="grid grid-cols-3 gap-2 text-callout">
-                        <div class="flex flex-col"><dt class="text-caption text-ink-muted">{{ $hFormat }}</dt><dd class="text-ink">{{ $format }}</dd></div>
-                        <div class="flex flex-col"><dt class="text-caption text-ink-muted">{{ $hDuration }}</dt><dd class="text-ink tabular">{{ $duration }}</dd></div>
-                        <div class="flex flex-col"><dt class="text-caption text-ink-muted">{{ $hNclc }}</dt><dd class="text-ink tabular">{{ $band ? __($t.'format.band', ['min' => $band->min_score, 'max' => $band->max_score]).(in_array($skill, ['ee', 'eo'], true) ? ' /20' : ' /699') : __($t.'format.band_missing') }}</dd></div>
+                        <div class="flex flex-col"><dt class="text-caption">{{ $hFormat }}</dt><dd>{{ $format }}</dd></div>
+                        <div class="flex flex-col"><dt class="text-caption">{{ $hDuration }}</dt><dd class="tabular">{{ $duration }}</dd></div>
+                        <div class="flex flex-col"><dt class="text-caption">{{ $hNclc }}</dt><dd class="tabular">{{ $band ? __($t.'format.band', ['min' => $band->min_score, 'max' => $band->max_score]).(in_array($skill, ['ee', 'eo'], true) ? ' /20' : ' /699') : __($t.'format.band_missing') }}</dd></div>
                     </dl>
-                </li>
+                </x-site.tone>
                 @endforeach
             </ul>
             <h3 class="pt-2 text-title-2 text-ink">{{ __($t.'format.levels_title') }}</h3>
@@ -77,21 +77,21 @@
             <div class="flex flex-col gap-6 px-5 pb-6 md:px-6">
             <div class="grid gap-4 md:grid-cols-2">
                 @foreach (['ce' => 'book-open', 'co' => 'headphones'] as $key => $icon)
-                <div class="flex flex-col gap-3 rounded-md bg-surface p-5">
-                    <h3 class="flex items-center gap-2 text-title-2 text-ink"><x-icon :name="$icon" class="{{ $key === 'co' ? 'text-skill-co' : 'text-skill-ce' }}" />{{ __($t.'comprehension.'.$key.'_title') }}</h3>
+                <x-site.tone :tone="$key" class="flex flex-col gap-3 p-5">
+                    <h3 class="flex items-center gap-2 text-title-2"><x-icon :name="$icon" />{{ __($t.'comprehension.'.$key.'_title') }}</h3>
                     <ul class="flex flex-col gap-3">
                         @foreach (__($t.'comprehension.'.$key) as $line)
-                        <li class="flex items-start gap-3 text-body text-ink"><x-icon name="check" :size="20" class="mt-0.5 text-accent" />{{ $line }}</li>
+                        <li class="flex items-start gap-3 text-body"><x-icon name="check" :size="20" class="mt-0.5" />{{ $line }}</li>
                         @endforeach
                     </ul>
-                </div>
+                </x-site.tone>
                 @endforeach
             </div>
             <div class="flex flex-col gap-3">
                 <h3 class="text-title-2 text-ink">{{ __($t.'comprehension.habits_title') }}</h3>
                 <ul class="grid gap-2 sm:grid-cols-2">
                     @foreach (__($t.'comprehension.habits') as $line)
-                    <li class="flex items-start gap-3 rounded-sm border border-line p-4 text-callout text-ink"><x-icon name="lightbulb" :size="20" class="text-sun" />{{ $line }}</li>
+                    <x-site.tone as="li" tone="sun" class="flex items-start gap-3 p-4 text-callout"><x-icon name="lightbulb" :size="20" />{{ $line }}</x-site.tone>
                     @endforeach
                 </ul>
             </div>
@@ -119,21 +119,21 @@
             @endif
             <ol class="grid gap-4 lg:grid-cols-3">
                 @foreach (__($t.$part.'.tasks') as $task)
-                <li class="flex flex-col gap-3 rounded-md border border-line p-5">
+                <x-site.tone as="li" :tone="$part === 'writing' ? 'ee' : 'eo'" class="flex flex-col gap-3 p-5">
                     <div class="flex flex-col gap-1">
-                        <h3 class="text-headline text-ink">{{ $task['title'] }}</h3>
-                        <p class="flex items-center gap-1 text-caption {{ $part === 'writing' ? 'text-skill-ee' : 'text-skill-eo' }} tabular"><x-icon name="clock" :size="20" />{{ $task['meta'] }}</p>
+                        <h3 class="text-headline">{{ $task['title'] }}</h3>
+                        <p class="flex items-center gap-1 text-caption tabular"><x-icon name="clock" :size="20" />{{ $task['meta'] }}</p>
                     </div>
-                    <p class="text-callout text-ink-muted">{{ $task['text'] }}</p>
-                    <ol class="flex list-decimal flex-col gap-2 pl-5 text-callout text-ink marker:text-ink-muted">
+                    <p class="text-callout">{{ $task['text'] }}</p>
+                    <ol class="flex list-decimal flex-col gap-2 pl-5 text-callout">
                         @foreach ($task['plan'] as $step)
                         <li>{{ $step }}</li>
                         @endforeach
                     </ol>
                     @if (! empty($task['tip']))
-                    <p class="mt-auto flex items-start gap-2 rounded-sm bg-surface p-3 text-callout text-ink"><x-icon name="lightbulb" :size="20" class="text-sun" />{{ $task['tip'] }}</p>
+                    <p class="mt-auto flex items-start gap-2 rounded-sm bg-bg p-3 text-callout text-ink"><x-icon name="lightbulb" :size="20" class="text-sun" />{{ $task['tip'] }}</p>
                     @endif
-                </li>
+                </x-site.tone>
                 @endforeach
             </ol>
             @if ($part === 'speaking')
@@ -141,7 +141,7 @@
                 <h3 class="text-title-2 text-ink">{{ __($t.'speaking.attitude_title') }}</h3>
                 <ul class="grid gap-2 sm:grid-cols-2">
                     @foreach (__($t.'speaking.attitude') as $line)
-                    <li class="flex items-start gap-3 rounded-sm bg-surface p-4 text-callout text-ink"><x-icon name="check" :size="20" class="text-accent" />{{ $line }}</li>
+                    <x-site.tone as="li" tone="eo" class="flex items-start gap-3 p-4 text-callout"><x-icon name="check" :size="20" />{{ $line }}</x-site.tone>
                     @endforeach
                 </ul>
             </div>
@@ -204,10 +204,10 @@
             <p class="max-w-content text-body text-ink-muted">{{ __($t.'vocabulary.lead') }}</p>
             <dl class="grid gap-2 sm:grid-cols-2">
                 @foreach (__($t.'vocabulary.items') as [$word, $definition])
-                <div class="flex flex-col gap-1 rounded-sm bg-surface p-4">
-                    <dt class="text-headline text-ink">{{ $word }}</dt>
-                    <dd class="text-callout text-ink-muted">{{ $definition }}</dd>
-                </div>
+                <x-site.tone tone="accent" class="flex flex-col gap-1 p-4">
+                    <dt class="text-headline">{{ $word }}</dt>
+                    <dd class="text-callout">{{ $definition }}</dd>
+                </x-site.tone>
                 @endforeach
             </dl>
             </div>
@@ -216,7 +216,7 @@
         {{-- FAQ --}}
         <section id="faq" class="flex scroll-mt-24 flex-col gap-4 pt-10" aria-labelledby="h-faq">
             <h2 id="h-faq" class="text-title-1 text-ink">{{ __($t.'sections.faq') }}</h2>
-            <div class="rounded-lg border border-line px-5 md:px-6">
+            <div>
                 @include('site.faq', ['items' => $faq, 'openFirst' => true])
             </div>
         </section>

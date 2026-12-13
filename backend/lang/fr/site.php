@@ -30,6 +30,7 @@ return [
         'menu' => 'Menu',
         'close' => 'Fermer le menu',
         'skip' => 'Aller au contenu',
+        'theme' => 'Thème nuit',
     ],
 
     'cta' => [
@@ -59,6 +60,13 @@ return [
         'photo_features' => 'Une candidate souriante.',
         'photo_steps' => 'Un conseiller accompagne une candidate à son bureau.',
         'photo_final' => 'Deux jeunes adultes souriants, prêts pour la suite.',
+        'stats' => [
+            'label' => 'Cap7 en chiffres',
+            'exams' => ['value' => '20', 'text' => 'examens blancs par épreuve, en conditions réelles'],
+            'audios' => ['value' => '780', 'text' => 'audios originaux pour la compréhension orale'],
+            'free' => ['value' => '0 FCFA', 'text' => 'pour le diagnostic et l’entraînement quotidien'],
+            'photo' => 'Une candidate sourit, son téléphone à la main.',
+        ],
         'features_lead' => 'Tout est pensé pour les candidats du Cameroun : petit forfait, petite connexion, gros objectif.',
         'faq_lead' => 'Les réponses rapides aux questions qu’on nous pose le plus. Une autre question ? Écris-nous.',
         'faq_cta' => 'Poser une question',

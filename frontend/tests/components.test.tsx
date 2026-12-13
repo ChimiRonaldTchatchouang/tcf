@@ -76,3 +76,17 @@ describe('i18n', () => {
     expect(keys(en).sort()).toEqual(keys(fr).sort());
   });
 });
+
+describe('Thème jour / nuit', () => {
+  it('reste clair par défaut et garde le choix de nuit', async () => {
+    const { getTheme, setTheme } = await import('../src/lib/theme');
+    delete document.documentElement.dataset.theme;
+    expect(getTheme()).toBe('light');
+    setTheme('dark');
+    expect(document.documentElement.dataset.theme).toBe('dark');
+    expect(localStorage.getItem('cap7.theme')).toBe('dark');
+    setTheme('light');
+    expect(document.documentElement.dataset.theme).toBeUndefined();
+    expect(localStorage.getItem('cap7.theme')).toBe('light');
+  });
+});
