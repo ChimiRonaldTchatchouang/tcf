@@ -1,12 +1,17 @@
+import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { AlertTriangle, CalendarDays, CheckCircle2, PenLine } from 'lucide-react';
+import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Navigate, useNavigate } from 'react-router';
 import { Button } from '../components/Button';
 import { Card } from '../components/Card';
 import { ProgressRing } from '../components/ProgressRing';
 import { Screen } from '../components/Screen';
+import { StatusBanner } from '../components/StatusBanner';
+import { useMe, useSetMe, type Me } from '../features/account/useMe';
 import { resetDiagnostic, useDiagnostic } from '../features/diagnostic/store';
 import type { PlanWeek, SkillEstimate } from '../features/diagnostic/types';
+import { api } from '../lib/api';
 import { toneClass, type Tone } from '../lib/tone';
 
 const PHASE_TONES: Tone[] = ['accent', 'ce', 'eo', 'sun'];
@@ -78,8 +83,31 @@ function phaseRanges(schedule: PlanWeek[]) {
 export function Result() {
   const { t, i18n } = useTranslation();
   const navigate = useNavigate();
-  const { result } = useDiagnostic();
-  if (!result) return <Navigate to="/diagnostic" replace />;
+  const diagnostic = useDiagnostic();
+  const { result } = diagnostic;
+  const me = useMe();
+  const setMe = useSetMe();
+  const queryClient = useQueryClient();
+  const [saved, setSaved] = useState(false);
+  // Test fait depuis l'app (compte déjà créé) : on l'enregistre sur le compte.
+  const save = useMutation({
+    mutationFn: () =>
+      api<{ user: Me }>('/me/diagnostic', {
+        body: {
+          profile: diagnostic.profile,
+          diagnostic: { answers: diagnostic.answers, writing: diagnostic.writing || null },
+        },
+      }),
+    onSuccess: ({ user }) => {
+      setSaved(true);
+      setMe(user);
+      void queryClient.invalidateQueries();
+      navigate('/accueil', { replace: true });
+      resetDiagnostic(false);
+    },
+  });
+  // Après l'enregistrement, le diagnostic local est vidé : ne pas renvoyer vers un nouveau test.
+  if (!result) return saved ? null : <Navigate to="/diagnostic" replace />;
 
   const { plan, skills, target_nclc: target } = result;
   const mocks = plan.schedule.reduce((n, w) => n + w.mock_exams.length, 0);
@@ -94,7 +122,13 @@ export function Result() {
       title={t('result.title')}
       actions={
         <>
-          <Button onClick={() => navigate('/compte')}>{t('result.create_account')}</Button>
+          {me.data ? (
+            <Button disabled={save.isPending} onClick={() => save.mutate()}>
+              {save.isPending ? t('common.loading') : t('result.save')}
+            </Button>
+          ) : (
+            <Button onClick={() => navigate('/compte')}>{t('result.create_account')}</Button>
+          )}
           <Button
             variant="ghost"
             onClick={() => {
@@ -108,6 +142,7 @@ export function Result() {
       }
     >
       <p className="text-callout text-ink-muted">{t('result.disclaimer')}</p>
+      {save.isError && <StatusBanner kind="error" onRetry={() => save.mutate()} />}
 
       <section className="flex flex-col gap-3">
         <SkillResult skill="co" estimate={skills.co} target={target} />

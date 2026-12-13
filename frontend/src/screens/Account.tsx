@@ -68,9 +68,10 @@ export function Account() {
           password,
           first_name: firstName,
           locale: i18n.language === 'en' ? 'en' : 'fr',
+          // Diagnostic fait avant l'inscription (ancien parcours) : rattaché au compte s'il existe.
           profile: diagnostic.profile,
           diagnostic:
-            diagnostic.answers.co.length + diagnostic.answers.ce.length > 0
+            diagnostic.profile && diagnostic.answers.co.length + diagnostic.answers.ce.length > 0
               ? { answers: diagnostic.answers, writing: diagnostic.writing || null }
               : null,
         },
@@ -90,8 +91,6 @@ export function Account() {
   });
 
   if (me.data) return <Navigate to="/accueil" replace />;
-  // L'inscription a besoin de l'objectif (date d'examen) : on le demande d'abord.
-  if (mode === 'register' && !diagnostic.profile) return <Navigate to="/objectif" replace />;
 
   const showPassword = (
     <button
@@ -166,18 +165,28 @@ export function Account() {
     );
   }
 
+  const detailsOk = firstName.trim() !== '' && email.trim() !== '' && password.length >= 8;
+
+  // Étape 1 : prénom, e-mail et mot de passe sur un seul formulaire, comme la connexion.
   if (!otp) {
     return (
       <AuthLayout
         title={t('account.register_title')}
-        lead={t('account.why_email')}
+        lead={t('account.register_lead')}
         footer={switchTo('login')}
         actions={
-          <Button disabled={!email.trim() || sendCode.isPending} onClick={() => sendCode.mutate()}>
+          <Button disabled={!detailsOk || sendCode.isPending} onClick={() => sendCode.mutate()}>
             {sendCode.isPending ? t('common.loading') : t('account.send_code')}
           </Button>
         }
       >
+        <Field
+          id="first-name"
+          label={t('account.first_name')}
+          autoComplete="given-name"
+          value={firstName}
+          onChange={(e) => setFirstName(e.target.value)}
+        />
         <Field
           id="email"
           type="email"
@@ -189,6 +198,16 @@ export function Account() {
           value={email}
           onChange={(e) => setEmail(e.target.value)}
           error={errorOf(sendCode.error, 'email')}
+        />
+        <Field
+          id="new-password"
+          type={reveal ? 'text' : 'password'}
+          autoComplete="new-password"
+          label={t('account.password')}
+          hint={t('account.password_hint')}
+          value={password}
+          onChange={(e) => setPassword(e.target.value)}
+          trailing={showPassword}
         />
         {sendCode.error && !errorOf(sendCode.error, 'email') && (
           <StatusBanner kind="error" onRetry={() => sendCode.mutate()} />
@@ -203,9 +222,7 @@ export function Account() {
       lead={t('account.code_sent', { email: otp.email })}
       actions={
         <Button
-          disabled={
-            code.length !== 6 || !firstName.trim() || password.length < 8 || register.isPending
-          }
+          disabled={code.length !== 6 || !detailsOk || register.isPending}
           onClick={() => register.mutate()}
         >
           {register.isPending ? t('common.loading') : t('account.create')}
@@ -234,25 +251,14 @@ export function Account() {
       >
         {countdown > 0 ? t('account.resend_in', { count: countdown }) : t('account.resend')}
       </Button>
-      <Field
-        id="first-name"
-        label={t('account.first_name')}
-        autoComplete="given-name"
-        value={firstName}
-        onChange={(e) => setFirstName(e.target.value)}
-        error={errorOf(register.error, 'first_name')}
-      />
-      <Field
-        id="new-password"
-        type={reveal ? 'text' : 'password'}
-        autoComplete="new-password"
-        label={t('account.password')}
-        hint={t('account.password_hint')}
-        value={password}
-        onChange={(e) => setPassword(e.target.value)}
-        error={errorOf(register.error, 'password')}
-        trailing={showPassword}
-      />
+      {(errorOf(register.error, 'first_name') || errorOf(register.error, 'password')) && (
+        <p className="text-callout text-danger">
+          {errorOf(register.error, 'first_name') ?? errorOf(register.error, 'password')}
+        </p>
+      )}
+      <Button variant="ghost" onClick={() => setOtp(null)}>
+        {t('account.edit_details')}
+      </Button>
       {errorOf(register.error, 'email') && (
         <p className="text-callout text-danger">{errorOf(register.error, 'email')}</p>
       )}

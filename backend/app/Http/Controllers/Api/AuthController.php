@@ -56,9 +56,11 @@ class AuthController extends Controller
             'password' => ['required', 'string', Password::min(8)],
             'first_name' => ['required', 'string', 'max:60'],
             'locale' => ['nullable', 'in:fr,en'],
-            'profile.exam_date' => ['required', 'date', 'after:today', 'before:+2 years'],
-            'profile.target_nclc' => ['required', 'integer', 'between:4,10'],
-            'profile.minutes_per_day' => ['required', 'in:10,20,30'],
+            // Objectif facultatif : l'inscription se fait d'abord, le test de niveau ensuite depuis l'app.
+            'profile' => ['nullable', 'array'],
+            'profile.exam_date' => ['required_with:profile', 'date', 'after:today', 'before:+2 years'],
+            'profile.target_nclc' => ['required_with:profile', 'integer', 'between:4,10'],
+            'profile.minutes_per_day' => ['required_with:profile', 'in:10,20,30'],
             'diagnostic' => ['nullable', 'array'],
             'diagnostic.writing' => ['nullable', 'string', 'max:5000'],
             ...($request->filled('diagnostic') ? DiagnosticAssessment::rules('diagnostic.') : []),
@@ -73,7 +75,7 @@ class AuthController extends Controller
         }
 
         $user = $accounts->register($data, $email);
-        // Programme, NCLC estimés et liens d'agenda : envoyés par la file (cron), juste après l'inscription.
+        // Bienvenue (et programme, NCLC estimés, liens d'agenda s'il y a un objectif) : par la file (cron).
         Mail::to($user->email)->locale($user->locale)->queue(new PlanMail($user));
         Auth::login($user, remember: true);
         $request->session()->regenerate();

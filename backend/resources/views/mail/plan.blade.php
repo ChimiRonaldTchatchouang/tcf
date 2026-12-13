@@ -1,6 +1,10 @@
 @extends('mail.layout')
 @section('body')
 <p style="margin:0 0 12px;">{{ __('mail.hello', ['name' => $user->first_name]) }}</p>
+@if ($welcome && ! $user->exam_date)
+<p style="margin:0 0 16px;">{{ __('mail.plan.intro_welcome_nodate') }}</p>
+@include('mail.button', ['href' => $appUrl, 'label' => __('mail.plan.cta_test')])
+@else
 <p style="margin:0 0 16px;">{{ __($welcome ? 'mail.plan.intro_welcome' : 'mail.plan.intro_updated', ['target' => $user->target_nclc, 'date' => $examDate]) }}</p>
 
 <h2 style="margin:20px 0 8px;font-size:19px;">{{ __('mail.plan.scores') }}</h2>
@@ -15,6 +19,8 @@
 </tr></table>
 @if ($eePending)
 <p style="margin:8px 0 0;font-size:15px;color:{{ $theme['ink_muted'] }};">{{ __('mail.plan.ee_pending') }}</p>
+@endif
+
 @endif
 
 @if ($plan)
