@@ -7,7 +7,7 @@ use Illuminate\Mail\Mailables\Envelope;
 
 class OtpCodeMail extends Cap7Mail
 {
-    public function __construct(public readonly string $code) {}
+    public function __construct(public readonly string $code, public readonly string $purpose = 'register') {}
 
     public function envelope(): Envelope
     {
@@ -16,6 +16,6 @@ class OtpCodeMail extends Cap7Mail
 
     public function content(): Content
     {
-        return new Content(view: 'mail.otp', with: [...$this->common(), 'code' => $this->code]);
+        return new Content(view: 'mail.otp', with: [...$this->common(), 'code' => $this->code, 'intro' => __($this->purpose === 'admin' ? 'mail.otp.intro_admin' : 'mail.otp.intro')]);
     }
 }

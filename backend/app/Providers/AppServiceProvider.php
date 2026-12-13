@@ -35,9 +35,17 @@ class AppServiceProvider extends ServiceProvider
             Limit::perMinute(5)->by('login:'.mb_strtolower((string) $request->input('email'))),
         ]);
 
+        // Code e-mail de l'espace admin : 1 envoi par minute, 5 essais de saisie par tranche de 10 minutes.
+        RateLimiter::for('admin-code', fn (Request $request) => [
+            Limit::perMinute(1)->by('admin-code:'.$request->user()?->getAuthIdentifier()),
+            Limit::perHour(6)->by('admin-code-h:'.$request->user()?->getAuthIdentifier()),
+        ]);
+        RateLimiter::for('admin-verify', fn (Request $request) => Limit::perMinutes(10, 5)
+            ->by('admin-verify:'.$request->user()?->getAuthIdentifier()));
+
         // Limiteurs nommés : un compteur par usage. Un « throttle:20,1 » anonyme partage
         // sa clé (IP) avec les autres routes : les 21 appels du diagnostic bloquaient l'envoi du code.
-        foreach (['diagnostic' => 60, 'otp' => 20, 'register' => 10, 'practice' => 30, 'answers' => 60, 'writing' => 6, 'examiner' => 40] as $name => $perMinute) {
+        foreach (['diagnostic' => 60, 'otp' => 20, 'register' => 10, 'practice' => 30, 'answers' => 60, 'writing' => 6, 'examiner' => 40, 'admin' => 120] as $name => $perMinute) {
             RateLimiter::for($name, fn (Request $request) => Limit::perMinute($perMinute)
                 ->by($name.':'.($request->user()?->getAuthIdentifier() ?? $request->ip())));
         }

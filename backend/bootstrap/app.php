@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Middleware\EnsureAdmin;
 use App\Http\Middleware\SetLocale;
 use App\Http\Middleware\TouchLastActive;
 use Illuminate\Foundation\Application;
@@ -20,7 +21,7 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->api(append: [SetLocale::class]);
         // Le POST « un clic » des messageries (List-Unsubscribe-Post) n'a pas de jeton CSRF : l'URL signée suffit.
         $middleware->validateCsrfTokens(except: ['email/desabonnement/*']);
-        $middleware->alias(['active' => TouchLastActive::class]);
+        $middleware->alias(['active' => TouchLastActive::class, 'admin' => EnsureAdmin::class]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         $exceptions->shouldRenderJsonWhen(

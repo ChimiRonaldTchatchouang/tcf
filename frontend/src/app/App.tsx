@@ -53,6 +53,8 @@ const WritingResult = lazy(() =>
 const ExamResult = lazy(() =>
   import('../screens/ExamResult').then((m) => ({ default: m.ExamResult })),
 );
+// Espace administrateur : son propre paquet JS, jamais chargé par les candidats.
+const AdminRoot = lazy(() => import('../admin/AdminRoot'));
 const Catalogue = lazy(() =>
   import('../screens/Catalogue').then((m) => ({ default: m.Catalogue })),
 );
@@ -105,6 +107,7 @@ export const routes = [
   { path: '/eo/:ref', element: member(<SpeakingTask />) },
   { path: '/profil', element: member(<Profile />) },
   { path: '/catalogue', element: page(Catalogue) },
+  { path: '/admin/*', element: page(AdminRoot) },
   { path: '*', element: <Navigate to="/bienvenue" replace /> },
 ];
 

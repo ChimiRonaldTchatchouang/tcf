@@ -17,6 +17,7 @@ return [
     'otp' => [
         'subject' => 'Ton code Cap7 : :code',
         'intro' => 'Voici ton code pour créer ton compte Cap7 :',
+        'intro_admin' => 'Voici ton code pour ouvrir l’espace administrateur de Cap7 :',
         'expires' => 'Il expire dans 10 minutes. Ne le partage avec personne.',
         'ignore' => 'Si tu n’as rien demandé, ignore simplement cet e-mail.',
     ],

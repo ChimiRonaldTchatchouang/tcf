@@ -1,5 +1,13 @@
 <?php
 
+use App\Http\Controllers\Admin\AdminAuthController;
+use App\Http\Controllers\Admin\AdminsController;
+use App\Http\Controllers\Admin\AiController;
+use App\Http\Controllers\Admin\ContentController;
+use App\Http\Controllers\Admin\EmailController;
+use App\Http\Controllers\Admin\OverviewController;
+use App\Http\Controllers\Admin\SystemController;
+use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\Api\AuthController;
 use App\Http\Controllers\Api\DiagnosticController;
 use App\Http\Controllers\Api\ExamController;
@@ -58,5 +66,36 @@ Route::prefix('v1')->group(function () {
         Route::post('/eo/submissions', [SpeakingController::class, 'submit'])->middleware('throttle:writing');
         Route::get('/eo/submissions/{uuid}', [SpeakingController::class, 'show']);
         Route::post('/answers/batch', [PracticeController::class, 'batch'])->middleware('throttle:answers');
+    });
+
+    // Espace administrateur : compte admin + code e-mail vérifié dans la session (EnsureAdmin).
+    Route::prefix('admin')->middleware('auth:sanctum')->group(function () {
+        Route::get('/session', [AdminAuthController::class, 'session']);
+        Route::post('/auth/code', [AdminAuthController::class, 'code'])->middleware('throttle:admin-code');
+        Route::post('/auth/verify', [AdminAuthController::class, 'verify'])->middleware('throttle:admin-verify');
+        Route::post('/auth/lock', [AdminAuthController::class, 'lock']);
+
+        Route::middleware(['admin', 'throttle:admin'])->group(function () {
+            Route::get('/overview', OverviewController::class);
+            Route::get('/users', [UserController::class, 'index']);
+            Route::get('/users/{user}', [UserController::class, 'show']);
+            Route::post('/users/{user}/suspend', [UserController::class, 'suspend']);
+            Route::post('/users/{user}/reactivate', [UserController::class, 'reactivate']);
+            Route::delete('/users/{user}', [UserController::class, 'destroy']);
+            Route::get('/content/sessions', [ContentController::class, 'sessions']);
+            Route::get('/content/sessions/{session}', [ContentController::class, 'show']);
+            Route::get('/content/calibration', [ContentController::class, 'calibration']);
+            Route::get('/ai', [AiController::class, 'overview']);
+            Route::get('/ai/submissions', [AiController::class, 'submissions']);
+            Route::post('/ai/retry', [AiController::class, 'retry']);
+            Route::get('/emails', EmailController::class);
+            Route::get('/system', [SystemController::class, 'show']);
+            Route::post('/system/failed-jobs/{uuid}/retry', [SystemController::class, 'retry']);
+            Route::delete('/system/failed-jobs/{uuid}', [SystemController::class, 'forget']);
+            Route::get('/admins', [AdminsController::class, 'index']);
+            Route::post('/admins', [AdminsController::class, 'store']);
+            Route::delete('/admins/{user}', [AdminsController::class, 'destroy']);
+            Route::get('/audit', [AdminsController::class, 'audit']);
+        });
     });
 });

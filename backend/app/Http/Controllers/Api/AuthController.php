@@ -90,6 +90,10 @@ class AuthController extends Controller
         if (! Auth::attempt(['email' => $email, 'password' => $data['password']], remember: true)) {
             throw ValidationException::withMessages(['email' => __('auth.failed')]);
         }
+        if ($request->user()->isSuspended()) {
+            Auth::guard('web')->logout();
+            throw ValidationException::withMessages(['email' => __('auth.suspended')])->status(403);
+        }
         $request->session()->regenerate();
 
         return response()->json(['user' => MeController::present($request->user())]);
