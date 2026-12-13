@@ -38,13 +38,13 @@ beforeEach(() => {
 afterEach(() => vi.unstubAllGlobals());
 
 describe('Bienvenue', () => {
-  it('propose le diagnostic et change de langue', async () => {
+  it('propose de créer un compte et change de langue', async () => {
     renderAt('/bienvenue');
     expect(
       screen.getByRole('heading', { level: 1, name: 'Ton cap vers le NCLC 7' }),
     ).toBeInTheDocument();
     await userEvent.click(screen.getByRole('button', { name: 'English' }));
-    expect(screen.getByRole('button', { name: 'Start my free diagnostic' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Create my free account' })).toBeInTheDocument();
   });
 });
 
@@ -230,5 +230,39 @@ describe('Résultat', () => {
     expect(screen.getByRole('note')).toHaveTextContent('Vise d’abord le NCLC 6'.replace('’', "'"));
     expect(screen.getByText('Cette semaine : CE + EE, 20 minutes par jour.')).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Créer mon compte' })).toBeInTheDocument();
+  });
+
+  it('enregistre sur le compte un test fait après l’inscription', async () => {
+    updateDiagnostic({
+      profile,
+      phase: 'done',
+      result,
+      answers: { co: [{ item: 'q1', choice: 'A' }], ce: [] },
+    });
+    const me = {
+      id: 1,
+      first_name: 'Awa',
+      email: 'awa@example.com',
+      locale: 'fr',
+      target_exam: 'tcf',
+      target_nclc: 7,
+      exam_date: '2027-03-01',
+      minutes_per_day: 20,
+      study_time: '19:00',
+      settings: { sounds: true, haptics: true, email_daily: true, email_reminders: true },
+    };
+    const calls = mockApi({
+      'GET /me': () => ({ json: { user: { ...me, exam_date: null } } }),
+      'POST /me/diagnostic': () => ({ json: { user: me } }),
+      'GET /home': () => ({ status: 500, json: {} }),
+    });
+    const { router } = renderAt('/diagnostic/resultat');
+
+    await userEvent.click(
+      await screen.findByRole('button', { name: 'Enregistrer et voir mon accueil' }),
+    );
+    await waitFor(() => expect(router.state.location.pathname).toBe('/accueil'));
+    const save = calls.find((c) => c.route === 'POST /me/diagnostic');
+    expect(save?.body).toMatchObject({ profile, diagnostic: { writing: null } });
   });
 });

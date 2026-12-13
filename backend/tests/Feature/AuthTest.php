@@ -120,3 +120,49 @@ it('connecte et déconnecte', function () {
 it('protège les routes du compte', function (string $method, string $uri) {
     $this->json($method, $uri)->assertUnauthorized();
 })->with([['GET', '/api/v1/me'], ['GET', '/api/v1/home'], ['DELETE', '/api/v1/me'], ['GET', '/api/v1/study-plan'], ['GET', '/api/v1/study-plan/calendar.ics']]);
+
+it('crée le compte sans objectif ni diagnostic et envoie un e-mail de bienvenue', function () {
+    $code = requestCode();
+
+    $this->postJson('/api/v1/auth/register', [
+        'email' => 'awa@example.com',
+        'code' => $code,
+        'password' => 'motdepasse',
+        'first_name' => 'Awa',
+    ])->assertCreated()->assertJsonPath('user.exam_date', null)->assertJsonPath('user.target_nclc', 7);
+
+    $user = User::query()->where('email', 'awa@example.com')->firstOrFail();
+    expect($user->minutes_per_day)->toBe(20)->and($user->activePlan)->toBeNull();
+    Mail::assertQueued(PlanMail::class, function (PlanMail $mail) {
+        $html = $mail->render();
+
+        return $mail->locale === 'fr' && str_contains($html, __('mail.plan.cta_test', [], 'fr'))
+            && ! str_contains($html, __('mail.plan.scores', [], 'fr'));
+    });
+    $this->getJson('/api/v1/home')->assertOk()->assertJsonPath('plan', null)->assertJsonPath('days_left', null);
+});
+
+it('enregistre le test de niveau fait après l’inscription et envoie le programme', function () {
+    $user = User::create(['email' => 'awa@example.com', 'password' => 'motdepasse', 'first_name' => 'Awa']);
+    $user->settings()->create();
+
+    $this->actingAs($user)->postJson('/api/v1/me/diagnostic', [
+        'profile' => profile(),
+        'diagnostic' => [
+            'answers' => [
+                'co' => [['item' => 'test-co-B1-1', 'choice' => 'A']],
+                'ce' => [['item' => 'test-ce-B1-1', 'choice' => 'B']],
+            ],
+            'writing' => null,
+        ],
+    ])->assertOk()->assertJsonPath('user.exam_date', profile()['exam_date']);
+
+    expect(NclcEstimate::query()->where('user_id', $user->id)->count())->toBe(2)
+        ->and($user->fresh()->activePlan)->not->toBeNull();
+    Mail::assertQueued(PlanMail::class, fn (PlanMail $mail) => $mail->welcome === false);
+});
+
+it('refuse le test de niveau sans session', function () {
+    $this->postJson('/api/v1/me/diagnostic', ['profile' => profile(), 'diagnostic' => ['answers' => ['co' => [], 'ce' => []]]])
+        ->assertUnauthorized();
+});

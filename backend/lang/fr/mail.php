@@ -24,6 +24,9 @@ return [
 
     'plan' => [
         'subject_welcome' => 'Ton programme jusqu’au :date',
+        'subject_welcome_nodate' => 'Bienvenue sur Cap7',
+        'intro_welcome_nodate' => 'Bienvenue sur Cap7 ! Ton compte est prêt. Pour commencer, fais ton test de niveau (environ 20 minutes) et indique la date de ton examen : on te prépare ensuite un programme jour par jour.',
+        'cta_test' => 'Faire mon test de niveau',
         'subject_updated' => 'Ton programme a été recalculé',
         'intro_welcome' => 'Bienvenue sur Cap7. Voici ton programme pour viser le NCLC :target le :date.',
         'intro_updated' => 'Tu as changé ton objectif ou ta date : voici ton nouveau programme pour viser le NCLC :target le :date.',

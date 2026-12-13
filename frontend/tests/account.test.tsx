@@ -62,8 +62,59 @@ beforeEach(() => {
 afterEach(() => vi.unstubAllGlobals());
 
 describe('Compte', () => {
-  it('crée le compte avec le code reçu et envoie le diagnostic', async () => {
-    updateDiagnostic({ profile });
+  it('crée le compte avec un seul formulaire puis le code reçu, sans test préalable', async () => {
+    const calls = mockApi({
+      ...anonymous,
+      'POST /auth/otp': () => ({
+        status: 202,
+        json: { email: 'awa@example.com', exists: false, resend_after: 60, debug_code: '123456' },
+      }),
+      'POST /auth/register': () => ({ status: 201, json: { user: { ...user, exam_date: null } } }),
+      'GET /home': () => ({
+        json: {
+          ...home,
+          exam_date: null,
+          days_left: null,
+          skills: { co: null, ce: null, ee: null },
+          ee_pending: false,
+          plan: null,
+        },
+      }),
+    });
+    renderAt('/compte');
+
+    expect(await screen.findByRole('heading', { name: 'Crée ton compte' })).toBeInTheDocument();
+    const send = screen.getByRole('button', { name: 'Recevoir mon code' });
+    await userEvent.type(screen.getByLabelText('Ton prénom'), 'Awa');
+    await userEvent.type(screen.getByLabelText('Adresse e-mail'), ' awa@example.com ');
+    await userEvent.type(screen.getByLabelText('Mot de passe'), 'court');
+    expect(send).toBeDisabled(); // 8 caractères au moins
+    await userEvent.type(screen.getByLabelText('Mot de passe'), 'motdepasse');
+    await userEvent.click(send);
+
+    expect(await screen.findByText(/Code envoyé à awa@example.com/)).toBeInTheDocument();
+    expect(screen.getByText('123456')).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /Renvoyer dans \d+ s/ })).toBeDisabled();
+
+    await userEvent.type(screen.getByLabelText('Code à 6 chiffres'), '123456');
+    await userEvent.click(screen.getByRole('button', { name: 'Créer mon compte' }));
+
+    expect(await screen.findByRole('heading', { name: 'Bonjour Awa' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Fais ton test de niveau' })).toBeInTheDocument();
+    const otp = calls.find((c) => c.route === 'POST /auth/otp');
+    expect(otp?.body).toEqual({ email: 'awa@example.com' });
+    const register = calls.find((c) => c.route === 'POST /auth/register');
+    expect(register?.body).toMatchObject({
+      code: '123456',
+      first_name: 'Awa',
+      password: 'courtmotdepasse',
+      profile: null,
+      diagnostic: null,
+    });
+  });
+
+  it('rattache un diagnostic fait avant l’inscription', async () => {
+    updateDiagnostic({ profile, answers: { co: [{ item: 'q1', choice: 'A' }], ce: [] } });
     const calls = mockApi({
       ...anonymous,
       'POST /auth/otp': () => ({
@@ -74,28 +125,19 @@ describe('Compte', () => {
       'GET /home': () => ({ json: home }),
     });
     renderAt('/compte');
-
-    await userEvent.type(await screen.findByLabelText('Adresse e-mail'), ' awa@example.com ');
-    await userEvent.click(screen.getByRole('button', { name: 'Recevoir mon code' }));
-
-    expect(await screen.findByText(/Code envoyé à awa@example.com/)).toBeInTheDocument();
-    expect(screen.getByText('123456')).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: /Renvoyer dans \d+ s/ })).toBeDisabled();
-
-    await userEvent.type(screen.getByLabelText('Code à 6 chiffres'), '123456');
-    await userEvent.type(screen.getByLabelText('Ton prénom'), 'Awa');
+    await userEvent.type(await screen.findByLabelText('Ton prénom'), 'Awa');
+    await userEvent.type(screen.getByLabelText('Adresse e-mail'), 'awa@example.com');
     await userEvent.type(screen.getByLabelText('Mot de passe'), 'motdepasse');
+    await userEvent.click(screen.getByRole('button', { name: 'Recevoir mon code' }));
+    await userEvent.type(await screen.findByLabelText('Code à 6 chiffres'), '123456');
     await userEvent.click(screen.getByRole('button', { name: 'Créer mon compte' }));
-
-    expect(await screen.findByRole('heading', { name: 'Bonjour Awa' })).toBeInTheDocument();
-    const otp = calls.find((c) => c.route === 'POST /auth/otp');
-    expect(otp?.body).toEqual({ email: 'awa@example.com' });
+    await screen.findByRole('heading', { name: 'Bonjour Awa' });
+    expect(screen.queryByRole('heading', { name: 'Fais ton test de niveau' })).toBeNull();
     const register = calls.find((c) => c.route === 'POST /auth/register');
-    expect(register?.body).toMatchObject({ code: '123456', first_name: 'Awa', profile });
+    expect(register?.body).toMatchObject({ profile, diagnostic: { writing: null } });
   });
 
   it('affiche l’erreur de validation de l’adresse', async () => {
-    updateDiagnostic({ profile });
     mockApi({
       ...anonymous,
       'POST /auth/otp': () => ({
@@ -104,15 +146,11 @@ describe('Compte', () => {
       }),
     });
     renderAt('/compte');
-    await userEvent.type(await screen.findByLabelText('Adresse e-mail'), 'awa@');
+    await userEvent.type(await screen.findByLabelText('Ton prénom'), 'Awa');
+    await userEvent.type(screen.getByLabelText('Adresse e-mail'), 'awa@');
+    await userEvent.type(screen.getByLabelText('Mot de passe'), 'motdepasse');
     await userEvent.click(screen.getByRole('button', { name: 'Recevoir mon code' }));
     expect(await screen.findByText('Cette adresse n’est pas valide.')).toBeInTheDocument();
-  });
-
-  it('demande l’objectif avant l’inscription', async () => {
-    mockApi(anonymous);
-    renderAt('/compte');
-    expect(await screen.findByRole('heading', { name: 'Ton objectif' })).toBeInTheDocument();
   });
 
   it('affiche le panneau de marque à côté du formulaire de connexion', async () => {

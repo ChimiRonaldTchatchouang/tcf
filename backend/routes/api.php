@@ -47,6 +47,7 @@ Route::prefix('v1')->group(function () {
         Route::get('/me', [MeController::class, 'show']);
         Route::patch('/me', [MeController::class, 'update']);
         Route::delete('/me', [MeController::class, 'destroy']);
+        Route::post('/me/diagnostic', [MeController::class, 'diagnostic'])->middleware('throttle:diagnostic');
         Route::get('/home', HomeController::class);
         Route::get('/study-plan', [StudyPlanController::class, 'show']);
         Route::post('/study-plan/regenerate', [StudyPlanController::class, 'regenerate']);

@@ -18,15 +18,14 @@ class AccountService
     public function __construct(private readonly DiagnosticAssessment $assessment) {}
 
     /**
-     * Crée le compte et y rattache le diagnostic fait sans compte (les réponses sont recorrigées ici :
-     * on ne fait jamais confiance à un score envoyé par le navigateur).
+     * Crée le compte. L'objectif et le diagnostic sont facultatifs : sans eux, le compte part avec
+     * les valeurs par défaut (NCLC 7, 20 min par jour, pas de date) et le test se fait depuis l'app.
      *
      * @param  array<string, mixed>  $data
      */
     public function register(array $data, string $email): User
     {
         return DB::transaction(function () use ($data, $email) {
-            $profile = $data['profile'];
             $user = User::query()->create([
                 'email' => $email,
                 'email_verified_at' => now(),
@@ -34,13 +33,33 @@ class AccountService
                 'first_name' => trim($data['first_name']),
                 'locale' => $data['locale'] ?? 'fr',
                 'target_exam' => 'tcf',
-                'target_nclc' => (int) $profile['target_nclc'],
-                'exam_date' => $profile['exam_date'],
-                'minutes_per_day' => (int) $profile['minutes_per_day'],
             ]);
             $user->settings()->create();
 
-            $diagnostic = $data['diagnostic'] ?? null;
+            if (! empty($data['profile'])) {
+                $this->applyDiagnostic($user, $data['profile'], $data['diagnostic'] ?? null);
+            }
+
+            return $user->refresh(); // valeurs par défaut de la base (fuseau, heure de séance, objectif)
+        });
+    }
+
+    /**
+     * Rattache au compte l'objectif et le diagnostic (fait avant ou après l'inscription).
+     * Les réponses sont recorrigées ici : on ne fait jamais confiance à un score envoyé par le navigateur.
+     *
+     * @param  array<string, mixed>  $profile
+     * @param  array<string, mixed>|null  $diagnostic
+     */
+    public function applyDiagnostic(User $user, array $profile, ?array $diagnostic): User
+    {
+        return DB::transaction(function () use ($user, $profile, $diagnostic) {
+            $user->forceFill([
+                'target_nclc' => (int) $profile['target_nclc'],
+                'exam_date' => $profile['exam_date'],
+                'minutes_per_day' => (int) $profile['minutes_per_day'],
+            ])->save();
+
             if ($diagnostic && (count($diagnostic['answers']['co']) + count($diagnostic['answers']['ce'])) > 0) {
                 $text = trim((string) ($diagnostic['writing'] ?? ''));
                 $result = $this->assessment->assess(
@@ -83,7 +102,7 @@ class AccountService
                 $this->regeneratePlan($user);
             }
 
-            return $user->refresh(); // valeurs par défaut de la base (fuseau, heure de séance)
+            return $user->refresh();
         });
     }
 

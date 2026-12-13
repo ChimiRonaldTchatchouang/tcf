@@ -24,6 +24,9 @@ return [
 
     'plan' => [
         'subject_welcome' => 'Your plan until :date',
+        'subject_welcome_nodate' => 'Welcome to Cap7',
+        'intro_welcome_nodate' => 'Welcome to Cap7! Your account is ready. To start, take your level test (about 20 minutes) and enter your exam date: we will then build a day-by-day plan for you.',
+        'cta_test' => 'Take my level test',
         'subject_updated' => 'Your plan has been recalculated',
         'intro_welcome' => 'Welcome to Cap7. Here is your plan to reach NCLC :target on :date.',
         'intro_updated' => 'You changed your goal or date: here is your new plan to reach NCLC :target on :date.',

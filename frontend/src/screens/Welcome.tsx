@@ -4,20 +4,16 @@ import { Button } from '../components/Button';
 import { Choice } from '../components/Choice';
 import { Screen } from '../components/Screen';
 import { setLocale } from '../i18n';
-import { getDiagnostic } from '../features/diagnostic/store';
 
 export function Welcome() {
   const { t, i18n } = useTranslation();
   const navigate = useNavigate();
-  const started = getDiagnostic().profile !== null;
 
   return (
     <Screen
       actions={
         <>
-          <Button onClick={() => navigate(started ? '/diagnostic' : '/objectif')}>
-            {started ? t('welcome.resume') : t('welcome.start')}
-          </Button>
+          <Button onClick={() => navigate('/compte')}>{t('welcome.start')}</Button>
           <Button variant="ghost" onClick={() => navigate('/compte?mode=login')}>
             {t('welcome.login')}
           </Button>

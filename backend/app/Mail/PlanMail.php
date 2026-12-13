@@ -23,7 +23,11 @@ class PlanMail extends Cap7Mail implements ShouldQueue
         $date = $this->date($this->user->exam_date?->toDateString());
 
         return new Envelope(
-            subject: $this->welcome ? __('mail.plan.subject_welcome', ['date' => $date]) : __('mail.plan.subject_updated'),
+            subject: match (true) {
+                ! $this->welcome => __('mail.plan.subject_updated'),
+                $this->user->exam_date === null => __('mail.plan.subject_welcome_nodate'),
+                default => __('mail.plan.subject_welcome', ['date' => $date]),
+            },
             replyTo: $this->replyToAddress(),
         );
     }
@@ -56,6 +60,7 @@ class PlanMail extends Cap7Mail implements ShouldQueue
             'user' => $user,
             'plan' => $plan,
             'welcome' => $this->welcome,
+            'appUrl' => url('/app/accueil'),
             'examDate' => $this->date($user->exam_date?->toDateString()),
             'scores' => collect(['co', 'ce', 'ee'])->mapWithKeys(fn ($s) => [$s => isset($estimates[$s])
                 ? ($estimates[$s]->nclc ?? __('mail.plan.below4'))

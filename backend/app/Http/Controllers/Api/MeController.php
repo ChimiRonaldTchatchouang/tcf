@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Mail\PlanMail;
 use App\Models\User;
 use App\Services\Account\AccountService;
+use App\Services\Diagnostic\DiagnosticAssessment;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -79,6 +80,29 @@ class MeController extends Controller
         }
 
         return response()->json(['user' => self::present($user->fresh())]);
+    }
+
+    /**
+     * POST /me/diagnostic : test de niveau fait depuis l'app, après l'inscription.
+     * Enregistre l'objectif, les NCLC estimés et la feuille de route, puis envoie le programme par e-mail.
+     */
+    public function diagnostic(Request $request, AccountService $accounts): JsonResponse
+    {
+        $data = $request->validate([
+            'profile.exam_date' => ['required', 'date', 'after:today', 'before:+2 years'],
+            'profile.target_nclc' => ['required', 'integer', 'between:4,10'],
+            'profile.minutes_per_day' => ['required', 'in:10,20,30'],
+            'diagnostic' => ['required', 'array'],
+            'diagnostic.writing' => ['nullable', 'string', 'max:5000'],
+            ...DiagnosticAssessment::rules('diagnostic.'),
+        ]);
+
+        $user = $accounts->applyDiagnostic($request->user(), $data['profile'], $data['diagnostic']);
+        if ($user->email) {
+            Mail::to($user->email)->locale($user->locale)->queue(new PlanMail($user, welcome: false));
+        }
+
+        return response()->json(['user' => self::present($user)]);
     }
 
     /** DELETE /me : suppression réelle du compte et de toutes ses données. */

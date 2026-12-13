@@ -1,5 +1,5 @@
 import { useQuery } from '@tanstack/react-query';
-import { CalendarDays, ChevronRight, Flame, Ticket } from 'lucide-react';
+import { CalendarDays, ChevronRight, ClipboardCheck, Flame, Ticket } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router';
 import { AppShell } from '../components/AppShell';
@@ -69,6 +69,8 @@ export function Home() {
   }
 
   const d = home.data;
+  // Compte créé sans test de niveau : on le propose en premier.
+  const needsTest = d.plan === null && Object.values(d.skills).every((s) => s === null);
   return (
     <AppShell>
       <header className="flex flex-col gap-1">
@@ -79,6 +81,26 @@ export function Home() {
           </p>
         )}
       </header>
+
+      {needsTest && (
+        <Card tone="sun" className="flex flex-col gap-3">
+          <div className="flex items-start gap-3">
+            <ClipboardCheck
+              size={24}
+              strokeWidth={1.75}
+              className="shrink-0 text-sun"
+              aria-hidden="true"
+            />
+            <div className="flex flex-col gap-1">
+              <h2 className="text-headline text-ink">{t('home.test_title')}</h2>
+              <p className="text-callout text-ink-muted">{t('home.test_text')}</p>
+            </div>
+          </div>
+          <Button variant="secondary" className="bg-bg" onClick={() => navigate('/objectif')}>
+            {t('home.test_start')}
+          </Button>
+        </Card>
+      )}
 
       <Card tone="accent" hover={false} className="flex flex-col gap-3">
         <h2 className="text-title-2 text-ink">{t('home.today')}</h2>
