@@ -28,6 +28,8 @@ cp REVISION "$APP_DIR/REVISION"
 echo "$PHP" > "$APP_DIR/.php-bin"
 
 cd "$APP_DIR"
+# Seule la production est indexée par les moteurs de recherche.
+grep -q '^APP_ENV=production' .env || printf 'User-agent: *\nDisallow: /\n' > public/robots.txt
 "$PHP" artisan down --retry=15 || true
 "$PHP" artisan migrate --force
 "$PHP" artisan db:seed --force

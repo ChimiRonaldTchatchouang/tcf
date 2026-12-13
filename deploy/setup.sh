@@ -1,20 +1,34 @@
 #!/usr/bin/env bash
-# Installation du staging sur o2switch, à lancer UNE FOIS depuis cPanel > Terminal (ou en SSH) :
+# Installation sur o2switch, à lancer UNE FOIS par environnement depuis cPanel > Terminal (ou en SSH) :
 #   curl -fsSL https://raw.githubusercontent.com/ChimiRonaldTchatchouang/tcf/main/deploy/setup.sh -o ~/setup-tcf.sh
-#   bash ~/setup-tcf.sh
+#   bash ~/setup-tcf.sh               # staging : staging.tcfacile.com
+#   bash ~/setup-tcf.sh production    # production : tcfacile.com
 # (le Terminal de cPanel ne gère pas « bash <(curl …) »).
 # Idempotent : relançable sans risque ; ne remplace jamais un .env existant.
 # Ce script n'affiche aucun mot de passe : le mot de passe MySQL et APP_KEY sont générés ici et écrits dans .env.
 set -euo pipefail
 
+TARGET=${1:-staging}
 ROOT_DOMAIN=${ROOT_DOMAIN:-tcfacile.com}
-SUBDOMAIN=${SUBDOMAIN:-staging}
 GITHUB_REPO=${GITHUB_REPO:-ChimiRonaldTchatchouang/tcf}
-BRANCH=${BRANCH:-deploy-staging}
-APP_DIR=$HOME/apps/staging
-REPO_DIR=$HOME/repositories/cap7-staging
-DB="${USER}_cap7stg"
-FQDN="${SUBDOMAIN}.${ROOT_DOMAIN}"
+case "$TARGET" in
+  staging)
+    SUBDOMAIN=${SUBDOMAIN:-staging}
+    FQDN="${SUBDOMAIN}.${ROOT_DOMAIN}"
+    DB="${USER}_cap7stg"
+    APP_ENV_VALUE=staging
+    ;;
+  production)
+    SUBDOMAIN=""
+    FQDN="${ROOT_DOMAIN}"
+    DB="${USER}_cap7prod"
+    APP_ENV_VALUE=production
+    ;;
+  *) echo "Usage : bash setup-tcf.sh [staging|production]" >&2; exit 1 ;;
+esac
+BRANCH="deploy-${TARGET}"
+APP_DIR=$HOME/apps/${TARGET}
+REPO_DIR=$HOME/repositories/cap7-${TARGET}
 
 step() { printf '\n==> %s\n' "$*"; }
 fail() { printf '\nERREUR : %s\n' "$*" >&2; exit 1; }
@@ -38,7 +52,9 @@ echo "$PHP ($("$PHP" -r 'echo PHP_VERSION;'))"
 step "Domaine ${ROOT_DOMAIN}"
 domains=$(cp_api DomainInfo list_domains)
 json_has "\"${ROOT_DOMAIN}\"" <<<"$domains" || fail "${ROOT_DOMAIN} n'est pas configuré sur l'hébergement (cPanel > Domaines). Ajoute-le puis relance."
-if json_has "\"${FQDN}\"" <<<"$domains"; then
+if [ "$TARGET" = production ]; then
+  echo "${FQDN} : la racine du site sera reliée à ${APP_DIR}/public après le premier déploiement."
+elif json_has "\"${FQDN}\"" <<<"$domains"; then
   echo "${FQDN} existe déjà."
 else
   # Un module interne d'o2switch peut afficher une erreur PHP ici : on vérifie le résultat plutôt que le message.
@@ -59,7 +75,7 @@ if [ ! -d "$REPO_DIR/.git" ]; then
     key=$HOME/.ssh/cap7_deploy
     if [ ! -f "$key" ]; then
       mkdir -p "$HOME/.ssh" && chmod 700 "$HOME/.ssh"
-      ssh-keygen -q -t ed25519 -N '' -C "cap7-staging@$(hostname)" -f "$key"
+      ssh-keygen -q -t ed25519 -N '' -C "cap7-deploy@$(hostname)" -f "$key"
     fi
     export GIT_SSH_COMMAND="ssh -i $key -o IdentitiesOnly=yes -o StrictHostKeyChecking=accept-new"
     if ! git clone -q --single-branch -b "$BRANCH" "git@github.com:${GITHUB_REPO}.git" "$REPO_DIR" 2>/dev/null; then
@@ -93,7 +109,7 @@ else
   umask 077
   cat >"$APP_DIR/.env" <<ENV
 APP_NAME=Cap7
-APP_ENV=staging
+APP_ENV=${APP_ENV_VALUE}
 APP_KEY=base64:$(openssl rand -base64 32)
 APP_DEBUG=false
 APP_URL=https://${FQDN}
@@ -115,6 +131,18 @@ MAIL_MAILER=log
 MAIL_FROM_ADDRESS=bonjour@tcfacile.com
 MAIL_FROM_NAME="Cap7"
 ENV
+  # Production : reprend la configuration e-mail (Resend), contact et paiement du staging, sans rien afficher.
+  staging_env=$HOME/apps/staging/.env
+  if [ "$TARGET" = production ] && [ -f "$staging_env" ]; then
+    keys='^(MAIL_MAILER|RESEND_API_KEY|MAIL_FROM_ADDRESS|MAIL_FROM_NAME|MAIL_REPLY_TO|CONTACT_[A-Z_]+|PAY_[A-Z_]+|OFFER_[A-Z_]+)='
+    if grep -qE "$keys" "$staging_env"; then
+      grep -vE "$keys" "$APP_DIR/.env" > "$APP_DIR/.env.tmp"
+      grep -E "$keys" "$staging_env" >> "$APP_DIR/.env.tmp"
+      mv "$APP_DIR/.env.tmp" "$APP_DIR/.env"
+      chmod 600 "$APP_DIR/.env"
+      echo "Configuration e-mail et contact reprise du staging."
+    fi
+  fi
   umask 022
   echo "Base ${DB} et .env créés."
 fi
@@ -125,7 +153,7 @@ sched_line="* * * * * cd ${APP_DIR} && \$(cat .php-bin) artisan schedule:run >/d
 current=$(crontab -l 2>/dev/null || true)
 new=$current
 grep -qF "${REPO_DIR}/pull.sh" <<<"$current" || new+=$'\n'"$pull_line"
-grep -qF "artisan schedule:run" <<<"$current" || new+=$'\n'"$sched_line"
+grep -qF "cd ${APP_DIR} && " <<<"$current" || new+=$'\n'"$sched_line"
 if [ "$new" != "$current" ]; then
   sed '/^$/d' <<<"$new" | crontab -
   echo "Cron installé : mise à jour automatique et planificateur Laravel (chaque minute)."
@@ -142,7 +170,30 @@ else
   fail "déploiement interrompu ; envoie ces lignes pour diagnostic."
 fi
 
+if [ "$TARGET" = production ]; then
+  step "Racine du site ${FQDN}"
+  docroot=$(cp_api DomainInfo single_domain_data "domain=${FQDN}" | php -r '$d = json_decode(stream_get_contents(STDIN), true); echo $d["documentroot"] ?? "";')
+  [ -n "$docroot" ] || fail "racine de ${FQDN} introuvable."
+  target_public="${APP_DIR}/public"
+  if [ "$(readlink -f "$docroot")" = "$(readlink -f "$target_public")" ]; then
+    echo "${docroot} sert déjà l'application."
+  else
+    if [ -e "$docroot" ] && [ ! -L "$docroot" ]; then
+      backup="${docroot}.avant-cap7-$(date +%Y%m%d-%H%M%S)"
+      mv "$docroot" "$backup"
+      echo "Ancien contenu de ${docroot} mis de côté dans ${backup}."
+    fi
+    rm -f "$docroot"
+    ln -s "$target_public" "$docroot"
+    echo "${docroot} → ${target_public}"
+  fi
+fi
+
 step "Certificat HTTPS"
 cp_api SSL start_autossl_check >/dev/null 2>&1 && echo "AutoSSL lancé (quelques minutes)." || echo "À lancer dans cPanel > SSL/TLS Status."
 
-printf '\nTerminé. Staging : https://%s/app/\n' "$FQDN"
+printf '\nTerminé. %s : https://%s/\n' "$TARGET" "$FQDN"
+if [ "$TARGET" = production ]; then
+  printf 'Ensuite : crée ton compte sur https://%s/app/ puis donne-lui le rôle admin :\n' "$FQDN"
+  printf '  cd %s && $(cat .php-bin) artisan cap7:admin ton@email\n' "$APP_DIR"
+fi

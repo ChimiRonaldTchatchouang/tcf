@@ -7,8 +7,13 @@ set -euo pipefail
 main() {
 REPO_DIR=$(cd "$(dirname "$0")" && pwd)
 BRANCH=$(git -C "$REPO_DIR" rev-parse --abbrev-ref HEAD)
-export APP_DIR=${APP_DIR:-$HOME/apps/staging}
-LOCK=$HOME/.cap7-deploy.lock
+# deploy-production → ~/apps/production ; toute autre branche → ~/apps/staging.
+case "$BRANCH" in
+  deploy-production) default_dir=$HOME/apps/production ;;
+  *) default_dir=$HOME/apps/staging ;;
+esac
+export APP_DIR=${APP_DIR:-$default_dir}
+LOCK=$HOME/.cap7-${BRANCH}.lock
 
 exec 9>"$LOCK"
 flock -n 9 || exit 0
