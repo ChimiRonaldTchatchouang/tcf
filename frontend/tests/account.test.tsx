@@ -126,6 +126,21 @@ describe('Compte', () => {
     expect(screen.getByAltText('Deux jeunes adultes souriants.')).toBeInTheDocument();
   });
 
+  it('affiche ou masque le mot de passe et propose l’autre formulaire en bas', async () => {
+    mockApi(anonymous);
+    renderAt('/compte?mode=login');
+    const input = await screen.findByLabelText('Mot de passe');
+    expect(input).toHaveAttribute('type', 'password');
+    await userEvent.click(screen.getByRole('button', { name: 'Afficher le mot de passe' }));
+    expect(input).toHaveAttribute('type', 'text');
+    expect(screen.getByRole('button', { name: 'Masquer le mot de passe' })).toHaveAttribute(
+      'aria-pressed',
+      'true',
+    );
+    expect(screen.getByText('Pas encore de compte ?')).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Créer un compte' })).toBeInTheDocument();
+  });
+
   it('connecte un compte existant', async () => {
     const calls = mockApi({
       ...anonymous,
