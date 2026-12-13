@@ -86,7 +86,8 @@ return [
         'country_code' => '237',
         'email' => env('CONTACT_EMAIL', 'bonjour@tcfacile.com'),
         // Adresse qui reçoit les demandes du formulaire (preuves de paiement, questions).
-        'notify' => env('CONTACT_NOTIFY_EMAIL', env('MAIL_REPLY_TO')),
+        // Choisi par chimi : les demandes arrivent sur la boîte contact du domaine (à créer dans cPanel > Comptes de messagerie).
+        'notify' => env('CONTACT_NOTIFY_EMAIL', 'contact@tcfacile.com'),
         // Capture de paiement : taille maximale en Ko.
         'proof_max_kb' => 5120,
     ],
