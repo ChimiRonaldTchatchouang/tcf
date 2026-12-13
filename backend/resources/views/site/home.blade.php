@@ -34,7 +34,7 @@
         </div>
 
         <figure class="relative min-h-80 overflow-hidden rounded-lg bg-surface lg:min-h-0">
-            <x-site.photo name="etudiants" :alt="__('site.home.photo_hero')" sizes="(min-width: 1024px) 560px, 100vw" eager class="absolute inset-0 h-full w-full object-cover" />
+            <x-site.photo name="etudiants" :alt="__('site.home.photo_hero')" sizes="(min-width: 1024px) 560px, 100vw" eager fill />
             <ul class="absolute inset-x-4 bottom-4 flex flex-col items-start gap-2 sm:inset-x-auto sm:left-4">
                 <li class="flex items-center gap-2 rounded-full bg-bg px-4 py-2 text-callout text-ink shadow-float">
                     <span class="flex size-8 items-center justify-center rounded-full bg-accent-soft text-accent"><x-icon name="clipboard-check" :size="20" /></span>{{ __('site.home.chips.exams') }}
