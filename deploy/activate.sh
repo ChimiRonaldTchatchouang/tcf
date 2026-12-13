@@ -31,6 +31,8 @@ cd "$APP_DIR"
 # Seule la production est indexée par les moteurs de recherche.
 grep -q '^APP_ENV=production' .env || printf 'User-agent: *\nDisallow: /\n' > public/robots.txt
 "$PHP" artisan down --retry=15 || true
+# Quoi qu'il arrive ensuite, le site ne doit pas rester en maintenance (503) : on le rouvre et on note l'étape fautive.
+trap 'code=$?; [ $code -eq 0 ] || echo "!!! échec (code $code) à la ligne $LINENO : $BASH_COMMAND"; "$PHP" artisan up >/dev/null 2>&1 || true' EXIT
 "$PHP" artisan migrate --force
 "$PHP" artisan db:seed --force
 "$PHP" artisan content:import || echo "Contenu : des fichiers ont été refusés (détail ci-dessus) ; le reste est en ligne."
