@@ -4,7 +4,8 @@
 set -euo pipefail
 
 APP_DIR=${APP_DIR:?APP_DIR manquant}
-LOG="$HOME/logs/cap7-deploy.log"
+# Un journal par environnement : staging et production se déploient souvent en même temps (chacun son verrou).
+LOG="$HOME/logs/cap7-deploy-$(basename "$APP_DIR").log"
 mkdir -p "$(dirname "$LOG")" "$APP_DIR"
 exec >>"$LOG" 2>&1
 echo "=== $(date -Is) déploiement $(cat REVISION 2>/dev/null || echo '?') vers $APP_DIR"
