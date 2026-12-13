@@ -48,6 +48,28 @@ return [
         'examiner_max_turns' => 30,
     ],
 
+    // Espace administrateur.
+    'admin' => [
+        // Durée de validité du code e-mail admin dans une session (minutes).
+        'verify_ttl_minutes' => (int) env('ADMIN_VERIFY_TTL', 240),
+        // Statistiques par question : nombre de réponses à partir duquel on signale un décalage de calibrage.
+        'calibration_min_answers' => (int) env('ADMIN_CALIBRATION_MIN_ANSWERS', 30),
+        // Taux de réussite attendu par niveau CECR (fourchette approchée, à ajuster avec les vrais résultats).
+        'expected_success' => [
+            'A1' => [0.75, 1.0], 'A2' => [0.65, 0.98], 'B1' => [0.5, 0.92],
+            'B2' => [0.35, 0.82], 'C1' => [0.2, 0.7], 'C2' => [0.1, 0.6],
+        ],
+        // Prix publics de l'API Claude en dollars par million de jetons (entrée, sortie) : coût estimé seulement.
+        'ai_prices' => [
+            'claude-opus-5-5' => [4.0, 20.0],
+            'claude-sonnet-5-5' => [2.0, 10.0],
+            'claude-haiku-5-5' => [0.10, 0.50],
+        ],
+        'usd_to_xaf' => (float) env('USD_TO_XAF', 600),
+        // Le cron schedule:run passe chaque minute : au-delà, il est considéré comme arrêté.
+        'heartbeat_stale_minutes' => 5,
+    ],
+
     'cefr_levels' => ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'],
     'weights' => ['A1' => 3, 'A2' => 9, 'B1' => 15, 'B2' => 21, 'C1' => 26, 'C2' => 33],
     'distribution' => ['A1' => 4, 'A2' => 6, 'B1' => 9, 'B2' => 10, 'C1' => 6, 'C2' => 4],

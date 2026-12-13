@@ -25,6 +25,7 @@ class SendScheduledEmails extends Command
         $sent = ['daily' => 0, 'reminder' => 0];
 
         User::query()
+            ->where('status', 'active') // jamais d'e-mail automatique à un compte suspendu
             ->whereNotNull('email')
             ->whereNotNull('exam_date')
             ->with(['settings', 'activePlan'])

@@ -21,11 +21,23 @@ class User extends Authenticatable
             'email_verified_at' => 'datetime',
             'phone_verified_at' => 'datetime',
             'last_active_at' => 'datetime',
+            'suspended_at' => 'datetime',
             'password' => 'hashed',
             'exam_date' => 'date',
             'target_nclc' => 'integer',
             'minutes_per_day' => 'integer',
         ];
+    }
+
+    /** Rôle et statut ne sont jamais remplis en masse (absents de $fillable) : seuls l'admin et la commande cap7:admin les changent. */
+    public function isAdmin(): bool
+    {
+        return $this->role === 'admin';
+    }
+
+    public function isSuspended(): bool
+    {
+        return $this->status === 'suspended';
     }
 
     public function nclcEstimates(): HasMany
