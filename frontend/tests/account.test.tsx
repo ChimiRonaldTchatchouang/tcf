@@ -46,7 +46,7 @@ const home = {
   streak_days: 0,
   next_mock_exam: null,
   plan: { weeks: 11, realistic: true, suggested_target: null },
-  pass: { status: 'trial' },
+  pass: { status: 'none', ends_at: null },
 };
 
 const anonymous = { 'GET /me': () => ({ status: 401, json: { message: 'Unauthenticated.' } }) };
@@ -148,7 +148,9 @@ describe('Accueil', () => {
     expect(await screen.findByRole('heading', { name: 'Bonjour Awa' })).toBeInTheDocument();
     expect(screen.getByText('80 jours avant ton examen')).toBeInTheDocument();
     expect(screen.getByText('Ton texte du diagnostic attend sa correction.')).toBeInTheDocument();
-    expect(screen.getByText('Essai gratuit en cours')).toBeInTheDocument();
+    expect(
+      screen.getByText('Examens blancs verrouillés : débloque l’accès complet'.replace('’', "'")),
+    ).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Commencer ma séance' })).toBeEnabled();
     expect(screen.getByRole('navigation')).toBeInTheDocument();
   });

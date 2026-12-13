@@ -70,6 +70,27 @@ return [
         'heartbeat_stale_minutes' => 5,
     ],
 
+    // Offre unique et paiement manuel par Orange Money (en attendant l'agrégateur, ADR 0009).
+    'offer' => [
+        'price_xaf' => (int) env('OFFER_PRICE_XAF', 3000),
+        // Durée de l'accès en jours (0 : sans limite).
+        'days' => (int) env('OFFER_DAYS', 30),
+        'orange_money' => env('PAY_ORANGE_NUMBER', '695850956'),
+        'orange_money_name' => env('PAY_ORANGE_NAME'),
+    ],
+
+    // Coordonnées affichées sur le site, dans les e-mails et pour l'assistant WhatsApp (numéros camerounais à 9 chiffres).
+    'contact' => [
+        'phone' => env('CONTACT_PHONE', '688862707'),
+        'whatsapp' => env('CONTACT_WHATSAPP', '688862707'),
+        'country_code' => '237',
+        'email' => env('CONTACT_EMAIL', 'bonjour@tcfacile.com'),
+        // Adresse qui reçoit les demandes du formulaire (preuves de paiement, questions).
+        'notify' => env('CONTACT_NOTIFY_EMAIL', env('MAIL_REPLY_TO')),
+        // Capture de paiement : taille maximale en Ko.
+        'proof_max_kb' => 5120,
+    ],
+
     'cefr_levels' => ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'],
     'weights' => ['A1' => 3, 'A2' => 9, 'B1' => 15, 'B2' => 21, 'C1' => 26, 'C2' => 33],
     'distribution' => ['A1' => 4, 'A2' => 6, 'B1' => 9, 'B2' => 10, 'C1' => 6, 'C2' => 4],

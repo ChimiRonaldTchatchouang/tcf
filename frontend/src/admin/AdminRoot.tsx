@@ -10,6 +10,7 @@ import { AiScreen } from './screens/Ai';
 import { ContentScreen } from './screens/Content';
 import { EmailsScreen } from './screens/Emails';
 import { OverviewScreen } from './screens/Overview';
+import { RequestsScreen } from './screens/Requests';
 import { SessionScreen } from './screens/Session';
 import { SystemScreen } from './screens/System';
 import { UserScreen } from './screens/User';
@@ -75,6 +76,7 @@ export default function AdminRoot() {
         <Route index element={<OverviewScreen name={session.data.first_name} />} />
         <Route path="candidats" element={<UsersScreen />} />
         <Route path="candidats/:id" element={<UserScreen selfEmail={session.data.email} />} />
+        <Route path="demandes" element={<RequestsScreen />} />
         <Route path="contenu" element={<ContentScreen />} />
         <Route path="contenu/:id" element={<SessionScreen />} />
         <Route path="ia" element={<AiScreen />} />

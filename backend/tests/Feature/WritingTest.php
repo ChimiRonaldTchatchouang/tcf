@@ -176,6 +176,7 @@ it('fait passer l’examen blanc d’EE : 3 tâches, moyenne des notes, note par
     makeWritingSession(1);
     $user = writer();
 
+    grantAccess(auth()->user());
     $start = $this->postJson('/api/v1/exams/tcf-ee-s01/start')->assertCreated()
         ->assertJsonCount(3, 'tasks')
         ->assertJsonMissingPath('tasks.0.model_answer')
@@ -208,6 +209,7 @@ it('fait passer l’examen blanc d’EE : 3 tâches, moyenne des notes, note par
 it('note 0 une tâche d’examen rendue vide, sans appel à l’IA', function () {
     makeWritingSession(1);
     writer();
+    grantAccess(auth()->user());
     $uuid = $this->postJson('/api/v1/exams/tcf-ee-s01/start')->json('attempt.uuid');
 
     $this->postJson("/api/v1/exams/attempts/{$uuid}/submit", ['texts' => [['task' => 'tcf-ee-s01-t1', 'text' => words(80)]]])
@@ -219,6 +221,7 @@ it('montre « correction en cours » tant que les tâches ne sont pas corrigées
     makeWritingSession(1);
     writer();
     Queue::fake();
+    grantAccess(auth()->user());
     $uuid = $this->postJson('/api/v1/exams/tcf-ee-s01/start')->json('attempt.uuid');
     $this->postJson("/api/v1/exams/attempts/{$uuid}/submit", ['texts' => [['task' => 'tcf-ee-s01-t1', 'text' => words(80)]]])
         ->assertOk()->assertJsonPath('attempt.status', 'grading')->assertJsonPath('attempt.score', null);

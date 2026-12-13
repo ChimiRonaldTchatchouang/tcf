@@ -3,6 +3,7 @@
   "nav": {
     "overview": "Vue d'ensemble",
     "users": "Candidats",
+    "requests": "Demandes",
     "content": "Contenu",
     "ai": "Correction IA",
     "emails": "E-mails",
@@ -375,5 +376,62 @@
       "job.deleted": "Tâche supprimée"
     },
     "console": "terminal"
+  },
+  "access": {
+    "title": "Accès complet",
+    "col": "Accès",
+    "filter": "Accès complet",
+    "status": {
+      "active": "Actif",
+      "expired": "Expiré",
+      "none": "Non activé"
+    },
+    "until": "jusqu'au {{date}}",
+    "grant": "Activer 1 mois",
+    "extend": "Prolonger d'1 mois",
+    "revoke": "Retirer l'accès",
+    "grantTitle": "Activer l'accès complet de {{name}} ?",
+    "grantText": "Les examens blancs s'ouvrent tout de suite pour 1 mois (ajouté à la fin d'un accès en cours). Un e-mail de confirmation part au candidat.",
+    "revokeTitle": "Retirer l'accès de {{name}} ?",
+    "revokeText": "Les examens blancs se verrouillent tout de suite. Utilise-le en cas d'erreur d'activation ou de remboursement."
+  },
+  "requests": {
+    "title": "Demandes",
+    "pending": "À traiter",
+    "pendingPayments": "Paiements à vérifier",
+    "statusLabel": "Statut",
+    "kindLabel": "Type",
+    "statusOptions": {
+      "new": "À traiter",
+      "done": "Traitées",
+      "rejected": "Refusées",
+      "all": "Toutes"
+    },
+    "kinds": {
+      "payment": "Preuve de paiement",
+      "question": "Question",
+      "whatsapp": "Contact WhatsApp"
+    },
+    "empty": "Aucune demande à traiter. Tout est à jour.",
+    "email": "E-mail",
+    "phone": "Téléphone",
+    "payer": "Numéro qui a payé",
+    "ref": "Référence",
+    "amount": "Montant",
+    "account": "Compte :",
+    "noAccount": "Aucun compte avec cette adresse : demande à la personne de créer son compte avec le même e-mail.",
+    "proof": "Voir la capture",
+    "proofTitle": "Capture de {{name}}",
+    "proofAlt": "Capture du paiement de {{name}}",
+    "openPdf": "Ouvrir le PDF",
+    "close": "Fermer",
+    "approve": "Activer l'accès",
+    "approveTitle": "Activer l'accès de {{name}} ?",
+    "approveText": "Vérifie d'abord que le paiement est bien arrivé sur le compte Orange Money. L'accès s'ouvre pour 1 mois et le candidat reçoit un e-mail.",
+    "reject": "Refuser",
+    "rejectTitle": "Refuser la demande de {{name}} ?",
+    "rejectText": "À utiliser si le paiement est introuvable. Pense à prévenir la personne sur WhatsApp.",
+    "markDone": "Marquer traitée",
+    "reopen": "Remettre à traiter"
   }
 }

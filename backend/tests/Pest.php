@@ -1,7 +1,9 @@
 <?php
 
 use App\Models\ExamSession;
+use App\Models\Pass;
 use App\Models\Question;
+use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
@@ -40,4 +42,10 @@ function makeQuestionBank(string $skill, int $perLevel = 3, array $levels = ['A1
             }
         }
     }
+}
+
+/** Accès complet (offre unique) : nécessaire pour lancer un examen blanc. */
+function grantAccess(User $user): Pass
+{
+    return Pass::query()->create(['user_id' => $user->id, 'starts_at' => now()->subMinute(), 'ends_at' => now()->addDays(30)]);
 }

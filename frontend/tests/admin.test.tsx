@@ -60,6 +60,44 @@ const userRow = {
   created_at: '2026-12-01T10:00:00Z',
   last_active_at: null,
   nclc: { ce: 6 },
+  access: { status: 'none', ends_at: null, since: null },
+};
+
+const userDetail = {
+  user: {
+    ...userRow,
+    status: 'active',
+    locale: 'fr',
+    timezone: 'Africa/Douala',
+    minutes_per_day: 20,
+    study_time: '19:00',
+    suspended_at: null,
+    settings: { email_daily: true, email_reminders: false },
+  },
+  estimates: [],
+  plan: null,
+  totals: { answers: 0, success_rate: null, practice_sessions: 0, exams: 0, ee: 0, eo: 0 },
+  practice: [],
+  exams: [],
+  writing: [],
+  speaking: [],
+};
+
+const paymentRequest = {
+  id: 3,
+  kind: 'payment',
+  status: 'new',
+  name: 'Awa Ndiaye',
+  email: 'awa@example.com',
+  phone: null,
+  payer_phone: '690000000',
+  transaction_ref: 'PP261213',
+  amount_xaf: 3000,
+  message: null,
+  has_proof: false,
+  created_at: '2026-12-13T08:00:00Z',
+  handled_at: null,
+  user: { id: 7, first_name: 'Awa', email: 'awa@example.com', access: userRow.access },
 };
 
 beforeEach(() => setLocale('fr'));
@@ -242,5 +280,64 @@ describe('Espace admin', () => {
     expect(
       screen.getByRole('button', { name: /Relancer toutes les copies en échec/ }),
     ).toBeDisabled();
+  });
+
+  it('active l’accès complet d’un candidat depuis sa fiche', async () => {
+    const calls = mockApi({
+      'GET /admin/session': () => ({ json: verified }),
+      'GET /admin/users/7': () => ({ json: userDetail }),
+      'POST /admin/users/7/access': () => ({
+        status: 201,
+        json: { access: { status: 'active', ends_at: '2027-01-12T10:00:00Z', since: null } },
+      }),
+    });
+    renderAt('/admin/candidats/7');
+    expect(await screen.findByText('Non activé')).toBeInTheDocument();
+    await userEvent.click(screen.getByRole('button', { name: 'Activer 1 mois' }));
+    const dialog = screen.getByRole('dialog');
+    await userEvent.click(within(dialog).getByRole('button', { name: 'Activer 1 mois' }));
+    await waitFor(() =>
+      expect(calls.some((c) => c.route === 'POST /admin/users/7/access')).toBe(true),
+    );
+  });
+
+  it('liste les demandes, active l’accès depuis une preuve et gère la liste vide', async () => {
+    let pending = true;
+    const calls = mockApi({
+      'GET /admin/session': () => ({ json: verified }),
+      'GET /admin/requests?status=new&page=1': () => ({
+        json: {
+          data: pending ? [paymentRequest] : [],
+          meta: { page: 1, pages: 1, total: pending ? 1 : 0 },
+          counts: pending ? { payment: 1 } : {},
+        },
+      }),
+      'POST /admin/requests/3/approve': () => {
+        pending = false;
+        return { json: { request: { ...paymentRequest, status: 'done' } } };
+      },
+    });
+    renderAt('/admin/demandes');
+    expect(await screen.findByRole('heading', { name: 'Awa Ndiaye' })).toBeInTheDocument();
+    expect(screen.getByText('PP261213')).toBeInTheDocument();
+    await userEvent.click(
+      screen.getByRole('button', { name: 'Activer l’accès'.replace('’', "'") }),
+    );
+    await userEvent.click(
+      within(screen.getByRole('dialog')).getByRole('button', { name: "Activer l'accès" }),
+    );
+    expect(
+      await screen.findByText('Aucune demande à traiter. Tout est à jour.'),
+    ).toBeInTheDocument();
+    expect(calls.some((c) => c.route === 'POST /admin/requests/3/approve')).toBe(true);
+  });
+
+  it('affiche l’erreur des demandes et réessaie', async () => {
+    mockApi({
+      'GET /admin/session': () => ({ json: verified }),
+      'GET /admin/requests?status=new&page=1': () => ({ status: 500, json: {} }),
+    });
+    renderAt('/admin/demandes');
+    expect(await screen.findByText('Le chargement a échoué.')).toBeInTheDocument();
   });
 });

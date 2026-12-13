@@ -200,9 +200,10 @@
     "next_mock": "Next mock exam: {{skill}}, {{date}}",
     "no_mock": "No mock exam planned yet.",
     "pass": {
-      "trial": "Free trial running",
-      "active": "Pass active",
-      "expired": "Pass expired"
+      "none": "Mock exams locked: unlock full access",
+      "active": "Full access active",
+      "active_until": "Full access until {{date}}",
+      "expired": "Full access expired: renew it"
     },
     "again": "Do another session",
     "done_today": "Today’s session is done. You can do another one if you like."
@@ -324,7 +325,11 @@
     "writing_grading_hint": "Your 3 texts are marked one by one, usually within a few minutes. Your mark also arrives by e-mail: you can leave this screen.",
     "rule_speaking": "3 tasks in a row with a voice examiner. Speak somewhere quiet; your voice is transcribed for marking.",
     "rule_time_eo": "{{minutes}} minutes of speaking in total, each task with its own timer (2 minutes of preparation for task 2).",
-    "speaking_grading_hint": "Your 3 speaking tasks are marked one by one, usually within a few minutes. Your mark also arrives by e-mail: you can leave this screen."
+    "speaking_grading_hint": "Your 3 speaking tasks are marked one by one, usually within a few minutes. Your mark also arrives by e-mail: you can leave this screen.",
+    "locked_title": "Mock exams locked",
+    "locked_text": "Unlock the 20 mock exams per skill for {{price}} FCFA. Practice stays free.",
+    "unlock": "Unlock full access",
+    "locked": "Locked"
   },
   "writing": {
     "title": "Writing",
@@ -440,5 +445,32 @@
       "lexicon": "Vocabulary",
       "grammar": "Grammar"
     }
+  },
+  "offer": {
+    "title": "Full access",
+    "price": "{{price}} FCFA",
+    "period_month_one": "for {{count}} month",
+    "period_month_other": "for {{count}} months",
+    "period_day_one": "for {{count}} day",
+    "period_day_other": "for {{count}} days",
+    "period_unlimited": "with no time limit",
+    "included": [
+      "20 mock exams per skill, in real conditions",
+      "Writing and speaking marking",
+      "Estimated CLB after each exam"
+    ],
+    "free": "The diagnostic and practice stay free.",
+    "steps_title": "How to pay",
+    "steps": [
+      "Send {{price}} FCFA with Orange Money to {{om}}.",
+      "Send the screenshot or SMS reference on WhatsApp or with the form.",
+      "Your access is activated within 24 h. You get an email."
+    ],
+    "om": "Orange Money",
+    "whatsapp": "Send my proof on WhatsApp",
+    "form": "Use the form",
+    "active_title": "Your full access is active",
+    "active_until": "Valid until {{date}}.",
+    "no_auto": "No automatic charge."
   }
 }

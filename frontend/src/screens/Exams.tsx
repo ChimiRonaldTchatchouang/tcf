@@ -1,5 +1,5 @@
 import { useQuery } from '@tanstack/react-query';
-import { CalendarClock, CheckCircle2, Timer } from 'lucide-react';
+import { CalendarClock, CheckCircle2, Lock, Timer } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router';
 import { AppShell } from '../components/AppShell';
@@ -23,8 +23,10 @@ export function Exams() {
       month: 'long',
     });
 
+  const locked = list.data?.access.locked ?? false;
   const open = (s: ExamListItem) => {
-    if (s.in_progress) navigate(`/examen/${s.in_progress}`);
+    if (locked) navigate('/offre');
+    else if (s.in_progress) navigate(`/examen/${s.in_progress}`);
     else navigate(`/examens/${s.id}/consignes`);
   };
 
@@ -43,7 +45,28 @@ export function Exams() {
 
       {list.data && (
         <>
-          {list.data.next && (
+          {locked && (
+            <Card className="flex flex-col gap-3">
+              <div className="flex items-start gap-3">
+                <Lock
+                  size={24}
+                  strokeWidth={1.75}
+                  aria-hidden="true"
+                  className="shrink-0 text-ink-muted"
+                />
+                <div className="flex flex-col gap-1">
+                  <h2 className="text-headline text-ink">{t('exam.locked_title')}</h2>
+                  <p className="text-callout text-ink-muted">
+                    {t('exam.locked_text', {
+                      price: list.data.access.price_xaf.toLocaleString(i18n.language),
+                    })}
+                  </p>
+                </div>
+              </div>
+              <Button onClick={() => navigate('/offre')}>{t('exam.unlock')}</Button>
+            </Card>
+          )}
+          {list.data.next && !locked && (
             <Card className="flex items-start gap-3">
               <CalendarClock
                 size={24}
@@ -113,13 +136,24 @@ export function Exams() {
                         className="bg-bg"
                         block={false}
                         onClick={() => open(s)}
+                        aria-label={
+                          locked
+                            ? `${t('exam.session', { n: s.number })} · ${t('exam.locked')}`
+                            : undefined
+                        }
                       >
-                        <Timer size={20} strokeWidth={1.75} aria-hidden="true" />
-                        {s.in_progress
-                          ? t('exam.resume')
-                          : s.best
-                            ? t('exam.retake')
-                            : t('exam.take')}
+                        {locked ? (
+                          <Lock size={20} strokeWidth={1.75} aria-hidden="true" />
+                        ) : (
+                          <Timer size={20} strokeWidth={1.75} aria-hidden="true" />
+                        )}
+                        {locked
+                          ? t('exam.locked')
+                          : s.in_progress
+                            ? t('exam.resume')
+                            : s.best
+                              ? t('exam.retake')
+                              : t('exam.take')}
                       </Button>
                     </li>
                   ))}

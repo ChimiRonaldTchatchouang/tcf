@@ -258,6 +258,8 @@ Fournisseurs derrière deux interfaces, choisis au jalon J8 en comparant qualit�
 
 ## 10. Paiement
 
+> **En attendant l'agrégateur (ADR 0009)** : offre unique de 3 000 FCFA pour 1 mois, payée par Orange Money, preuve par WhatsApp ou formulaire, accès activé par l'admin (« Demandes »). Diagnostic et entraînement gratuits ; examens blancs verrouillés sans accès.
+
 - Passes : 7 jours 2 000 FCFA, 30 jours 10 000 FCFA, 90 jours 25 000 FCFA (prix en configuration, non validés).
 - Flux : `POST /payments` → l'agrégateur déclenche la demande sur le téléphone (USSD push) → l'écran Paiement interroge `GET /payments/{id}` toutes les 3 s pendant 2 min → le webhook confirme → le pass est créé (prolonge le pass actif s'il y en a un) → reçu envoyé.
 - Le webhook est la seule source de vérité ; vérification de signature ; idempotence par `provider_ref`.

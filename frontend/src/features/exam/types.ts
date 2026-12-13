@@ -14,9 +14,24 @@ export interface ExamListItem {
   planned_on: string | null;
 }
 
+export interface Access {
+  status: 'active' | 'expired' | 'none';
+  ends_at: string | null;
+  since: string | null;
+}
+
 export interface ExamList {
   sessions: ExamListItem[];
   next: { skill: string; session: number; due_on: string } | null;
+  /** Examens visibles mais verrouillés tant que l'accès complet n'est pas activé. */
+  access: Access & {
+    locked: boolean;
+    price_xaf: number;
+    days: number;
+    orange_money: string;
+    whatsapp_url: string;
+    contact_url: string;
+  };
 }
 
 export interface AttemptInfo {

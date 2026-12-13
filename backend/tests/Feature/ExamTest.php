@@ -26,6 +26,7 @@ beforeEach(function () {
     ]);
     $this->user->settings()->create();
     app(AccountService::class)->regeneratePlan($this->user);
+    grantAccess($this->user);
     $this->actingAs($this->user);
 });
 

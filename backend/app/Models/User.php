@@ -40,6 +40,35 @@ class User extends Authenticatable
         return $this->status === 'suspended';
     }
 
+    public function passes(): HasMany
+    {
+        return $this->hasMany(Pass::class);
+    }
+
+    /** Pass en cours (non retiré, commencé, pas expiré), le plus long d'abord. */
+    public function currentPass(): ?Pass
+    {
+        return $this->passes()->current()->orderByRaw('ends_at IS NULL DESC')->orderByDesc('ends_at')->first();
+    }
+
+    /** Accès complet (examens blancs) : pass en cours. Les admins y ont toujours accès. */
+    public function hasFullAccess(): bool
+    {
+        return $this->isAdmin() || $this->currentPass() !== null;
+    }
+
+    /** État de l'accès, tel que l'app et l'admin l'affichent. @return array{status: string, ends_at: ?string, since: ?string} */
+    public function accessState(): array
+    {
+        $pass = $this->currentPass();
+        if ($pass) {
+            return ['status' => 'active', 'ends_at' => $pass->ends_at?->toIso8601String(), 'since' => $pass->starts_at->toIso8601String()];
+        }
+        $had = $this->passes()->whereNull('revoked_at')->exists();
+
+        return ['status' => $this->isAdmin() ? 'active' : ($had ? 'expired' : 'none'), 'ends_at' => null, 'since' => null];
+    }
+
     public function nclcEstimates(): HasMany
     {
         return $this->hasMany(NclcEstimate::class);

@@ -56,6 +56,35 @@ export interface UserRow {
   created_at: string | null;
   last_active_at: string | null;
   nclc?: Partial<Record<SkillCode, number | null>>;
+  access: AccessState;
+}
+
+/** Accès complet (offre unique) : activé à la main après vérification du paiement Orange Money. */
+export interface AccessState {
+  status: 'active' | 'expired' | 'none';
+  ends_at: string | null;
+  since: string | null;
+}
+
+export interface ContactRequestRow {
+  id: number;
+  kind: 'payment' | 'question' | 'whatsapp';
+  status: 'new' | 'done' | 'rejected';
+  name: string;
+  email: string | null;
+  phone: string | null;
+  payer_phone: string | null;
+  transaction_ref: string | null;
+  amount_xaf: number | null;
+  message: string | null;
+  has_proof: boolean;
+  created_at: string | null;
+  handled_at: string | null;
+  user: { id: number; first_name: string; email: string; access: AccessState } | null;
+}
+
+export interface RequestsPage extends Paged<ContactRequestRow> {
+  counts: Partial<Record<ContactRequestRow['kind'], number>>;
 }
 
 export interface Copy {

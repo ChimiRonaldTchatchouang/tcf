@@ -26,7 +26,7 @@ it('renvoie l’accueil complet en un appel', function () {
         ->assertJsonPath('skills.co', null)
         ->assertJsonPath('today.minutes', 20)
         ->assertJsonPath('plan.weeks', 8)
-        ->assertJsonPath('pass.status', 'trial');
+        ->assertJsonPath('pass.status', 'none');
 });
 
 it('recalcule la feuille de route quand la date change et l’envoie par e-mail', function () {

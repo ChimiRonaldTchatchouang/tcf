@@ -200,9 +200,10 @@
     "next_mock": "Prochain examen blanc : {{skill}}, {{date}}",
     "no_mock": "Aucun examen blanc prévu pour l'instant.",
     "pass": {
-      "trial": "Essai gratuit en cours",
-      "active": "Pass actif",
-      "expired": "Pass expiré"
+      "none": "Examens blancs verrouillés : débloque l'accès complet",
+      "active": "Accès complet actif",
+      "active_until": "Accès complet jusqu'au {{date}}",
+      "expired": "Accès complet expiré : renouvelle-le"
     },
     "again": "Faire une autre séance",
     "done_today": "Séance du jour faite. Tu peux en faire une autre si tu veux."
@@ -324,7 +325,11 @@
     "writing_grading_hint": "Tes 3 textes sont corrigés un par un, en général en quelques minutes. Ta note arrive aussi par e-mail : tu peux quitter cet écran.",
     "rule_speaking": "3 tâches à la suite avec un examinateur vocal. Parle dans un endroit calme ; ta voix est transcrite pour la correction.",
     "rule_time_eo": "{{minutes}} minutes de parole au total, chaque tâche avec son propre chrono (2 minutes de préparation pour la tâche 2).",
-    "speaking_grading_hint": "Tes 3 prises de parole sont corrigées une par une, en général en quelques minutes. Ta note arrive aussi par e-mail : tu peux quitter cet écran."
+    "speaking_grading_hint": "Tes 3 prises de parole sont corrigées une par une, en général en quelques minutes. Ta note arrive aussi par e-mail : tu peux quitter cet écran.",
+    "locked_title": "Examens blancs verrouillés",
+    "locked_text": "Débloque les 20 examens blancs par épreuve pour {{price}} FCFA. L'entraînement reste gratuit.",
+    "unlock": "Débloquer l'accès complet",
+    "locked": "Verrouillé"
   },
   "writing": {
     "title": "Expression écrite",
@@ -440,5 +445,32 @@
       "lexicon": "Vocabulaire",
       "grammar": "Grammaire"
     }
+  },
+  "offer": {
+    "title": "Accès complet",
+    "price": "{{price}} FCFA",
+    "period_month_one": "pour {{count}} mois",
+    "period_month_other": "pour {{count}} mois",
+    "period_day_one": "pour {{count}} jour",
+    "period_day_other": "pour {{count}} jours",
+    "period_unlimited": "sans limite de durée",
+    "included": [
+      "20 examens blancs par épreuve, en conditions réelles",
+      "Correction de l'écrit et de l'oral",
+      "NCLC estimé après chaque examen"
+    ],
+    "free": "Le diagnostic et l'entraînement restent gratuits.",
+    "steps_title": "Comment payer",
+    "steps": [
+      "Envoie {{price}} FCFA par Orange Money au {{om}}.",
+      "Envoie la capture ou la référence du SMS sur WhatsApp ou par le formulaire.",
+      "Ton accès est activé sous 24 h. Tu reçois un e-mail."
+    ],
+    "om": "Orange Money",
+    "whatsapp": "Envoyer ma preuve sur WhatsApp",
+    "form": "Utiliser le formulaire",
+    "active_title": "Ton accès complet est actif",
+    "active_until": "Valable jusqu'au {{date}}.",
+    "no_auto": "Aucun prélèvement automatique."
   }
 }

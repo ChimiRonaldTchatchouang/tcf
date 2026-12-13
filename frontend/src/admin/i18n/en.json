@@ -3,6 +3,7 @@
   "nav": {
     "overview": "Overview",
     "users": "Learners",
+    "requests": "Requests",
     "content": "Content",
     "ai": "AI grading",
     "emails": "Emails",
@@ -375,5 +376,62 @@
       "job.deleted": "Job deleted"
     },
     "console": "terminal"
+  },
+  "access": {
+    "title": "Full access",
+    "col": "Access",
+    "filter": "Full access",
+    "status": {
+      "active": "Active",
+      "expired": "Expired",
+      "none": "Not activated"
+    },
+    "until": "until {{date}}",
+    "grant": "Activate 1 month",
+    "extend": "Extend by 1 month",
+    "revoke": "Remove access",
+    "grantTitle": "Activate full access for {{name}}?",
+    "grantText": "Mock exams open right away for 1 month (added after any current access). A confirmation email goes to the learner.",
+    "revokeTitle": "Remove access for {{name}}?",
+    "revokeText": "Mock exams lock right away. Use it after an activation mistake or a refund."
+  },
+  "requests": {
+    "title": "Requests",
+    "pending": "To handle",
+    "pendingPayments": "Payments to check",
+    "statusLabel": "Status",
+    "kindLabel": "Type",
+    "statusOptions": {
+      "new": "To handle",
+      "done": "Handled",
+      "rejected": "Rejected",
+      "all": "All"
+    },
+    "kinds": {
+      "payment": "Proof of payment",
+      "question": "Question",
+      "whatsapp": "WhatsApp contact"
+    },
+    "empty": "Nothing to handle. All caught up.",
+    "email": "Email",
+    "phone": "Phone",
+    "payer": "Paying number",
+    "ref": "Reference",
+    "amount": "Amount",
+    "account": "Account:",
+    "noAccount": "No account with this address: ask the person to sign up with the same email.",
+    "proof": "See screenshot",
+    "proofTitle": "Screenshot from {{name}}",
+    "proofAlt": "Payment screenshot from {{name}}",
+    "openPdf": "Open the PDF",
+    "close": "Close",
+    "approve": "Activate access",
+    "approveTitle": "Activate access for {{name}}?",
+    "approveText": "First check that the payment reached the Orange Money account. Access opens for 1 month and the learner gets an email.",
+    "reject": "Reject",
+    "rejectTitle": "Reject the request from {{name}}?",
+    "rejectText": "Use it when the payment cannot be found. Remember to tell the person on WhatsApp.",
+    "markDone": "Mark handled",
+    "reopen": "Back to handle"
   }
 }

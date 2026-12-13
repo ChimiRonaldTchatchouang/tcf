@@ -10,7 +10,7 @@ import { getExam, saveExam } from '../features/exam/store';
 import type { AttemptInfo } from '../features/exam/types';
 import type { EoTask } from '../features/speaking/types';
 import type { EeTask } from '../features/writing/types';
-import { api } from '../lib/api';
+import { api, ApiError } from '../lib/api';
 import { playFeedback } from '../lib/feedback';
 import { speechAvailable } from '../lib/speech';
 import { sttAvailable } from '../lib/stt';
@@ -52,6 +52,10 @@ export function ExamIntro() {
       });
       playFeedback('neutral');
       navigate(`/examen/${attempt.uuid}`, { replace: true });
+    },
+    // Accès complet non activé : l'écran de l'offre explique comment débloquer.
+    onError: (e) => {
+      if (e instanceof ApiError && e.status === 402) navigate('/offre', { replace: true });
     },
   });
 
@@ -100,7 +104,9 @@ export function ExamIntro() {
           {t('speaking.no_stt')}
         </p>
       )}
-      {start.isError && <StatusBanner kind="error" onRetry={() => start.mutate()} />}
+      {start.isError && !(start.error instanceof ApiError && start.error.status === 402) && (
+        <StatusBanner kind="error" onRetry={() => start.mutate()} />
+      )}
     </Screen>
   );
 }

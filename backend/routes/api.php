@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Admin\AccessController;
 use App\Http\Controllers\Admin\AdminAuthController;
 use App\Http\Controllers\Admin\AdminsController;
 use App\Http\Controllers\Admin\AiController;
@@ -82,6 +83,12 @@ Route::prefix('v1')->group(function () {
             Route::post('/users/{user}/suspend', [UserController::class, 'suspend']);
             Route::post('/users/{user}/reactivate', [UserController::class, 'reactivate']);
             Route::delete('/users/{user}', [UserController::class, 'destroy']);
+            Route::post('/users/{user}/access', [AccessController::class, 'grant']);
+            Route::delete('/users/{user}/access', [AccessController::class, 'revoke']);
+            Route::get('/requests', [AccessController::class, 'index']);
+            Route::post('/requests/{contact}/approve', [AccessController::class, 'approve']);
+            Route::post('/requests/{contact}/close', [AccessController::class, 'close']);
+            Route::get('/requests/{contact}/proof', [AccessController::class, 'proof']);
             Route::get('/content/sessions', [ContentController::class, 'sessions']);
             Route::get('/content/sessions/{session}', [ContentController::class, 'show']);
             Route::get('/content/calibration', [ContentController::class, 'calibration']);

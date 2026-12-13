@@ -13,6 +13,8 @@ import {
   Trash2,
   UserPlus,
   Activity,
+  Ban,
+  KeyRound,
   type LucideIcon,
 } from 'lucide-react';
 import { useState, type ReactNode } from 'react';
@@ -24,7 +26,7 @@ import { ApiError } from '../../lib/api';
 import { adminApi } from '../api';
 import { fmtDate, fmtDateTime, fmtInt, fmtPct, fmtRelative, nclcLabel } from '../format';
 import { NS } from '../i18n';
-import type { Copy, UserDetail } from '../types';
+import type { AccessState, Copy, UserDetail } from '../types';
 import { Avatar } from '../ui/Avatar';
 import { CircleButton, CircleLink } from '../ui/CircleButton';
 import { Dialog } from '../ui/Dialog';
@@ -143,6 +145,13 @@ export function UserScreen({ selfEmail }: { selfEmail: string }) {
               </p>
             )}
           </Panel>
+
+          <AccessPanel
+            userId={user.id}
+            name={user.first_name}
+            access={user.access}
+            onDone={() => void q.refetch()}
+          />
 
           <Panel title={t('user.details')}>
             <dl className="flex flex-col gap-4">
@@ -523,6 +532,94 @@ function Practice({ practice }: { practice: UserDetail['practice'] }) {
           })}
         </ul>
       )}
+    </Panel>
+  );
+}
+
+/** Accès complet : activer (1 mois, prolonge un accès en cours) ou retirer, avec confirmation. */
+function AccessPanel({
+  userId,
+  name,
+  access,
+  onDone,
+}: {
+  userId: number;
+  name: string;
+  access: AccessState;
+  onDone: () => void;
+}) {
+  const { t } = useTranslation(NS);
+  const client = useQueryClient();
+  const [dialog, setDialog] = useState<'grant' | 'revoke' | null>(null);
+  const act = useMutation({
+    mutationFn: (kind: 'grant' | 'revoke') =>
+      adminApi(`/users/${userId}/access`, { method: kind === 'grant' ? 'POST' : 'DELETE' }),
+    onSuccess: () => {
+      setDialog(null);
+      void client.invalidateQueries({ queryKey: ['admin', 'users'] });
+      onDone();
+    },
+  });
+  const active = access.status === 'active';
+
+  return (
+    <Panel title={t('access.title')}>
+      <div className="flex items-start gap-3">
+        <StatusTag
+          status={active ? 'active' : access.status === 'expired' ? 'warning' : 'draft'}
+          label={t(`access.status.${access.status}`)}
+        />
+      </div>
+      {active && access.ends_at && (
+        <p className="text-callout text-ink-muted">
+          {t('access.until', { date: fmtDate(access.ends_at) })}
+        </p>
+      )}
+      <div className="flex flex-wrap gap-2">
+        <button
+          type="button"
+          onClick={() => setDialog('grant')}
+          className="inline-flex min-h-12 items-center gap-2 rounded-full bg-accent px-5 text-headline text-on-accent"
+        >
+          <KeyRound size={20} strokeWidth={1.75} aria-hidden="true" />
+          {active ? t('access.extend') : t('access.grant')}
+        </button>
+        {active && (
+          <button
+            type="button"
+            onClick={() => setDialog('revoke')}
+            className="inline-flex min-h-12 items-center gap-2 rounded-full bg-surface px-5 text-headline text-ink"
+          >
+            <Ban size={20} strokeWidth={1.75} aria-hidden="true" />
+            {t('access.revoke')}
+          </button>
+        )}
+      </div>
+      {act.isError && !dialog && (
+        <p role="alert" className="text-callout text-danger">
+          {t('common.error')}
+        </p>
+      )}
+      <Dialog
+        open={dialog !== null}
+        title={t(dialog === 'revoke' ? 'access.revokeTitle' : 'access.grantTitle', { name })}
+        confirmLabel={t(
+          dialog === 'revoke' ? 'access.revoke' : active ? 'access.extend' : 'access.grant',
+        )}
+        danger={dialog === 'revoke'}
+        busy={act.isPending}
+        onConfirm={() => dialog && act.mutate(dialog)}
+        onClose={() => setDialog(null)}
+      >
+        <p className="text-body">
+          {t(dialog === 'revoke' ? 'access.revokeText' : 'access.grantText')}
+        </p>
+        {act.isError && (
+          <p role="alert" className="text-callout text-danger">
+            {t('common.error')}
+          </p>
+        )}
+      </Dialog>
     </Panel>
   );
 }
