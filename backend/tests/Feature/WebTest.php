@@ -67,3 +67,18 @@ it('illustre le site avec les photos optimisées et des accordéons, crédit com
         expect(public_path("images/site/{$file}.jpg"))->toBeFile();
     }
 });
+
+it('affiche la navigation flottante, le grand bloc du pied de page et des effets qui respectent prefers-reduced-motion', function () {
+    $this->seed(DatabaseSeeder::class);
+    $page = $this->get('/contact')->assertOk()
+        ->assertSee('rounded-full bg-ink', false)
+        ->assertSee('Une question avant de commencer ?')
+        ->assertSee('<input type="hidden" name="need" value="question">', false)
+        ->assertSee("matchMedia('(prefers-reduced-motion: reduce)')", false)
+        ->assertSee('data-parallax', false);
+    // Deux formulaires vers l'assistant WhatsApp : la bulle flottante et le bloc du pied de page.
+    expect(substr_count($page->getContent(), 'action="'.route('site.whatsapp').'"'))->toBe(2);
+
+    $this->post(route('site.whatsapp'), ['name' => 'Awa', 'phone' => '690000000', 'need' => 'question'])
+        ->assertRedirectContains('wa.me/237688862707');
+});
