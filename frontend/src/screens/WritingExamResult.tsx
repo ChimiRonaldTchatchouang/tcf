@@ -8,6 +8,7 @@ import { Screen } from '../components/Screen';
 import type { WritingExamResult as Result } from '../features/exam/types';
 import { FeedbackView } from '../features/writing/FeedbackView';
 import { api } from '../lib/api';
+import { toneClass } from '../lib/tone';
 
 /** Résultat de l'examen blanc d'EE : moyenne des 3 tâches, puis la correction de chacune. */
 export function WritingExamResult({ uuid }: { uuid: string }) {
@@ -30,7 +31,7 @@ export function WritingExamResult({ uuid }: { uuid: string }) {
       {a.status === 'grading' && (
         <div
           role="status"
-          className="flex flex-col items-center gap-3 rounded-md bg-surface p-6 text-center"
+          className={`flex flex-col items-center gap-3 rounded-lg p-6 text-center ${toneClass('ee', { hover: false })}`}
         >
           <Loader2
             size={24}

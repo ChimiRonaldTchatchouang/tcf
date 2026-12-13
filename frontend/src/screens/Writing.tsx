@@ -8,6 +8,7 @@ import { Skeleton } from '../components/Skeleton';
 import { StatusBanner } from '../components/StatusBanner';
 import type { WritingOverview } from '../features/writing/types';
 import { api } from '../lib/api';
+import { toneClass } from '../lib/tone';
 
 /** Expression écrite en entraînement : tâches 1, 2 et 3, corrigées par IA. */
 export function Writing() {
@@ -46,11 +47,15 @@ export function Writing() {
                 {t(`writing.groups.t${g.task_no}_hint`)}
               </p>
               {g.tasks.length === 0 ? (
-                <p className="rounded-md bg-surface p-4 text-callout text-ink-muted">
+                <p
+                  className={`rounded-lg p-4 text-callout text-ink-muted ${toneClass('ee', { hover: false })}`}
+                >
                   {t('writing.none')}
                 </p>
               ) : (
-                <ul className="flex flex-col divide-y divide-line rounded-md bg-surface">
+                <ul
+                  className={`flex flex-col divide-y divide-line overflow-hidden rounded-lg ${toneClass('ee', { hover: false })}`}
+                >
                   {g.tasks.map((task) => (
                     <li key={task.ref}>
                       <Link
@@ -59,7 +64,7 @@ export function Writing() {
                             ? `/ee/correction/${task.last.uuid}`
                             : `/ee/${task.ref}`
                         }
-                        className="flex min-h-12 items-center gap-3 px-4 py-3"
+                        className={`flex min-h-12 items-center gap-3 px-4 py-3 ${toneClass('ee', { row: true, press: true })}`}
                       >
                         <span className="flex flex-1 flex-col gap-1">
                           <span lang="fr" className="line-clamp-2 text-body text-ink">

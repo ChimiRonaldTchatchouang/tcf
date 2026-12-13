@@ -9,6 +9,7 @@ import { SkillBadge } from '../components/SkillBadge';
 import { Skeleton } from '../components/Skeleton';
 import { StatusBanner } from '../components/StatusBanner';
 import type { ExamList, ExamListItem } from '../features/exam/types';
+import { toneClass } from '../lib/tone';
 import { api } from '../lib/api';
 
 /** Onglet Examens : sessions d'examen blanc par épreuve, avec la prochaine prévue par le plan. */
@@ -46,7 +47,7 @@ export function Exams() {
       {list.data && (
         <>
           {locked && (
-            <Card className="flex flex-col gap-3">
+            <Card tone="sun" hover={false} className="flex flex-col gap-3">
               <div className="flex items-start gap-3">
                 <Lock
                   size={24}
@@ -67,7 +68,7 @@ export function Exams() {
             </Card>
           )}
           {list.data.next && !locked && (
-            <Card className="flex items-start gap-3">
+            <Card tone="accent" className="flex items-start gap-3">
               <CalendarClock
                 size={24}
                 strokeWidth={1.75}
@@ -89,7 +90,9 @@ export function Exams() {
             return (
               <section key={skill} className="flex flex-col gap-2">
                 <SkillBadge skill={skill} full />
-                <ul className="flex flex-col divide-y divide-line rounded-md bg-surface">
+                <ul
+                  className={`flex flex-col divide-y divide-line rounded-lg ${toneClass(skill, { hover: false })}`}
+                >
                   {sessions.map((s) => (
                     <li key={s.id} className="flex items-center gap-3 px-4 py-2">
                       <div className="flex flex-1 flex-col">

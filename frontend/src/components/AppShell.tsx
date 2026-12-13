@@ -20,7 +20,7 @@ export function AppShell({ children }: { children: ReactNode }) {
 
   return (
     <div className="flex min-h-dvh flex-col bg-bg">
-      <main className="mx-auto flex w-full max-w-content flex-1 flex-col gap-6 px-5 pt-8 pb-28">
+      <main className="rise-in mx-auto flex w-full max-w-content flex-1 flex-col gap-6 px-5 pt-8 pb-28">
         {!online && <StatusBanner kind="offline" />}
         {children}
       </main>

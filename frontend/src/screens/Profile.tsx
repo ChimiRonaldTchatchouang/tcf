@@ -100,7 +100,7 @@ export function Profile() {
         <p className="text-callout text-ink-muted">{user.email}</p>
       </header>
 
-      <Card className="flex flex-col gap-4">
+      <Card tone="ce" hover={false} className="flex flex-col gap-4">
         <h2 className="text-title-2 text-ink">{t('profile.goal')}</h2>
         <div className="grid grid-cols-6 gap-2" role="group" aria-label={t('goal.target')}>
           {[5, 6, 7, 8, 9, 10].map((n) => (
@@ -132,7 +132,7 @@ export function Profile() {
         <p className="text-caption text-ink-muted">{t('profile.replan')}</p>
       </Card>
 
-      <Card className="flex flex-col gap-3">
+      <Card tone="eo" hover={false} className="flex flex-col gap-3">
         <h2 className="text-title-2 text-ink">{t('profile.agenda')}</h2>
         <Field
           id="study-time"
@@ -178,7 +178,7 @@ export function Profile() {
         />
       </Card>
 
-      <Card className="flex flex-col gap-2">
+      <Card tone="sun" hover={false} className="flex flex-col gap-2">
         <h2 className="text-title-2 text-ink">{t('profile.settings')}</h2>
         <div className="flex gap-3" role="group" aria-label={t('welcome.language')}>
           <Choice selected={user.locale === 'fr'} onSelect={() => changeLocale('fr')}>

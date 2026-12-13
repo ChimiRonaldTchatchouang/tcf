@@ -13,6 +13,7 @@ import { unfinishedSession } from '../features/practice/store';
 import { useStartSession } from '../features/practice/useStartSession';
 import { api } from '../lib/api';
 import type { SkillCode } from '../lib/skills';
+import { toneClass } from '../lib/tone';
 
 interface HomeData {
   first_name: string;
@@ -79,7 +80,7 @@ export function Home() {
         )}
       </header>
 
-      <Card className="flex flex-col gap-3">
+      <Card tone="accent" hover={false} className="flex flex-col gap-3">
         <h2 className="text-title-2 text-ink">{t('home.today')}</h2>
         <div className="flex flex-wrap gap-2">
           {d.today.focus.map((s) => (
@@ -114,33 +115,34 @@ export function Home() {
 
       <section className="flex flex-col gap-3">
         <h2 className="text-title-2 text-ink">{t('home.levels', { target: d.target_nclc })}</h2>
-        <Card className="flex justify-around">
+        <div className="grid grid-cols-3 gap-2">
           {(['co', 'ce', 'ee'] as const).map((s) => {
             const nclc = d.skills[s]?.nclc;
             const label = d.skills[s] === null ? '?' : nclc === null ? '<4' : undefined;
             return (
-              <ProgressRing
-                key={s}
-                skill={s}
-                value={nclc ?? 0}
-                label={label}
-                goal={d.target_nclc}
-                size={88}
-              />
+              <Card key={s} tone={s} className="flex justify-center px-1 py-3">
+                <ProgressRing
+                  skill={s}
+                  value={nclc ?? 0}
+                  label={label}
+                  goal={d.target_nclc}
+                  size={76}
+                />
+              </Card>
             );
           })}
-        </Card>
+        </div>
         {d.ee_pending && <p className="text-caption text-ink-muted">{t('home.ee_pending')}</p>}
       </section>
 
       <ul className="flex flex-col gap-3">
-        <li className="flex items-center gap-3 rounded-md bg-surface p-4">
+        <li className={`flex items-center gap-3 rounded-lg p-4 ${toneClass('sun')}`}>
           <Flame size={24} strokeWidth={1.75} className="shrink-0 text-sun" aria-hidden="true" />
           <span className="text-body text-ink tabular">
             {t('home.streak', { count: d.streak_days })}
           </span>
         </li>
-        <li className="flex items-center gap-3 rounded-md bg-surface p-4">
+        <li className={`flex items-center gap-3 rounded-lg p-4 ${toneClass('ce')}`}>
           <CalendarDays
             size={24}
             strokeWidth={1.75}
@@ -161,7 +163,7 @@ export function Home() {
           <button
             type="button"
             onClick={() => navigate('/offre')}
-            className="flex min-h-12 w-full items-center gap-3 rounded-md bg-surface p-4 text-left"
+            className={`flex min-h-12 w-full items-center gap-3 rounded-lg p-4 text-left ${toneClass('eo', { press: true })}`}
           >
             <Ticket
               size={24}

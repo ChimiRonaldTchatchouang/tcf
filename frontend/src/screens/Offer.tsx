@@ -9,6 +9,7 @@ import { Skeleton } from '../components/Skeleton';
 import { StatusBanner } from '../components/StatusBanner';
 import type { ExamList } from '../features/exam/types';
 import { api } from '../lib/api';
+import { toneClass } from '../lib/tone';
 
 /**
  * Offre unique : ce que débloque l'accès complet et comment payer par Orange Money.
@@ -68,7 +69,7 @@ export function Offer() {
   if (!access.locked) {
     return (
       <Screen top={back} title={t('offer.title')}>
-        <Card className="flex items-start gap-3">
+        <Card tone="eo" className="flex items-start gap-3">
           <CircleCheck
             size={24}
             strokeWidth={1.75}
@@ -111,7 +112,7 @@ export function Offer() {
         </>
       }
     >
-      <div className="flex flex-col gap-3 rounded-md bg-accent-soft p-4">
+      <div className={`flex flex-col gap-3 rounded-lg p-4 ${toneClass('accent')}`}>
         <p className="flex flex-wrap items-baseline gap-x-2">
           <span className="text-display text-ink tabular">{t('offer.price', { price })}</span>
           <span className="text-body text-ink-muted">{period}</span>
@@ -138,7 +139,9 @@ export function Offer() {
         <h2 id="offer-steps" className="text-title-2 text-ink">
           {t('offer.steps_title')}
         </h2>
-        <div className="flex items-center justify-between gap-3 rounded-md bg-surface p-4">
+        <div
+          className={`flex items-center justify-between gap-3 rounded-lg p-4 ${toneClass('sun')}`}
+        >
           <span className="flex items-center gap-2 text-callout text-ink-muted">
             <Wallet size={20} strokeWidth={1.75} aria-hidden="true" />
             {t('offer.om')}
@@ -152,7 +155,7 @@ export function Offer() {
             <li key={step} className="flex items-start gap-3">
               <span
                 aria-hidden="true"
-                className="flex size-8 shrink-0 items-center justify-center rounded-full bg-surface text-headline text-ink tabular"
+                className={`flex size-8 shrink-0 items-center justify-center rounded-full text-headline text-ink tabular ${toneClass('co', { hover: false })}`}
               >
                 {i + 1}
               </span>

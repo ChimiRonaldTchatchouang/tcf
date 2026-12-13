@@ -1,6 +1,8 @@
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { AnswerOption } from '../src/components/AnswerOption';
+import { Button } from '../src/components/Button';
+import { Card } from '../src/components/Card';
 import { ProgressRing } from '../src/components/ProgressRing';
 import { StatusBanner } from '../src/components/StatusBanner';
 import { Catalogue } from '../src/screens/Catalogue';
@@ -88,5 +90,31 @@ describe('Thème jour / nuit', () => {
     setTheme('light');
     expect(document.documentElement.dataset.theme).toBeUndefined();
     expect(localStorage.getItem('cap7.theme')).toBe('light');
+  });
+});
+
+describe('Blocs colorés', () => {
+  it('une carte colorée a un fond doux et change de couleur au survol', () => {
+    render(
+      <Card tone="co" data-testid="card">
+        <Button>Go</Button>
+      </Card>,
+    );
+    const card = screen.getByTestId('card');
+    expect(card.className).toContain('tone tone-co tone-hover');
+    expect(card.className).not.toContain('bg-surface');
+    // Le bouton garde l'encre de la charte, même quand la carte passe au fond plein.
+    expect(screen.getByRole('button', { name: 'Go' }).className).toContain('tone-reset');
+  });
+
+  it('une carte qui porte l’action principale ne change pas de couleur, une carte neutre reste surface', () => {
+    render(
+      <>
+        <Card tone="accent" hover={false} data-testid="main" />
+        <Card data-testid="plain" />
+      </>,
+    );
+    expect(screen.getByTestId('main').className).not.toContain('tone-hover');
+    expect(screen.getByTestId('plain').className).toContain('bg-surface');
   });
 });

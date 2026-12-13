@@ -29,7 +29,7 @@ export function Practice() {
       <h1 className="text-title-1 text-ink">{t('tabs.practice')}</h1>
 
       {resume && (
-        <Card className="flex flex-col gap-3">
+        <Card tone="accent" hover={false} className="flex flex-col gap-3">
           <p className="text-body text-ink">
             {t('practice.resume_text', {
               answered: resume.answers.length,
@@ -66,7 +66,7 @@ export function Practice() {
           <section className="flex flex-col gap-3">
             <h2 className="text-title-2 text-ink">{t('practice.by_skill')}</h2>
             {overview.data.skills.map((s) => (
-              <Card key={s.skill} className="flex flex-col gap-3">
+              <Card key={s.skill} tone={s.skill} className="flex flex-col gap-3">
                 <SkillBadge skill={s.skill} full />
                 <p className="text-callout text-ink-muted tabular">
                   {s.accuracy === null
@@ -85,7 +85,7 @@ export function Practice() {
             ))}
           </section>
 
-          <Card className="flex flex-col gap-3">
+          <Card tone="ee" className="flex flex-col gap-3">
             <SkillBadge skill="ee" full />
             <p className="text-callout text-ink-muted">{t('practice.writing_text')}</p>
             <Button variant="secondary" className="bg-bg" onClick={() => navigate('/ee')}>
@@ -94,7 +94,7 @@ export function Practice() {
             </Button>
           </Card>
 
-          <Card className="flex flex-col gap-3">
+          <Card tone="eo" className="flex flex-col gap-3">
             <SkillBadge skill="eo" full />
             <p className="text-callout text-ink-muted">{t('practice.speaking_text')}</p>
             <Button variant="secondary" className="bg-bg" onClick={() => navigate('/eo')}>
@@ -103,7 +103,7 @@ export function Practice() {
             </Button>
           </Card>
 
-          <Card className="flex flex-col gap-3">
+          <Card tone="sun" className="flex flex-col gap-3">
             <h2 className="text-headline text-ink">{t('practice.reviews_title')}</h2>
             <p className="text-callout text-ink-muted">
               {overview.data.reviews_due > 0

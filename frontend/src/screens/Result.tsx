@@ -7,6 +7,9 @@ import { ProgressRing } from '../components/ProgressRing';
 import { Screen } from '../components/Screen';
 import { resetDiagnostic, useDiagnostic } from '../features/diagnostic/store';
 import type { PlanWeek, SkillEstimate } from '../features/diagnostic/types';
+import { toneClass, type Tone } from '../lib/tone';
+
+const PHASE_TONES: Tone[] = ['accent', 'ce', 'eo', 'sun'];
 
 function nclcLabel(n: number | null): string {
   return n === null ? '< 4' : String(n);
@@ -24,7 +27,7 @@ function SkillResult({
   const { t } = useTranslation();
   const gap = estimate.nclc === null ? target - 3 : target - estimate.nclc;
   return (
-    <Card className="flex items-center gap-4">
+    <Card tone={skill} className="flex items-center gap-4">
       <ProgressRing
         skill={skill}
         value={estimate.nclc ?? 3}
@@ -109,7 +112,7 @@ export function Result() {
       <section className="flex flex-col gap-3">
         <SkillResult skill="co" estimate={skills.co} target={target} />
         <SkillResult skill="ce" estimate={skills.ce} target={target} />
-        <Card className="flex items-start gap-3">
+        <Card tone="ee" className="flex items-start gap-3">
           <PenLine
             size={24}
             strokeWidth={1.75}
@@ -141,7 +144,7 @@ export function Result() {
         {!plan.realistic && (
           <div
             role="note"
-            className="flex items-start gap-2 rounded-md bg-surface p-4 text-callout text-ink"
+            className={`flex items-start gap-2 rounded-lg p-4 text-callout text-ink ${toneClass('sun', { hover: false })}`}
           >
             <AlertTriangle
               size={20}
@@ -153,8 +156,11 @@ export function Result() {
           </div>
         )}
         <ol className="flex flex-col gap-2">
-          {phaseRanges(plan.schedule).map((r) => (
-            <li key={r.phase} className="flex flex-col rounded-md bg-surface p-4">
+          {phaseRanges(plan.schedule).map((r, i) => (
+            <li
+              key={r.phase}
+              className={`flex flex-col rounded-lg p-4 ${toneClass(PHASE_TONES[i % PHASE_TONES.length] ?? 'accent')}`}
+            >
               <span className="text-caption text-ink-muted tabular">
                 {r.from === r.to
                   ? t('result.week', { n: r.from })

@@ -15,8 +15,8 @@ const variants: Record<Variant, string> = {
 };
 
 const base = cx(
-  'inline-flex items-center justify-center gap-2 rounded-sm px-5 text-headline',
-  'transition-opacity duration-[120ms] active:opacity-70',
+  'tone-reset inline-flex items-center justify-center gap-2 rounded-sm px-5 text-headline',
+  'transition-[opacity,transform] duration-[120ms] active:scale-[0.98] active:opacity-80',
 );
 
 /** Une seule action `primary` par écran (charte). */
