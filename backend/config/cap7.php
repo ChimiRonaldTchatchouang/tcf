@@ -52,6 +52,8 @@ return [
     'admin' => [
         // Durée de validité du code e-mail admin dans une session (minutes).
         'verify_ttl_minutes' => (int) env('ADMIN_VERIFY_TTL', 240),
+        // E-mails de l'équipe : envois par seconde (limite de débit de Resend : 2 par seconde par défaut).
+        'mail_per_second' => (int) env('ADMIN_MAIL_PER_SECOND', 2),
         // Statistiques par question : nombre de réponses à partir duquel on signale un décalage de calibrage.
         'calibration_min_answers' => (int) env('ADMIN_CALIBRATION_MIN_ANSWERS', 30),
         // Taux de réussite attendu par niveau CECR (fourchette approchée, à ajuster avec les vrais résultats).

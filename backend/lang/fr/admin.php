@@ -11,4 +11,7 @@ return [
     'no_account' => 'Aucun compte avec cette adresse. La personne doit d’abord créer son compte.',
     'suspended_account' => 'Ce compte est suspendu. Réactive-le d’abord.',
     'ai_key_missing' => 'La clé du fournisseur IA n’est pas configurée : une relance échouerait de nouveau.',
+    'message_no_recipient' => 'Aucun destinataire pour ce choix.',
+    'message_confirm' => 'Recopie le nombre de destinataires (:count) pour confirmer l’envoi.',
+    'export_columns' => ['N°', 'Date', 'Prénom', 'E-mail', 'Montant (FCFA)', 'Source', 'Début', 'Fin', 'Retiré le', 'Activé par', 'Note'],
 ];

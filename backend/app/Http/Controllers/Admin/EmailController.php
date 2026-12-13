@@ -20,7 +20,9 @@ class EmailController extends Controller
         $from = now()->subDays(13)->startOfDay();
         $rows = DB::table('email_logs')->where('created_at', '>=', $from)
             ->selectRaw('DATE(created_at) as d, kind, COUNT(*) as n')->groupBy('d', 'kind')->get();
-        $kinds = DB::table('email_logs')->distinct()->orderBy('kind')->pluck('kind');
+        // Les e-mails de l'équipe (message_<id>) sont regroupés sous « message ».
+        $kinds = DB::table('email_logs')->distinct()->orderBy('kind')->pluck('kind')
+            ->map(fn ($k) => str_starts_with($k, 'message_') ? 'message' : $k)->unique()->values();
         $series = [];
         for ($day = $from->copy(); $day->lte(now()); $day->addDay()) {
             $d = $day->toDateString();
@@ -28,7 +30,9 @@ class EmailController extends Controller
         }
 
         $page = DB::table('email_logs')->leftJoin('users', 'users.id', '=', 'email_logs.user_id')
-            ->when($data['kind'] ?? null, fn ($q, $k) => $q->where('email_logs.kind', $k))
+            ->when($data['kind'] ?? null, fn ($q, $k) => $k === 'message'
+                ? $q->where('email_logs.kind', 'like', 'message\\_%')
+                : $q->where('email_logs.kind', $k))
             ->orderByDesc('email_logs.id')
             ->select('email_logs.id', 'email_logs.kind', 'email_logs.sent_on', 'email_logs.created_at', 'users.id as user_id', 'users.email', 'users.first_name')
             ->paginate(30);

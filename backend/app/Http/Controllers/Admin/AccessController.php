@@ -25,10 +25,11 @@ class AccessController extends Controller
         $data = $request->validate([
             'days' => ['nullable', 'integer', 'between:1,366'],
             'note' => ['nullable', 'string', 'max:300'],
+            'amount_xaf' => ['nullable', 'integer', 'between:0,1000000'],
         ]);
-        $pass = $access->grant($user, $request->user(), $data['days'] ?? null, note: $data['note'] ?? null);
+        $pass = $access->grant($user, $request->user(), $data['days'] ?? null, note: $data['note'] ?? null, amount: $data['amount_xaf'] ?? null);
         $audit->log('access.granted', 'user', $user->id, $user->email, array_filter([
-            'pass' => $pass->id, 'ends_at' => $pass->ends_at?->toIso8601String(), 'note' => $data['note'] ?? null,
+            'pass' => $pass->id, 'amount_xaf' => $pass->amount_xaf, 'ends_at' => $pass->ends_at?->toIso8601String(), 'note' => $data['note'] ?? null,
         ]));
 
         return response()->json(['access' => $user->fresh()->accessState()], 201);

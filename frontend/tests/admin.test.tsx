@@ -81,6 +81,7 @@ const userDetail = {
   exams: [],
   writing: [],
   speaking: [],
+  passes: [],
 };
 
 const paymentRequest = {
@@ -214,6 +215,7 @@ describe('Espace admin', () => {
       exams: [],
       writing: [],
       speaking: [],
+      passes: [],
     };
     const calls = mockApi({
       'GET /admin/session': () => ({ json: verified }),
@@ -339,5 +341,146 @@ describe('Espace admin', () => {
     });
     renderAt('/admin/demandes');
     expect(await screen.findByText('Le chargement a échoué.')).toBeInTheDocument();
+  });
+
+  it('affiche la comptabilité, les chiffres par apprenant et la liste vide', async () => {
+    const finances = {
+      currency: 'XAF',
+      offer: { price_xaf: 3000, days: 30 },
+      summary: {
+        month_xaf: 9000,
+        prev_month_xaf: 6000,
+        total_xaf: 15000,
+        passes: 5,
+        offered: 1,
+        paying_learners: 4,
+        per_learner_xaf: 3750,
+        refunded_xaf: 3000,
+        refunded: 1,
+        active: 3,
+        expiring_7d: 1,
+      },
+      series: Array.from({ length: 12 }, (_, i) => ({
+        date: `2026-${String(i + 1).padStart(2, '0')}-01`,
+        amount_xaf: i * 1000,
+        passes: i,
+      })),
+      by_source: [{ source: 'manual', passes: 5, amount_xaf: 15000 }],
+    };
+    const row = {
+      user: { id: 7, first_name: 'Awa', email: 'awa@example.com' },
+      email: 'awa@example.com',
+      passes: 2,
+      total_xaf: 6000,
+      first_at: '2026-11-01T10:00:00Z',
+      last_at: '2026-12-01T10:00:00Z',
+      ends_at: '2027-01-01T10:00:00Z',
+      unlimited: false,
+      days_left: 19,
+      state: 'active',
+    };
+    let rows = [row];
+    mockApi({
+      'GET /admin/session': () => ({ json: verified }),
+      'GET /admin/finances': () => ({ json: finances }),
+      'GET /admin/finances/learners?sort=total&page=1': () => ({
+        json: { data: rows, meta: { page: 1, pages: 1, total: rows.length } },
+      }),
+      'GET /admin/finances/learners?q=zz&sort=total&page=1': () => ({
+        json: { data: [], meta: { page: 1, pages: 1, total: 0 } },
+      }),
+    });
+    renderAt('/admin/finances');
+    expect(await screen.findByText('Recette totale')).toBeInTheDocument();
+    expect(screen.getByText(/15\s000 FCFA/)).toBeInTheDocument();
+    expect(await screen.findByText('19 jours restants')).toBeInTheDocument();
+    expect(screen.getAllByText(/6\s000 FCFA/).length).toBeGreaterThan(0);
+    rows = [];
+    await userEvent.type(
+      screen.getByRole('searchbox', { name: 'Chercher un apprenant' }),
+      'zz{Enter}',
+    );
+    expect(await screen.findByText('Aucun résultat avec ces filtres.')).toBeInTheDocument();
+  });
+
+  it('liste les abonnements avec les jours restants et propose d’écrire au groupe', async () => {
+    const sub = (id: number, name: string, days: number, state: string) => ({
+      user: { id, first_name: name, email: `${name.toLowerCase()}@example.com`, status: 'active' },
+      since: '2026-12-01T10:00:00Z',
+      passes: 1,
+      total_xaf: 3000,
+      ends_at: '2026-12-20T10:00:00Z',
+      unlimited: false,
+      days_left: days,
+      state,
+    });
+    mockApi({
+      'GET /admin/session': () => ({ json: verified }),
+      'GET /admin/finances': () => ({ status: 500, json: {} }),
+      'GET /admin/subscriptions?state=active&page=1': () => ({
+        json: {
+          counts: { active: 2, expiring: 1, expired: 0 },
+          data: [sub(7, 'Paul', 3, 'expiring'), sub(8, 'Awa', 20, 'active')],
+          meta: { page: 1, pages: 1, total: 2 },
+        },
+      }),
+      'GET /admin/subscriptions?state=expired&page=1': () => ({
+        json: {
+          counts: { active: 2, expiring: 1, expired: 0 },
+          data: [],
+          meta: { page: 1, pages: 1, total: 0 },
+        },
+      }),
+    });
+    renderAt('/admin/finances?vue=abonnements');
+    expect(await screen.findByText('3 jours restants')).toBeInTheDocument();
+    expect(screen.getByText('20 jours restants')).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Écrire à ce groupe' })).toHaveAttribute(
+      'href',
+      '/admin/emails/ecrire?audience=active',
+    );
+    await userEvent.click(screen.getByRole('radio', { name: /Expirés/ }));
+    expect(await screen.findByText('Aucun accès expiré récemment.')).toBeInTheDocument();
+  });
+
+  it('écrit à un groupe seulement après avoir recopié le nombre de destinataires', async () => {
+    const calls = mockApi({
+      'GET /admin/session': () => ({ json: verified }),
+      'GET /admin/messages': () => ({
+        json: {
+          audiences: { all: 12, active: 3, expiring: 1, expired: 2, none: 6, inactive: 4 },
+          data: [],
+          meta: { page: 1, pages: 1, total: 0 },
+        },
+      }),
+      'POST /admin/messages/preview': () => ({
+        json: { recipients: 2, subject: 'Reviens Chimi', html: '<p>Bonjour Chimi</p>' },
+      }),
+      'POST /admin/messages': () => ({ status: 201, json: { id: 1, recipients: 2 } }),
+    });
+    renderAt('/admin/emails/ecrire?audience=expired');
+    expect(await screen.findByRole('radio', { name: /Accès expiré/ })).toHaveAttribute(
+      'aria-checked',
+      'true',
+    );
+    await userEvent.type(screen.getByLabelText('Objet'), 'Reviens {{prenom}');
+    await userEvent.type(screen.getByLabelText('Texte'), 'Bonjour');
+    await userEvent.click(screen.getByRole('button', { name: 'Aperçu' }));
+    expect(await screen.findByTitle('Aperçu')).toBeInTheDocument();
+    await userEvent.click(screen.getByRole('button', { name: 'Envoyer à 2 personnes' }));
+    const dialog = screen.getByRole('dialog');
+    const confirm = within(dialog).getByRole('button', { name: 'Envoyer maintenant' });
+    expect(confirm).toBeDisabled();
+    await userEvent.type(within(dialog).getByLabelText(/Recopie le nombre/), '2');
+    await userEvent.click(confirm);
+    await waitFor(() =>
+      expect(calls.find((c) => c.route === 'POST /admin/messages')?.body).toEqual({
+        audience: 'expired',
+        subject: 'Reviens {prenom}',
+        body: 'Bonjour',
+        cta: 'app',
+        confirm_count: 2,
+      }),
+    );
   });
 });

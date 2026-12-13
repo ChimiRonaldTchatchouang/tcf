@@ -58,3 +58,7 @@ export const daysUntil = (date: string) =>
 
 export const nclcLabel = (n: number | null | undefined) =>
   n === null || n === undefined ? '<4' : String(n);
+
+/** Mois court avec année (« déc. 2026 ») : axes et tableaux de la comptabilité. */
+export const fmtMonth = (iso: string) =>
+  new Intl.DateTimeFormat(locale(), { month: 'short', year: 'numeric' }).format(new Date(iso));

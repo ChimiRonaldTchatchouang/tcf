@@ -8,7 +8,8 @@
     "ai": "Correction IA",
     "emails": "E-mails",
     "system": "Système",
-    "admins": "Accès"
+    "admins": "Accès",
+    "finances": "Finances"
   },
   "top": {
     "search": "Chercher un candidat (e-mail ou prénom)",
@@ -209,7 +210,8 @@
     "confirmEmail": "Adresse du compte",
     "deleteConfirm": "Supprimer définitivement",
     "deleted": "Compte supprimé.",
-    "self": "C'est ton compte : ces actions ne s'appliquent pas à toi."
+    "self": "C'est ton compte : ces actions ne s'appliquent pas à toi.",
+    "write": "Écrire"
   },
   "content": {
     "title": "Contenu et sessions",
@@ -308,13 +310,22 @@
       "reminder_2": "Relance 2 jours",
       "reminder_5": "Relance 5 jours",
       "plan": "Programme",
-      "scores": "Notes"
+      "scores": "Notes",
+      "message": "Message de l'équipe"
     },
     "col": {
       "date": "Envoyé",
       "kind": "Type",
       "learner": "Candidat"
-    }
+    },
+    "write": "Écrire un e-mail",
+    "queued_one": "E-mail en route vers {{count}} destinataire. Il part dans la minute.",
+    "queued_other": "E-mails en route vers {{count}} destinataires. Ils partent au rythme de 2 par seconde.",
+    "history": "E-mails de l'équipe",
+    "historyHint": "Ce que tu as écrit à un apprenant ou à un groupe.",
+    "historyEmpty": "Aucun e-mail écrit pour l'instant.",
+    "recipients_one": "{{count}} destinataire",
+    "recipients_other": "{{count}} destinataires"
   },
   "system": {
     "title": "Système",
@@ -393,7 +404,14 @@
     "grantTitle": "Activer l'accès complet de {{name}} ?",
     "grantText": "Les examens blancs s'ouvrent tout de suite pour 1 mois (ajouté à la fin d'un accès en cours). Un e-mail de confirmation part au candidat.",
     "revokeTitle": "Retirer l'accès de {{name}} ?",
-    "revokeText": "Les examens blancs se verrouillent tout de suite. Utilise-le en cas d'erreur d'activation ou de remboursement."
+    "revokeText": "Les examens blancs se verrouillent tout de suite. Utilise-le en cas d'erreur d'activation ou de remboursement.",
+    "amount": "Montant reçu (FCFA)",
+    "amountHint": "Laisse vide pour le prix de l'offre. Mets 0 pour un accès offert.",
+    "history": "Historique des paiements",
+    "period": "Du {{from}} au {{to}}",
+    "periodOpen": "Depuis le {{from}}, sans limite",
+    "revokedOn": "Retiré le {{date}}",
+    "free": "Offert"
   },
   "requests": {
     "title": "Demandes",
@@ -433,5 +451,119 @@
     "rejectText": "À utiliser si le paiement est introuvable. Pense à prévenir la personne sur WhatsApp.",
     "markDone": "Marquer traitée",
     "reopen": "Remettre à traiter"
+  },
+  "finances": {
+    "title": "Finances",
+    "viewLabel": "Vue",
+    "accounts": "Comptabilité",
+    "subscriptions": "Abonnements",
+    "thisMonth": "Recette du mois",
+    "activeSubs": "Abonnements en cours",
+    "total": "Recette totale",
+    "payingLearners": "Apprenants payants",
+    "perLearner": "Par apprenant",
+    "offerNote": "Offre actuelle : {{price}} pour {{days}} jours. Montants saisis à l'activation, en attendant le paiement en ligne.",
+    "vsPrev": "Mois dernier : {{amount}}",
+    "passes": "Pass vendus",
+    "expiring_one": "{{count}} accès se termine sous 7 jours",
+    "expiring_other": "{{count}} accès se terminent sous 7 jours",
+    "offered": "Accès offerts",
+    "offeredNote": "Activés à 0 FCFA, hors recette",
+    "refunded": "Retirés ou remboursés",
+    "refundedNote_one": "{{count}} pass retiré, hors recette",
+    "refundedNote_other": "{{count}} pass retirés, hors recette",
+    "chart": "Recette par mois (FCFA)",
+    "chartHint": "12 derniers mois, pass retirés exclus.",
+    "learners": "Chiffres par apprenant",
+    "learnersHint": "Total payé, nombre de pass et accès restant. Les comptes supprimés restent, sous leur e-mail.",
+    "export": "Exporter (tableur)",
+    "search": "Chercher un apprenant",
+    "sort": "Trier par",
+    "sortTotal": "Total payé",
+    "sortLast": "Dernier paiement",
+    "sortPasses": "Nombre de pass",
+    "emptyLearners": "Aucun paiement enregistré pour l'instant.",
+    "deleted": "Compte supprimé",
+    "col": {
+      "total": "Total payé",
+      "passes": "Pass",
+      "last": "Dernier paiement",
+      "since": "Depuis",
+      "end": "Fin"
+    },
+    "subsTitle": "Abonnements",
+    "subsState": "État",
+    "subsHint": {
+      "active": "Accès en cours, ceux qui se terminent bientôt en premier.",
+      "expiring": "À relancer : l'accès se termine dans 7 jours ou moins.",
+      "expired": "Accès terminé depuis moins de 60 jours."
+    },
+    "states": {
+      "active": "En cours",
+      "expiring": "Fin sous 7 jours",
+      "expired": "Expirés"
+    },
+    "emptySubs": {
+      "active": "Aucun abonnement en cours.",
+      "expiring": "Aucun accès ne se termine dans les 7 jours.",
+      "expired": "Aucun accès expiré récemment."
+    },
+    "writeGroup": "Écrire à ce groupe",
+    "writeOne": "Écrire à {{name}}",
+    "unlimited": "Sans limite",
+    "daysLeft_one": "{{count}} jour restant",
+    "daysLeft_other": "{{count}} jours restants",
+    "expiredSince_one": "Expiré depuis {{count}} jour",
+    "expiredSince_other": "Expiré depuis {{count}} jours"
+  },
+  "compose": {
+    "title": "Écrire un e-mail",
+    "to": "Destinataires",
+    "one": "Cet apprenant",
+    "group": "Un groupe",
+    "groups": {
+      "user": "Un apprenant",
+      "all": "Tous les apprenants",
+      "active": "Abonnés en cours",
+      "expiring": "Fin d'accès sous 7 jours",
+      "expired": "Accès expiré",
+      "none": "Jamais abonnés",
+      "inactive": "Inactifs depuis 7 jours"
+    },
+    "groupsHint": {
+      "all": "Tous les comptes actifs",
+      "active": "Accès complet en cours",
+      "expiring": "À relancer pour prolonger",
+      "expired": "Ont payé, accès terminé",
+      "none": "Tests gratuits seulement",
+      "inactive": "Pas venus depuis 7 jours ou plus"
+    },
+    "oneNote": "E-mail de service : il part même si la personne a coupé les nouvelles.",
+    "groupNote": "Jamais aux comptes suspendus ni aux admins. Chaque e-mail contient un lien de désabonnement, respecté pour les envois suivants.",
+    "message": "Message",
+    "subject": "Objet",
+    "body": "Texte",
+    "bodyPlaceholder": "Bonjour {prenom},\n\nTon message…",
+    "bodyHint": "{prenom} est remplacé par le prénom de chaque apprenant. Une ligne vide fait un nouveau paragraphe. Le logo et la signature Cap7 sont ajoutés.",
+    "cta": "Bouton en bas de l'e-mail",
+    "ctas": {
+      "none": "Pas de bouton",
+      "app": "Ouvrir Cap7",
+      "offer": "Voir l'offre",
+      "exams": "Passer un examen blanc"
+    },
+    "preview": "Aperçu",
+    "test": "M'envoyer un essai",
+    "testSent": "Essai envoyé à {{email}}.",
+    "previewOf": "Aperçu : « {{subject}} »",
+    "send": "Envoyer",
+    "sendTo_one": "Envoyer à {{count}} personne",
+    "sendTo_other": "Envoyer à {{count}} personnes",
+    "confirmTitle_one": "Envoyer à {{count}} personne ?",
+    "confirmTitle_other": "Envoyer à {{count}} personnes ?",
+    "confirmOne": "« {{subject}} » part à {{email}}.",
+    "confirmGroup": "« {{subject}} » part au groupe « {{group}} ». Un e-mail envoyé ne peut pas être rappelé.",
+    "typeCount": "Recopie le nombre de destinataires ({{count}}) pour confirmer",
+    "confirm": "Envoyer maintenant"
   }
 }

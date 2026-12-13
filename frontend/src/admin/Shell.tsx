@@ -1,4 +1,5 @@
 import {
+  Banknote,
   Bot,
   FileStack,
   Inbox,
@@ -23,6 +24,7 @@ const NAV: Array<{ to: string; key: string; icon: LucideIcon; end?: boolean }> =
   { to: '/admin', key: 'overview', icon: LayoutGrid, end: true },
   { to: '/admin/candidats', key: 'users', icon: Users },
   { to: '/admin/demandes', key: 'requests', icon: Inbox },
+  { to: '/admin/finances', key: 'finances', icon: Banknote },
   { to: '/admin/contenu', key: 'content', icon: FileStack },
   { to: '/admin/ia', key: 'ai', icon: Bot },
   { to: '/admin/emails', key: 'emails', icon: Mail },
@@ -56,7 +58,7 @@ export function Shell({
     <div className="min-h-dvh bg-surface text-ink lg:flex">
       <nav
         aria-label={t('brand')}
-        className="fixed inset-x-2 bottom-2 z-10 flex justify-between gap-1 overflow-x-auto rounded-lg bg-ink px-2 py-2 text-bg lg:overflow-visible lg:sticky lg:inset-auto lg:top-4 lg:m-4 lg:h-[calc(100dvh-32px)] lg:w-24 lg:flex-col lg:justify-start lg:gap-2 lg:px-0 lg:py-4"
+        className="fixed inset-x-2 bottom-2 z-10 flex justify-between gap-1 overflow-x-auto rounded-lg bg-ink px-2 py-2 text-bg lg:overflow-x-visible lg:overflow-y-auto lg:sticky lg:inset-auto lg:top-4 lg:m-4 lg:h-[calc(100dvh-32px)] lg:w-24 lg:flex-col lg:justify-start lg:gap-2 lg:px-0 lg:py-4"
       >
         <img
           src="/app/icon.svg"

@@ -78,6 +78,13 @@ class UserController extends Controller
         $sessions = DB::table('exam_sessions')->pluck('title', 'id');
 
         return response()->json([
+            // Historique des pass (comptabilité de cet apprenant), du plus récent au plus ancien.
+            'passes' => $user->passes()->orderByDesc('id')->get()->map(fn ($p) => [
+                'id' => $p->id, 'amount_xaf' => (int) $p->amount_xaf, 'source' => $p->source,
+                'starts_at' => $p->starts_at?->toIso8601String(), 'ends_at' => $p->ends_at?->toIso8601String(),
+                'revoked_at' => $p->revoked_at?->toIso8601String(), 'created_at' => $p->created_at?->toIso8601String(),
+                'note' => $p->note,
+            ]),
             'user' => [
                 ...$this->summary($user),
                 'locale' => $user->locale,

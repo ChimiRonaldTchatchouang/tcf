@@ -24,9 +24,10 @@ import { SKILLS, type SkillCode } from '../../lib/skills';
 import { cx } from '../../lib/cx';
 import { ApiError } from '../../lib/api';
 import { adminApi } from '../api';
-import { fmtDate, fmtDateTime, fmtInt, fmtPct, fmtRelative, nclcLabel } from '../format';
+import { fmtDate, fmtDateTime, fmtInt, fmtPct, fmtRelative, fmtXaf, nclcLabel } from '../format';
 import { NS } from '../i18n';
-import type { AccessState, Copy, UserDetail } from '../types';
+import type { AccessState, Copy, PassRow, UserDetail } from '../types';
+import { Field } from '../../components/Field';
 import { Avatar } from '../ui/Avatar';
 import { CircleButton, CircleLink } from '../ui/CircleButton';
 import { Dialog } from '../ui/Dialog';
@@ -129,6 +130,11 @@ export function UserScreen({ selfEmail }: { selfEmail: string }) {
                     onClick={() => setDialog('suspend')}
                   />
                 )}
+                <Action
+                  icon={Mail}
+                  label={t('user.write')}
+                  onClick={() => navigate(`/admin/emails/ecrire?user=${user.id}`)}
+                />
                 {user.role !== 'admin' && (
                   <Action
                     icon={Trash2}
@@ -150,6 +156,7 @@ export function UserScreen({ selfEmail }: { selfEmail: string }) {
             userId={user.id}
             name={user.first_name}
             access={user.access}
+            passes={q.data.passes}
             onDone={() => void q.refetch()}
           />
 
@@ -541,19 +548,27 @@ function AccessPanel({
   userId,
   name,
   access,
+  passes,
   onDone,
 }: {
   userId: number;
   name: string;
   access: AccessState;
+  passes: PassRow[];
   onDone: () => void;
 }) {
   const { t } = useTranslation(NS);
   const client = useQueryClient();
   const [dialog, setDialog] = useState<'grant' | 'revoke' | null>(null);
+  // Montant réellement reçu (0 = accès offert) ; vide = prix de l'offre.
+  const [amount, setAmount] = useState('');
   const act = useMutation({
     mutationFn: (kind: 'grant' | 'revoke') =>
-      adminApi(`/users/${userId}/access`, { method: kind === 'grant' ? 'POST' : 'DELETE' }),
+      kind === 'grant'
+        ? adminApi(`/users/${userId}/access`, {
+            body: amount.trim() === '' ? {} : { amount_xaf: Number(amount) },
+          })
+        : adminApi(`/users/${userId}/access`, { method: 'DELETE' }),
     onSuccess: () => {
       setDialog(null);
       void client.invalidateQueries({ queryKey: ['admin', 'users'] });
@@ -614,12 +629,54 @@ function AccessPanel({
         <p className="text-body">
           {t(dialog === 'revoke' ? 'access.revokeText' : 'access.grantText')}
         </p>
+        {dialog === 'grant' && (
+          <Field
+            id="grant-amount"
+            inputMode="numeric"
+            label={t('access.amount')}
+            hint={t('access.amountHint')}
+            value={amount}
+            onChange={(e) => setAmount(e.target.value.replace(/\D/g, ''))}
+          />
+        )}
         {act.isError && (
           <p role="alert" className="text-callout text-danger">
             {t('common.error')}
           </p>
         )}
       </Dialog>
+
+      {passes.length > 0 && (
+        <div className="flex flex-col gap-2">
+          <h3 className="text-headline">{t('access.history')}</h3>
+          <ul className="flex flex-col gap-2">
+            {passes.map((p) => (
+              <li
+                key={p.id}
+                className="flex items-center gap-3 rounded-md bg-surface p-3 text-callout"
+              >
+                <span className="flex min-w-0 flex-1 flex-col">
+                  <span className="tabular">
+                    {p.ends_at
+                      ? t('access.period', { from: fmtDate(p.starts_at), to: fmtDate(p.ends_at) })
+                      : t('access.periodOpen', { from: fmtDate(p.starts_at) })}
+                  </span>
+                  {p.revoked_at && (
+                    <span className="text-caption text-ink-muted">
+                      {t('access.revokedOn', { date: fmtDate(p.revoked_at) })}
+                    </span>
+                  )}
+                </span>
+                <span
+                  className={cx('text-headline tabular', p.revoked_at && 'line-through opacity-60')}
+                >
+                  {p.amount_xaf === 0 ? t('access.free') : fmtXaf(p.amount_xaf)}
+                </span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
     </Panel>
   );
 }

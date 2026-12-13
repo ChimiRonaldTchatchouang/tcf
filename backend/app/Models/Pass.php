@@ -10,7 +10,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 class Pass extends Model
 {
     protected $fillable = [
-        'user_id', 'plan', 'amount_xaf', 'source', 'starts_at', 'ends_at', 'revoked_at', 'granted_by', 'contact_request_id', 'note',
+        'user_id', 'user_email', 'plan', 'amount_xaf', 'source', 'starts_at', 'ends_at', 'revoked_at', 'granted_by', 'contact_request_id', 'note',
     ];
 
     protected function casts(): array
