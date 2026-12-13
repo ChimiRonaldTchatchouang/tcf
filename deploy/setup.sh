@@ -163,10 +163,10 @@ fi
 
 step "Premier déploiement"
 if FORCE=1 /bin/bash "$REPO_DIR/pull.sh"; then
-  tail -n 5 "$HOME/logs/cap7-deploy.log" || true
+  tail -n 5 "$HOME/logs/cap7-deploy-${TARGET}.log" || true
 else
-  echo "Le déploiement a échoué. Fin du journal (~/logs/cap7-deploy.log) :"
-  tail -n 30 "$HOME/logs/cap7-deploy.log" 2>/dev/null || echo "(journal absent)"
+  echo "Le déploiement a échoué. Fin du journal (~/logs/cap7-deploy-${TARGET}.log) :"
+  tail -n 30 "$HOME/logs/cap7-deploy-${TARGET}.log" 2>/dev/null || echo "(journal absent)"
   fail "déploiement interrompu ; envoie ces lignes pour diagnostic."
 fi
 
