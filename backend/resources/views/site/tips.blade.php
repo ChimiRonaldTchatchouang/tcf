@@ -20,15 +20,25 @@
         </nav>
     </aside>
 
-    <div class="flex max-w-content flex-col gap-14 pt-6 lg:col-span-9 lg:max-w-none lg:pt-0">
-        <header class="flex max-w-content flex-col gap-2">
-            <h1 class="text-display text-ink">{{ __($t.'title') }}</h1>
-            <p class="text-body text-ink-muted">{{ __($t.'lead') }}</p>
+    <div class="flex flex-col gap-4 pt-6 lg:col-span-9 lg:pt-0">
+        <header class="grid overflow-hidden rounded-lg bg-surface md:grid-cols-5">
+            <div class="flex flex-col justify-center gap-3 p-6 md:col-span-3 md:p-8">
+                <h1 class="text-display text-ink">{{ __($t.'title') }}</h1>
+                <p class="text-body text-ink-muted">{{ __($t.'lead') }}</p>
+                <p class="flex items-center gap-2 text-callout text-ink"><x-icon name="plus" :size="20" class="text-accent" />{{ __($t.'open_all') }}</p>
+            </div>
+            <figure class="hidden md:col-span-2 md:block">
+                <x-site.photo name="sourire" :alt="__($t.'photo')" sizes="(min-width: 768px) 40vw, 1px" eager />
+            </figure>
         </header>
 
         {{-- Format --}}
-        <section id="format" class="flex flex-col gap-4" aria-labelledby="h-format">
-            <h2 id="h-format" class="text-title-1 text-ink">{{ __($t.'sections.format') }}</h2>
+        <details id="format" class="group/sec scroll-mt-24 rounded-lg border border-line" open>
+            <summary class="flex min-h-16 items-center justify-between gap-4 p-5 md:px-6">
+                <h2 id="h-format" class="text-title-2 text-ink">{{ __($t.'sections.format') }}</h2>
+                <span class="flex size-10 shrink-0 items-center justify-center rounded-full bg-surface text-ink transition-colors duration-[200ms] group-open/sec:bg-ink group-open/sec:text-bg" aria-hidden="true"><x-icon name="plus" :size="20" class="transition-transform duration-[200ms] group-open/sec:rotate-45" /></span>
+            </summary>
+            <div class="flex flex-col gap-4 px-5 pb-6 md:px-6">
             <p class="max-w-content text-body text-ink-muted">{{ __($t.'format.lead') }}</p>
             @php([$hSkill, $hFormat, $hDuration, $hNclc] = __($t.'format.head'))
             <ul class="grid gap-3 sm:grid-cols-2">
@@ -55,11 +65,16 @@
             </ul>
             <p class="flex items-start gap-2 rounded-md bg-accent-soft p-4 text-callout text-ink"><x-icon name="info" :size="20" class="mt-0.5 text-accent" />{{ __($t.'format.progressive') }}</p>
             <p class="text-caption text-ink-muted">{{ __($t.'format.source') }}</p>
-        </section>
+            </div>
+        </details>
 
         {{-- Compréhensions --}}
-        <section id="comprehension" class="flex flex-col gap-6" aria-labelledby="h-comp">
-            <h2 id="h-comp" class="text-title-1 text-ink">{{ __($t.'sections.comprehension') }}</h2>
+        <details id="comprehension" class="group/sec scroll-mt-24 rounded-lg border border-line">
+            <summary class="flex min-h-16 items-center justify-between gap-4 p-5 md:px-6">
+                <h2 id="h-comp" class="text-title-2 text-ink">{{ __($t.'sections.comprehension') }}</h2>
+                <span class="flex size-10 shrink-0 items-center justify-center rounded-full bg-surface text-ink transition-colors duration-[200ms] group-open/sec:bg-ink group-open/sec:text-bg" aria-hidden="true"><x-icon name="plus" :size="20" class="transition-transform duration-[200ms] group-open/sec:rotate-45" /></span>
+            </summary>
+            <div class="flex flex-col gap-6 px-5 pb-6 md:px-6">
             <div class="grid gap-4 md:grid-cols-2">
                 @foreach (['ce' => 'book-open', 'co' => 'headphones'] as $key => $icon)
                 <div class="flex flex-col gap-3 rounded-md bg-surface p-5">
@@ -80,15 +95,18 @@
                     @endforeach
                 </ul>
             </div>
-        </section>
+            </div>
+        </details>
 
         {{-- Expression écrite et orale --}}
         @foreach (['writing' => 'skill-ee', 'speaking' => 'skill-eo'] as $part => $color)
-        <section id="{{ $part }}" class="flex flex-col gap-6" aria-labelledby="h-{{ $part }}">
-            <div class="flex flex-col gap-2">
-                <h2 id="h-{{ $part }}" class="text-title-1 text-ink">{{ __($t.'sections.'.$part) }}</h2>
+        <details id="{{ $part }}" class="group/sec scroll-mt-24 rounded-lg border border-line">
+            <summary class="flex min-h-16 items-center justify-between gap-4 p-5 md:px-6">
+                <h2 id="h-{{ $part }}" class="text-title-2 text-ink">{{ __($t.'sections.'.$part) }}</h2>
+                <span class="flex size-10 shrink-0 items-center justify-center rounded-full bg-surface text-ink transition-colors duration-[200ms] group-open/sec:bg-ink group-open/sec:text-bg" aria-hidden="true"><x-icon name="plus" :size="20" class="transition-transform duration-[200ms] group-open/sec:rotate-45" /></span>
+            </summary>
+            <div class="flex flex-col gap-6 px-5 pb-6 md:px-6">
                 <p class="max-w-content text-body text-ink-muted">{{ __($t.$part.'.lead') }}</p>
-            </div>
             @if ($part === 'writing')
             <div class="flex flex-col gap-3 rounded-md bg-accent-soft p-5">
                 <h3 class="text-headline text-ink">{{ __($t.'writing.criteria_title') }}</h3>
@@ -128,12 +146,17 @@
                 </ul>
             </div>
             @endif
-        </section>
+            </div>
+        </details>
         @endforeach
 
         {{-- Connecteurs logiques --}}
-        <section id="connectors" class="flex flex-col gap-4" aria-labelledby="h-connectors">
-            <h2 id="h-connectors" class="text-title-1 text-ink">{{ __($t.'sections.connectors') }}</h2>
+        <details id="connectors" class="group/sec scroll-mt-24 rounded-lg border border-line">
+            <summary class="flex min-h-16 items-center justify-between gap-4 p-5 md:px-6">
+                <h2 id="h-connectors" class="text-title-2 text-ink">{{ __($t.'sections.connectors') }}</h2>
+                <span class="flex size-10 shrink-0 items-center justify-center rounded-full bg-surface text-ink transition-colors duration-[200ms] group-open/sec:bg-ink group-open/sec:text-bg" aria-hidden="true"><x-icon name="plus" :size="20" class="transition-transform duration-[200ms] group-open/sec:rotate-45" /></span>
+            </summary>
+            <div class="flex flex-col gap-4 px-5 pb-6 md:px-6">
             <p class="max-w-content text-body text-ink-muted">{{ __($t.'connectors.lead') }}</p>
             <ul class="flex flex-col divide-y divide-line rounded-md border border-line">
                 @foreach (__($t.'connectors.rows') as [$use, $words, $example])
@@ -145,11 +168,16 @@
                 @endforeach
             </ul>
             <p class="text-callout text-ink-muted">{{ __($t.'connectors.note') }}</p>
-        </section>
+            </div>
+        </details>
 
         {{-- Ponctuation --}}
-        <section id="punctuation" class="flex flex-col gap-4" aria-labelledby="h-punct">
-            <h2 id="h-punct" class="text-title-1 text-ink">{{ __($t.'sections.punctuation') }}</h2>
+        <details id="punctuation" class="group/sec scroll-mt-24 rounded-lg border border-line">
+            <summary class="flex min-h-16 items-center justify-between gap-4 p-5 md:px-6">
+                <h2 id="h-punct" class="text-title-2 text-ink">{{ __($t.'sections.punctuation') }}</h2>
+                <span class="flex size-10 shrink-0 items-center justify-center rounded-full bg-surface text-ink transition-colors duration-[200ms] group-open/sec:bg-ink group-open/sec:text-bg" aria-hidden="true"><x-icon name="plus" :size="20" class="transition-transform duration-[200ms] group-open/sec:rotate-45" /></span>
+            </summary>
+            <div class="flex flex-col gap-4 px-5 pb-6 md:px-6">
             <p class="max-w-content text-body text-ink-muted">{{ __($t.'punctuation.lead') }}</p>
             @php([$hSign, $hBefore, $hAfter] = __($t.'punctuation.head'))
             <ul class="flex flex-col divide-y divide-line rounded-md border border-line">
@@ -163,11 +191,16 @@
             </ul>
             <p class="flex items-start gap-2 rounded-md bg-accent-soft p-4 text-callout text-ink"><x-icon name="info" :size="20" class="mt-0.5 text-accent" />{{ __($t.'punctuation.note') }}</p>
             <p class="text-callout text-ink-muted">{{ __($t.'punctuation.tip') }}</p>
-        </section>
+            </div>
+        </details>
 
         {{-- Vocabulaire --}}
-        <section id="vocabulary" class="flex flex-col gap-4" aria-labelledby="h-vocab">
-            <h2 id="h-vocab" class="text-title-1 text-ink">{{ __($t.'sections.vocabulary') }}</h2>
+        <details id="vocabulary" class="group/sec scroll-mt-24 rounded-lg border border-line">
+            <summary class="flex min-h-16 items-center justify-between gap-4 p-5 md:px-6">
+                <h2 id="h-vocab" class="text-title-2 text-ink">{{ __($t.'sections.vocabulary') }}</h2>
+                <span class="flex size-10 shrink-0 items-center justify-center rounded-full bg-surface text-ink transition-colors duration-[200ms] group-open/sec:bg-ink group-open/sec:text-bg" aria-hidden="true"><x-icon name="plus" :size="20" class="transition-transform duration-[200ms] group-open/sec:rotate-45" /></span>
+            </summary>
+            <div class="flex flex-col gap-4 px-5 pb-6 md:px-6">
             <p class="max-w-content text-body text-ink-muted">{{ __($t.'vocabulary.lead') }}</p>
             <dl class="grid gap-2 sm:grid-cols-2">
                 @foreach (__($t.'vocabulary.items') as [$word, $definition])
@@ -177,13 +210,14 @@
                 </div>
                 @endforeach
             </dl>
-        </section>
+            </div>
+        </details>
 
         {{-- FAQ --}}
-        <section id="faq" class="flex flex-col gap-4" aria-labelledby="h-faq">
+        <section id="faq" class="flex scroll-mt-24 flex-col gap-4 pt-10" aria-labelledby="h-faq">
             <h2 id="h-faq" class="text-title-1 text-ink">{{ __($t.'sections.faq') }}</h2>
-            <div class="rounded-md border border-line">
-                @include('site.faq', ['items' => $faq])
+            <div class="rounded-lg border border-line px-5 md:px-6">
+                @include('site.faq', ['items' => $faq, 'openFirst' => true])
             </div>
         </section>
 
@@ -194,4 +228,15 @@
         </section>
     </div>
 </div>
+{{-- Amélioration progressive : un lien du sommaire ouvre le thème visé. Sans JS, le thème se touche pour s'ouvrir. --}}
+<script>
+    (function () {
+        function openTarget() {
+            var el = location.hash && document.getElementById(location.hash.slice(1));
+            if (el && el.tagName === 'DETAILS') el.open = true;
+        }
+        addEventListener('hashchange', openTarget);
+        openTarget();
+    })();
+</script>
 @endsection

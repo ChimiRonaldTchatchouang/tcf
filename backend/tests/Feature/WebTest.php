@@ -47,3 +47,23 @@ it('affiche les conseils avec le barème NCLC 7 lu en base, et la page contact',
     $this->get('/contact')->assertOk()->assertSee('6 95 85 09 56')->assertSee('6 88 86 27 07')->assertSee('name="proof"', false);
     $this->get('/contact?sujet=question')->assertOk()->assertSee('value="question" checked', false);
 });
+
+it('illustre le site avec les photos optimisées et des accordéons, crédit compris', function () {
+    $this->seed(DatabaseSeeder::class);
+    $home = $this->get('/')->assertOk()
+        ->assertSee('/images/site/etudiants-640.webp', false)
+        ->assertSee('fetchpriority="high"', false)
+        ->assertSee('<details', false)
+        ->assertSee('Photos d’illustration : Freepik.');
+    // Les photos de banque d'images ne doivent jamais illustrer les vrais résultats.
+    $results = str($home->getContent())->between('id="results-title"', 'id="offre"');
+    expect((string) $results)->not->toContain('/images/site/');
+
+    $this->get('/conseils')->assertOk()->assertSee('<details id="format"', false)->assertSee('<details id="connectors"', false);
+    $this->get('/contact')->assertOk()->assertSee('Questions fréquentes')->assertSee('Comment payer ?');
+
+    foreach (['etudiants-640', 'conseil-640', 'sourire-640', 'candidate-480', 'ensemble-480'] as $file) {
+        expect(public_path("images/site/{$file}.webp"))->toBeFile();
+        expect(public_path("images/site/{$file}.jpg"))->toBeFile();
+    }
+});

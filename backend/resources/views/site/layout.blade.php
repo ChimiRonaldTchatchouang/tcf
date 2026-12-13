@@ -91,6 +91,7 @@
     </div>
     <div class="mx-auto flex w-full max-w-admin flex-col gap-2 px-5 pt-8 md:px-8">
         <p class="text-caption text-ink-muted">{{ __('site.footer.disclaimer') }}</p>
+        <p class="text-caption text-ink-muted">{{ __('site.footer.photos') }}</p>
         <p class="text-caption text-ink-muted">{{ __('site.footer.rights', ['year' => now()->year]) }}</p>
     </div>
 </footer>

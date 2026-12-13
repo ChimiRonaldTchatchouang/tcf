@@ -9,7 +9,7 @@ const NAMES = [
   'menu', 'x', 'arrow-right', 'check', 'lock', 'lock-open', 'message-circle', 'phone', 'mail', 'headphones',
   'book-open', 'pen-line', 'mic', 'timer', 'target', 'calendar-days', 'wifi-off', 'smartphone', 'route',
   'circle-check', 'shield-check', 'send', 'upload', 'chevron-down', 'quote', 'info', 'wallet', 'file-text',
-  'list-checks', 'lightbulb', 'clock', 'graduation-cap', 'circle-exclamation-point', 'chart-no-axes-column', 'languages',
+  'list-checks', 'lightbulb', 'clock', 'graduation-cap', 'circle-exclamation-point', 'chart-no-axes-column', 'languages', 'clipboard-check', 'plus', 'map-pin', 'sparkle', 'eye', 'user-round', 'trending-up',
 ];
 
 const attrs = (o) =>
