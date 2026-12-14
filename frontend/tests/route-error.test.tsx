@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react';
+import { render, screen, waitFor } from '@testing-library/react';
 import { createMemoryRouter, RouterProvider } from 'react-router';
 import { RouteError } from '../src/app/RouteError';
 import '../src/i18n';
@@ -38,7 +38,7 @@ describe('Erreur d’écran', () => {
       new TypeError('Failed to fetch dynamically imported module: /app/assets/Profile-old.js'),
     );
     expect(await screen.findByRole('alert')).toBeInTheDocument();
-    expect(reload).toHaveBeenCalledTimes(1);
+    await waitFor(() => expect(reload).toHaveBeenCalledTimes(1));
   });
 
   it('affiche un message clair, sans boucle de rechargement, pour une autre erreur', async () => {
