@@ -12,6 +12,7 @@ import { RequireAuth } from '../features/account/RequireAuth';
 import { useMe } from '../features/account/useMe';
 import { syncPractice } from '../features/practice/store';
 import { Goal } from '../screens/Goal';
+import { RouteError } from './RouteError';
 import { Welcome } from '../screens/Welcome';
 
 // Écrans chargés à la demande : le premier écran reste léger en 3G (budget JS initial < 150 Ko).
@@ -86,31 +87,37 @@ function RootRedirect() {
 }
 
 export const routes = [
-  { path: '/', element: <RootRedirect /> },
-  { path: '/bienvenue', element: <Welcome /> },
-  { path: '/objectif', element: <Goal /> },
-  { path: '/diagnostic', element: page(Diagnostic) },
-  { path: '/diagnostic/resultat', element: page(Result) },
-  { path: '/compte', element: page(Account) },
-  { path: '/accueil', element: member(<Home />) },
-  { path: '/entrainement', element: member(<Practice />) },
-  { path: '/seance/:uuid', element: member(<PracticeSession />) },
-  { path: '/seance/:uuid/bilan', element: member(<PracticeSummary />) },
-  { path: '/examens', element: member(<Exams />) },
-  { path: '/examens/:session/consignes', element: member(<ExamIntro />) },
-  { path: '/examens/resultat/:uuid', element: member(<ExamResult />) },
-  { path: '/examen/:uuid', element: member(<ExamRoute />) },
-  { path: '/ee', element: member(<Writing />) },
-  { path: '/ee/correction/:uuid', element: member(<WritingResult />) },
-  { path: '/ee/:ref', element: member(<WritingTask />) },
-  { path: '/eo', element: member(<Speaking />) },
-  { path: '/eo/correction/:uuid', element: member(<SpeakingResult />) },
-  { path: '/eo/:ref', element: member(<SpeakingTask />) },
-  { path: '/offre', element: member(<Offer />) },
-  { path: '/profil', element: member(<Profile />) },
-  { path: '/catalogue', element: page(Catalogue) },
-  { path: '/admin/*', element: page(AdminRoot) },
-  { path: '*', element: <Navigate to="/bienvenue" replace /> },
+  {
+    // Toute erreur d'écran (dont un fichier JS d'une ancienne version) : message clair et rechargement.
+    errorElement: <RouteError />,
+    children: [
+      { path: '/', element: <RootRedirect /> },
+      { path: '/bienvenue', element: <Welcome /> },
+      { path: '/objectif', element: <Goal /> },
+      { path: '/diagnostic', element: page(Diagnostic) },
+      { path: '/diagnostic/resultat', element: page(Result) },
+      { path: '/compte', element: page(Account) },
+      { path: '/accueil', element: member(<Home />) },
+      { path: '/entrainement', element: member(<Practice />) },
+      { path: '/seance/:uuid', element: member(<PracticeSession />) },
+      { path: '/seance/:uuid/bilan', element: member(<PracticeSummary />) },
+      { path: '/examens', element: member(<Exams />) },
+      { path: '/examens/:session/consignes', element: member(<ExamIntro />) },
+      { path: '/examens/resultat/:uuid', element: member(<ExamResult />) },
+      { path: '/examen/:uuid', element: member(<ExamRoute />) },
+      { path: '/ee', element: member(<Writing />) },
+      { path: '/ee/correction/:uuid', element: member(<WritingResult />) },
+      { path: '/ee/:ref', element: member(<WritingTask />) },
+      { path: '/eo', element: member(<Speaking />) },
+      { path: '/eo/correction/:uuid', element: member(<SpeakingResult />) },
+      { path: '/eo/:ref', element: member(<SpeakingTask />) },
+      { path: '/offre', element: member(<Offer />) },
+      { path: '/profil', element: member(<Profile />) },
+      { path: '/catalogue', element: page(Catalogue) },
+      { path: '/admin/*', element: page(AdminRoot) },
+      { path: '*', element: <Navigate to="/bienvenue" replace /> },
+    ],
+  },
 ];
 
 const router = createBrowserRouter(routes, { basename: '/app' });

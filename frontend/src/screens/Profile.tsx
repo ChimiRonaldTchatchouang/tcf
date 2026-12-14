@@ -48,12 +48,17 @@ function Toggle({
 }
 
 export function Profile() {
+  const me = useMe();
+  // Juste après la déconnexion, le compte n'est plus là : l'écran laisse la place au retour à l'accueil.
+  if (!me.data) return null;
+  return <ProfileScreen user={me.data} />;
+}
+
+function ProfileScreen({ user }: { user: Me }) {
   const { t } = useTranslation();
   const navigate = useNavigate();
   const client = useQueryClient();
-  const me = useMe();
   const setMe = useSetMe();
-  const user = me.data!;
   const [examDate, setExamDate] = useState(user.exam_date ?? '');
   const [confirmDelete, setConfirmDelete] = useState(false);
   const [studyTime, setStudyTime] = useState(user.study_time);
@@ -77,13 +82,19 @@ export function Profile() {
   });
 
   const leave = async (path: string, method: 'POST' | 'DELETE') => {
-    await api(path, { method });
-    setMe(null);
-    client.removeQueries({ queryKey: ['home'] });
+    try {
+      await api(path, { method });
+    } catch (error) {
+      // Suppression : on doit être sûr que le serveur l'a faite. Déconnexion : on sort quand même de l'app
+      // (session déjà expirée, réseau coupé…), le serveur oubliera la session de lui-même.
+      if (method === 'DELETE') throw error;
+    }
     resetPractice();
     clearDrafts();
     if (method === 'DELETE') resetDiagnostic(false);
     navigate('/bienvenue', { replace: true });
+    client.clear();
+    setMe(null);
   };
   const logout = useMutation({ mutationFn: () => leave('/auth/logout', 'POST') });
   const destroy = useMutation({ mutationFn: () => leave('/me', 'DELETE') });
