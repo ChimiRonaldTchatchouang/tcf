@@ -253,6 +253,25 @@ describe('Profil', () => {
     ).toBeInTheDocument();
   });
 
+  it('se déconnecte même si la session a déjà expiré côté serveur', async () => {
+    let tries = 0;
+    const calls = mockApi({
+      ...signedIn,
+      'POST /auth/logout': () => {
+        tries += 1;
+        return { status: 419, json: { message: 'CSRF token mismatch.' } };
+      },
+    });
+    renderAt('/profil');
+    await userEvent.click(await screen.findByRole('button', { name: /Me déconnecter/ }));
+    expect(
+      await screen.findByRole('heading', { name: 'Ton cap vers le NCLC 7' }),
+    ).toBeInTheDocument();
+    // Un nouveau jeton CSRF puis un second essai, avant de sortir quand même de l'app.
+    expect(tries).toBe(2);
+    expect(calls.filter((c) => c.route === 'GET /me')).toHaveLength(1);
+  });
+
   it('propose l’agenda et règle les e-mails', async () => {
     const calls = mockApi({
       ...signedIn,

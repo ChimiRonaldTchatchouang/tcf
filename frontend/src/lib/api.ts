@@ -23,8 +23,8 @@ function xsrfToken(): string | null {
 }
 
 /** Sanctum (cookie de session même domaine) : jeton CSRF requis pour toute écriture. */
-async function ensureCsrf(): Promise<void> {
-  if (xsrfToken()) return;
+async function ensureCsrf(force = false): Promise<void> {
+  if (xsrfToken() && !force) return;
   await fetch('/sanctum/csrf-cookie', { credentials: 'same-origin' });
 }
 
@@ -32,6 +32,7 @@ async function ensureCsrf(): Promise<void> {
 export async function api<T>(
   path: string,
   init: { method?: string; body?: unknown } = {},
+  retried = false,
 ): Promise<T> {
   const method = init.method ?? (init.body === undefined ? 'GET' : 'POST');
   if (method !== 'GET') await ensureCsrf();
@@ -48,6 +49,11 @@ export async function api<T>(
     credentials: 'same-origin',
     body: init.body === undefined ? undefined : JSON.stringify(init.body),
   });
+  // 419 : jeton CSRF périmé (session expirée pendant que l'onglet restait ouvert) → nouveau jeton, un essai.
+  if (response.status === 419 && method !== 'GET' && !retried) {
+    await ensureCsrf(true);
+    return api<T>(path, init, true);
+  }
   if (response.status === 204) return null as T;
   const data: unknown = await response.json().catch(() => null);
   if (!response.ok) throw new ApiError(response.status, data);
