@@ -149,7 +149,7 @@ describe('Diagnostic', () => {
     expect(await screen.findByRole('button', { name: 'Réessayer' })).toBeInTheDocument();
   });
 
-  it('compte les mots de la mini-expression écrite', async () => {
+  it('compte les mots de la mini-expression écrite et bloque au-delà du maximum', async () => {
     updateDiagnostic({ profile, phase: 'ee' });
     mockApi({
       'GET /diagnostic/writing': () => ({
@@ -161,7 +161,11 @@ describe('Diagnostic', () => {
     const submit = screen.getByRole('button', { name: 'Voir mon résultat' });
     expect(submit).toBeDisabled();
     await userEvent.type(box, "Bonjour, j'espère que tu vas bien");
-    expect(screen.getByText('6 mots (attendu : 3 à 5)')).toBeInTheDocument();
+    // Saisie bloquée au 6e mot : le compteur reste à 5.
+    expect(box).toHaveValue("Bonjour, j'espère que tu vas ");
+    expect(
+      screen.getByText('5 mots · objectif 3 à 5 · limite de 5 mots atteinte'),
+    ).toBeInTheDocument();
     await waitFor(() => expect(submit).toBeEnabled());
   });
 });
