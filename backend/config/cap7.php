@@ -119,9 +119,9 @@ return [
         // Progression jugée réaliste : au plus 1 NCLC par mois.
         'max_nclc_per_month' => 1.0,
         'focus_skills_per_week' => 2,
-        // Sessions réservées aux examens blancs (jamais vues en entraînement) : 1 à 10, puis 21 à 30
+        // Sessions réservées aux examens blancs (jamais vues en entraînement) : 1 à 10, puis 21 à 50
         // (recomposées à partir des questions des sessions 1 à 10, voir tools/content/recompose.py).
-        'mock_sessions' => array_merge(range(1, 10), range(21, 30)),
+        'mock_sessions' => array_merge(range(1, 10), range(21, 50)),
     ],
 
     'practice' => [

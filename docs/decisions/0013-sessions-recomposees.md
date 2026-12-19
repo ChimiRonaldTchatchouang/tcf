@@ -22,3 +22,12 @@ Date : 2026-12-19 · Statut : accepté (demande de chimi : « 10 sessions par é
 ## Conséquence
 
 Une personne qui a passé les 10 premiers examens blancs retrouvera des questions déjà vues, dans un autre ordre et d'autres combinaisons. Pour des examens inédits, il faudra rédiger de nouvelles questions.
+
+## Mise à jour du 2026-12-19 : sessions 31 à 50
+
+Demande de chimi : 20 sessions remixées de plus par épreuve.
+
+- Deux tours de plus (sessions 31 à 40 et 41 à 50), avec une deuxième graine : les sessions 21 à 30 déjà en ligne ne changent pas.
+- Dans chaque tour, chaque question ou tâche des examens blancs 1 à 10 sert une fois : sur les sessions 21 à 50, chacune sert donc 3 fois.
+- Mêmes contrôles par session, plus un contrôle entre sessions : deux sessions recomposées ne partagent jamais plus de 6 questions sur 39 (CO/CE), ni plus d'une tâche sur 3 (EE/EO).
+- Examens blancs = 1 à 10 et 21 à 50 : l'apprenant voit « Session 1 » à « Session 40 ».

@@ -1,0 +1,171 @@
+{
+  "id": "tcf-ee-s49",
+  "exam": "tcf_canada",
+  "skill": "ee",
+  "number": 49,
+  "title": "Session 49",
+  "duration_seconds": 3600,
+  "content_version": 1,
+  "status": "draft",
+  "modes": [
+    "examen_blanc"
+  ],
+  "nclc_bands": [
+    {
+      "nclc": 10,
+      "min": 16,
+      "max": 20
+    },
+    {
+      "nclc": 9,
+      "min": 14,
+      "max": 15
+    },
+    {
+      "nclc": 8,
+      "min": 12,
+      "max": 13
+    },
+    {
+      "nclc": 7,
+      "min": 10,
+      "max": 11
+    },
+    {
+      "nclc": 6,
+      "min": 7,
+      "max": 9
+    },
+    {
+      "nclc": 5,
+      "min": 6,
+      "max": 6
+    },
+    {
+      "nclc": 4,
+      "min": 4,
+      "max": 5
+    }
+  ],
+  "rubric": {
+    "id": "ee-v1",
+    "criteria": [
+      {
+        "critere": "Réalisation de la tâche",
+        "description": "Respect de la consigne, du type de texte, du destinataire et du nombre de mots."
+      },
+      {
+        "critere": "Cohérence et cohésion",
+        "description": "Organisation des idées, paragraphes, connecteurs logiques."
+      },
+      {
+        "critere": "Étendue lexicale",
+        "description": "Richesse et précision du vocabulaire."
+      },
+      {
+        "critere": "Correction grammaticale",
+        "description": "Morphosyntaxe, conjugaison, accords, orthographe."
+      },
+      {
+        "critere": "Argumentation (tâche 3)",
+        "description": "Synthèse fidèle des deux documents puis point de vue argumenté."
+      }
+    ]
+  },
+  "recomposed_from": [
+    5,
+    8,
+    4
+  ],
+  "tasks": [
+    {
+      "id": "tcf-ee-s49-t1",
+      "task_no": 1,
+      "genre": "courriel de demande d'information",
+      "prompt_fr": "Vous voulez faire du camping cet été et vous avez vu qu'une boutique loue du matériel. Écrivez un courriel à la boutique pour demander des informations sur les prix, la durée de location et les conditions. (60 à 120 mots)",
+      "documents": [],
+      "min_words": 60,
+      "max_words": 120,
+      "cefr_target": "A2-B1",
+      "split_hint_fr": null,
+      "expected_points_fr": [
+        "Formules de politesse formelles",
+        "Présentation du projet (dates, nombre de personnes)",
+        "Questions précises (prix, caution, durée, réservation)",
+        "Remerciement et attente d'une réponse"
+      ],
+      "useful_expressions_fr": [
+        "Je souhaiterais obtenir des renseignements sur...",
+        "Pourriez-vous m'indiquer...",
+        "Dans l'attente de votre réponse..."
+      ],
+      "model_answer_fr": "Madame, Monsieur,\n\nJ'ai vu sur votre site que vous louez du matériel de camping et je souhaiterais obtenir quelques renseignements. Avec trois amis, nous prévoyons de camper au parc national de la Mauricie du 12 au 18 juillet. Nous aurions besoin de deux tentes, de quatre sacs de couchage et d'un réchaud.\n\nPourriez-vous m'indiquer le prix de la location pour une semaine ? Faut-il verser une caution ? Enfin, est-il possible de réserver dès maintenant en ligne et de récupérer le matériel la veille du départ ?\n\nJe vous remercie par avance de votre réponse.\n\nCordialement,\nYannick Fotso",
+      "model_answer_words": 98,
+      "rubric_id": "ee-v1",
+      "source_id": "tcf-ee-s05-t1"
+    },
+    {
+      "id": "tcf-ee-s49-t2",
+      "task_no": 2,
+      "genre": "lettre de réclamation",
+      "prompt_fr": "Vous avez acheté un appareil électroménager qui est tombé en panne au bout de deux semaines. Le service client ne vous a pas aidé. Vous écrivez une lettre au directeur du magasin pour raconter ce qui s'est passé et demander une solution. (120 à 150 mots)",
+      "documents": [],
+      "min_words": 120,
+      "max_words": 150,
+      "cefr_target": "B1-B2",
+      "split_hint_fr": null,
+      "expected_points_fr": [
+        "Registre formel",
+        "Faits datés (achat, panne, démarches)",
+        "Expression du mécontentement mesurée",
+        "Demande précise (remboursement, échange)"
+      ],
+      "useful_expressions_fr": [
+        "J'ai acheté le... dans votre magasin",
+        "Or, dès le...",
+        "J'ai contacté à plusieurs reprises...",
+        "Je vous demande donc de..."
+      ],
+      "model_answer_fr": "Monsieur le Directeur,\n\nLe 2 octobre, j'ai acheté dans votre magasin un lave-linge Lavix au prix de 749 dollars. Or, dès le 16 octobre, l'appareil s'est arrêté en plein cycle et affiche depuis un code d'erreur.\n\nJ'ai immédiatement contacté votre service client. On m'a promis la visite d'un technicien sous quarante-huit heures, mais personne n'est venu. Lors de mon deuxième appel, on m'a expliqué que je devais m'adresser au fabricant. Cette réponse est inacceptable, puisque l'appareil est sous garantie et que c'est vous qui me l'avez vendu.\n\nDepuis trois semaines, je dois me rendre à la laverie avec mes enfants. Je vous demande donc de procéder rapidement à l'échange de l'appareil ou à son remboursement intégral.\n\nVeuillez agréer, Monsieur le Directeur, mes salutations distinguées.\n\nPaul Ewane",
+      "model_answer_words": 126,
+      "rubric_id": "ee-v1",
+      "source_id": "tcf-ee-s08-t2"
+    },
+    {
+      "id": "tcf-ee-s49-t3",
+      "task_no": 3,
+      "genre": "texte argumentatif (synthèse + opinion)",
+      "prompt_fr": "L'uniforme à l'école : une bonne idée ? Lisez les deux documents. Présentez brièvement les deux points de vue (40 à 60 mots), puis donnez votre opinion argumentée (80 à 120 mots). (120 à 180 mots au total)",
+      "documents": [
+        {
+          "titre": "Document 1",
+          "texte": "L'uniforme efface les différences sociales : plus personne n'est jugé sur la marque de ses baskets. Il renforce aussi le sentiment d'appartenance à l'établissement et fait gagner du temps aux familles le matin. Dans les écoles qui l'ont adopté, les enseignants observent un meilleur climat de classe. — Directrice d'école"
+        },
+        {
+          "titre": "Document 2",
+          "texte": "Imposer la même tenue à tous, c'est nier la personnalité des adolescents, qui construisent leur identité notamment par leurs vêtements. De plus, l'uniforme coûte cher aux familles modestes, qui doivent l'acheter en plus des habits ordinaires. Les inégalités ne disparaissent pas : elles se déplacent vers les téléphones et les cartables. — Représentant de parents d'élèves"
+        }
+      ],
+      "min_words": 120,
+      "max_words": 180,
+      "cefr_target": "B2-C1",
+      "split_hint_fr": "Partie 1 : synthèse des deux documents (40 à 60 mots). Partie 2 : point de vue argumenté (80 à 120 mots).",
+      "expected_points_fr": [
+        "Synthèse : égalité et appartenance vs liberté et coût",
+        "Opinion personnelle",
+        "Exemple tiré de l'expérience (ex. école au Cameroun)",
+        "Conclusion"
+      ],
+      "useful_expressions_fr": [
+        "Les partisans de l'uniforme...",
+        "Ses opposants estiment...",
+        "Ayant moi-même...",
+        "Il me paraît essentiel de..."
+      ],
+      "model_answer_fr": "Ces documents présentent deux visions de l'uniforme scolaire. Pour la directrice, il réduit les différences sociales, crée un esprit d'appartenance et améliore le climat de classe. Le représentant des parents considère au contraire qu'il brime l'identité des adolescents, pèse sur le budget des familles modestes et ne supprime pas vraiment les inégalités.\n\nAyant moi-même porté l'uniforme pendant toute ma scolarité au Cameroun, j'y suis plutôt favorable. D'abord, il évite la compétition vestimentaire, qui peut être cruelle à l'adolescence. Ensuite, il rappelle aux élèves qu'ils sont dans un lieu de travail, ce qui aide à se concentrer. Certes, l'argument du coût est sérieux, mais un uniforme simple, porté tous les jours, revient souvent moins cher que des vêtements à la mode. L'école pourrait aussi aider les familles en difficulté. Quant à la personnalité, elle s'exprime bien davantage par les idées et les talents que par les vêtements.",
+      "model_answer_words": 146,
+      "rubric_id": "ee-v1",
+      "source_id": "tcf-ee-s04-t3"
+    }
+  ]
+}
