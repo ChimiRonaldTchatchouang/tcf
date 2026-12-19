@@ -46,7 +46,7 @@ class ContentController extends Controller
                 'title' => $s->title,
                 'status' => $s->status,
                 'content_version' => $s->content_version,
-                'use' => $s->number <= (int) config('cap7.plan.sessions_per_skill') ? 'exam' : 'practice',
+                'use' => in_array($s->number, config('cap7.plan.mock_sessions'), true) ? 'exam' : 'practice',
                 'items' => (int) ($questions[$s->id] ?? $ee[$s->id] ?? $eo[$s->id] ?? 0),
                 'answers' => (int) ($answers[$s->id]->n ?? 0),
                 'success_rate' => isset($answers[$s->id]) && $answers[$s->id]->n ? round($answers[$s->id]->ok / $answers[$s->id]->n, 3) : null,

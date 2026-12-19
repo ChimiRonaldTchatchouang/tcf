@@ -46,7 +46,7 @@ class ExamController extends Controller
 
         $sessions = ExamSession::query()
             ->whereIn('skill_code', self::SKILLS)
-            ->where('number', '<=', config('cap7.plan.sessions_per_skill'))
+            ->mockExam()
             ->orderBy('skill_code')->orderBy('number')
             ->get()
             ->map(function (ExamSession $s) use ($attempts, $planned) {
@@ -57,7 +57,7 @@ class ExamController extends Controller
                 return [
                     'id' => $s->id,
                     'skill' => $s->skill_code,
-                    'number' => $s->number,
+                    'number' => $s->displayNumber(),
                     'duration_seconds' => $s->duration_seconds,
                     'best' => $done->isEmpty() ? null : [
                         'score' => $done->max('score'),
@@ -91,7 +91,7 @@ class ExamController extends Controller
         $user = $request->user();
         abort_unless($user->hasFullAccess(), 402, __('exam.locked'));
         $exam = ExamSession::query()->whereIn('skill_code', self::SKILLS)
-            ->where('number', '<=', config('cap7.plan.sessions_per_skill'))->findOrFail($session);
+            ->mockExam()->findOrFail($session);
 
         $attempt = ExamAttempt::query()->where('user_id', $user->id)->where('exam_session_id', $exam->id)
             ->whereNull('submitted_at')->where('deadline_at', '>', now())->first()
@@ -117,7 +117,7 @@ class ExamController extends Controller
             'attempt' => [
                 'uuid' => $attempt->uuid,
                 'skill' => $exam->skill_code,
-                'number' => $exam->number,
+                'number' => $exam->displayNumber(),
                 'duration_seconds' => $exam->duration_seconds,
                 'deadline_at' => $attempt->deadline_at->toIso8601String(),
                 'server_now' => now()->toIso8601String(),
@@ -228,7 +228,7 @@ class ExamController extends Controller
             'attempt' => [
                 'uuid' => $attempt->uuid,
                 'skill' => $attempt->skill_code,
-                'number' => $attempt->examSession->number,
+                'number' => $attempt->examSession->displayNumber(),
                 'score' => $attempt->score,
                 'nclc' => $attempt->nclc,
                 'correct' => $attempt->correct,
@@ -264,7 +264,7 @@ class ExamController extends Controller
             'attempt' => [
                 'uuid' => $attempt->uuid,
                 'skill' => $attempt->skill_code,
-                'number' => $attempt->examSession->number,
+                'number' => $attempt->examSession->displayNumber(),
                 // grading : corrections en cours ; done : note disponible ; failed : aucune tâche n'a pu être corrigée.
                 'status' => $attempt->score !== null ? 'done' : ($final ? 'failed' : 'grading'),
                 'score' => $attempt->score,

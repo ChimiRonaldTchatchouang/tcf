@@ -118,7 +118,7 @@ class SessionBuilder
         return Question::query()
             ->where('skill_code', $skill)
             ->whereNotIn('id', $exclude)
-            ->whereHas('examSession', fn ($q) => $q->where('number', '>=', config('cap7.practice.first_session')))
+            ->whereHas('examSession', fn ($q) => $q->practice())
             ->when(config('cap7.practice.exclude_media_items'), fn ($q) => $q->where('has_image', false)->where('choices_spoken', false));
     }
 

@@ -124,7 +124,7 @@ class SpeakingController extends Controller
     /** Tâche d'entraînement, ou tâche d'un examen blanc que l'apprenant est en train de passer. */
     private function canUse(Request $request, EoTask $task): bool
     {
-        if ($task->examSession && $task->examSession->number >= config('cap7.practice.first_session')) {
+        if ($task->examSession?->isPractice()) {
             return true;
         }
 
@@ -136,7 +136,7 @@ class SpeakingController extends Controller
     private function practiceTasks()
     {
         return EoTask::query()
-            ->whereHas('examSession', fn ($q) => $q->where('number', '>=', config('cap7.practice.first_session')))
+            ->whereHas('examSession', fn ($q) => $q->practice())
             ->orderBy('exam_session_id')->orderBy('task_no');
     }
 }

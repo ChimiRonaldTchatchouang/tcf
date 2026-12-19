@@ -24,9 +24,9 @@ class AdaptiveDiagnostic
     {
         return Question::query()
             ->where('skill_code', $skill)
-            // Jamais une question d'examen blanc (sessions 1 à 10) : elle doit rester inédite le jour J.
+            // Jamais une question d'examen blanc (sessions 1 à 10 et 21 à 30) : elle doit rester inédite le jour J.
             ->where(fn ($q) => $q->whereNull('exam_session_id')
-                ->orWhereHas('examSession', fn ($s) => $s->where('number', '>=', config('cap7.practice.first_session'))))
+                ->orWhereHas('examSession', fn ($s) => $s->practice()))
             ->when(config('cap7.diagnostic.exclude_image_items'), fn ($q) => $q->where('has_image', false)->where('choices_spoken', false));
     }
 
