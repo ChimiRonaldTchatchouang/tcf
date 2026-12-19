@@ -1,0 +1,1801 @@
+{
+  "id": "tcf-ce-s42",
+  "exam": "tcf_canada",
+  "skill": "ce",
+  "number": 42,
+  "title": "Session 42",
+  "duration_seconds": 3600,
+  "content_version": 1,
+  "status": "draft",
+  "modes": [
+    "examen_blanc"
+  ],
+  "nclc_bands": [
+    {
+      "nclc": 10,
+      "min": 549,
+      "max": 699
+    },
+    {
+      "nclc": 9,
+      "min": 524,
+      "max": 548
+    },
+    {
+      "nclc": 8,
+      "min": 499,
+      "max": 523
+    },
+    {
+      "nclc": 7,
+      "min": 453,
+      "max": 498
+    },
+    {
+      "nclc": 6,
+      "min": 406,
+      "max": 452
+    },
+    {
+      "nclc": 5,
+      "min": 375,
+      "max": 405
+    },
+    {
+      "nclc": 4,
+      "min": 342,
+      "max": 374
+    }
+  ],
+  "calibration": {
+    "cefr_distribution": {
+      "A1": 4,
+      "A2": 6,
+      "B1": 9,
+      "B2": 10,
+      "C1": 6,
+      "C2": 4
+    },
+    "weights": {
+      "A1": 3,
+      "A2": 9,
+      "B1": 15,
+      "B2": 21,
+      "C1": 26,
+      "C2": 33
+    },
+    "max_score": 699,
+    "difficulty_rank": 42,
+    "notes": "Barème approché non officiel (somme = 699). Le score officiel est calculé par France Éducation international."
+  },
+  "recomposed_from": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+  ],
+  "items": [
+    {
+      "id": "tcf-ce-s42-q01",
+      "position": 1,
+      "cefr": "A1",
+      "nclc_hint": "NCLC 1-2",
+      "weight": 3,
+      "document": {
+        "kind": "panneau",
+        "title": null,
+        "source": null,
+        "text": "SORTIE DE SECOURS\nNe pas bloquer\nNe rien laisser devant la porte, même quelques minutes\nPorte à ouvrir seulement en cas d'urgence",
+        "image": null
+      },
+      "audio": null,
+      "stem": "Que ne faut-il pas faire devant cette porte ?",
+      "choices": [
+        {
+          "label": "A",
+          "text": "Lire le panneau."
+        },
+        {
+          "label": "B",
+          "text": "Ouvrir en urgence."
+        },
+        {
+          "label": "C",
+          "text": "Poser des objets."
+        },
+        {
+          "label": "D",
+          "text": "Sortir en cas de feu."
+        }
+      ],
+      "answer": "C",
+      "explanation_fr": "« Ne pas bloquer. Ne rien laisser devant la porte ».",
+      "explanation_en": null,
+      "rule_fr": "La réponse n'est pas écrite telle quelle : déduisez-la des indices (ton, contexte, connecteurs).",
+      "tags": [
+        "inference"
+      ],
+      "author": "claude-contenu-v2",
+      "review_status": "to_review",
+      "source_id": "tcf-ce-s05-q01"
+    },
+    {
+      "id": "tcf-ce-s42-q02",
+      "position": 2,
+      "cefr": "A1",
+      "nclc_hint": "NCLC 1-2",
+      "weight": 3,
+      "document": {
+        "kind": "SMS",
+        "title": null,
+        "source": null,
+        "text": "Salut ! Je suis devant la pharmacie, à côté de la banque. Tu es où ? Je t'attends ici. Appelle-moi si tu es en retard. Kevin",
+        "image": null
+      },
+      "audio": null,
+      "stem": "Kevin attend son ami…",
+      "choices": [
+        {
+          "label": "A",
+          "text": "à l'intérieur de la banque."
+        },
+        {
+          "label": "B",
+          "text": "au téléphone, au travail."
+        },
+        {
+          "label": "C",
+          "text": "chez lui, à la maison."
+        },
+        {
+          "label": "D",
+          "text": "près d'un magasin de médicaments."
+        }
+      ],
+      "answer": "D",
+      "explanation_fr": "« Je suis devant la pharmacie ».",
+      "explanation_en": null,
+      "rule_fr": "Repérez le mot-clé de la question dans le document : la réponse est écrite ou dite telle quelle, souvent reformulée.",
+      "tags": [
+        "info_explicite"
+      ],
+      "author": "claude-contenu-v2",
+      "review_status": "to_review",
+      "source_id": "tcf-ce-s08-q02"
+    },
+    {
+      "id": "tcf-ce-s42-q03",
+      "position": 3,
+      "cefr": "A1",
+      "nclc_hint": "NCLC 1-2",
+      "weight": 3,
+      "document": {
+        "kind": "affiche",
+        "title": null,
+        "source": null,
+        "text": "Concert gratuit\nOrchestre des jeunes de Laval\nDimanche 16 h\nÉglise Saint-Jean, rue Principale\nAprès le concert : jus et biscuits",
+        "image": null
+      },
+      "audio": null,
+      "stem": "Où a lieu le concert ?",
+      "choices": [
+        {
+          "label": "A",
+          "text": "À l'école."
+        },
+        {
+          "label": "B",
+          "text": "Dans un parc."
+        },
+        {
+          "label": "C",
+          "text": "Dans une église."
+        },
+        {
+          "label": "D",
+          "text": "Sur un terrain de sport."
+        }
+      ],
+      "answer": "C",
+      "explanation_fr": "« Église Saint-Jean ».",
+      "explanation_en": null,
+      "rule_fr": "Repérez le mot-clé de la question dans le document : la réponse est écrite ou dite telle quelle, souvent reformulée.",
+      "tags": [
+        "info_explicite"
+      ],
+      "author": "claude-contenu-v2",
+      "review_status": "to_review",
+      "source_id": "tcf-ce-s06-q03"
+    },
+    {
+      "id": "tcf-ce-s42-q04",
+      "position": 4,
+      "cefr": "A1",
+      "nclc_hint": "NCLC 1-2",
+      "weight": 3,
+      "document": {
+        "kind": "affiche",
+        "title": null,
+        "source": null,
+        "text": "À LOUER\nAppartement 2 chambres, cuisine équipée\n900 $ par mois, chauffage compris\nLibre le 1er juillet\nTél. : 819 555 0134",
+        "image": null
+      },
+      "audio": null,
+      "stem": "L'affiche propose…",
+      "choices": [
+        {
+          "label": "A",
+          "text": "un cours."
+        },
+        {
+          "label": "B",
+          "text": "un emploi."
+        },
+        {
+          "label": "C",
+          "text": "un logement."
+        },
+        {
+          "label": "D",
+          "text": "une cuisine."
+        }
+      ],
+      "answer": "C",
+      "explanation_fr": "« À louer – Appartement ».",
+      "explanation_en": null,
+      "rule_fr": "Repérez le mot-clé de la question dans le document : la réponse est écrite ou dite telle quelle, souvent reformulée.",
+      "tags": [
+        "info_explicite"
+      ],
+      "author": "claude-contenu-v2",
+      "review_status": "to_review",
+      "source_id": "tcf-ce-s05-q04"
+    },
+    {
+      "id": "tcf-ce-s42-q05",
+      "position": 5,
+      "cefr": "A2",
+      "nclc_hint": "NCLC 3-4",
+      "weight": 9,
+      "document": {
+        "kind": "courriel",
+        "title": null,
+        "source": null,
+        "text": "Salut Omar,\nJe suis désolé, je ne peux pas venir jouer au basket jeudi : j'ai un examen d'histoire vendredi matin et je dois réviser. On peut jouer samedi après-midi si tu veux ? Je peux apporter le ballon.\nThéo",
+        "image": null
+      },
+      "audio": null,
+      "stem": "Pourquoi Théo ne peut-il pas jouer jeudi ?",
+      "choices": [
+        {
+          "label": "A",
+          "text": "Il a perdu son ballon."
+        },
+        {
+          "label": "B",
+          "text": "Il doit étudier."
+        },
+        {
+          "label": "C",
+          "text": "Il joue samedi."
+        },
+        {
+          "label": "D",
+          "text": "Il travaille vendredi."
+        }
+      ],
+      "answer": "B",
+      "explanation_fr": "« J'ai un examen… et je dois réviser ».",
+      "explanation_en": null,
+      "rule_fr": "Relisez la phrase précise : les distracteurs reprennent des mots du texte avec un sens différent.",
+      "tags": [
+        "detail"
+      ],
+      "author": "claude-contenu-v2",
+      "review_status": "to_review",
+      "source_id": "tcf-ce-s03-q05"
+    },
+    {
+      "id": "tcf-ce-s42-q06",
+      "position": 6,
+      "cefr": "A2",
+      "nclc_hint": "NCLC 3-4",
+      "weight": 9,
+      "document": {
+        "kind": "affiche",
+        "title": null,
+        "source": null,
+        "text": "Spectacle de magie\nPour toute la famille\nSamedi 14 h, salle paroissiale\nAdultes : 15 $\nEnfants (moins de 12 ans) : 8 $\nGratuit pour les moins de 3 ans",
+        "image": null
+      },
+      "audio": null,
+      "stem": "Combien paie un enfant de 10 ans ?",
+      "choices": [
+        {
+          "label": "A",
+          "text": "12 $."
+        },
+        {
+          "label": "B",
+          "text": "15 $."
+        },
+        {
+          "label": "C",
+          "text": "8 $."
+        },
+        {
+          "label": "D",
+          "text": "Rien."
+        }
+      ],
+      "answer": "C",
+      "explanation_fr": "Moins de 12 ans : 8 $.",
+      "explanation_en": null,
+      "rule_fr": "Relisez la phrase précise : les distracteurs reprennent des mots du texte avec un sens différent.",
+      "tags": [
+        "detail"
+      ],
+      "author": "claude-contenu-v2",
+      "review_status": "to_review",
+      "source_id": "tcf-ce-s07-q06"
+    },
+    {
+      "id": "tcf-ce-s42-q07",
+      "position": 7,
+      "cefr": "A2",
+      "nclc_hint": "NCLC 3-4",
+      "weight": 9,
+      "document": {
+        "kind": "message",
+        "title": null,
+        "source": null,
+        "text": "Monsieur Fontaine,\nVotre fils Lucas a oublié son sac de sport au gymnase après le cours de basket. Nous l'avons rangé au bureau des professeurs. Il peut venir le chercher demain, entre 8 h et 16 h.\nMme Petit, professeure d'éducation physique",
+        "image": null
+      },
+      "audio": null,
+      "stem": "Où se trouve le sac de Lucas ?",
+      "choices": [
+        {
+          "label": "A",
+          "text": "Au gymnase de l'école."
+        },
+        {
+          "label": "B",
+          "text": "Chez Mme Petit."
+        },
+        {
+          "label": "C",
+          "text": "Dans le bus scolaire."
+        },
+        {
+          "label": "D",
+          "text": "Dans une salle de l'école."
+        }
+      ],
+      "answer": "D",
+      "explanation_fr": "« Nous l'avons rangé au bureau des professeurs ».",
+      "explanation_en": null,
+      "rule_fr": "Relisez la phrase précise : les distracteurs reprennent des mots du texte avec un sens différent.",
+      "tags": [
+        "detail"
+      ],
+      "author": "claude-contenu-v2",
+      "review_status": "to_review",
+      "source_id": "tcf-ce-s03-q07"
+    },
+    {
+      "id": "tcf-ce-s42-q08",
+      "position": 8,
+      "cefr": "A2",
+      "nclc_hint": "NCLC 3-4",
+      "weight": 9,
+      "document": {
+        "kind": "affiche",
+        "title": null,
+        "source": null,
+        "text": "ÉCHANGE DE LIVRES\nApportez un livre, repartez avec un autre !\nRomans, bandes dessinées, livres pour enfants\nSamedi 10 h – 16 h, hall de la mairie\nAucun achat possible",
+        "image": null
+      },
+      "audio": null,
+      "stem": "Que peut-on faire samedi ?",
+      "choices": [
+        {
+          "label": "A",
+          "text": "Acheter des romans."
+        },
+        {
+          "label": "B",
+          "text": "Écrire un livre."
+        },
+        {
+          "label": "C",
+          "text": "Rencontrer un auteur."
+        },
+        {
+          "label": "D",
+          "text": "Troquer un livre."
+        }
+      ],
+      "answer": "D",
+      "explanation_fr": "« Apportez un livre, repartez avec un autre ».",
+      "explanation_en": null,
+      "rule_fr": "Cherchez l'idée qui résume tout le document, pas un détail.",
+      "tags": [
+        "idee_principale"
+      ],
+      "author": "claude-contenu-v2",
+      "review_status": "to_review",
+      "source_id": "tcf-ce-s04-q08"
+    },
+    {
+      "id": "tcf-ce-s42-q09",
+      "position": 9,
+      "cefr": "A2",
+      "nclc_hint": "NCLC 3-4",
+      "weight": 9,
+      "document": {
+        "kind": "programme",
+        "title": null,
+        "source": null,
+        "text": "Fête nationale – Parc Lafontaine\n17 h : spectacle pour enfants\n19 h : repas communautaire (apportez un plat)\n21 h : concert de musique traditionnelle\n23 h : feux d'artifice\nEntrée libre",
+        "image": null
+      },
+      "audio": null,
+      "stem": "Que se passe-t-il à la fin de la fête ?",
+      "choices": [
+        {
+          "label": "A",
+          "text": "Des feux d'artifice."
+        },
+        {
+          "label": "B",
+          "text": "Un concert."
+        },
+        {
+          "label": "C",
+          "text": "Un repas."
+        },
+        {
+          "label": "D",
+          "text": "Un spectacle."
+        }
+      ],
+      "answer": "A",
+      "explanation_fr": "Le dernier événement, à 23 h, est le feu d'artifice.",
+      "explanation_en": null,
+      "rule_fr": "Relisez la phrase précise : les distracteurs reprennent des mots du texte avec un sens différent.",
+      "tags": [
+        "detail"
+      ],
+      "author": "claude-contenu-v2",
+      "review_status": "to_review",
+      "source_id": "tcf-ce-s03-q09"
+    },
+    {
+      "id": "tcf-ce-s42-q10",
+      "position": 10,
+      "cefr": "A2",
+      "nclc_hint": "NCLC 3-4",
+      "weight": 9,
+      "document": {
+        "kind": "carte postale",
+        "title": null,
+        "source": null,
+        "text": "Chers collègues,\nJe vous écris de Marrakech ! Il fait 30 degrés, la nourriture est délicieuse et les marchés sont incroyables. Je rentre lundi au bureau, avec des gâteaux aux amandes pour tout le monde !\nFatima",
+        "image": null
+      },
+      "audio": null,
+      "stem": "Que va faire Fatima en rentrant ?",
+      "choices": [
+        {
+          "label": "A",
+          "text": "Changer de bureau lundi."
+        },
+        {
+          "label": "B",
+          "text": "Organiser un voyage au Maroc."
+        },
+        {
+          "label": "C",
+          "text": "Ouvrir un marché à Marrakech."
+        },
+        {
+          "label": "D",
+          "text": "Partager des douceurs avec ses collègues."
+        }
+      ],
+      "answer": "D",
+      "explanation_fr": "« Je rentre lundi… avec des gâteaux pour tout le monde ».",
+      "explanation_en": null,
+      "rule_fr": "Relisez la phrase précise : les distracteurs reprennent des mots du texte avec un sens différent.",
+      "tags": [
+        "detail"
+      ],
+      "author": "claude-contenu-v2",
+      "review_status": "to_review",
+      "source_id": "tcf-ce-s07-q10"
+    },
+    {
+      "id": "tcf-ce-s42-q11",
+      "position": 11,
+      "cefr": "B1",
+      "nclc_hint": "NCLC 5-6",
+      "weight": 15,
+      "document": {
+        "kind": "article court",
+        "title": null,
+        "source": null,
+        "text": "Le refuge pour animaux de Lévis cherche des familles d'accueil temporaires pour une trentaine de chatons trop jeunes pour être adoptés. Le refuge fournit gratuitement la nourriture, la litière, les jouets et les soins vétérinaires. Les familles n'ont donc rien à payer : elles doivent seulement offrir du temps et de l'affection pendant quatre à six semaines, le temps que les chatons grandissent.",
+        "image": null
+      },
+      "audio": null,
+      "stem": "Que doivent apporter les familles d'accueil ?",
+      "choices": [
+        {
+          "label": "A",
+          "text": "De la présence et de la tendresse."
+        },
+        {
+          "label": "B",
+          "text": "La nourriture et la litière."
+        },
+        {
+          "label": "C",
+          "text": "Les soins chez le vétérinaire."
+        },
+        {
+          "label": "D",
+          "text": "Un peu d'argent chaque semaine."
+        }
+      ],
+      "answer": "A",
+      "explanation_fr": "« Elles doivent seulement offrir du temps et de l'affection ».",
+      "explanation_en": null,
+      "rule_fr": "Relisez la phrase précise : les distracteurs reprennent des mots du texte avec un sens différent.",
+      "tags": [
+        "detail"
+      ],
+      "author": "claude-contenu-v2",
+      "review_status": "to_review",
+      "source_id": "tcf-ce-s06-q11"
+    },
+    {
+      "id": "tcf-ce-s42-q12",
+      "position": 12,
+      "cefr": "B1",
+      "nclc_hint": "NCLC 5-6",
+      "weight": 15,
+      "document": {
+        "kind": "courriel",
+        "title": null,
+        "source": null,
+        "text": "Bonjour,\nJe suis inscrite au cours de français du soir (niveau intermédiaire), le mardi et le jeudi à 18 h 30. Le cours me plaît beaucoup et je veux le continuer. Mais à cause de mon nouvel emploi, je finis maintenant à 19 h et je ne peux plus arriver à l'heure. Est-il possible de changer pour le groupe du samedi matin, au même niveau ?\nMerci,\nAïssatou Diallo",
+        "image": null
+      },
+      "audio": null,
+      "stem": "Que demande Aïssatou ?",
+      "choices": [
+        {
+          "label": "A",
+          "text": "L'arrêt de son cours de français."
+        },
+        {
+          "label": "B",
+          "text": "Un autre horaire pour le même cours."
+        },
+        {
+          "label": "C",
+          "text": "Un cours de niveau plus avancé."
+        },
+        {
+          "label": "D",
+          "text": "Un remboursement de son inscription."
+        }
+      ],
+      "answer": "B",
+      "explanation_fr": "Elle demande à passer au « groupe du samedi matin, au même niveau ».",
+      "explanation_en": null,
+      "rule_fr": "Demandez-vous pourquoi le texte a été écrit ou dit : informer, demander, refuser, convaincre, avertir...",
+      "tags": [
+        "intention"
+      ],
+      "author": "claude-contenu-v2",
+      "review_status": "to_review",
+      "source_id": "tcf-ce-s02-q12"
+    },
+    {
+      "id": "tcf-ce-s42-q13",
+      "position": 13,
+      "cefr": "B1",
+      "nclc_hint": "NCLC 5-6",
+      "weight": 15,
+      "document": {
+        "kind": "règlement",
+        "title": null,
+        "source": null,
+        "text": "PISCINE MUNICIPALE – Bain libre\nLes enfants de moins de 8 ans doivent être accompagnés d'un adulte dans l'eau. Les enfants de 8 à 12 ans peuvent se baigner seuls s'ils réussissent le test de nage, qui a lieu à l'accueil le samedi matin. Ils reçoivent alors un bracelet vert. Au-delà de 12 ans, aucun test n'est demandé.",
+        "image": null
+      },
+      "audio": null,
+      "stem": "Un enfant de 10 ans peut se baigner seul…",
+      "choices": [
+        {
+          "label": "A",
+          "text": "après avoir réussi une épreuve."
+        },
+        {
+          "label": "B",
+          "text": "dans tous les cas."
+        },
+        {
+          "label": "C",
+          "text": "jamais sans un adulte."
+        },
+        {
+          "label": "D",
+          "text": "seulement le samedi matin."
+        }
+      ],
+      "answer": "A",
+      "explanation_fr": "De 8 à 12 ans, seuls « s'ils réussissent le test de nage ».",
+      "explanation_en": null,
+      "rule_fr": "Relisez la phrase précise : les distracteurs reprennent des mots du texte avec un sens différent.",
+      "tags": [
+        "detail"
+      ],
+      "author": "claude-contenu-v2",
+      "review_status": "to_review",
+      "source_id": "tcf-ce-s05-q13"
+    },
+    {
+      "id": "tcf-ce-s42-q14",
+      "position": 14,
+      "cefr": "B1",
+      "nclc_hint": "NCLC 5-6",
+      "weight": 15,
+      "document": {
+        "kind": "message",
+        "title": null,
+        "source": null,
+        "text": "Chers collègues,\nLe photocopieur du deuxième étage est réparé, après deux semaines de panne. Mais attention : pour des raisons de confidentialité, il faut maintenant utiliser votre badge pour imprimer. Vos documents ne sortiront qu'au moment où vous serez devant la machine. Si votre badge ne fonctionne pas, contactez le service informatique.\nAdministration",
+        "image": null
+      },
+      "audio": null,
+      "stem": "Qu'est-ce qui change pour utiliser le photocopieur ?",
+      "choices": [
+        {
+          "label": "A",
+          "text": "Il a changé d'étage."
+        },
+        {
+          "label": "B",
+          "text": "Il est toujours en panne."
+        },
+        {
+          "label": "C",
+          "text": "Il faut payer chaque copie."
+        },
+        {
+          "label": "D",
+          "text": "Il faut s'identifier sur la machine."
+        }
+      ],
+      "answer": "D",
+      "explanation_fr": "« Il faut maintenant utiliser votre badge pour imprimer ».",
+      "explanation_en": null,
+      "rule_fr": "Relisez la phrase précise : les distracteurs reprennent des mots du texte avec un sens différent.",
+      "tags": [
+        "detail"
+      ],
+      "author": "claude-contenu-v2",
+      "review_status": "to_review",
+      "source_id": "tcf-ce-s05-q14"
+    },
+    {
+      "id": "tcf-ce-s42-q15",
+      "position": 15,
+      "cefr": "B1",
+      "nclc_hint": "NCLC 5-6",
+      "weight": 15,
+      "document": {
+        "kind": "article",
+        "title": null,
+        "source": null,
+        "text": "De plus en plus de parents choisissent d'inscrire leurs enfants à des camps de jour scientifiques pendant l'été. Robotique, astronomie, chimie amusante : ces activités permettent d'apprendre en s'amusant, et les enfants en reviennent souvent passionnés. Mais leur prix, souvent plus de 300 $ par semaine, les rend inaccessibles à de nombreuses familles. Quelques universités proposent toutefois des bourses.",
+        "image": null
+      },
+      "audio": null,
+      "stem": "Quel inconvénient l'article mentionne-t-il ?",
+      "choices": [
+        {
+          "label": "A",
+          "text": "Ces camps sont chers."
+        },
+        {
+          "label": "B",
+          "text": "Les activités sont peu amusantes."
+        },
+        {
+          "label": "C",
+          "text": "Les bourses universitaires sont rares."
+        },
+        {
+          "label": "D",
+          "text": "Les expériences sont dangereuses."
+        }
+      ],
+      "answer": "A",
+      "explanation_fr": "« Leur prix… les rend inaccessibles à de nombreuses familles ».",
+      "explanation_en": null,
+      "rule_fr": "Relisez la phrase précise : les distracteurs reprennent des mots du texte avec un sens différent.",
+      "tags": [
+        "detail"
+      ],
+      "author": "claude-contenu-v2",
+      "review_status": "to_review",
+      "source_id": "tcf-ce-s03-q15"
+    },
+    {
+      "id": "tcf-ce-s42-q16",
+      "position": 16,
+      "cefr": "B1",
+      "nclc_hint": "NCLC 5-6",
+      "weight": 15,
+      "document": {
+        "kind": "lettre",
+        "title": null,
+        "source": null,
+        "text": "Madame, Monsieur,\nJe suis abonné à votre magazine depuis six ans et je l'ai toujours lu avec plaisir. Je souhaite pourtant résilier mon abonnement à partir du mois prochain. En effet, je pars m'installer au Sénégal pour mon travail, et je ne pourrai plus le recevoir. Merci de me confirmer la résiliation par courriel.\nO. Fokou",
+        "image": null
+      },
+      "audio": null,
+      "stem": "Pourquoi M. Fokou arrête-t-il son abonnement ?",
+      "choices": [
+        {
+          "label": "A",
+          "text": "Il n'aime plus le magazine."
+        },
+        {
+          "label": "B",
+          "text": "Il ne reçoit plus le magazine."
+        },
+        {
+          "label": "C",
+          "text": "Il part vivre à l'étranger."
+        },
+        {
+          "label": "D",
+          "text": "Il trouve le magazine trop cher."
+        }
+      ],
+      "answer": "C",
+      "explanation_fr": "« Je pars m'installer au Sénégal ».",
+      "explanation_en": null,
+      "rule_fr": "Relisez la phrase précise : les distracteurs reprennent des mots du texte avec un sens différent.",
+      "tags": [
+        "detail"
+      ],
+      "author": "claude-contenu-v2",
+      "review_status": "to_review",
+      "source_id": "tcf-ce-s07-q16"
+    },
+    {
+      "id": "tcf-ce-s42-q17",
+      "position": 17,
+      "cefr": "B1",
+      "nclc_hint": "NCLC 5-6",
+      "weight": 15,
+      "document": {
+        "kind": "forum",
+        "title": null,
+        "source": null,
+        "text": "Question : « Comment économiser sur le chauffage en hiver ? »\nRéponse de Michel : « Baisse le thermostat de deux degrés la nuit et quand tu n'es pas là. Mets aussi des joints autour des fenêtres et des portes : c'est simple et pas cher. Moi, j'ai fait ça l'an dernier et ma facture d'électricité a baissé de 15 %. »",
+        "image": null
+      },
+      "audio": null,
+      "stem": "Quel résultat Michel a-t-il obtenu ?",
+      "choices": [
+        {
+          "label": "A",
+          "text": "Il a changé ses fenêtres."
+        },
+        {
+          "label": "B",
+          "text": "Il a reçu une aide du gouvernement."
+        },
+        {
+          "label": "C",
+          "text": "Il dépense moins pour l'énergie."
+        },
+        {
+          "label": "D",
+          "text": "Sa maison est plus chaude la nuit."
+        }
+      ],
+      "answer": "C",
+      "explanation_fr": "« Ma facture d'électricité a baissé de 15 % ».",
+      "explanation_en": null,
+      "rule_fr": "Relisez la phrase précise : les distracteurs reprennent des mots du texte avec un sens différent.",
+      "tags": [
+        "detail"
+      ],
+      "author": "claude-contenu-v2",
+      "review_status": "to_review",
+      "source_id": "tcf-ce-s09-q17"
+    },
+    {
+      "id": "tcf-ce-s42-q18",
+      "position": 18,
+      "cefr": "B1",
+      "nclc_hint": "NCLC 5-6",
+      "weight": 15,
+      "document": {
+        "kind": "brochure",
+        "title": null,
+        "source": null,
+        "text": "Les Journées de la culture\nPendant trois jours, à la fin septembre, musées, ateliers d'artistes et salles de spectacle ouvrent leurs portes gratuitement. On peut visiter les coulisses d'un théâtre ou s'initier à la poterie. Certaines activités demandent une réservation, car les places sont limitées. Programme complet sur notre site.",
+        "image": null
+      },
+      "audio": null,
+      "stem": "Pourquoi faut-il parfois réserver ?",
+      "choices": [
+        {
+          "label": "A",
+          "text": "Certaines activités sont payantes."
+        },
+        {
+          "label": "B",
+          "text": "Il y a peu de places."
+        },
+        {
+          "label": "C",
+          "text": "Le programme change souvent."
+        },
+        {
+          "label": "D",
+          "text": "Les artistes le demandent."
+        }
+      ],
+      "answer": "B",
+      "explanation_fr": "« Car les places sont limitées ».",
+      "explanation_en": null,
+      "rule_fr": "Relisez la phrase précise : les distracteurs reprennent des mots du texte avec un sens différent.",
+      "tags": [
+        "detail"
+      ],
+      "author": "claude-contenu-v2",
+      "review_status": "to_review",
+      "source_id": "tcf-ce-s07-q18"
+    },
+    {
+      "id": "tcf-ce-s42-q19",
+      "position": 19,
+      "cefr": "B1",
+      "nclc_hint": "NCLC 5-6",
+      "weight": 15,
+      "document": {
+        "kind": "message",
+        "title": null,
+        "source": null,
+        "text": "Bonjour à tous les parents,\nLa sortie à la ferme de jeudi aura lieu même s'il pleut : les animaux sont dans une grange, mais il faudra marcher dans les champs. Habillez vos enfants avec des bottes de pluie et un imperméable, et donnez-leur un repas froid, car il n'y aura pas de micro-ondes. Merci !\nL'éducatrice",
+        "image": null
+      },
+      "audio": null,
+      "stem": "Que doivent prévoir les parents ?",
+      "choices": [
+        {
+          "label": "A",
+          "text": "De l'argent pour la ferme."
+        },
+        {
+          "label": "B",
+          "text": "Un repas à réchauffer."
+        },
+        {
+          "label": "C",
+          "text": "Une autorisation signée."
+        },
+        {
+          "label": "D",
+          "text": "Une tenue contre la pluie."
+        }
+      ],
+      "answer": "D",
+      "explanation_fr": "« Des bottes de pluie et un imperméable » ; le repas doit être froid.",
+      "explanation_en": null,
+      "rule_fr": "Relisez la phrase précise : les distracteurs reprennent des mots du texte avec un sens différent.",
+      "tags": [
+        "detail"
+      ],
+      "author": "claude-contenu-v2",
+      "review_status": "to_review",
+      "source_id": "tcf-ce-s05-q19"
+    },
+    {
+      "id": "tcf-ce-s42-q20",
+      "position": 20,
+      "cefr": "B2",
+      "nclc_hint": "NCLC 7-8",
+      "weight": 21,
+      "document": {
+        "kind": "article",
+        "title": null,
+        "source": null,
+        "text": "Pendant longtemps, les entreprises ont cherché à recruter des candidats « parfaits », possédant toutes les compétences exigées dans l'offre d'emploi, quitte à laisser un poste vacant pendant des mois. Face à la pénurie de main-d'œuvre que connaissent de nombreux secteurs, beaucoup changent de stratégie : elles embauchent des personnes motivées, même incomplètement qualifiées, et les forment ensuite. Cette approche coûte un peu plus cher au départ. Elle profite notamment aux immigrants, dont l'expérience acquise à l'étranger n'est pas toujours reconnue.",
+        "image": null
+      },
+      "audio": null,
+      "stem": "Pourquoi les entreprises changent-elles leur façon de recruter ?",
+      "choices": [
+        {
+          "label": "A",
+          "text": "La formation coûte moins cher."
+        },
+        {
+          "label": "B",
+          "text": "Les candidats se font rares."
+        },
+        {
+          "label": "C",
+          "text": "Les immigrants l'exigent."
+        },
+        {
+          "label": "D",
+          "text": "Les postes vacants sont interdits."
+        }
+      ],
+      "answer": "B",
+      "explanation_fr": "« Face à la pénurie de main-d'œuvre ».",
+      "explanation_en": null,
+      "rule_fr": "Relisez la phrase précise : les distracteurs reprennent des mots du texte avec un sens différent.",
+      "tags": [
+        "detail"
+      ],
+      "author": "claude-contenu-v2",
+      "review_status": "to_review",
+      "source_id": "tcf-ce-s03-q20"
+    },
+    {
+      "id": "tcf-ce-s42-q21",
+      "position": 21,
+      "cefr": "B2",
+      "nclc_hint": "NCLC 7-8",
+      "weight": 21,
+      "document": {
+        "kind": "critique",
+        "title": null,
+        "source": null,
+        "text": "Ce roman jeunesse aborde l'immigration à travers les yeux de Grâce, une adolescente congolaise arrivée à Winnipeg en plein mois de janvier. L'auteure évite les clichés : son héroïne n'est ni une victime ni une super-héroïne, mais une jeune fille drôle, parfois injuste, qui doute et se trompe. Les scènes à l'école sont particulièrement réussies. Seul bémol : la fin, un peu trop heureuse, où tous les problèmes se règlent en quelques pages, contraste avec le réalisme du reste du livre.",
+        "image": null
+      },
+      "audio": null,
+      "stem": "Que reproche le critique au roman ?",
+      "choices": [
+        {
+          "label": "A",
+          "text": "Des clichés sur l'immigration."
+        },
+        {
+          "label": "B",
+          "text": "Des scènes d'école ratées."
+        },
+        {
+          "label": "C",
+          "text": "Un dénouement trop facile."
+        },
+        {
+          "label": "D",
+          "text": "Une héroïne sans personnalité."
+        }
+      ],
+      "answer": "C",
+      "explanation_fr": "« La fin, un peu trop heureuse, où tous les problèmes se règlent ».",
+      "explanation_en": null,
+      "rule_fr": "Repérez les marques de jugement (adjectifs, verbes d'opinion, modalisateurs) pour trouver la position de l'auteur ou du locuteur.",
+      "tags": [
+        "opinion"
+      ],
+      "author": "claude-contenu-v2",
+      "review_status": "to_review",
+      "source_id": "tcf-ce-s10-q21"
+    },
+    {
+      "id": "tcf-ce-s42-q22",
+      "position": 22,
+      "cefr": "B2",
+      "nclc_hint": "NCLC 7-8",
+      "weight": 21,
+      "document": {
+        "kind": "article",
+        "title": null,
+        "source": null,
+        "text": "Les cliniques de médecine esthétique se multiplient dans les grandes villes, et leur clientèle rajeunit. Il y a dix ans, la plupart des clients avaient plus de quarante ans ; aujourd'hui, un sur trois a moins de trente ans. Les dermatologues s'inquiètent de voir des jeunes de vingt ans demander des injections non pas pour corriger un défaut, mais pour ressembler aux images filtrées qu'ils voient chaque jour sur leur téléphone. Certains refusent désormais ces demandes.",
+        "image": null
+      },
+      "audio": null,
+      "stem": "Qu'est-ce qui inquiète les dermatologues ?",
+      "choices": [
+        {
+          "label": "A",
+          "text": "Le manque de cliniques en ville."
+        },
+        {
+          "label": "B",
+          "text": "Le prix élevé des injections."
+        },
+        {
+          "label": "C",
+          "text": "Le vieillissement de la clientèle."
+        },
+        {
+          "label": "D",
+          "text": "L'effet des filtres sur les jeunes."
+        }
+      ],
+      "answer": "D",
+      "explanation_fr": "Ils demandent des injections « pour ressembler aux images filtrées ».",
+      "explanation_en": null,
+      "rule_fr": "La réponse n'est pas écrite telle quelle : déduisez-la des indices (ton, contexte, connecteurs).",
+      "tags": [
+        "inference"
+      ],
+      "author": "claude-contenu-v2",
+      "review_status": "to_review",
+      "source_id": "tcf-ce-s09-q22"
+    },
+    {
+      "id": "tcf-ce-s42-q23",
+      "position": 23,
+      "cefr": "B2",
+      "nclc_hint": "NCLC 7-8",
+      "weight": 21,
+      "document": {
+        "kind": "communiqué",
+        "title": null,
+        "source": null,
+        "text": "En raison de la forte demande, les inscriptions aux camps de jour municipaux se feront désormais par tirage au sort, et non plus selon le principe « premier arrivé, premier servi ». Les années précédentes, les places partaient en quelques minutes, ce qui désavantageait les familles sans ordinateur ni connexion rapide. Les familles pourront s'inscrire en ligne ou au comptoir pendant une semaine, puis les places seront attribuées au hasard. Les familles à faible revenu bénéficieront toutefois d'une priorité.",
+        "image": null
+      },
+      "audio": null,
+      "stem": "Qui bénéficiera d'un avantage dans l'attribution des places ?",
+      "choices": [
+        {
+          "label": "A",
+          "text": "Les familles nombreuses du quartier."
+        },
+        {
+          "label": "B",
+          "text": "Les familles qui ont un ordinateur."
+        },
+        {
+          "label": "C",
+          "text": "Les ménages aux ressources limitées."
+        },
+        {
+          "label": "D",
+          "text": "Les premières familles inscrites en ligne."
+        }
+      ],
+      "answer": "C",
+      "explanation_fr": "« Les familles à faible revenu bénéficieront… d'une priorité ».",
+      "explanation_en": null,
+      "rule_fr": "Relisez la phrase précise : les distracteurs reprennent des mots du texte avec un sens différent.",
+      "tags": [
+        "detail"
+      ],
+      "author": "claude-contenu-v2",
+      "review_status": "to_review",
+      "source_id": "tcf-ce-s06-q23"
+    },
+    {
+      "id": "tcf-ce-s42-q24",
+      "position": 24,
+      "cefr": "B2",
+      "nclc_hint": "NCLC 7-8",
+      "weight": 21,
+      "document": {
+        "kind": "article",
+        "title": null,
+        "source": null,
+        "text": "Infirmières, préposés, agents de sécurité, chauffeurs de taxi : les parents qui travaillent de nuit rencontrent des difficultés particulières pour faire garder leurs enfants. Les garderies ferment généralement à 18 h et les services privés de nuit coûtent très cher. Beaucoup comptent sur les grands-parents, quand ils sont là. Pour répondre à ce besoin, quelques villes expérimentent des garderies ouvertes 24 heures sur 24, installées notamment près des hôpitaux, principaux employeurs de nuit. Les premières places ont été remplies en quelques jours.",
+        "image": null
+      },
+      "audio": null,
+      "stem": "Où certaines villes ouvrent-elles des garderies 24 h sur 24 ?",
+      "choices": [
+        {
+          "label": "A",
+          "text": "Chez les grands-parents."
+        },
+        {
+          "label": "B",
+          "text": "Dans les gares de taxis."
+        },
+        {
+          "label": "C",
+          "text": "Près des garderies privées."
+        },
+        {
+          "label": "D",
+          "text": "Près des lieux de soins."
+        }
+      ],
+      "answer": "D",
+      "explanation_fr": "« Installées notamment près des hôpitaux ».",
+      "explanation_en": null,
+      "rule_fr": "Relisez la phrase précise : les distracteurs reprennent des mots du texte avec un sens différent.",
+      "tags": [
+        "detail"
+      ],
+      "author": "claude-contenu-v2",
+      "review_status": "to_review",
+      "source_id": "tcf-ce-s10-q24"
+    },
+    {
+      "id": "tcf-ce-s42-q25",
+      "position": 25,
+      "cefr": "B2",
+      "nclc_hint": "NCLC 7-8",
+      "weight": 21,
+      "document": {
+        "kind": "lettre au journal",
+        "title": null,
+        "source": null,
+        "text": "Votre article du week-end présente l'école à la maison comme un choix marginal, voire suspect, fait par des parents qui voudraient isoler leurs enfants. Je fais l'école à mes trois enfants depuis cinq ans. Nous suivons le programme officiel, et une enseignante du centre de services scolaires les évalue chaque année. Ils lisent beaucoup, pratiquent le hockey et la natation, font partie d'une chorale et ont de nombreux amis. Ce choix ne convient pas à tout le monde, j'en conviens ; mais il mérite mieux que des clichés.",
+        "image": null
+      },
+      "audio": null,
+      "stem": "L'auteure de la lettre veut montrer que l'école à la maison…",
+      "choices": [
+        {
+          "label": "A",
+          "text": "convient à toutes les familles."
+        },
+        {
+          "label": "B",
+          "text": "isole les enfants de leurs amis."
+        },
+        {
+          "label": "C",
+          "text": "ne suit pas le programme officiel."
+        },
+        {
+          "label": "D",
+          "text": "peut être rigoureuse et ouverte sur les autres."
+        }
+      ],
+      "answer": "D",
+      "explanation_fr": "Elle répond à l'image de « choix… suspect » avec des exemples d'encadrement et de vie sociale.",
+      "explanation_en": null,
+      "rule_fr": "Demandez-vous pourquoi le texte a été écrit ou dit : informer, demander, refuser, convaincre, avertir...",
+      "tags": [
+        "intention"
+      ],
+      "author": "claude-contenu-v2",
+      "review_status": "to_review",
+      "source_id": "tcf-ce-s06-q25"
+    },
+    {
+      "id": "tcf-ce-s42-q26",
+      "position": 26,
+      "cefr": "B2",
+      "nclc_hint": "NCLC 7-8",
+      "weight": 21,
+      "document": {
+        "kind": "article",
+        "title": null,
+        "source": null,
+        "text": "Les orthophonistes constatent une hausse des retards de langage chez les enfants de deux à quatre ans. Les causes sont sans doute multiples, et les spécialistes restent prudents. Parmi les explications possibles, ils évoquent toutefois la diminution des interactions verbales avec les adultes : parents absorbés par leur téléphone pendant les repas, poussettes tournées vers l'avant, trajets en voiture devant un écran. Ils rappellent qu'un enfant apprend à parler en écoutant, mais surtout en étant écouté et en recevant des réponses.",
+        "image": null
+      },
+      "audio": null,
+      "stem": "Selon les orthophonistes, qu'est-ce qui pourrait expliquer cette hausse ?",
+      "choices": [
+        {
+          "label": "A",
+          "text": "Des échanges oraux moins fréquents."
+        },
+        {
+          "label": "B",
+          "text": "L'apprentissage de deux langues."
+        },
+        {
+          "label": "C",
+          "text": "Le manque de places en garderie."
+        },
+        {
+          "label": "D",
+          "text": "Les trajets en voiture trop longs."
+        }
+      ],
+      "answer": "A",
+      "explanation_fr": "« La diminution des interactions verbales avec les adultes ».",
+      "explanation_en": null,
+      "rule_fr": "Relisez la phrase précise : les distracteurs reprennent des mots du texte avec un sens différent.",
+      "tags": [
+        "detail"
+      ],
+      "author": "claude-contenu-v2",
+      "review_status": "to_review",
+      "source_id": "tcf-ce-s05-q26"
+    },
+    {
+      "id": "tcf-ce-s42-q27",
+      "position": 27,
+      "cefr": "B2",
+      "nclc_hint": "NCLC 7-8",
+      "weight": 21,
+      "document": {
+        "kind": "témoignage",
+        "title": null,
+        "source": null,
+        "text": "« J'ai été traductrice pendant vingt ans, surtout pour des entreprises. Avec l'arrivée des outils automatiques, mes contrats ont diminué de moitié en deux ans. J'ai d'abord baissé mes tarifs, puis j'ai compris que c'était une course perdue d'avance. Plutôt que de me battre contre la machine, je me suis spécialisée dans la traduction littéraire et la révision de textes, là où la sensibilité humaine fait encore la différence. Je gagne moins qu'avant, mais je ne crains plus pour mon métier. » — Sylvie",
+        "image": null
+      },
+      "audio": null,
+      "stem": "Comment Sylvie s'est-elle adaptée ?",
+      "choices": [
+        {
+          "label": "A",
+          "text": "Elle a arrêté de traduire pour des entreprises."
+        },
+        {
+          "label": "B",
+          "text": "Elle a baissé ses tarifs pour toujours."
+        },
+        {
+          "label": "C",
+          "text": "Elle s'est orientée vers un travail plus nuancé."
+        },
+        {
+          "label": "D",
+          "text": "Elle utilise surtout des outils automatiques."
+        }
+      ],
+      "answer": "C",
+      "explanation_fr": "Elle s'est spécialisée « là où la sensibilité humaine fait encore la différence ».",
+      "explanation_en": null,
+      "rule_fr": "La réponse n'est pas écrite telle quelle : déduisez-la des indices (ton, contexte, connecteurs).",
+      "tags": [
+        "inference"
+      ],
+      "author": "claude-contenu-v2",
+      "review_status": "to_review",
+      "source_id": "tcf-ce-s08-q27"
+    },
+    {
+      "id": "tcf-ce-s42-q28",
+      "position": 28,
+      "cefr": "B2",
+      "nclc_hint": "NCLC 7-8",
+      "weight": 21,
+      "document": {
+        "kind": "article",
+        "title": null,
+        "source": null,
+        "text": "La vente de véhicules d'occasion en ligne explose. Les acheteurs apprécient la possibilité de comparer rapidement les prix de centaines de modèles, sans se déplacer d'un garage à l'autre. Certaines plateformes proposent même la livraison du véhicule à domicile. Les associations de consommateurs recommandent néanmoins la prudence : il faut toujours faire inspecter le véhicule par un mécanicien indépendant avant l'achat. Les photos, même nombreuses et de bonne qualité, peuvent masquer de la rouille ou des défauts mécaniques importants.",
+        "image": null
+      },
+      "audio": null,
+      "stem": "Que recommandent les associations de consommateurs ?",
+      "choices": [
+        {
+          "label": "A",
+          "text": "Acheter seulement dans un garage."
+        },
+        {
+          "label": "B",
+          "text": "Comparer les prix sur plusieurs sites."
+        },
+        {
+          "label": "C",
+          "text": "Faire contrôler l'auto par un expert extérieur."
+        },
+        {
+          "label": "D",
+          "text": "Se fier aux photos de bonne qualité."
+        }
+      ],
+      "answer": "C",
+      "explanation_fr": "« Faire inspecter le véhicule par un mécanicien indépendant ».",
+      "explanation_en": null,
+      "rule_fr": "Demandez-vous pourquoi le texte a été écrit ou dit : informer, demander, refuser, convaincre, avertir...",
+      "tags": [
+        "intention"
+      ],
+      "author": "claude-contenu-v2",
+      "review_status": "to_review",
+      "source_id": "tcf-ce-s04-q28"
+    },
+    {
+      "id": "tcf-ce-s42-q29",
+      "position": 29,
+      "cefr": "B2",
+      "nclc_hint": "NCLC 7-8",
+      "weight": 21,
+      "document": {
+        "kind": "article",
+        "title": null,
+        "source": null,
+        "text": "Les fabricants de téléphones devront désormais rendre les batteries remplaçables par l'utilisateur, sans outil spécial. Cette nouvelle règle vise à prolonger la durée de vie des appareils, souvent jetés parce que leur batterie ne tient plus la charge. Les fabricants s'y sont longtemps opposés. Ils n'invoquaient ni le coût ni le manque d'intérêt des clients, mais des contraintes techniques : selon eux, une batterie amovible rendrait plus difficile l'étanchéité des téléphones et les obligerait à les rendre plus épais.",
+        "image": null
+      },
+      "audio": null,
+      "stem": "Quel argument les fabricants avançaient-ils contre cette règle ?",
+      "choices": [
+        {
+          "label": "A",
+          "text": "Des difficultés de conception."
+        },
+        {
+          "label": "B",
+          "text": "Le coût élevé des batteries."
+        },
+        {
+          "label": "C",
+          "text": "Le désintérêt des clients."
+        },
+        {
+          "label": "D",
+          "text": "Les risques pour la santé."
+        }
+      ],
+      "answer": "A",
+      "explanation_fr": "Ils invoquaient « des contraintes techniques » : étanchéité et épaisseur.",
+      "explanation_en": null,
+      "rule_fr": "Relisez la phrase précise : les distracteurs reprennent des mots du texte avec un sens différent.",
+      "tags": [
+        "detail"
+      ],
+      "author": "claude-contenu-v2",
+      "review_status": "to_review",
+      "source_id": "tcf-ce-s02-q29"
+    },
+    {
+      "id": "tcf-ce-s42-q30",
+      "position": 30,
+      "cefr": "C1",
+      "nclc_hint": "NCLC 9-10",
+      "weight": 26,
+      "document": {
+        "kind": "éditorial",
+        "title": null,
+        "source": null,
+        "text": "On mesure souvent la vitalité d'une ville au nombre de ses grues. Les élus aiment poser devant les chantiers, et les classements internationaux comptent les mètres carrés construits. C'est confondre croissance et prospérité. Une ville qui construit sans cesse des tours de bureaux à moitié vides pendant que ses habitants peinent à se loger, que ses écoles débordent et que ses transports saturent n'est pas prospère : elle est simplement en mouvement. La vraie mesure serait plutôt la facilité avec laquelle une infirmière ou un jeune couple peuvent y vivre.",
+        "image": null
+      },
+      "audio": null,
+      "stem": "Quelle distinction l'auteur établit-il ?",
+      "choices": [
+        {
+          "label": "A",
+          "text": "Construire beaucoup n'est pas synonyme de bien-être."
+        },
+        {
+          "label": "B",
+          "text": "Les classements internationaux mesurent la qualité de vie."
+        },
+        {
+          "label": "C",
+          "text": "Les grues révèlent fidèlement la prospérité d'une ville."
+        },
+        {
+          "label": "D",
+          "text": "Les tours de bureaux règlent la crise du logement."
+        }
+      ],
+      "answer": "A",
+      "explanation_fr": "Il oppose « croissance » (construire) et « prospérité » (bien-être réel des habitants).",
+      "explanation_en": null,
+      "rule_fr": "Cherchez l'idée qui résume tout le document, pas un détail.",
+      "tags": [
+        "idee_principale"
+      ],
+      "author": "claude-contenu-v2",
+      "review_status": "to_review",
+      "source_id": "tcf-ce-s02-q30"
+    },
+    {
+      "id": "tcf-ce-s42-q31",
+      "position": 31,
+      "cefr": "C1",
+      "nclc_hint": "NCLC 9-10",
+      "weight": 26,
+      "document": {
+        "kind": "article d'analyse",
+        "title": null,
+        "source": null,
+        "text": "Le succès des plateformes de location de courte durée a transformé des quartiers entiers en hôtels diffus. Dans certaines rues du centre historique, un logement sur trois n'abrite plus aucun résident permanent. Les propriétaires y gagnent, souvent beaucoup plus qu'avec une location classique ; les touristes aussi, qui trouvent des appartements spacieux à prix raisonnable. Ceux qui y perdent — les locataires évincés, les écoles qui ferment faute d'enfants, les commerces de proximité remplacés par des boutiques de souvenirs — sont en revanche rarement consultés lorsque les règles sont élaborées.",
+        "image": null
+      },
+      "audio": null,
+      "stem": "Que souligne l'auteur ?",
+      "choices": [
+        {
+          "label": "A",
+          "text": "Ceux qui en souffrent sont peu écoutés."
+        },
+        {
+          "label": "B",
+          "text": "Les commerces de proximité se multiplient au centre."
+        },
+        {
+          "label": "C",
+          "text": "Les propriétaires perdent beaucoup d'argent."
+        },
+        {
+          "label": "D",
+          "text": "Les touristes se plaignent de ces appartements."
+        }
+      ],
+      "answer": "A",
+      "explanation_fr": "Ceux qui y perdent « sont… rarement consultés ».",
+      "explanation_en": null,
+      "rule_fr": "Cherchez l'idée qui résume tout le document, pas un détail.",
+      "tags": [
+        "idee_principale"
+      ],
+      "author": "claude-contenu-v2",
+      "review_status": "to_review",
+      "source_id": "tcf-ce-s04-q31"
+    },
+    {
+      "id": "tcf-ce-s42-q32",
+      "position": 32,
+      "cefr": "C1",
+      "nclc_hint": "NCLC 9-10",
+      "weight": 26,
+      "document": {
+        "kind": "chronique",
+        "title": null,
+        "source": null,
+        "text": "On célèbre volontiers l'échec comme une étape vers le succès. Conférences, livres et balados répètent que les grands entrepreneurs ont tous échoué avant de réussir, et qu'il faut « échouer vite pour apprendre vite ». Le discours est séduisant, mais il est surtout tenu par ceux qui ont fini par réussir, et qui réécrivent leur parcours à la lumière de leur triomphe. Pour la majorité, l'échec n'est pas une étape : c'est un coût, parfois durable, une dette, un divorce, une santé fragilisée, que tous ne peuvent pas se permettre.",
+        "image": null
+      },
+      "audio": null,
+      "stem": "Quelle limite du discours sur l'échec l'auteur relève-t-il ?",
+      "choices": [
+        {
+          "label": "A",
+          "text": "Il décourage les jeunes entrepreneurs."
+        },
+        {
+          "label": "B",
+          "text": "Il est faux dans tous les cas."
+        },
+        {
+          "label": "C",
+          "text": "Il est porté par les gagnants."
+        },
+        {
+          "label": "D",
+          "text": "Il est rarement entendu."
+        }
+      ],
+      "answer": "C",
+      "explanation_fr": "« Il est surtout tenu par ceux qui ont fini par réussir ».",
+      "explanation_en": null,
+      "rule_fr": "La réponse n'est pas écrite telle quelle : déduisez-la des indices (ton, contexte, connecteurs).",
+      "tags": [
+        "inference"
+      ],
+      "author": "claude-contenu-v2",
+      "review_status": "to_review",
+      "source_id": "tcf-ce-s04-q32"
+    },
+    {
+      "id": "tcf-ce-s42-q33",
+      "position": 33,
+      "cefr": "C1",
+      "nclc_hint": "NCLC 9-10",
+      "weight": 26,
+      "document": {
+        "kind": "tribune",
+        "title": null,
+        "source": null,
+        "text": "Les grandes surfaces multiplient les annonces sur leurs efforts contre le gaspillage alimentaire : dons aux banques alimentaires, rayons de produits « moches », applications de paniers à petit prix. Ces initiatives sont utiles, et il faut les saluer. Mais elles laissent intact un mécanisme central. Tant que leurs promotions inciteront à acheter trois produits pour le prix de deux, une partie du gaspillage ne sera pas évitée : elle se produira simplement plus tard, hors des statistiques des magasins et loin des caméras, dans les réfrigérateurs des clients.",
+        "image": null
+      },
+      "audio": null,
+      "stem": "Que reproche l'auteur aux grandes surfaces ?",
+      "choices": [
+        {
+          "label": "A",
+          "text": "Elles déplacent le problème vers les ménages."
+        },
+        {
+          "label": "B",
+          "text": "Elles donnent trop aux banques alimentaires."
+        },
+        {
+          "label": "C",
+          "text": "Elles refusent de faire la moindre promotion."
+        },
+        {
+          "label": "D",
+          "text": "Elles vendent des produits trop moches."
+        }
+      ],
+      "answer": "A",
+      "explanation_fr": "« Elle se produira simplement plus tard… dans les réfrigérateurs des clients ».",
+      "explanation_en": null,
+      "rule_fr": "La réponse n'est pas écrite telle quelle : déduisez-la des indices (ton, contexte, connecteurs).",
+      "tags": [
+        "inference"
+      ],
+      "author": "claude-contenu-v2",
+      "review_status": "to_review",
+      "source_id": "tcf-ce-s09-q33"
+    },
+    {
+      "id": "tcf-ce-s42-q34",
+      "position": 34,
+      "cefr": "C1",
+      "nclc_hint": "NCLC 9-10",
+      "weight": 26,
+      "document": {
+        "kind": "article",
+        "title": null,
+        "source": null,
+        "text": "Les métropoles se disputent les grandes entreprises technologiques à coups d'avantages fiscaux, de terrains offerts et de promesses de formation. L'arrivée d'un siège social est célébrée comme une victoire : des milliers d'emplois bien payés, une image moderne, des retombées pour les commerces. L'expérience de plusieurs villes nord-américaines invite pourtant à la prudence. Ces implantations font souvent grimper les loyers dans les quartiers voisins, au point de repousser hors de la ville une partie des habitants qui devaient en profiter, à commencer par les employés des commerces.",
+        "image": null
+      },
+      "audio": null,
+      "stem": "Quel effet pervers l'auteur décrit-il ?",
+      "choices": [
+        {
+          "label": "A",
+          "text": "La hausse des loyers peut chasser des habitants."
+        },
+        {
+          "label": "B",
+          "text": "Les commerces du quartier perdent leurs clients."
+        },
+        {
+          "label": "C",
+          "text": "Les emplois promis ne sont jamais créés."
+        },
+        {
+          "label": "D",
+          "text": "Les entreprises quittent vite la ville."
+        }
+      ],
+      "answer": "A",
+      "explanation_fr": "Hausse des loyers qui repousse « des habitants qui devaient en profiter ».",
+      "explanation_en": null,
+      "rule_fr": "La réponse n'est pas écrite telle quelle : déduisez-la des indices (ton, contexte, connecteurs).",
+      "tags": [
+        "inference"
+      ],
+      "author": "claude-contenu-v2",
+      "review_status": "to_review",
+      "source_id": "tcf-ce-s06-q34"
+    },
+    {
+      "id": "tcf-ce-s42-q35",
+      "position": 35,
+      "cefr": "C1",
+      "nclc_hint": "NCLC 9-10",
+      "weight": 26,
+      "document": {
+        "kind": "essai",
+        "title": null,
+        "source": null,
+        "text": "La mémoire collective n'est pas un simple dépôt du passé : elle est une reconstruction permanente, orientée par les besoins du présent. Chaque époque choisit ce qu'elle commémore et ce qu'elle oublie. On érige une statue au héros dont on a besoin, on débaptise une rue quand son nom devient gênant. Si bien que les monuments nous renseignent souvent davantage sur ceux qui les ont érigés que sur les événements qu'ils célèbrent. Les lire comme des archives neutres serait une erreur de méthode ; il faut au contraire se demander, devant chacun d'eux, qui l'a voulu, à quel moment, et contre quel oubli.",
+        "image": null
+      },
+      "audio": null,
+      "stem": "D'après l'auteur, les monuments…",
+      "choices": [
+        {
+          "label": "A",
+          "text": "célèbrent uniquement des héros aujourd'hui gênants."
+        },
+        {
+          "label": "B",
+          "text": "conservent fidèlement la vérité des événements passés."
+        },
+        {
+          "label": "C",
+          "text": "devraient être lus comme des archives neutres."
+        },
+        {
+          "label": "D",
+          "text": "reflètent surtout les préoccupations de leurs bâtisseurs."
+        }
+      ],
+      "answer": "D",
+      "explanation_fr": "Ils renseignent « davantage sur ceux qui les ont érigés ».",
+      "explanation_en": null,
+      "rule_fr": "La réponse n'est pas écrite telle quelle : déduisez-la des indices (ton, contexte, connecteurs).",
+      "tags": [
+        "inference"
+      ],
+      "author": "claude-contenu-v2",
+      "review_status": "to_review",
+      "source_id": "tcf-ce-s01-q35"
+    },
+    {
+      "id": "tcf-ce-s42-q36",
+      "position": 36,
+      "cefr": "C2",
+      "nclc_hint": "NCLC 11-12",
+      "weight": 33,
+      "document": {
+        "kind": "extrait de roman",
+        "title": null,
+        "source": null,
+        "text": "Ils avaient tant de fois répété la même dispute qu'ils auraient pu la jouer les yeux fermés. Elle commençait toujours par la vaisselle, ou par un retard, passait par la mère de l'un et les amis de l'autre, et finissait dans le silence de la chambre. Chacun connaissait la réplique de l'autre avant qu'elle ne fût prononcée, et l'attendait presque. Leurs enfants, devenus grands, s'en amusaient et en imitaient les répliques. C'était, au fond, leur manière la plus fidèle de se parler encore, et peut-être la seule qui leur restât.",
+        "image": null
+      },
+      "audio": null,
+      "stem": "La dernière phrase suggère que leurs disputes…",
+      "choices": [
+        {
+          "label": "A",
+          "text": "amusent surtout leurs enfants."
+        },
+        {
+          "label": "B",
+          "text": "annoncent leur séparation prochaine."
+        },
+        {
+          "label": "C",
+          "text": "les relient encore l'un à l'autre."
+        },
+        {
+          "label": "D",
+          "text": "ont remplacé tout silence entre eux."
+        }
+      ],
+      "answer": "C",
+      "explanation_fr": "La dispute est « leur manière la plus fidèle de se parler encore ».",
+      "explanation_en": null,
+      "rule_fr": "La réponse n'est pas écrite telle quelle : déduisez-la des indices (ton, contexte, connecteurs).",
+      "tags": [
+        "inference"
+      ],
+      "author": "claude-contenu-v2",
+      "review_status": "to_review",
+      "source_id": "tcf-ce-s07-q36"
+    },
+    {
+      "id": "tcf-ce-s42-q37",
+      "position": 37,
+      "cefr": "C2",
+      "nclc_hint": "NCLC 11-12",
+      "weight": 33,
+      "document": {
+        "kind": "essai",
+        "title": null,
+        "source": null,
+        "text": "On croit volontiers que l'éloquence consiste à bien parler : choisir le mot juste, construire des phrases amples, ne jamais hésiter. Les grands orateurs savent pourtant que l'essentiel se joue ailleurs. L'éloquence consiste d'abord à bien se taire. Il s'agit de savoir ce qu'on n'a pas besoin de dire, de renoncer à l'argument de trop, de ménager des silences. Car un discours qui dit tout ne laisse rien à faire à celui qui l'écoute. Le véritable orateur laisse à l'auditeur l'espace où la pensée, au lieu de lui être imposée, devient la sienne.",
+        "image": null
+      },
+      "audio": null,
+      "stem": "Selon l'auteur, l'éloquence consiste d'abord à…",
+      "choices": [
+        {
+          "label": "A",
+          "text": "aider l'auditeur à penser par lui-même."
+        },
+        {
+          "label": "B",
+          "text": "choisir toujours le mot juste."
+        },
+        {
+          "label": "C",
+          "text": "convaincre sans jamais hésiter."
+        },
+        {
+          "label": "D",
+          "text": "parler toujours très longuement."
+        }
+      ],
+      "answer": "A",
+      "explanation_fr": "« Laisser à l'auditeur l'espace où la pensée… devient la sienne ».",
+      "explanation_en": null,
+      "rule_fr": "Repérez les articulations logiques (cependant, en revanche, ainsi) qui organisent le raisonnement.",
+      "tags": [
+        "structure"
+      ],
+      "author": "claude-contenu-v2",
+      "review_status": "to_review",
+      "source_id": "tcf-ce-s08-q37"
+    },
+    {
+      "id": "tcf-ce-s42-q38",
+      "position": 38,
+      "cefr": "C2",
+      "nclc_hint": "NCLC 11-12",
+      "weight": 33,
+      "document": {
+        "kind": "critique de spectacle",
+        "title": null,
+        "source": null,
+        "text": "Le metteur en scène a eu l'idée de transposer la tragédie antique dans un centre commercial : le chœur devient une équipe d'agents de sécurité, le palais royal une galerie d'escaliers mécaniques, et la reine pleure ses enfants devant une vitrine de soldes. L'idée est amusante pendant dix minutes. Pendant les deux heures suivantes, faute d'en tirer autre chose que des clins d'œil, on assiste à la lente agonie d'un concept qui avait tout dit dès la première scène. On sort de la salle avec l'impression d'avoir vu dix fois la même blague. Les comédiens, admirables, méritaient mieux que cette plaisanterie étirée.",
+        "image": null
+      },
+      "audio": null,
+      "stem": "Que reproche le critique à la mise en scène ?",
+      "choices": [
+        {
+          "label": "A",
+          "text": "Des comédiens peu convaincants."
+        },
+        {
+          "label": "B",
+          "text": "Un respect excessif de la tragédie."
+        },
+        {
+          "label": "C",
+          "text": "Une durée de dix minutes seulement."
+        },
+        {
+          "label": "D",
+          "text": "Une trouvaille qui s'essouffle aussitôt."
+        }
+      ],
+      "answer": "D",
+      "explanation_fr": "« Un concept qui avait tout dit dès la première scène ».",
+      "explanation_en": null,
+      "rule_fr": "Écoutez ou lisez les indices d'attitude : ironie, enthousiasme, réserve, reproche.",
+      "tags": [
+        "ton"
+      ],
+      "author": "claude-contenu-v2",
+      "review_status": "to_review",
+      "source_id": "tcf-ce-s08-q38"
+    },
+    {
+      "id": "tcf-ce-s42-q39",
+      "position": 39,
+      "cefr": "C2",
+      "nclc_hint": "NCLC 11-12",
+      "weight": 33,
+      "document": {
+        "kind": "essai philosophique",
+        "title": null,
+        "source": null,
+        "text": "Qui prétend n'avoir aucun préjugé avoue simplement qu'il ignore les siens. Car les préjugés ne se présentent jamais comme tels, avec une étiquette : ils ont l'apparence de l'évidence, du bon sens, de ce qui va sans dire. C'est d'ailleurs ce qui les rend si tenaces. La lucidité ne consiste donc pas à s'en croire exempt, ce qui est la plus sûre façon d'en rester prisonnier, mais à les débusquer sans relâche, en soi d'abord, avant de les dénoncer chez les autres, sachant que chaque préjugé démasqué en cache probablement un autre, plus discret encore.",
+        "image": null
+      },
+      "audio": null,
+      "stem": "Selon l'auteur, la lucidité consiste à…",
+      "choices": [
+        {
+          "label": "A",
+          "text": "accepter les évidences du bon sens."
+        },
+        {
+          "label": "B",
+          "text": "traquer sans cesse ses propres préjugés."
+        },
+        {
+          "label": "C",
+          "text": "viser d'abord les préjugés des autres."
+        },
+        {
+          "label": "D",
+          "text": "vivre sans aucun préjugé."
+        }
+      ],
+      "answer": "B",
+      "explanation_fr": "« Les débusquer sans relâche, en soi d'abord ».",
+      "explanation_en": null,
+      "rule_fr": "Relisez la phrase précise : les distracteurs reprennent des mots du texte avec un sens différent.",
+      "tags": [
+        "detail"
+      ],
+      "author": "claude-contenu-v2",
+      "review_status": "to_review",
+      "source_id": "tcf-ce-s06-q39"
+    }
+  ]
+}

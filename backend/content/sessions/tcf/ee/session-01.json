@@ -1,0 +1,166 @@
+{
+  "id": "tcf-ee-s01",
+  "exam": "tcf_canada",
+  "skill": "ee",
+  "number": 1,
+  "title": "Nouveau quartier, sport et télétravail",
+  "duration_seconds": 3600,
+  "content_version": 1,
+  "status": "draft",
+  "modes": [
+    "entrainement",
+    "examen_blanc"
+  ],
+  "nclc_bands": [
+    {
+      "nclc": 10,
+      "min": 16,
+      "max": 20
+    },
+    {
+      "nclc": 9,
+      "min": 14,
+      "max": 15
+    },
+    {
+      "nclc": 8,
+      "min": 12,
+      "max": 13
+    },
+    {
+      "nclc": 7,
+      "min": 10,
+      "max": 11
+    },
+    {
+      "nclc": 6,
+      "min": 7,
+      "max": 9
+    },
+    {
+      "nclc": 5,
+      "min": 6,
+      "max": 6
+    },
+    {
+      "nclc": 4,
+      "min": 4,
+      "max": 5
+    }
+  ],
+  "rubric": {
+    "id": "ee-v1",
+    "criteria": [
+      {
+        "critere": "Réalisation de la tâche",
+        "description": "Respect de la consigne, du type de texte, du destinataire et du nombre de mots."
+      },
+      {
+        "critere": "Cohérence et cohésion",
+        "description": "Organisation des idées, paragraphes, connecteurs logiques."
+      },
+      {
+        "critere": "Étendue lexicale",
+        "description": "Richesse et précision du vocabulaire."
+      },
+      {
+        "critere": "Correction grammaticale",
+        "description": "Morphosyntaxe, conjugaison, accords, orthographe."
+      },
+      {
+        "critere": "Argumentation (tâche 3)",
+        "description": "Synthèse fidèle des deux documents puis point de vue argumenté."
+      }
+    ]
+  },
+  "tasks": [
+    {
+      "id": "tcf-ee-s01-t1",
+      "task_no": 1,
+      "genre": "courriel amical",
+      "prompt_fr": "Vous venez de déménager dans une nouvelle ville. Écrivez un courriel à votre ami Paul pour lui décrire votre nouveau logement et votre quartier, et invitez-le à venir vous rendre visite. (60 à 120 mots)",
+      "documents": [],
+      "min_words": 60,
+      "max_words": 120,
+      "cefr_target": "A2-B1",
+      "split_hint_fr": null,
+      "expected_points_fr": [
+        "Formule d'appel et de fin adaptées à un ami",
+        "Description du logement (pièces, taille, avantages)",
+        "Description du quartier (commerces, transports, ambiance)",
+        "Invitation avec une date ou une période proposée"
+      ],
+      "useful_expressions_fr": [
+        "Je viens de m'installer à...",
+        "Ce qui me plaît le plus, c'est...",
+        "Ça te dirait de venir...?",
+        "J'ai hâte de te revoir"
+      ],
+      "model_answer_fr": "Salut Paul,\n\nJe t'écris enfin de ma nouvelle ville ! Je viens de m'installer dans un appartement de trois pièces, au deuxième étage d'un immeuble calme. Le salon est très lumineux et j'ai même un petit balcon où je prends mon café le matin. Le quartier est vivant : il y a une boulangerie, un marché le samedi et une station de métro à cinq minutes à pied. Les voisins sont souriants et il y a un grand parc juste derrière l'immeuble.\n\nÇa te dirait de venir passer un week-end chez moi le mois prochain ? Je pourrais te faire visiter la ville. Dis-moi quelles dates te conviennent.\n\nÀ très bientôt,\nAmina",
+      "model_answer_words": 112,
+      "rubric_id": "ee-v1"
+    },
+    {
+      "id": "tcf-ee-s01-t2",
+      "task_no": 2,
+      "genre": "article de blog (récit d'expérience)",
+      "prompt_fr": "Vous avez participé à une course solidaire organisée dans votre ville. Vous écrivez un article sur votre blog pour raconter cette journée, ce que vous avez ressenti et encourager vos lecteurs à participer l'année prochaine. (120 à 150 mots)",
+      "documents": [],
+      "min_words": 120,
+      "max_words": 150,
+      "cefr_target": "B1-B2",
+      "split_hint_fr": null,
+      "expected_points_fr": [
+        "Récit chronologique au passé (passé composé / imparfait)",
+        "Expression des sentiments",
+        "Détails concrets (lieu, nombre de participants, cause soutenue)",
+        "Conclusion incitative adressée aux lecteurs"
+      ],
+      "useful_expressions_fr": [
+        "Dès le départ...",
+        "J'étais à la fois...",
+        "Ce qui m'a le plus marqué...",
+        "Je vous encourage vivement à..."
+      ],
+      "model_answer_fr": "Dimanche dernier, j'ai couru ma première course solidaire, au profit d'une association qui aide les enfants hospitalisés. Nous étions plus de deux mille coureurs sur la ligne de départ, au bord du fleuve. Il faisait frais, mais l'ambiance était chaleureuse : des musiciens jouaient tout au long du parcours et les habitants nous applaudissaient depuis leurs balcons.\n\nJe n'avais jamais couru dix kilomètres. Vers le septième kilomètre, j'étais épuisé et j'ai pensé abandonner. Puis une petite fille m'a tendu un verre d'eau en criant « Courage ! ». Ce geste m'a redonné de l'énergie et j'ai terminé en un peu plus d'une heure.\n\nAu final, la course a permis de récolter quarante mille dollars. Je suis fier d'avoir contribué à ce résultat. L'année prochaine, rejoignez-nous : même en marchant, chaque participant compte !",
+      "model_answer_words": 133,
+      "rubric_id": "ee-v1"
+    },
+    {
+      "id": "tcf-ee-s01-t3",
+      "task_no": 3,
+      "genre": "texte argumentatif (synthèse + opinion)",
+      "prompt_fr": "Le télétravail : progrès ou isolement ? Lisez les deux documents. Dans une première partie, présentez brièvement les deux points de vue (40 à 60 mots). Dans une seconde partie, donnez votre opinion en l'argumentant (80 à 120 mots). (120 à 180 mots au total)",
+      "documents": [
+        {
+          "titre": "Document 1",
+          "texte": "Depuis que je travaille de chez moi trois jours par semaine, je gagne près de deux heures par jour de transport. Je suis plus concentrée, je dors mieux et je peux aller chercher mes enfants à l'école. Mon employeur, lui, constate que l'équipe est plus productive. Pour moi, revenir en arrière serait absurde. — Julie, comptable"
+        },
+        {
+          "titre": "Document 2",
+          "texte": "Le télétravail a ses limites. Les échanges informels à la machine à café, qui font naître de nombreuses idées, disparaissent. Les nouveaux employés ont du mal à apprendre leur métier à distance. Et beaucoup de salariés ne savent plus quand s'arrêter de travailler : la frontière entre vie professionnelle et vie privée s'efface. — Marc, directeur des ressources humaines"
+        }
+      ],
+      "min_words": 120,
+      "max_words": 180,
+      "cefr_target": "B2-C1",
+      "split_hint_fr": "Partie 1 : synthèse des deux documents (40 à 60 mots). Partie 2 : point de vue argumenté (80 à 120 mots).",
+      "expected_points_fr": [
+        "Synthèse neutre des deux positions sans recopier",
+        "Opinion claire annoncée",
+        "Au moins deux arguments illustrés d'exemples",
+        "Connecteurs logiques et conclusion"
+      ],
+      "useful_expressions_fr": [
+        "Selon le premier document...",
+        "En revanche, l'auteur du second...",
+        "À mon avis...",
+        "Certes..., mais...",
+        "En définitive..."
+      ],
+      "model_answer_fr": "Les deux documents présentent des avis opposés sur le télétravail. Pour Julie, il permet de gagner du temps, d'être plus concentrée et de mieux concilier travail et famille. Marc, au contraire, souligne qu'il supprime les échanges spontanés, complique la formation des nouveaux et brouille la frontière entre vie privée et professionnelle.\n\nÀ mon avis, le télétravail est un progrès, à condition de ne pas en abuser. D'abord, éviter des heures de transport améliore la qualité de vie et réduit la pollution. Ensuite, de nombreuses tâches demandent du calme, ce qu'un bureau partagé offre rarement. Certes, le contact humain reste indispensable, surtout pour intégrer les nouveaux collègues. C'est pourquoi une formule mixte, avec deux ou trois jours au bureau, me semble idéale. Enfin, les entreprises devraient fixer des horaires clairs pour protéger le droit à la déconnexion. Ainsi, chacun profiterait des avantages du télétravail sans en subir les inconvénients.",
+      "model_answer_words": 148,
+      "rubric_id": "ee-v1"
+    }
+  ]
+}

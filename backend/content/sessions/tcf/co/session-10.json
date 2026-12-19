@@ -1,0 +1,2526 @@
+{
+  "id": "tcf-co-s10",
+  "exam": "tcf_canada",
+  "skill": "co",
+  "number": 10,
+  "title": "Session 10",
+  "duration_seconds": 2100,
+  "content_version": 1,
+  "status": "draft",
+  "modes": [
+    "entrainement",
+    "examen_blanc"
+  ],
+  "nclc_bands": [
+    {
+      "nclc": 10,
+      "min": 549,
+      "max": 699
+    },
+    {
+      "nclc": 9,
+      "min": 523,
+      "max": 548
+    },
+    {
+      "nclc": 8,
+      "min": 503,
+      "max": 522
+    },
+    {
+      "nclc": 7,
+      "min": 458,
+      "max": 502
+    },
+    {
+      "nclc": 6,
+      "min": 398,
+      "max": 457
+    },
+    {
+      "nclc": 5,
+      "min": 369,
+      "max": 397
+    },
+    {
+      "nclc": 4,
+      "min": 331,
+      "max": 368
+    }
+  ],
+  "calibration": {
+    "cefr_distribution": {
+      "A1": 4,
+      "A2": 6,
+      "B1": 9,
+      "B2": 10,
+      "C1": 6,
+      "C2": 4
+    },
+    "weights": {
+      "A1": 3,
+      "A2": 9,
+      "B1": 15,
+      "B2": 21,
+      "C1": 26,
+      "C2": 33
+    },
+    "max_score": 699,
+    "difficulty_rank": 10,
+    "notes": "Barème approché non officiel (somme = 699). Le score officiel est calculé par France Éducation international."
+  },
+  "audio_rules": {
+    "plays": 1,
+    "pause_between_items_s": 5,
+    "voices": {
+      "F1": "femme adulte",
+      "F2": "femme jeune",
+      "H1": "homme adulte",
+      "H2": "homme jeune",
+      "N": "narrateur, annonce ou journaliste"
+    }
+  },
+  "items": [
+    {
+      "id": "tcf-co-s10-q01",
+      "position": 1,
+      "cefr": "A1",
+      "nclc_hint": "NCLC 1-2",
+      "weight": 3,
+      "document": {
+        "kind": "image",
+        "title": null,
+        "text": null,
+        "image": {
+          "file": "images/co/tcf-co-s10-q01.webp",
+          "description": "Une femme sur un balcon arrose des pots de fleurs avec un arrosoir vert."
+        }
+      },
+      "audio": {
+        "file": "audio/co/tcf-co-s10-q01.m4a",
+        "seconds": 15,
+        "transcript": "N : Regardez l'image. Quelle proposition correspond à l'image ?\nN : A. La femme lave sa voiture.\nN : B. La femme repasse une chemise.\nN : C. La femme fait du vélo.\nN : D. La femme arrose des fleurs.",
+        "script": [
+          {
+            "voix": "N",
+            "texte": "Regardez l'image. Quelle proposition correspond à l'image ?"
+          },
+          {
+            "voix": "N",
+            "texte": "A. La femme lave sa voiture."
+          },
+          {
+            "voix": "N",
+            "texte": "B. La femme repasse une chemise."
+          },
+          {
+            "voix": "N",
+            "texte": "C. La femme fait du vélo."
+          },
+          {
+            "voix": "N",
+            "texte": "D. La femme arrose des fleurs."
+          }
+        ],
+        "context": "Image : une femme qui arrose des fleurs.",
+        "ambiance": null,
+        "speakers": 1,
+        "accents": [
+          "fr-FR"
+        ],
+        "plays": 1
+      },
+      "choices_spoken": true,
+      "stem": "Regardez l'image. Quelle proposition correspond à l'image ?",
+      "choices": [
+        {
+          "label": "A",
+          "text": "La femme lave sa voiture."
+        },
+        {
+          "label": "B",
+          "text": "La femme repasse une chemise."
+        },
+        {
+          "label": "C",
+          "text": "La femme fait du vélo."
+        },
+        {
+          "label": "D",
+          "text": "La femme arrose des fleurs."
+        }
+      ],
+      "answer": "D",
+      "explanation_fr": "Une femme tient un arrosoir au-dessus de pots de fleurs.",
+      "explanation_en": null,
+      "rule_fr": "Identifiez le lieu, les personnes et ce qu'elles font avant d'écouter ou de lire les propositions.",
+      "tags": [
+        "situation"
+      ],
+      "author": "claude-contenu-v1",
+      "review_status": "to_review"
+    },
+    {
+      "id": "tcf-co-s10-q02",
+      "position": 2,
+      "cefr": "A1",
+      "nclc_hint": "NCLC 1-2",
+      "weight": 3,
+      "document": {
+        "kind": "image",
+        "title": null,
+        "text": null,
+        "image": {
+          "file": "images/co/tcf-co-s10-q02.webp",
+          "description": "Deux enfants en tuque et manteau construisent un bonhomme de neige dans un parc."
+        }
+      },
+      "audio": {
+        "file": "audio/co/tcf-co-s10-q02.m4a",
+        "seconds": 16,
+        "transcript": "N : Regardez l'image. Quelle proposition correspond à l'image ?\nN : A. Les enfants regardent la télévision.\nN : B. Les enfants nagent dans un lac.\nN : C. Les enfants font un bonhomme de neige.\nN : D. Les enfants font leurs devoirs.",
+        "script": [
+          {
+            "voix": "N",
+            "texte": "Regardez l'image. Quelle proposition correspond à l'image ?"
+          },
+          {
+            "voix": "N",
+            "texte": "A. Les enfants regardent la télévision."
+          },
+          {
+            "voix": "N",
+            "texte": "B. Les enfants nagent dans un lac."
+          },
+          {
+            "voix": "N",
+            "texte": "C. Les enfants font un bonhomme de neige."
+          },
+          {
+            "voix": "N",
+            "texte": "D. Les enfants font leurs devoirs."
+          }
+        ],
+        "context": "Image : deux enfants qui font un bonhomme de neige.",
+        "ambiance": null,
+        "speakers": 1,
+        "accents": [
+          "fr-FR"
+        ],
+        "plays": 1
+      },
+      "choices_spoken": true,
+      "stem": "Regardez l'image. Quelle proposition correspond à l'image ?",
+      "choices": [
+        {
+          "label": "A",
+          "text": "Les enfants regardent la télévision."
+        },
+        {
+          "label": "B",
+          "text": "Les enfants nagent dans un lac."
+        },
+        {
+          "label": "C",
+          "text": "Les enfants font un bonhomme de neige."
+        },
+        {
+          "label": "D",
+          "text": "Les enfants font leurs devoirs."
+        }
+      ],
+      "answer": "C",
+      "explanation_fr": "Deux enfants en manteau roulent de grosses boules de neige.",
+      "explanation_en": null,
+      "rule_fr": "Identifiez le lieu, les personnes et ce qu'elles font avant d'écouter ou de lire les propositions.",
+      "tags": [
+        "situation"
+      ],
+      "author": "claude-contenu-v1",
+      "review_status": "to_review"
+    },
+    {
+      "id": "tcf-co-s10-q03",
+      "position": 3,
+      "cefr": "A1",
+      "nclc_hint": "NCLC 1-2",
+      "weight": 3,
+      "document": {
+        "kind": "image",
+        "title": null,
+        "text": null,
+        "image": {
+          "file": "images/co/tcf-co-s10-q03.webp",
+          "description": "Un homme tend une carte bancaire à une caissière dans un supermarché."
+        }
+      },
+      "audio": {
+        "file": "audio/co/tcf-co-s10-q03.m4a",
+        "seconds": 14,
+        "transcript": "N : Regardez l'image. Quelle proposition correspond à l'image ?\nN : A. L'homme dort sur un banc.\nN : B. L'homme court dans la rue.\nN : C. L'homme paie à la caisse.\nN : D. L'homme cuisine un repas.",
+        "script": [
+          {
+            "voix": "N",
+            "texte": "Regardez l'image. Quelle proposition correspond à l'image ?"
+          },
+          {
+            "voix": "N",
+            "texte": "A. L'homme dort sur un banc."
+          },
+          {
+            "voix": "N",
+            "texte": "B. L'homme court dans la rue."
+          },
+          {
+            "voix": "N",
+            "texte": "C. L'homme paie à la caisse."
+          },
+          {
+            "voix": "N",
+            "texte": "D. L'homme cuisine un repas."
+          }
+        ],
+        "context": "Image : un homme qui paie à la caisse.",
+        "ambiance": null,
+        "speakers": 1,
+        "accents": [
+          "fr-FR"
+        ],
+        "plays": 1
+      },
+      "choices_spoken": true,
+      "stem": "Regardez l'image. Quelle proposition correspond à l'image ?",
+      "choices": [
+        {
+          "label": "A",
+          "text": "L'homme dort sur un banc."
+        },
+        {
+          "label": "B",
+          "text": "L'homme court dans la rue."
+        },
+        {
+          "label": "C",
+          "text": "L'homme paie à la caisse."
+        },
+        {
+          "label": "D",
+          "text": "L'homme cuisine un repas."
+        }
+      ],
+      "answer": "C",
+      "explanation_fr": "Un homme tend sa carte à une caissière.",
+      "explanation_en": null,
+      "rule_fr": "Identifiez le lieu, les personnes et ce qu'elles font avant d'écouter ou de lire les propositions.",
+      "tags": [
+        "situation"
+      ],
+      "author": "claude-contenu-v1",
+      "review_status": "to_review"
+    },
+    {
+      "id": "tcf-co-s10-q04",
+      "position": 4,
+      "cefr": "A1",
+      "nclc_hint": "NCLC 1-2",
+      "weight": 3,
+      "document": {
+        "kind": "image",
+        "title": null,
+        "text": null,
+        "image": {
+          "file": "images/co/tcf-co-s10-q04.webp",
+          "description": "Un père, une mère et deux enfants partagent un repas autour d'une table de cuisine."
+        }
+      },
+      "audio": {
+        "file": "audio/co/tcf-co-s10-q04.m4a",
+        "seconds": 15,
+        "transcript": "N : Regardez l'image. Quelle proposition correspond à l'image ?\nN : A. La famille prend l'avion.\nN : B. La famille fait du camping.\nN : C. La famille mange ensemble.\nN : D. La famille regarde un match au stade.",
+        "script": [
+          {
+            "voix": "N",
+            "texte": "Regardez l'image. Quelle proposition correspond à l'image ?"
+          },
+          {
+            "voix": "N",
+            "texte": "A. La famille prend l'avion."
+          },
+          {
+            "voix": "N",
+            "texte": "B. La famille fait du camping."
+          },
+          {
+            "voix": "N",
+            "texte": "C. La famille mange ensemble."
+          },
+          {
+            "voix": "N",
+            "texte": "D. La famille regarde un match au stade."
+          }
+        ],
+        "context": "Image : une famille qui mange à table.",
+        "ambiance": null,
+        "speakers": 1,
+        "accents": [
+          "fr-FR"
+        ],
+        "plays": 1
+      },
+      "choices_spoken": true,
+      "stem": "Regardez l'image. Quelle proposition correspond à l'image ?",
+      "choices": [
+        {
+          "label": "A",
+          "text": "La famille prend l'avion."
+        },
+        {
+          "label": "B",
+          "text": "La famille fait du camping."
+        },
+        {
+          "label": "C",
+          "text": "La famille mange ensemble."
+        },
+        {
+          "label": "D",
+          "text": "La famille regarde un match au stade."
+        }
+      ],
+      "answer": "C",
+      "explanation_fr": "Quatre personnes autour d'une table avec des assiettes.",
+      "explanation_en": null,
+      "rule_fr": "Identifiez le lieu, les personnes et ce qu'elles font avant d'écouter ou de lire les propositions.",
+      "tags": [
+        "situation"
+      ],
+      "author": "claude-contenu-v1",
+      "review_status": "to_review"
+    },
+    {
+      "id": "tcf-co-s10-q05",
+      "position": 5,
+      "cefr": "A2",
+      "nclc_hint": "NCLC 3-4",
+      "weight": 9,
+      "document": null,
+      "audio": {
+        "file": "audio/co/tcf-co-s10-q05.m4a",
+        "seconds": 25,
+        "transcript": "H2 : Deux billets pour le film de 20 heures, s'il vous plaît.\nF1 : Désolée, c'est complet. Il reste des places à 21 h 30.\nN : Pourquoi l'homme ne peut-il pas voir le film à 20 heures ?\nN : A. Le film est annulé.\nN : B. Le cinéma est fermé.\nN : C. Il n'y a plus de places.\nN : D. Les billets sont trop chers.",
+        "script": [
+          {
+            "voix": "H2",
+            "texte": "Deux billets pour le film de 20 heures, s'il vous plaît."
+          },
+          {
+            "voix": "F1",
+            "texte": "Désolée, c'est complet. Il reste des places à 21 h 30."
+          },
+          {
+            "voix": "N",
+            "texte": "Pourquoi l'homme ne peut-il pas voir le film à 20 heures ?"
+          },
+          {
+            "voix": "N",
+            "texte": "A. Le film est annulé."
+          },
+          {
+            "voix": "N",
+            "texte": "B. Le cinéma est fermé."
+          },
+          {
+            "voix": "N",
+            "texte": "C. Il n'y a plus de places."
+          },
+          {
+            "voix": "N",
+            "texte": "D. Les billets sont trop chers."
+          }
+        ],
+        "context": "Au guichet du cinéma.",
+        "ambiance": null,
+        "speakers": 3,
+        "accents": [
+          "fr-FR"
+        ],
+        "plays": 1
+      },
+      "choices_spoken": true,
+      "stem": "Pourquoi l'homme ne peut-il pas voir le film à 20 heures ?",
+      "choices": [
+        {
+          "label": "A",
+          "text": "Le film est annulé."
+        },
+        {
+          "label": "B",
+          "text": "Le cinéma est fermé."
+        },
+        {
+          "label": "C",
+          "text": "Il n'y a plus de places."
+        },
+        {
+          "label": "D",
+          "text": "Les billets sont trop chers."
+        }
+      ],
+      "answer": "C",
+      "explanation_fr": "« C'est complet ».",
+      "explanation_en": null,
+      "rule_fr": "Relisez la phrase précise : les distracteurs reprennent des mots du texte avec un sens différent.",
+      "tags": [
+        "detail"
+      ],
+      "author": "claude-contenu-v1",
+      "review_status": "to_review"
+    },
+    {
+      "id": "tcf-co-s10-q06",
+      "position": 6,
+      "cefr": "A2",
+      "nclc_hint": "NCLC 3-4",
+      "weight": 9,
+      "document": null,
+      "audio": {
+        "file": "audio/co/tcf-co-s10-q06.m4a",
+        "seconds": 14,
+        "transcript": "F2 : Combien coûtent les mangues ?\nH1 : Deux dollars pièce, ou cinq dollars les trois.\nN : Combien coûtent trois mangues ?\nN : A. Deux dollars.\nN : B. Six dollars.\nN : C. Cinq dollars.\nN : D. Trois dollars.",
+        "script": [
+          {
+            "voix": "F2",
+            "texte": "Combien coûtent les mangues ?"
+          },
+          {
+            "voix": "H1",
+            "texte": "Deux dollars pièce, ou cinq dollars les trois."
+          },
+          {
+            "voix": "N",
+            "texte": "Combien coûtent trois mangues ?"
+          },
+          {
+            "voix": "N",
+            "texte": "A. Deux dollars."
+          },
+          {
+            "voix": "N",
+            "texte": "B. Six dollars."
+          },
+          {
+            "voix": "N",
+            "texte": "C. Cinq dollars."
+          },
+          {
+            "voix": "N",
+            "texte": "D. Trois dollars."
+          }
+        ],
+        "context": "Au marché.",
+        "ambiance": null,
+        "speakers": 3,
+        "accents": [
+          "fr-FR"
+        ],
+        "plays": 1
+      },
+      "choices_spoken": true,
+      "stem": "Combien coûtent trois mangues ?",
+      "choices": [
+        {
+          "label": "A",
+          "text": "Deux dollars."
+        },
+        {
+          "label": "B",
+          "text": "Six dollars."
+        },
+        {
+          "label": "C",
+          "text": "Cinq dollars."
+        },
+        {
+          "label": "D",
+          "text": "Trois dollars."
+        }
+      ],
+      "answer": "C",
+      "explanation_fr": "« Cinq dollars les trois ».",
+      "explanation_en": null,
+      "rule_fr": "Relisez la phrase précise : les distracteurs reprennent des mots du texte avec un sens différent.",
+      "tags": [
+        "detail"
+      ],
+      "author": "claude-contenu-v1",
+      "review_status": "to_review"
+    },
+    {
+      "id": "tcf-co-s10-q07",
+      "position": 7,
+      "cefr": "A2",
+      "nclc_hint": "NCLC 3-4",
+      "weight": 9,
+      "document": null,
+      "audio": {
+        "file": "audio/co/tcf-co-s10-q07.m4a",
+        "seconds": 20,
+        "transcript": "F1 : Salut Marc, c'est Aïcha. Je suis malade, je ne viendrai pas au cours de danse ce soir. À jeudi !\nN : Pourquoi Aïcha ne va-t-elle pas au cours ?\nN : A. Elle travaille.\nN : B. Elle est malade.\nN : C. Elle n'aime pas danser.\nN : D. Le cours est annulé.",
+        "script": [
+          {
+            "voix": "F1",
+            "texte": "Salut Marc, c'est Aïcha. Je suis malade, je ne viendrai pas au cours de danse ce soir. À jeudi !"
+          },
+          {
+            "voix": "N",
+            "texte": "Pourquoi Aïcha ne va-t-elle pas au cours ?"
+          },
+          {
+            "voix": "N",
+            "texte": "A. Elle travaille."
+          },
+          {
+            "voix": "N",
+            "texte": "B. Elle est malade."
+          },
+          {
+            "voix": "N",
+            "texte": "C. Elle n'aime pas danser."
+          },
+          {
+            "voix": "N",
+            "texte": "D. Le cours est annulé."
+          }
+        ],
+        "context": "Message sur un répondeur.",
+        "ambiance": null,
+        "speakers": 2,
+        "accents": [
+          "fr-FR"
+        ],
+        "plays": 1
+      },
+      "choices_spoken": true,
+      "stem": "Pourquoi Aïcha ne va-t-elle pas au cours ?",
+      "choices": [
+        {
+          "label": "A",
+          "text": "Elle travaille."
+        },
+        {
+          "label": "B",
+          "text": "Elle est malade."
+        },
+        {
+          "label": "C",
+          "text": "Elle n'aime pas danser."
+        },
+        {
+          "label": "D",
+          "text": "Le cours est annulé."
+        }
+      ],
+      "answer": "B",
+      "explanation_fr": "« Je suis malade ».",
+      "explanation_en": null,
+      "rule_fr": "Relisez la phrase précise : les distracteurs reprennent des mots du texte avec un sens différent.",
+      "tags": [
+        "detail"
+      ],
+      "author": "claude-contenu-v1",
+      "review_status": "to_review"
+    },
+    {
+      "id": "tcf-co-s10-q08",
+      "position": 8,
+      "cefr": "A2",
+      "nclc_hint": "NCLC 3-4",
+      "weight": 9,
+      "document": null,
+      "audio": {
+        "file": "audio/co/tcf-co-s10-q08.m4a",
+        "seconds": 16,
+        "transcript": "N : Prochaine station : Berri-UQAM. Correspondance avec les lignes jaune et orange.\nN : Que peut-on faire à la prochaine station ?\nN : A. Acheter des billets.\nN : B. Changer de ligne.\nN : C. Sortir seulement.\nN : D. Prendre le train pour l'aéroport.",
+        "script": [
+          {
+            "voix": "N",
+            "texte": "Prochaine station : Berri-UQAM. Correspondance avec les lignes jaune et orange."
+          },
+          {
+            "voix": "N",
+            "texte": "Que peut-on faire à la prochaine station ?"
+          },
+          {
+            "voix": "N",
+            "texte": "A. Acheter des billets."
+          },
+          {
+            "voix": "N",
+            "texte": "B. Changer de ligne."
+          },
+          {
+            "voix": "N",
+            "texte": "C. Sortir seulement."
+          },
+          {
+            "voix": "N",
+            "texte": "D. Prendre le train pour l'aéroport."
+          }
+        ],
+        "context": "Dans le métro.",
+        "ambiance": "métro",
+        "speakers": 1,
+        "accents": [
+          "fr-FR"
+        ],
+        "plays": 1
+      },
+      "choices_spoken": true,
+      "stem": "Que peut-on faire à la prochaine station ?",
+      "choices": [
+        {
+          "label": "A",
+          "text": "Acheter des billets."
+        },
+        {
+          "label": "B",
+          "text": "Changer de ligne."
+        },
+        {
+          "label": "C",
+          "text": "Sortir seulement."
+        },
+        {
+          "label": "D",
+          "text": "Prendre le train pour l'aéroport."
+        }
+      ],
+      "answer": "B",
+      "explanation_fr": "« Correspondance avec les lignes jaune et orange ».",
+      "explanation_en": null,
+      "rule_fr": "Relisez la phrase précise : les distracteurs reprennent des mots du texte avec un sens différent.",
+      "tags": [
+        "detail"
+      ],
+      "author": "claude-contenu-v1",
+      "review_status": "to_review"
+    },
+    {
+      "id": "tcf-co-s10-q09",
+      "position": 9,
+      "cefr": "A2",
+      "nclc_hint": "NCLC 3-4",
+      "weight": 9,
+      "document": null,
+      "audio": {
+        "file": "audio/co/tcf-co-s10-q09.m4a",
+        "seconds": 20,
+        "transcript": "H1 : Qu'est-ce que je vous fais aujourd'hui ?\nF2 : Juste couper un peu les pointes, s'il vous plaît. Je veux garder les cheveux longs.\nN : Que veut la cliente ?\nN : A. Avoir les cheveux courts.\nN : B. Changer de couleur.\nN : C. Couper légèrement ses cheveux.\nN : D. Se faire tresser.",
+        "script": [
+          {
+            "voix": "H1",
+            "texte": "Qu'est-ce que je vous fais aujourd'hui ?"
+          },
+          {
+            "voix": "F2",
+            "texte": "Juste couper un peu les pointes, s'il vous plaît. Je veux garder les cheveux longs."
+          },
+          {
+            "voix": "N",
+            "texte": "Que veut la cliente ?"
+          },
+          {
+            "voix": "N",
+            "texte": "A. Avoir les cheveux courts."
+          },
+          {
+            "voix": "N",
+            "texte": "B. Changer de couleur."
+          },
+          {
+            "voix": "N",
+            "texte": "C. Couper légèrement ses cheveux."
+          },
+          {
+            "voix": "N",
+            "texte": "D. Se faire tresser."
+          }
+        ],
+        "context": "Chez le coiffeur.",
+        "ambiance": null,
+        "speakers": 3,
+        "accents": [
+          "fr-FR"
+        ],
+        "plays": 1
+      },
+      "choices_spoken": true,
+      "stem": "Que veut la cliente ?",
+      "choices": [
+        {
+          "label": "A",
+          "text": "Avoir les cheveux courts."
+        },
+        {
+          "label": "B",
+          "text": "Changer de couleur."
+        },
+        {
+          "label": "C",
+          "text": "Couper légèrement ses cheveux."
+        },
+        {
+          "label": "D",
+          "text": "Se faire tresser."
+        }
+      ],
+      "answer": "C",
+      "explanation_fr": "« Juste couper un peu les pointes ».",
+      "explanation_en": null,
+      "rule_fr": "Relisez la phrase précise : les distracteurs reprennent des mots du texte avec un sens différent.",
+      "tags": [
+        "detail"
+      ],
+      "author": "claude-contenu-v1",
+      "review_status": "to_review"
+    },
+    {
+      "id": "tcf-co-s10-q10",
+      "position": 10,
+      "cefr": "A2",
+      "nclc_hint": "NCLC 3-4",
+      "weight": 9,
+      "document": null,
+      "audio": {
+        "file": "audio/co/tcf-co-s10-q10.m4a",
+        "seconds": 18,
+        "transcript": "H2 : Tu viens manger avec nous à midi ?\nF1 : Non merci, j'ai apporté mon repas. Je mange à mon bureau aujourd'hui.\nN : Où la femme va-t-elle manger ?\nN : A. À son bureau.\nN : B. Chez elle.\nN : C. Au restaurant.\nN : D. À la cafétéria.",
+        "script": [
+          {
+            "voix": "H2",
+            "texte": "Tu viens manger avec nous à midi ?"
+          },
+          {
+            "voix": "F1",
+            "texte": "Non merci, j'ai apporté mon repas. Je mange à mon bureau aujourd'hui."
+          },
+          {
+            "voix": "N",
+            "texte": "Où la femme va-t-elle manger ?"
+          },
+          {
+            "voix": "N",
+            "texte": "A. À son bureau."
+          },
+          {
+            "voix": "N",
+            "texte": "B. Chez elle."
+          },
+          {
+            "voix": "N",
+            "texte": "C. Au restaurant."
+          },
+          {
+            "voix": "N",
+            "texte": "D. À la cafétéria."
+          }
+        ],
+        "context": "Au bureau.",
+        "ambiance": null,
+        "speakers": 3,
+        "accents": [
+          "fr-FR"
+        ],
+        "plays": 1
+      },
+      "choices_spoken": true,
+      "stem": "Où la femme va-t-elle manger ?",
+      "choices": [
+        {
+          "label": "A",
+          "text": "À son bureau."
+        },
+        {
+          "label": "B",
+          "text": "Chez elle."
+        },
+        {
+          "label": "C",
+          "text": "Au restaurant."
+        },
+        {
+          "label": "D",
+          "text": "À la cafétéria."
+        }
+      ],
+      "answer": "A",
+      "explanation_fr": "« Je mange à mon bureau ».",
+      "explanation_en": null,
+      "rule_fr": "Relisez la phrase précise : les distracteurs reprennent des mots du texte avec un sens différent.",
+      "tags": [
+        "detail"
+      ],
+      "author": "claude-contenu-v1",
+      "review_status": "to_review"
+    },
+    {
+      "id": "tcf-co-s10-q11",
+      "position": 11,
+      "cefr": "B1",
+      "nclc_hint": "NCLC 5-6",
+      "weight": 15,
+      "document": null,
+      "audio": {
+        "file": "audio/co/tcf-co-s10-q11.m4a",
+        "seconds": 16,
+        "transcript": "H1 : Bonjour Madame Nkoulou, ici le garage Dupuis. Votre voiture est prête, mais en changeant les pneus, nous avons remarqué que les freins sont usés. Rappelez-nous pour savoir si vous voulez qu'on les change aussi.",
+        "script": [
+          {
+            "voix": "H1",
+            "texte": "Bonjour Madame Nkoulou, ici le garage Dupuis. Votre voiture est prête, mais en changeant les pneus, nous avons remarqué que les freins sont usés. Rappelez-nous pour savoir si vous voulez qu'on les change aussi."
+          }
+        ],
+        "context": "Message d'un garage.",
+        "ambiance": null,
+        "speakers": 1,
+        "accents": [
+          "fr-FR"
+        ],
+        "plays": 1
+      },
+      "choices_spoken": false,
+      "stem": "Pourquoi le garagiste appelle-t-il ?",
+      "choices": [
+        {
+          "label": "A",
+          "text": "Pour annoncer que la voiture n'est pas réparable."
+        },
+        {
+          "label": "B",
+          "text": "Pour demander l'accord de la cliente pour une réparation supplémentaire."
+        },
+        {
+          "label": "C",
+          "text": "Pour proposer une voiture de location."
+        },
+        {
+          "label": "D",
+          "text": "Pour demander un paiement en retard."
+        }
+      ],
+      "answer": "B",
+      "explanation_fr": "« Rappelez-nous pour savoir si vous voulez qu'on les change aussi ».",
+      "explanation_en": null,
+      "rule_fr": "Demandez-vous pourquoi le texte a été écrit ou dit : informer, demander, refuser, convaincre, avertir...",
+      "tags": [
+        "intention"
+      ],
+      "author": "claude-contenu-v1",
+      "review_status": "to_review"
+    },
+    {
+      "id": "tcf-co-s10-q12",
+      "position": 12,
+      "cefr": "B1",
+      "nclc_hint": "NCLC 5-6",
+      "weight": 15,
+      "document": null,
+      "audio": {
+        "file": "audio/co/tcf-co-s10-q12.m4a",
+        "seconds": 14,
+        "transcript": "F2 : Tu as fini le travail de groupe ?\nH2 : Presque. Il me manque la conclusion, mais Karim ne m'a toujours pas envoyé sa partie. Sans elle, je ne peux rien conclure.",
+        "script": [
+          {
+            "voix": "F2",
+            "texte": "Tu as fini le travail de groupe ?"
+          },
+          {
+            "voix": "H2",
+            "texte": "Presque. Il me manque la conclusion, mais Karim ne m'a toujours pas envoyé sa partie. Sans elle, je ne peux rien conclure."
+          }
+        ],
+        "context": "Entre étudiants.",
+        "ambiance": null,
+        "speakers": 2,
+        "accents": [
+          "fr-FR"
+        ],
+        "plays": 1
+      },
+      "choices_spoken": false,
+      "stem": "Qu'est-ce qui empêche l'étudiant de terminer ?",
+      "choices": [
+        {
+          "label": "A",
+          "text": "Il n'a pas d'ordinateur."
+        },
+        {
+          "label": "B",
+          "text": "Il est malade."
+        },
+        {
+          "label": "C",
+          "text": "Il ne comprend pas le sujet."
+        },
+        {
+          "label": "D",
+          "text": "Il attend la partie d'un camarade."
+        }
+      ],
+      "answer": "D",
+      "explanation_fr": "« Karim ne m'a toujours pas envoyé sa partie ».",
+      "explanation_en": null,
+      "rule_fr": "Relisez la phrase précise : les distracteurs reprennent des mots du texte avec un sens différent.",
+      "tags": [
+        "detail"
+      ],
+      "author": "claude-contenu-v1",
+      "review_status": "to_review"
+    },
+    {
+      "id": "tcf-co-s10-q13",
+      "position": 13,
+      "cefr": "B1",
+      "nclc_hint": "NCLC 5-6",
+      "weight": 15,
+      "document": null,
+      "audio": {
+        "file": "audio/co/tcf-co-s10-q13.m4a",
+        "seconds": 13,
+        "transcript": "N : Chers clients, un portefeuille noir a été trouvé près de la fontaine du deuxième étage. Son propriétaire peut le récupérer au comptoir d'information, avec une pièce d'identité.",
+        "script": [
+          {
+            "voix": "N",
+            "texte": "Chers clients, un portefeuille noir a été trouvé près de la fontaine du deuxième étage. Son propriétaire peut le récupérer au comptoir d'information, avec une pièce d'identité."
+          }
+        ],
+        "context": "Annonce dans un centre commercial.",
+        "ambiance": "centre commercial",
+        "speakers": 1,
+        "accents": [
+          "fr-FR"
+        ],
+        "plays": 1
+      },
+      "choices_spoken": false,
+      "stem": "Pourquoi fait-on cette annonce ?",
+      "choices": [
+        {
+          "label": "A",
+          "text": "Un magasin ferme."
+        },
+        {
+          "label": "B",
+          "text": "Il y a une promotion."
+        },
+        {
+          "label": "C",
+          "text": "Un objet perdu a été retrouvé."
+        },
+        {
+          "label": "D",
+          "text": "Un enfant a perdu ses parents."
+        }
+      ],
+      "answer": "C",
+      "explanation_fr": "« Un portefeuille noir a été trouvé ».",
+      "explanation_en": null,
+      "rule_fr": "Identifiez le lieu, les personnes et ce qu'elles font avant d'écouter ou de lire les propositions.",
+      "tags": [
+        "situation"
+      ],
+      "author": "claude-contenu-v1",
+      "review_status": "to_review"
+    },
+    {
+      "id": "tcf-co-s10-q14",
+      "position": 14,
+      "cefr": "B1",
+      "nclc_hint": "NCLC 5-6",
+      "weight": 15,
+      "document": null,
+      "audio": {
+        "file": "audio/co/tcf-co-s10-q14.m4a",
+        "seconds": 12,
+        "transcript": "H1 : Votre tension est un peu élevée. Je vous conseille de réduire le sel et de marcher trente minutes par jour. On en reparle dans trois mois.",
+        "script": [
+          {
+            "voix": "H1",
+            "texte": "Votre tension est un peu élevée. Je vous conseille de réduire le sel et de marcher trente minutes par jour. On en reparle dans trois mois."
+          }
+        ],
+        "context": "Chez le médecin.",
+        "ambiance": null,
+        "speakers": 1,
+        "accents": [
+          "fr-FR"
+        ],
+        "plays": 1
+      },
+      "choices_spoken": false,
+      "stem": "Que conseille le médecin ?",
+      "choices": [
+        {
+          "label": "A",
+          "text": "Aller à l'hôpital."
+        },
+        {
+          "label": "B",
+          "text": "Prendre des médicaments immédiatement."
+        },
+        {
+          "label": "C",
+          "text": "Changer certaines habitudes de vie."
+        },
+        {
+          "label": "D",
+          "text": "Revenir dans une semaine."
+        }
+      ],
+      "answer": "C",
+      "explanation_fr": "Réduire le sel, marcher : des changements d'habitudes.",
+      "explanation_en": null,
+      "rule_fr": "Cherchez l'idée qui résume tout le document, pas un détail.",
+      "tags": [
+        "idee_principale"
+      ],
+      "author": "claude-contenu-v1",
+      "review_status": "to_review"
+    },
+    {
+      "id": "tcf-co-s10-q15",
+      "position": 15,
+      "cefr": "B1",
+      "nclc_hint": "NCLC 5-6",
+      "weight": 15,
+      "document": null,
+      "audio": {
+        "file": "audio/co/tcf-co-s10-q15.m4a",
+        "seconds": 12,
+        "transcript": "F1 : Demain, ciel ensoleillé le matin, mais des orages sont attendus en fin d'après-midi. Si vous prévoyez une activité à l'extérieur, faites-la plutôt avant 15 heures.",
+        "script": [
+          {
+            "voix": "F1",
+            "texte": "Demain, ciel ensoleillé le matin, mais des orages sont attendus en fin d'après-midi. Si vous prévoyez une activité à l'extérieur, faites-la plutôt avant 15 heures."
+          }
+        ],
+        "context": "Bulletin météo.",
+        "ambiance": "radio",
+        "speakers": 1,
+        "accents": [
+          "fr-FR"
+        ],
+        "plays": 1
+      },
+      "choices_spoken": false,
+      "stem": "Quel conseil donne la présentatrice ?",
+      "choices": [
+        {
+          "label": "A",
+          "text": "Prendre un parapluie le matin."
+        },
+        {
+          "label": "B",
+          "text": "Rester chez soi toute la journée."
+        },
+        {
+          "label": "C",
+          "text": "Sortir en fin d'après-midi."
+        },
+        {
+          "label": "D",
+          "text": "Faire les activités extérieures le matin ou en début d'après-midi."
+        }
+      ],
+      "answer": "D",
+      "explanation_fr": "« Faites-la plutôt avant 15 heures ».",
+      "explanation_en": null,
+      "rule_fr": "Relisez la phrase précise : les distracteurs reprennent des mots du texte avec un sens différent.",
+      "tags": [
+        "detail"
+      ],
+      "author": "claude-contenu-v1",
+      "review_status": "to_review"
+    },
+    {
+      "id": "tcf-co-s10-q16",
+      "position": 16,
+      "cefr": "B1",
+      "nclc_hint": "NCLC 5-6",
+      "weight": 15,
+      "document": null,
+      "audio": {
+        "file": "audio/co/tcf-co-s10-q16.m4a",
+        "seconds": 14,
+        "transcript": "F2 : Votre valise pèse 27 kilos. La limite est de 23.\nH1 : Ah… Je peux mettre des choses dans mon sac à dos ?\nF2 : Bien sûr, sinon c'est 75 dollars de supplément.",
+        "script": [
+          {
+            "voix": "F2",
+            "texte": "Votre valise pèse 27 kilos. La limite est de 23."
+          },
+          {
+            "voix": "H1",
+            "texte": "Ah… Je peux mettre des choses dans mon sac à dos ?"
+          },
+          {
+            "voix": "F2",
+            "texte": "Bien sûr, sinon c'est 75 dollars de supplément."
+          }
+        ],
+        "context": "Au comptoir d'une compagnie aérienne.",
+        "ambiance": null,
+        "speakers": 2,
+        "accents": [
+          "fr-FR"
+        ],
+        "plays": 1
+      },
+      "choices_spoken": false,
+      "stem": "Que va probablement faire l'homme ?",
+      "choices": [
+        {
+          "label": "A",
+          "text": "Déplacer des affaires dans son bagage à main."
+        },
+        {
+          "label": "B",
+          "text": "Laisser sa valise."
+        },
+        {
+          "label": "C",
+          "text": "Payer 75 dollars."
+        },
+        {
+          "label": "D",
+          "text": "Acheter une nouvelle valise."
+        }
+      ],
+      "answer": "A",
+      "explanation_fr": "Il propose de mettre des choses dans son sac à dos.",
+      "explanation_en": null,
+      "rule_fr": "La réponse n'est pas écrite telle quelle : déduisez-la des indices (ton, contexte, connecteurs).",
+      "tags": [
+        "inference"
+      ],
+      "author": "claude-contenu-v1",
+      "review_status": "to_review"
+    },
+    {
+      "id": "tcf-co-s10-q17",
+      "position": 17,
+      "cefr": "B1",
+      "nclc_hint": "NCLC 5-6",
+      "weight": 15,
+      "document": null,
+      "audio": {
+        "file": "audio/co/tcf-co-s10-q17.m4a",
+        "seconds": 14,
+        "transcript": "N : Chers parents, en raison de la tempête, l'école sera fermée demain. Les cours seront donnés en ligne de 9 heures à midi. Les élèves recevront les liens par courriel.",
+        "script": [
+          {
+            "voix": "N",
+            "texte": "Chers parents, en raison de la tempête, l'école sera fermée demain. Les cours seront donnés en ligne de 9 heures à midi. Les élèves recevront les liens par courriel."
+          }
+        ],
+        "context": "Message d'une école.",
+        "ambiance": null,
+        "speakers": 1,
+        "accents": [
+          "fr-FR"
+        ],
+        "plays": 1
+      },
+      "choices_spoken": false,
+      "stem": "Comment les cours auront-ils lieu demain ?",
+      "choices": [
+        {
+          "label": "A",
+          "text": "À l'école, l'après-midi."
+        },
+        {
+          "label": "B",
+          "text": "Dans une autre école."
+        },
+        {
+          "label": "C",
+          "text": "Ils sont annulés."
+        },
+        {
+          "label": "D",
+          "text": "À distance, par Internet."
+        }
+      ],
+      "answer": "D",
+      "explanation_fr": "« Les cours seront donnés en ligne ».",
+      "explanation_en": null,
+      "rule_fr": "Relisez la phrase précise : les distracteurs reprennent des mots du texte avec un sens différent.",
+      "tags": [
+        "detail"
+      ],
+      "author": "claude-contenu-v1",
+      "review_status": "to_review"
+    },
+    {
+      "id": "tcf-co-s10-q18",
+      "position": 18,
+      "cefr": "B1",
+      "nclc_hint": "NCLC 5-6",
+      "weight": 15,
+      "document": null,
+      "audio": {
+        "file": "audio/co/tcf-co-s10-q18.m4a",
+        "seconds": 14,
+        "transcript": "F1 : Tu as essayé le nouveau marché du samedi ?\nF2 : Oui ! Les légumes viennent directement des fermes de la région. C'est un peu plus cher qu'au supermarché, mais tellement plus frais.",
+        "script": [
+          {
+            "voix": "F1",
+            "texte": "Tu as essayé le nouveau marché du samedi ?"
+          },
+          {
+            "voix": "F2",
+            "texte": "Oui ! Les légumes viennent directement des fermes de la région. C'est un peu plus cher qu'au supermarché, mais tellement plus frais."
+          }
+        ],
+        "context": "Entre voisines.",
+        "ambiance": null,
+        "speakers": 2,
+        "accents": [
+          "fr-FR"
+        ],
+        "plays": 1
+      },
+      "choices_spoken": false,
+      "stem": "Que pense la deuxième femme du marché ?",
+      "choices": [
+        {
+          "label": "A",
+          "text": "Les produits sont de meilleure qualité malgré le prix."
+        },
+        {
+          "label": "B",
+          "text": "Elle préfère le supermarché."
+        },
+        {
+          "label": "C",
+          "text": "C'est trop cher pour elle."
+        },
+        {
+          "label": "D",
+          "text": "Les légumes viennent de loin."
+        }
+      ],
+      "answer": "A",
+      "explanation_fr": "« Un peu plus cher… mais tellement plus frais ».",
+      "explanation_en": null,
+      "rule_fr": "Repérez les marques de jugement (adjectifs, verbes d'opinion, modalisateurs) pour trouver la position de l'auteur ou du locuteur.",
+      "tags": [
+        "opinion"
+      ],
+      "author": "claude-contenu-v1",
+      "review_status": "to_review"
+    },
+    {
+      "id": "tcf-co-s10-q19",
+      "position": 19,
+      "cefr": "B1",
+      "nclc_hint": "NCLC 5-6",
+      "weight": 15,
+      "document": null,
+      "audio": {
+        "file": "audio/co/tcf-co-s10-q19.m4a",
+        "seconds": 12,
+        "transcript": "H2 : J'ai acheté ce grille-pain la semaine dernière et il ne fonctionne plus.\nF1 : Vous avez votre reçu ? Si oui, je peux vous l'échanger tout de suite.",
+        "script": [
+          {
+            "voix": "H2",
+            "texte": "J'ai acheté ce grille-pain la semaine dernière et il ne fonctionne plus."
+          },
+          {
+            "voix": "F1",
+            "texte": "Vous avez votre reçu ? Si oui, je peux vous l'échanger tout de suite."
+          }
+        ],
+        "context": "Au service à la clientèle.",
+        "ambiance": null,
+        "speakers": 2,
+        "accents": [
+          "fr-FR"
+        ],
+        "plays": 1
+      },
+      "choices_spoken": false,
+      "stem": "De quoi dépend l'échange ?",
+      "choices": [
+        {
+          "label": "A",
+          "text": "Du jour de la semaine."
+        },
+        {
+          "label": "B",
+          "text": "De la couleur du grille-pain."
+        },
+        {
+          "label": "C",
+          "text": "De la présentation de la preuve d'achat."
+        },
+        {
+          "label": "D",
+          "text": "De l'accord du directeur."
+        }
+      ],
+      "answer": "C",
+      "explanation_fr": "« Vous avez votre reçu ? Si oui… »",
+      "explanation_en": null,
+      "rule_fr": "Relisez la phrase précise : les distracteurs reprennent des mots du texte avec un sens différent.",
+      "tags": [
+        "detail"
+      ],
+      "author": "claude-contenu-v1",
+      "review_status": "to_review"
+    },
+    {
+      "id": "tcf-co-s10-q20",
+      "position": 20,
+      "cefr": "B2",
+      "nclc_hint": "NCLC 7-8",
+      "weight": 21,
+      "document": null,
+      "audio": {
+        "file": "audio/co/tcf-co-s10-q20.m4a",
+        "seconds": 19,
+        "transcript": "N : Dans plusieurs villes, des « frigos solidaires » apparaissent sur les trottoirs. Commerçants et particuliers y déposent les aliments qu'ils ne consomment pas ; chacun peut se servir librement. L'objectif est double : réduire le gaspillage et aider les personnes dans le besoin.",
+        "script": [
+          {
+            "voix": "N",
+            "texte": "Dans plusieurs villes, des « frigos solidaires » apparaissent sur les trottoirs. Commerçants et particuliers y déposent les aliments qu'ils ne consomment pas ; chacun peut se servir librement. L'objectif est double : réduire le gaspillage et aider les personnes dans le besoin."
+          }
+        ],
+        "context": "Reportage.",
+        "ambiance": null,
+        "speakers": 1,
+        "accents": [
+          "fr-FR"
+        ],
+        "plays": 1
+      },
+      "choices_spoken": false,
+      "stem": "Quel est le double objectif des frigos solidaires ?",
+      "choices": [
+        {
+          "label": "A",
+          "text": "Lutter contre le gaspillage et aider les plus démunis."
+        },
+        {
+          "label": "B",
+          "text": "Vendre des produits locaux et créer des emplois."
+        },
+        {
+          "label": "C",
+          "text": "Remplacer les épiceries et baisser les prix."
+        },
+        {
+          "label": "D",
+          "text": "Nourrir les animaux et nettoyer les rues."
+        }
+      ],
+      "answer": "A",
+      "explanation_fr": "« Réduire le gaspillage et aider les personnes dans le besoin ».",
+      "explanation_en": null,
+      "rule_fr": "Cherchez l'idée qui résume tout le document, pas un détail.",
+      "tags": [
+        "idee_principale"
+      ],
+      "author": "claude-contenu-v1",
+      "review_status": "to_review"
+    },
+    {
+      "id": "tcf-co-s10-q21",
+      "position": 21,
+      "cefr": "B2",
+      "nclc_hint": "NCLC 7-8",
+      "weight": 21,
+      "document": null,
+      "audio": {
+        "file": "audio/co/tcf-co-s10-q21.m4a",
+        "seconds": 12,
+        "transcript": "F1 : Quel est votre principal défaut ?\nH1 : J'ai tendance à vouloir tout faire moi-même. J'ai appris à déléguer, mais ça reste un effort pour moi.",
+        "script": [
+          {
+            "voix": "F1",
+            "texte": "Quel est votre principal défaut ?"
+          },
+          {
+            "voix": "H1",
+            "texte": "J'ai tendance à vouloir tout faire moi-même. J'ai appris à déléguer, mais ça reste un effort pour moi."
+          }
+        ],
+        "context": "Entretien d'embauche.",
+        "ambiance": null,
+        "speakers": 2,
+        "accents": [
+          "fr-FR"
+        ],
+        "plays": 1
+      },
+      "choices_spoken": false,
+      "stem": "Que reconnaît le candidat ?",
+      "choices": [
+        {
+          "label": "A",
+          "text": "Il a du mal à confier des tâches aux autres."
+        },
+        {
+          "label": "B",
+          "text": "Il manque d'expérience."
+        },
+        {
+          "label": "C",
+          "text": "Il n'aime pas travailler en équipe."
+        },
+        {
+          "label": "D",
+          "text": "Il arrive souvent en retard."
+        }
+      ],
+      "answer": "A",
+      "explanation_fr": "« Vouloir tout faire moi-même… déléguer reste un effort ».",
+      "explanation_en": null,
+      "rule_fr": "La réponse n'est pas écrite telle quelle : déduisez-la des indices (ton, contexte, connecteurs).",
+      "tags": [
+        "inference"
+      ],
+      "author": "claude-contenu-v1",
+      "review_status": "to_review"
+    },
+    {
+      "id": "tcf-co-s10-q22",
+      "position": 22,
+      "cefr": "B2",
+      "nclc_hint": "NCLC 7-8",
+      "weight": 21,
+      "document": null,
+      "audio": {
+        "file": "audio/co/tcf-co-s10-q22.m4a",
+        "seconds": 18,
+        "transcript": "H1 : Avec la hausse des loyers, la colocation n'est plus réservée aux étudiants. De plus en plus de trentenaires, et même de retraités, partagent un appartement. Ce n'est pas toujours un choix, mais beaucoup y découvrent des avantages inattendus, comme rompre l'isolement.",
+        "script": [
+          {
+            "voix": "H1",
+            "texte": "Avec la hausse des loyers, la colocation n'est plus réservée aux étudiants. De plus en plus de trentenaires, et même de retraités, partagent un appartement. Ce n'est pas toujours un choix, mais beaucoup y découvrent des avantages inattendus, comme rompre l'isolement."
+          }
+        ],
+        "context": "Chronique sur le logement.",
+        "ambiance": null,
+        "speakers": 1,
+        "accents": [
+          "fr-FR"
+        ],
+        "plays": 1
+      },
+      "choices_spoken": false,
+      "stem": "Qu'est-ce qui pousse de nombreuses personnes vers la colocation ?",
+      "choices": [
+        {
+          "label": "A",
+          "text": "Le désir de rencontrer des étudiants."
+        },
+        {
+          "label": "B",
+          "text": "La mode des réseaux sociaux."
+        },
+        {
+          "label": "C",
+          "text": "La fin des études."
+        },
+        {
+          "label": "D",
+          "text": "Le coût élevé des loyers."
+        }
+      ],
+      "answer": "D",
+      "explanation_fr": "« Avec la hausse des loyers… Ce n'est pas toujours un choix ».",
+      "explanation_en": null,
+      "rule_fr": "Relisez la phrase précise : les distracteurs reprennent des mots du texte avec un sens différent.",
+      "tags": [
+        "detail"
+      ],
+      "author": "claude-contenu-v1",
+      "review_status": "to_review"
+    },
+    {
+      "id": "tcf-co-s10-q23",
+      "position": 23,
+      "cefr": "B2",
+      "nclc_hint": "NCLC 7-8",
+      "weight": 21,
+      "document": null,
+      "audio": {
+        "file": "audio/co/tcf-co-s10-q23.m4a",
+        "seconds": 14,
+        "transcript": "F1 : Faut-il interdire les téléphones à l'école ?\nH2 : Interdire, non. Mais encadrer, oui. Le téléphone peut être un outil pédagogique ; le problème, c'est quand il devient une distraction permanente.",
+        "script": [
+          {
+            "voix": "F1",
+            "texte": "Faut-il interdire les téléphones à l'école ?"
+          },
+          {
+            "voix": "H2",
+            "texte": "Interdire, non. Mais encadrer, oui. Le téléphone peut être un outil pédagogique ; le problème, c'est quand il devient une distraction permanente."
+          }
+        ],
+        "context": "Débat à la radio.",
+        "ambiance": null,
+        "speakers": 2,
+        "accents": [
+          "fr-FR"
+        ],
+        "plays": 1
+      },
+      "choices_spoken": false,
+      "stem": "Quelle est la position de l'homme ?",
+      "choices": [
+        {
+          "label": "A",
+          "text": "Il veut une liberté totale."
+        },
+        {
+          "label": "B",
+          "text": "Il est pour une utilisation réglementée."
+        },
+        {
+          "label": "C",
+          "text": "Il est pour une interdiction totale."
+        },
+        {
+          "label": "D",
+          "text": "Il n'a pas d'avis."
+        }
+      ],
+      "answer": "B",
+      "explanation_fr": "« Interdire, non. Mais encadrer, oui ».",
+      "explanation_en": null,
+      "rule_fr": "Repérez les marques de jugement (adjectifs, verbes d'opinion, modalisateurs) pour trouver la position de l'auteur ou du locuteur.",
+      "tags": [
+        "opinion"
+      ],
+      "author": "claude-contenu-v1",
+      "review_status": "to_review"
+    },
+    {
+      "id": "tcf-co-s10-q24",
+      "position": 24,
+      "cefr": "B2",
+      "nclc_hint": "NCLC 7-8",
+      "weight": 21,
+      "document": null,
+      "audio": {
+        "file": "audio/co/tcf-co-s10-q24.m4a",
+        "seconds": 18,
+        "transcript": "N : Le prix du cacao a atteint un niveau record cette année. En cause, de mauvaises récoltes en Afrique de l'Ouest liées à des pluies irrégulières et à des maladies des plantes. Les chocolatiers annoncent déjà des hausses de prix.",
+        "script": [
+          {
+            "voix": "N",
+            "texte": "Le prix du cacao a atteint un niveau record cette année. En cause, de mauvaises récoltes en Afrique de l'Ouest liées à des pluies irrégulières et à des maladies des plantes. Les chocolatiers annoncent déjà des hausses de prix."
+          }
+        ],
+        "context": "Information économique.",
+        "ambiance": "radio",
+        "speakers": 1,
+        "accents": [
+          "fr-FR"
+        ],
+        "plays": 1
+      },
+      "choices_spoken": false,
+      "stem": "Pourquoi le prix du cacao a-t-il augmenté ?",
+      "choices": [
+        {
+          "label": "A",
+          "text": "Les chocolatiers ont fait grève."
+        },
+        {
+          "label": "B",
+          "text": "Les récoltes ont été mauvaises."
+        },
+        {
+          "label": "C",
+          "text": "Le transport est plus cher."
+        },
+        {
+          "label": "D",
+          "text": "La demande a baissé."
+        }
+      ],
+      "answer": "B",
+      "explanation_fr": "« De mauvaises récoltes en Afrique de l'Ouest ».",
+      "explanation_en": null,
+      "rule_fr": "Relisez la phrase précise : les distracteurs reprennent des mots du texte avec un sens différent.",
+      "tags": [
+        "detail"
+      ],
+      "author": "claude-contenu-v1",
+      "review_status": "to_review"
+    },
+    {
+      "id": "tcf-co-s10-q25",
+      "position": 25,
+      "cefr": "B2",
+      "nclc_hint": "NCLC 7-8",
+      "weight": 21,
+      "document": null,
+      "audio": {
+        "file": "audio/co/tcf-co-s10-q25.m4a",
+        "seconds": 15,
+        "transcript": "H1 : Le client veut le rapport pour lundi.\nF1 : Lundi ? On avait convenu de la fin du mois ! Bon… je peux livrer une version partielle lundi, mais pas un rapport complet de qualité.",
+        "script": [
+          {
+            "voix": "H1",
+            "texte": "Le client veut le rapport pour lundi."
+          },
+          {
+            "voix": "F1",
+            "texte": "Lundi ? On avait convenu de la fin du mois ! Bon… je peux livrer une version partielle lundi, mais pas un rapport complet de qualité."
+          }
+        ],
+        "context": "Conversation au travail.",
+        "ambiance": null,
+        "speakers": 2,
+        "accents": [
+          "fr-FR"
+        ],
+        "plays": 1
+      },
+      "choices_spoken": false,
+      "stem": "Que propose la femme ?",
+      "choices": [
+        {
+          "label": "A",
+          "text": "Remettre une première version incomplète."
+        },
+        {
+          "label": "B",
+          "text": "Confier le rapport à un collègue."
+        },
+        {
+          "label": "C",
+          "text": "Travailler tout le week-end pour tout finir."
+        },
+        {
+          "label": "D",
+          "text": "Refuser la demande du client."
+        }
+      ],
+      "answer": "A",
+      "explanation_fr": "« Je peux livrer une version partielle lundi ».",
+      "explanation_en": null,
+      "rule_fr": "Relisez la phrase précise : les distracteurs reprennent des mots du texte avec un sens différent.",
+      "tags": [
+        "detail"
+      ],
+      "author": "claude-contenu-v1",
+      "review_status": "to_review"
+    },
+    {
+      "id": "tcf-co-s10-q26",
+      "position": 26,
+      "cefr": "B2",
+      "nclc_hint": "NCLC 7-8",
+      "weight": 21,
+      "document": null,
+      "audio": {
+        "file": "audio/co/tcf-co-s10-q26.m4a",
+        "seconds": 17,
+        "transcript": "F1 : Le sommeil des adolescents est en danger. Selon une étude récente, plus de la moitié dorment moins de huit heures par nuit. La lumière des écrans retarde l'endormissement, alors que les cours, eux, commencent toujours aussi tôt.",
+        "script": [
+          {
+            "voix": "F1",
+            "texte": "Le sommeil des adolescents est en danger. Selon une étude récente, plus de la moitié dorment moins de huit heures par nuit. La lumière des écrans retarde l'endormissement, alors que les cours, eux, commencent toujours aussi tôt."
+          }
+        ],
+        "context": "Reportage sur la santé.",
+        "ambiance": null,
+        "speakers": 1,
+        "accents": [
+          "fr-FR"
+        ],
+        "plays": 1
+      },
+      "choices_spoken": false,
+      "stem": "Quel facteur du manque de sommeil est mentionné ?",
+      "choices": [
+        {
+          "label": "A",
+          "text": "Les devoirs trop nombreux."
+        },
+        {
+          "label": "B",
+          "text": "Le bruit dans les villes."
+        },
+        {
+          "label": "C",
+          "text": "La consommation de café."
+        },
+        {
+          "label": "D",
+          "text": "L'exposition aux écrans le soir."
+        }
+      ],
+      "answer": "D",
+      "explanation_fr": "« La lumière des écrans retarde l'endormissement ».",
+      "explanation_en": null,
+      "rule_fr": "Relisez la phrase précise : les distracteurs reprennent des mots du texte avec un sens différent.",
+      "tags": [
+        "detail"
+      ],
+      "author": "claude-contenu-v1",
+      "review_status": "to_review"
+    },
+    {
+      "id": "tcf-co-s10-q27",
+      "position": 27,
+      "cefr": "B2",
+      "nclc_hint": "NCLC 7-8",
+      "weight": 21,
+      "document": null,
+      "audio": {
+        "file": "audio/co/tcf-co-s10-q27.m4a",
+        "seconds": 20,
+        "transcript": "H2 : Comment avez-vous financé votre entreprise ?\nF1 : Les banques ont refusé. Alors, j'ai fait appel à ma communauté : une tontine avec une dizaine de femmes. Chacune cotisait chaque mois, et c'était mon tour de recevoir la somme. C'est ce qui m'a permis de démarrer.",
+        "script": [
+          {
+            "voix": "H2",
+            "texte": "Comment avez-vous financé votre entreprise ?"
+          },
+          {
+            "voix": "F1",
+            "texte": "Les banques ont refusé. Alors, j'ai fait appel à ma communauté : une tontine avec une dizaine de femmes. Chacune cotisait chaque mois, et c'était mon tour de recevoir la somme. C'est ce qui m'a permis de démarrer."
+          }
+        ],
+        "context": "Interview d'une entrepreneure.",
+        "ambiance": null,
+        "speakers": 2,
+        "accents": [
+          "fr-FR"
+        ],
+        "plays": 1
+      },
+      "choices_spoken": false,
+      "stem": "Comment l'entrepreneure a-t-elle obtenu son financement ?",
+      "choices": [
+        {
+          "label": "A",
+          "text": "Grâce à un héritage."
+        },
+        {
+          "label": "B",
+          "text": "Grâce à un système d'épargne collective."
+        },
+        {
+          "label": "C",
+          "text": "Grâce à une subvention de l'État."
+        },
+        {
+          "label": "D",
+          "text": "Grâce à un prêt bancaire."
+        }
+      ],
+      "answer": "B",
+      "explanation_fr": "« Une tontine… Chacune cotisait chaque mois ».",
+      "explanation_en": null,
+      "rule_fr": "Relisez la phrase précise : les distracteurs reprennent des mots du texte avec un sens différent.",
+      "tags": [
+        "detail"
+      ],
+      "author": "claude-contenu-v1",
+      "review_status": "to_review"
+    },
+    {
+      "id": "tcf-co-s10-q28",
+      "position": 28,
+      "cefr": "B2",
+      "nclc_hint": "NCLC 7-8",
+      "weight": 21,
+      "document": null,
+      "audio": {
+        "file": "audio/co/tcf-co-s10-q28.m4a",
+        "seconds": 14,
+        "transcript": "H1 : On recycle de plus en plus, et c'est bien. Mais le recyclage ne doit pas devenir une excuse pour consommer sans réfléchir. Le meilleur déchet reste celui qu'on ne produit pas.",
+        "script": [
+          {
+            "voix": "H1",
+            "texte": "On recycle de plus en plus, et c'est bien. Mais le recyclage ne doit pas devenir une excuse pour consommer sans réfléchir. Le meilleur déchet reste celui qu'on ne produit pas."
+          }
+        ],
+        "context": "Chronique sur l'environnement.",
+        "ambiance": null,
+        "speakers": 1,
+        "accents": [
+          "fr-FR"
+        ],
+        "plays": 1
+      },
+      "choices_spoken": false,
+      "stem": "Quelle est l'idée principale du chroniqueur ?",
+      "choices": [
+        {
+          "label": "A",
+          "text": "Réduire sa consommation est plus important que recycler."
+        },
+        {
+          "label": "B",
+          "text": "Le recyclage règle tous les problèmes."
+        },
+        {
+          "label": "C",
+          "text": "Il faut arrêter de recycler."
+        },
+        {
+          "label": "D",
+          "text": "Les déchets ne sont pas un problème."
+        }
+      ],
+      "answer": "A",
+      "explanation_fr": "« Le meilleur déchet reste celui qu'on ne produit pas ».",
+      "explanation_en": null,
+      "rule_fr": "Cherchez l'idée qui résume tout le document, pas un détail.",
+      "tags": [
+        "idee_principale"
+      ],
+      "author": "claude-contenu-v1",
+      "review_status": "to_review"
+    },
+    {
+      "id": "tcf-co-s10-q29",
+      "position": 29,
+      "cefr": "B2",
+      "nclc_hint": "NCLC 7-8",
+      "weight": 21,
+      "document": null,
+      "audio": {
+        "file": "audio/co/tcf-co-s10-q29.m4a",
+        "seconds": 14,
+        "transcript": "F2 : Tu as vu ? Le directeur a félicité toute l'équipe pour le projet.\nH1 : Oui… sauf qu'il a oublié de mentionner Nadia, qui a pourtant fait la moitié du travail.",
+        "script": [
+          {
+            "voix": "F2",
+            "texte": "Tu as vu ? Le directeur a félicité toute l'équipe pour le projet."
+          },
+          {
+            "voix": "H1",
+            "texte": "Oui… sauf qu'il a oublié de mentionner Nadia, qui a pourtant fait la moitié du travail."
+          }
+        ],
+        "context": "Entre collègues.",
+        "ambiance": null,
+        "speakers": 2,
+        "accents": [
+          "fr-FR"
+        ],
+        "plays": 1
+      },
+      "choices_spoken": false,
+      "stem": "Quel sentiment exprime l'homme ?",
+      "choices": [
+        {
+          "label": "A",
+          "text": "Il trouve la situation injuste pour une collègue."
+        },
+        {
+          "label": "B",
+          "text": "Il est indifférent."
+        },
+        {
+          "label": "C",
+          "text": "Il est jaloux de Nadia."
+        },
+        {
+          "label": "D",
+          "text": "Il est fier de lui."
+        }
+      ],
+      "answer": "A",
+      "explanation_fr": "« Il a oublié de mentionner Nadia, qui a pourtant fait la moitié du travail ».",
+      "explanation_en": null,
+      "rule_fr": "Écoutez ou lisez les indices d'attitude : ironie, enthousiasme, réserve, reproche.",
+      "tags": [
+        "ton"
+      ],
+      "author": "claude-contenu-v1",
+      "review_status": "to_review"
+    },
+    {
+      "id": "tcf-co-s10-q30",
+      "position": 30,
+      "cefr": "C1",
+      "nclc_hint": "NCLC 9-10",
+      "weight": 26,
+      "document": null,
+      "audio": {
+        "file": "audio/co/tcf-co-s10-q30.m4a",
+        "seconds": 21,
+        "transcript": "F1 : Pourquoi élargir une autoroute ne règle-t-il pas les embouteillages ?\nH1 : Parce que toute nouvelle capacité attire de nouveaux automobilistes. Les gens qui évitaient la route aux heures de pointe recommencent à la prendre. Au bout de quelques années, on retrouve exactement les mêmes bouchons, avec plus de voitures.",
+        "script": [
+          {
+            "voix": "F1",
+            "texte": "Pourquoi élargir une autoroute ne règle-t-il pas les embouteillages ?"
+          },
+          {
+            "voix": "H1",
+            "texte": "Parce que toute nouvelle capacité attire de nouveaux automobilistes. Les gens qui évitaient la route aux heures de pointe recommencent à la prendre. Au bout de quelques années, on retrouve exactement les mêmes bouchons, avec plus de voitures."
+          }
+        ],
+        "context": "Entretien avec un urbaniste.",
+        "ambiance": null,
+        "speakers": 2,
+        "accents": [
+          "fr-FR"
+        ],
+        "plays": 1
+      },
+      "choices_spoken": false,
+      "stem": "Selon l'urbaniste, pourquoi l'élargissement est-il inefficace ?",
+      "choices": [
+        {
+          "label": "A",
+          "text": "Les travaux durent trop longtemps."
+        },
+        {
+          "label": "B",
+          "text": "Les voies supplémentaires sont mal conçues."
+        },
+        {
+          "label": "C",
+          "text": "Les gens préfèrent les transports en commun."
+        },
+        {
+          "label": "D",
+          "text": "Il incite davantage de personnes à prendre la voiture."
+        }
+      ],
+      "answer": "D",
+      "explanation_fr": "« Toute nouvelle capacité attire de nouveaux automobilistes ».",
+      "explanation_en": null,
+      "rule_fr": "La réponse n'est pas écrite telle quelle : déduisez-la des indices (ton, contexte, connecteurs).",
+      "tags": [
+        "inference"
+      ],
+      "author": "claude-contenu-v1",
+      "review_status": "to_review"
+    },
+    {
+      "id": "tcf-co-s10-q31",
+      "position": 31,
+      "cefr": "C1",
+      "nclc_hint": "NCLC 9-10",
+      "weight": 26,
+      "document": null,
+      "audio": {
+        "file": "audio/co/tcf-co-s10-q31.m4a",
+        "seconds": 17,
+        "transcript": "F1 : Le télétravail a été présenté comme une libération. Pour beaucoup, il l'est. Mais il a aussi effacé la frontière entre vie professionnelle et vie privée : quand le bureau est dans la cuisine, on n'en sort jamais vraiment.",
+        "script": [
+          {
+            "voix": "F1",
+            "texte": "Le télétravail a été présenté comme une libération. Pour beaucoup, il l'est. Mais il a aussi effacé la frontière entre vie professionnelle et vie privée : quand le bureau est dans la cuisine, on n'en sort jamais vraiment."
+          }
+        ],
+        "context": "Conférence sur le travail.",
+        "ambiance": null,
+        "speakers": 1,
+        "accents": [
+          "fr-FR"
+        ],
+        "plays": 1
+      },
+      "choices_spoken": false,
+      "stem": "Quel risque du télétravail la conférencière souligne-t-elle ?",
+      "choices": [
+        {
+          "label": "A",
+          "text": "L'augmentation des trajets."
+        },
+        {
+          "label": "B",
+          "text": "La difficulté à séparer travail et vie personnelle."
+        },
+        {
+          "label": "C",
+          "text": "La baisse des salaires."
+        },
+        {
+          "label": "D",
+          "text": "Le manque d'équipement."
+        }
+      ],
+      "answer": "B",
+      "explanation_fr": "« Il a aussi effacé la frontière entre vie professionnelle et vie privée ».",
+      "explanation_en": null,
+      "rule_fr": "Cherchez l'idée qui résume tout le document, pas un détail.",
+      "tags": [
+        "idee_principale"
+      ],
+      "author": "claude-contenu-v1",
+      "review_status": "to_review"
+    },
+    {
+      "id": "tcf-co-s10-q32",
+      "position": 32,
+      "cefr": "C1",
+      "nclc_hint": "NCLC 9-10",
+      "weight": 26,
+      "document": null,
+      "audio": {
+        "file": "audio/co/tcf-co-s10-q32.m4a",
+        "seconds": 20,
+        "transcript": "H2 : Les antibiotiques sont-ils menacés ?\nF1 : Oui. À force de les prescrire pour un simple rhume — contre lequel ils ne servent à rien — on a favorisé l'apparition de bactéries résistantes. Le jour où une infection banale redeviendra mortelle n'est pas de la science-fiction.",
+        "script": [
+          {
+            "voix": "H2",
+            "texte": "Les antibiotiques sont-ils menacés ?"
+          },
+          {
+            "voix": "F1",
+            "texte": "Oui. À force de les prescrire pour un simple rhume — contre lequel ils ne servent à rien — on a favorisé l'apparition de bactéries résistantes. Le jour où une infection banale redeviendra mortelle n'est pas de la science-fiction."
+          }
+        ],
+        "context": "Émission sur la santé.",
+        "ambiance": null,
+        "speakers": 2,
+        "accents": [
+          "fr-FR"
+        ],
+        "plays": 1
+      },
+      "choices_spoken": false,
+      "stem": "Quelle cause de la résistance aux antibiotiques est évoquée ?",
+      "choices": [
+        {
+          "label": "A",
+          "text": "Leur fabrication à l'étranger."
+        },
+        {
+          "label": "B",
+          "text": "Le manque de recherche."
+        },
+        {
+          "label": "C",
+          "text": "Leur prix trop élevé."
+        },
+        {
+          "label": "D",
+          "text": "Leur utilisation excessive ou inappropriée."
+        }
+      ],
+      "answer": "D",
+      "explanation_fr": "« À force de les prescrire pour un simple rhume ».",
+      "explanation_en": null,
+      "rule_fr": "Relisez la phrase précise : les distracteurs reprennent des mots du texte avec un sens différent.",
+      "tags": [
+        "detail"
+      ],
+      "author": "claude-contenu-v1",
+      "review_status": "to_review"
+    },
+    {
+      "id": "tcf-co-s10-q33",
+      "position": 33,
+      "cefr": "C1",
+      "nclc_hint": "NCLC 9-10",
+      "weight": 26,
+      "document": null,
+      "audio": {
+        "file": "audio/co/tcf-co-s10-q33.m4a",
+        "seconds": 14,
+        "transcript": "F1 : Ce roman se lit d'une traite, et c'est justement ce qui me gêne. Tout y est efficace, calibré, sans aspérité. On referme le livre satisfait… et on l'a oublié le lendemain.",
+        "script": [
+          {
+            "voix": "F1",
+            "texte": "Ce roman se lit d'une traite, et c'est justement ce qui me gêne. Tout y est efficace, calibré, sans aspérité. On referme le livre satisfait… et on l'a oublié le lendemain."
+          }
+        ],
+        "context": "Chronique culturelle.",
+        "ambiance": null,
+        "speakers": 1,
+        "accents": [
+          "fr-FR"
+        ],
+        "plays": 1
+      },
+      "choices_spoken": false,
+      "stem": "Que reproche la chroniqueuse au roman ?",
+      "choices": [
+        {
+          "label": "A",
+          "text": "Il est trop lisse pour marquer durablement."
+        },
+        {
+          "label": "B",
+          "text": "Il est mal écrit."
+        },
+        {
+          "label": "C",
+          "text": "Il est trop long."
+        },
+        {
+          "label": "D",
+          "text": "Il est difficile à lire."
+        }
+      ],
+      "answer": "A",
+      "explanation_fr": "« Sans aspérité… on l'a oublié le lendemain ».",
+      "explanation_en": null,
+      "rule_fr": "Repérez les marques de jugement (adjectifs, verbes d'opinion, modalisateurs) pour trouver la position de l'auteur ou du locuteur.",
+      "tags": [
+        "opinion"
+      ],
+      "author": "claude-contenu-v1",
+      "review_status": "to_review"
+    },
+    {
+      "id": "tcf-co-s10-q34",
+      "position": 34,
+      "cefr": "C1",
+      "nclc_hint": "NCLC 9-10",
+      "weight": 26,
+      "document": null,
+      "audio": {
+        "file": "audio/co/tcf-co-s10-q34.m4a",
+        "seconds": 20,
+        "transcript": "H1 : On oppose souvent agriculture biologique et rendement.\nF1 : C'est une opposition en partie fausse. À court terme, le bio produit moins, c'est vrai. Mais des sols épuisés par les engrais chimiques finissent eux aussi par produire moins. La vraie question est celle de l'horizon de temps.",
+        "script": [
+          {
+            "voix": "H1",
+            "texte": "On oppose souvent agriculture biologique et rendement."
+          },
+          {
+            "voix": "F1",
+            "texte": "C'est une opposition en partie fausse. À court terme, le bio produit moins, c'est vrai. Mais des sols épuisés par les engrais chimiques finissent eux aussi par produire moins. La vraie question est celle de l'horizon de temps."
+          }
+        ],
+        "context": "Débat sur l'agriculture.",
+        "ambiance": null,
+        "speakers": 2,
+        "accents": [
+          "fr-FR"
+        ],
+        "plays": 1
+      },
+      "choices_spoken": false,
+      "stem": "Quel est l'argument de la femme ?",
+      "choices": [
+        {
+          "label": "A",
+          "text": "Le bio produit toujours plus."
+        },
+        {
+          "label": "B",
+          "text": "Sur le long terme, l'agriculture intensive perd aussi en rendement."
+        },
+        {
+          "label": "C",
+          "text": "Le rendement n'a aucune importance."
+        },
+        {
+          "label": "D",
+          "text": "Les engrais chimiques sont indispensables."
+        }
+      ],
+      "answer": "B",
+      "explanation_fr": "« Des sols épuisés… finissent eux aussi par produire moins ».",
+      "explanation_en": null,
+      "rule_fr": "La réponse n'est pas écrite telle quelle : déduisez-la des indices (ton, contexte, connecteurs).",
+      "tags": [
+        "inference"
+      ],
+      "author": "claude-contenu-v1",
+      "review_status": "to_review"
+    },
+    {
+      "id": "tcf-co-s10-q35",
+      "position": 35,
+      "cefr": "C1",
+      "nclc_hint": "NCLC 9-10",
+      "weight": 26,
+      "document": null,
+      "audio": {
+        "file": "audio/co/tcf-co-s10-q35.m4a",
+        "seconds": 19,
+        "transcript": "H1 : À quoi sert l'histoire aujourd'hui ?\nF1 : Elle ne prédit rien, contrairement à ce qu'on aimerait croire. Mais elle nous apprend que ce qui nous semble naturel est souvent récent, et que ce qui nous paraît éternel peut disparaître. C'est une leçon d'humilité.",
+        "script": [
+          {
+            "voix": "H1",
+            "texte": "À quoi sert l'histoire aujourd'hui ?"
+          },
+          {
+            "voix": "F1",
+            "texte": "Elle ne prédit rien, contrairement à ce qu'on aimerait croire. Mais elle nous apprend que ce qui nous semble naturel est souvent récent, et que ce qui nous paraît éternel peut disparaître. C'est une leçon d'humilité."
+          }
+        ],
+        "context": "Entretien avec une historienne.",
+        "ambiance": null,
+        "speakers": 2,
+        "accents": [
+          "fr-FR"
+        ],
+        "plays": 1
+      },
+      "choices_spoken": false,
+      "stem": "Selon l'historienne, qu'enseigne l'histoire ?",
+      "choices": [
+        {
+          "label": "A",
+          "text": "Que rien ne change jamais."
+        },
+        {
+          "label": "B",
+          "text": "Que les réalités actuelles ne sont ni naturelles ni permanentes."
+        },
+        {
+          "label": "C",
+          "text": "Comment prévoir l'avenir."
+        },
+        {
+          "label": "D",
+          "text": "Que le passé était meilleur."
+        }
+      ],
+      "answer": "B",
+      "explanation_fr": "« Ce qui nous paraît éternel peut disparaître ».",
+      "explanation_en": null,
+      "rule_fr": "Cherchez l'idée qui résume tout le document, pas un détail.",
+      "tags": [
+        "idee_principale"
+      ],
+      "author": "claude-contenu-v1",
+      "review_status": "to_review"
+    },
+    {
+      "id": "tcf-co-s10-q36",
+      "position": 36,
+      "cefr": "C2",
+      "nclc_hint": "NCLC 11-12",
+      "weight": 33,
+      "document": null,
+      "audio": {
+        "file": "audio/co/tcf-co-s10-q36.m4a",
+        "seconds": 21,
+        "transcript": "H1 : On accuse souvent les jeunes d'appauvrir la langue. C'est une plainte aussi vieille que la langue elle-même. Chaque génération a cru assister à la décadence de son idiome ; or le français a survécu à toutes ces prétendues catastrophes, précisément parce qu'il n'a jamais cessé de changer.",
+        "script": [
+          {
+            "voix": "H1",
+            "texte": "On accuse souvent les jeunes d'appauvrir la langue. C'est une plainte aussi vieille que la langue elle-même. Chaque génération a cru assister à la décadence de son idiome ; or le français a survécu à toutes ces prétendues catastrophes, précisément parce qu'il n'a jamais cessé de changer."
+          }
+        ],
+        "context": "Conférence de linguistique.",
+        "ambiance": null,
+        "speakers": 1,
+        "accents": [
+          "fr-FR"
+        ],
+        "plays": 1
+      },
+      "choices_spoken": false,
+      "stem": "Quel est le point de vue du conférencier ?",
+      "choices": [
+        {
+          "label": "A",
+          "text": "Les jeunes appauvrissent réellement le français."
+        },
+        {
+          "label": "B",
+          "text": "Il faut protéger la langue de tout changement."
+        },
+        {
+          "label": "C",
+          "text": "L'évolution de la langue est une condition de sa survie."
+        },
+        {
+          "label": "D",
+          "text": "Le français est menacé de disparition."
+        }
+      ],
+      "answer": "C",
+      "explanation_fr": "« Il a survécu… précisément parce qu'il n'a jamais cessé de changer ».",
+      "explanation_en": null,
+      "rule_fr": "Cherchez l'idée qui résume tout le document, pas un détail.",
+      "tags": [
+        "idee_principale"
+      ],
+      "author": "claude-contenu-v1",
+      "review_status": "to_review"
+    },
+    {
+      "id": "tcf-co-s10-q37",
+      "position": 37,
+      "cefr": "C2",
+      "nclc_hint": "NCLC 11-12",
+      "weight": 33,
+      "document": null,
+      "audio": {
+        "file": "audio/co/tcf-co-s10-q37.m4a",
+        "seconds": 23,
+        "transcript": "F1 : Notre époque valorise la transparence. Est-ce un progrès ?\nH1 : En politique, sans doute. Mais appliquée aux individus, la transparence totale devient une tyrannie douce : celui qui n'a rien à cacher, nous dit-on, n'a rien à craindre. C'est oublier que l'intimité n'est pas un secret coupable, mais une condition de la liberté.",
+        "script": [
+          {
+            "voix": "F1",
+            "texte": "Notre époque valorise la transparence. Est-ce un progrès ?"
+          },
+          {
+            "voix": "H1",
+            "texte": "En politique, sans doute. Mais appliquée aux individus, la transparence totale devient une tyrannie douce : celui qui n'a rien à cacher, nous dit-on, n'a rien à craindre. C'est oublier que l'intimité n'est pas un secret coupable, mais une condition de la liberté."
+          }
+        ],
+        "context": "Entretien avec un philosophe.",
+        "ambiance": null,
+        "speakers": 2,
+        "accents": [
+          "fr-FR"
+        ],
+        "plays": 1
+      },
+      "choices_spoken": false,
+      "stem": "Que défend le philosophe ?",
+      "choices": [
+        {
+          "label": "A",
+          "text": "La surveillance des individus."
+        },
+        {
+          "label": "B",
+          "text": "Le droit à une part de vie privée comme fondement de la liberté."
+        },
+        {
+          "label": "C",
+          "text": "La transparence totale pour tous."
+        },
+        {
+          "label": "D",
+          "text": "Le secret en politique."
+        }
+      ],
+      "answer": "B",
+      "explanation_fr": "« L'intimité… une condition de la liberté ».",
+      "explanation_en": null,
+      "rule_fr": "Repérez les marques de jugement (adjectifs, verbes d'opinion, modalisateurs) pour trouver la position de l'auteur ou du locuteur.",
+      "tags": [
+        "opinion"
+      ],
+      "author": "claude-contenu-v1",
+      "review_status": "to_review"
+    },
+    {
+      "id": "tcf-co-s10-q38",
+      "position": 38,
+      "cefr": "C2",
+      "nclc_hint": "NCLC 11-12",
+      "weight": 33,
+      "document": null,
+      "audio": {
+        "file": "audio/co/tcf-co-s10-q38.m4a",
+        "seconds": 17,
+        "transcript": "F1 : Ce compositeur ne cherche pas à séduire. Ses œuvres déroutent d'abord, résistent ensuite, et ne se livrent qu'à l'auditeur patient. Mais c'est le propre des grandes œuvres que de former leur public plutôt que de le flatter.",
+        "script": [
+          {
+            "voix": "F1",
+            "texte": "Ce compositeur ne cherche pas à séduire. Ses œuvres déroutent d'abord, résistent ensuite, et ne se livrent qu'à l'auditeur patient. Mais c'est le propre des grandes œuvres que de former leur public plutôt que de le flatter."
+          }
+        ],
+        "context": "Chronique musicale.",
+        "ambiance": null,
+        "speakers": 1,
+        "accents": [
+          "fr-FR"
+        ],
+        "plays": 1
+      },
+      "choices_spoken": false,
+      "stem": "Que suggère la chroniqueuse à propos des grandes œuvres ?",
+      "choices": [
+        {
+          "label": "A",
+          "text": "Elles doivent avant tout divertir."
+        },
+        {
+          "label": "B",
+          "text": "Elles plaisent immédiatement à tous."
+        },
+        {
+          "label": "C",
+          "text": "Elles sont réservées aux spécialistes."
+        },
+        {
+          "label": "D",
+          "text": "Elles exigent un effort qui transforme l'auditeur."
+        }
+      ],
+      "answer": "D",
+      "explanation_fr": "« Former leur public plutôt que de le flatter ».",
+      "explanation_en": null,
+      "rule_fr": "La réponse n'est pas écrite telle quelle : déduisez-la des indices (ton, contexte, connecteurs).",
+      "tags": [
+        "inference"
+      ],
+      "author": "claude-contenu-v1",
+      "review_status": "to_review"
+    },
+    {
+      "id": "tcf-co-s10-q39",
+      "position": 39,
+      "cefr": "C2",
+      "nclc_hint": "NCLC 11-12",
+      "weight": 33,
+      "document": null,
+      "audio": {
+        "file": "audio/co/tcf-co-s10-q39.m4a",
+        "seconds": 21,
+        "transcript": "H2 : La science peut-elle tout expliquer ?\nF1 : Elle peut expliquer de plus en plus de choses, mais elle ne dit pas ce qui vaut la peine d'être expliqué, ni ce qu'il faut faire de ce qu'elle découvre. La science éclaire le chemin ; elle ne choisit pas la destination.",
+        "script": [
+          {
+            "voix": "H2",
+            "texte": "La science peut-elle tout expliquer ?"
+          },
+          {
+            "voix": "F1",
+            "texte": "Elle peut expliquer de plus en plus de choses, mais elle ne dit pas ce qui vaut la peine d'être expliqué, ni ce qu'il faut faire de ce qu'elle découvre. La science éclaire le chemin ; elle ne choisit pas la destination."
+          }
+        ],
+        "context": "Débat scientifique.",
+        "ambiance": null,
+        "speakers": 2,
+        "accents": [
+          "fr-FR"
+        ],
+        "plays": 1
+      },
+      "choices_spoken": false,
+      "stem": "Quelle limite de la science la femme souligne-t-elle ?",
+      "choices": [
+        {
+          "label": "A",
+          "text": "Elle ne peut pas fixer les valeurs ni les fins de l'action."
+        },
+        {
+          "label": "B",
+          "text": "Elle se trompe trop souvent."
+        },
+        {
+          "label": "C",
+          "text": "Elle progresse trop lentement."
+        },
+        {
+          "label": "D",
+          "text": "Elle ne peut rien expliquer."
+        }
+      ],
+      "answer": "A",
+      "explanation_fr": "« Elle ne choisit pas la destination ».",
+      "explanation_en": null,
+      "rule_fr": "La réponse n'est pas écrite telle quelle : déduisez-la des indices (ton, contexte, connecteurs).",
+      "tags": [
+        "inference"
+      ],
+      "author": "claude-contenu-v1",
+      "review_status": "to_review"
+    }
+  ]
+}
