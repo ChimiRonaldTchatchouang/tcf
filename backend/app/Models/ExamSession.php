@@ -38,7 +38,7 @@ class ExamSession extends Model
 
     /**
      * Numéro montré à l'apprenant : rang parmi les examens blancs (la session 21 s'affiche « Session 11 »),
-     * pour une liste continue de 1 à 20.
+     * pour une liste continue de 1 à 40.
      */
     public function displayNumber(): int
     {

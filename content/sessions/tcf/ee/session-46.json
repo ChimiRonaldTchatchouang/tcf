@@ -1,0 +1,173 @@
+{
+  "id": "tcf-ee-s46",
+  "exam": "tcf_canada",
+  "skill": "ee",
+  "number": 46,
+  "title": "Session 46",
+  "duration_seconds": 3600,
+  "content_version": 1,
+  "status": "draft",
+  "modes": [
+    "examen_blanc"
+  ],
+  "nclc_bands": [
+    {
+      "nclc": 10,
+      "min": 16,
+      "max": 20
+    },
+    {
+      "nclc": 9,
+      "min": 14,
+      "max": 15
+    },
+    {
+      "nclc": 8,
+      "min": 12,
+      "max": 13
+    },
+    {
+      "nclc": 7,
+      "min": 10,
+      "max": 11
+    },
+    {
+      "nclc": 6,
+      "min": 7,
+      "max": 9
+    },
+    {
+      "nclc": 5,
+      "min": 6,
+      "max": 6
+    },
+    {
+      "nclc": 4,
+      "min": 4,
+      "max": 5
+    }
+  ],
+  "rubric": {
+    "id": "ee-v1",
+    "criteria": [
+      {
+        "critere": "Réalisation de la tâche",
+        "description": "Respect de la consigne, du type de texte, du destinataire et du nombre de mots."
+      },
+      {
+        "critere": "Cohérence et cohésion",
+        "description": "Organisation des idées, paragraphes, connecteurs logiques."
+      },
+      {
+        "critere": "Étendue lexicale",
+        "description": "Richesse et précision du vocabulaire."
+      },
+      {
+        "critere": "Correction grammaticale",
+        "description": "Morphosyntaxe, conjugaison, accords, orthographe."
+      },
+      {
+        "critere": "Argumentation (tâche 3)",
+        "description": "Synthèse fidèle des deux documents puis point de vue argumenté."
+      }
+    ]
+  },
+  "recomposed_from": [
+    9,
+    4,
+    1
+  ],
+  "tasks": [
+    {
+      "id": "tcf-ee-s46-t1",
+      "task_no": 1,
+      "genre": "message amical (recommandation)",
+      "prompt_fr": "Vous avez vu un film qui vous a beaucoup plu. Écrivez un message à un ami pour lui raconter rapidement l'histoire et lui conseiller d'aller le voir. (60 à 120 mots)",
+      "documents": [],
+      "min_words": 60,
+      "max_words": 120,
+      "cefr_target": "A2-B1",
+      "split_hint_fr": null,
+      "expected_points_fr": [
+        "Titre et genre du film",
+        "Résumé bref sans tout dévoiler",
+        "Raisons de l'enthousiasme",
+        "Conseil ou proposition d'y aller ensemble"
+      ],
+      "useful_expressions_fr": [
+        "Je viens de voir...",
+        "Ça raconte l'histoire de...",
+        "Ce qui m'a plu, c'est...",
+        "Il faut absolument que tu..."
+      ],
+      "model_answer_fr": "Salut Ibrahim,\n\nHier soir, je suis allée voir « Le Dernier Train pour Kribi » et j'ai adoré ! Ça raconte l'histoire d'un vieux conducteur de train qui doit faire son dernier voyage avant la fermeture de la ligne. Pendant le trajet, il rencontre une jeune fille qui fuit sa famille, et une belle amitié naît entre eux. Je ne te dis pas la fin !\n\nLes paysages sont magnifiques, les acteurs sont très justes et la musique m'a donné des frissons. J'ai ri et pleuré dans la même heure.\n\nIl faut absolument que tu le voies. Je veux bien y retourner avec toi samedi !\n\nBisous,\nLaure",
+      "model_answer_words": 108,
+      "rubric_id": "ee-v1",
+      "source_id": "tcf-ee-s09-t1"
+    },
+    {
+      "id": "tcf-ee-s46-t2",
+      "task_no": 2,
+      "genre": "récit pour un concours d'écriture",
+      "prompt_fr": "Un magazine organise un concours sur le thème « Le voyage qui m'a changé ». Racontez un voyage qui vous a marqué et expliquez pourquoi il a été important pour vous. (120 à 150 mots)",
+      "documents": [],
+      "min_words": 120,
+      "max_words": 150,
+      "cefr_target": "B1-B2",
+      "split_hint_fr": null,
+      "expected_points_fr": [
+        "Contexte du voyage",
+        "Événements racontés au passé avec descriptions",
+        "Émotions et réflexion personnelle",
+        "Lien explicite avec le changement vécu"
+      ],
+      "useful_expressions_fr": [
+        "C'était en...",
+        "Je n'oublierai jamais...",
+        "À ce moment-là, j'ai compris que...",
+        "Depuis ce voyage..."
+      ],
+      "model_answer_fr": "C'était en août, j'avais dix-neuf ans et je n'avais jamais quitté Bafoussam. Mon oncle m'a proposé de l'accompagner dans le Nord du Cameroun, où il installait des panneaux solaires dans des villages.\n\nLe voyage en bus a duré presque deux jours. À l'arrivée, la chaleur était écrasante et je ne comprenais pas la langue des habitants. Pourtant, on nous a accueillis comme des princes : chaque soir, une famille différente nous invitait à partager son repas.\n\nUn soir, quand la lumière s'est allumée pour la première fois dans l'école du village, les enfants ont crié de joie. À ce moment-là, j'ai compris qu'une technique simple pouvait changer des vies.\n\nDepuis ce voyage, j'ai choisi d'étudier le génie électrique. Je voyage moins loin aujourd'hui, mais je sais pourquoi je travaille.",
+      "model_answer_words": 129,
+      "rubric_id": "ee-v1",
+      "source_id": "tcf-ee-s04-t2"
+    },
+    {
+      "id": "tcf-ee-s46-t3",
+      "task_no": 3,
+      "genre": "texte argumentatif (synthèse + opinion)",
+      "prompt_fr": "Le télétravail : progrès ou isolement ? Lisez les deux documents. Dans une première partie, présentez brièvement les deux points de vue (40 à 60 mots). Dans une seconde partie, donnez votre opinion en l'argumentant (80 à 120 mots). (120 à 180 mots au total)",
+      "documents": [
+        {
+          "titre": "Document 1",
+          "texte": "Depuis que je travaille de chez moi trois jours par semaine, je gagne près de deux heures par jour de transport. Je suis plus concentrée, je dors mieux et je peux aller chercher mes enfants à l'école. Mon employeur, lui, constate que l'équipe est plus productive. Pour moi, revenir en arrière serait absurde. — Julie, comptable"
+        },
+        {
+          "titre": "Document 2",
+          "texte": "Le télétravail a ses limites. Les échanges informels à la machine à café, qui font naître de nombreuses idées, disparaissent. Les nouveaux employés ont du mal à apprendre leur métier à distance. Et beaucoup de salariés ne savent plus quand s'arrêter de travailler : la frontière entre vie professionnelle et vie privée s'efface. — Marc, directeur des ressources humaines"
+        }
+      ],
+      "min_words": 120,
+      "max_words": 180,
+      "cefr_target": "B2-C1",
+      "split_hint_fr": "Partie 1 : synthèse des deux documents (40 à 60 mots). Partie 2 : point de vue argumenté (80 à 120 mots).",
+      "expected_points_fr": [
+        "Synthèse neutre des deux positions sans recopier",
+        "Opinion claire annoncée",
+        "Au moins deux arguments illustrés d'exemples",
+        "Connecteurs logiques et conclusion"
+      ],
+      "useful_expressions_fr": [
+        "Selon le premier document...",
+        "En revanche, l'auteur du second...",
+        "À mon avis...",
+        "Certes..., mais...",
+        "En définitive..."
+      ],
+      "model_answer_fr": "Les deux documents présentent des avis opposés sur le télétravail. Pour Julie, il permet de gagner du temps, d'être plus concentrée et de mieux concilier travail et famille. Marc, au contraire, souligne qu'il supprime les échanges spontanés, complique la formation des nouveaux et brouille la frontière entre vie privée et professionnelle.\n\nÀ mon avis, le télétravail est un progrès, à condition de ne pas en abuser. D'abord, éviter des heures de transport améliore la qualité de vie et réduit la pollution. Ensuite, de nombreuses tâches demandent du calme, ce qu'un bureau partagé offre rarement. Certes, le contact humain reste indispensable, surtout pour intégrer les nouveaux collègues. C'est pourquoi une formule mixte, avec deux ou trois jours au bureau, me semble idéale. Enfin, les entreprises devraient fixer des horaires clairs pour protéger le droit à la déconnexion. Ainsi, chacun profiterait des avantages du télétravail sans en subir les inconvénients.",
+      "model_answer_words": 148,
+      "rubric_id": "ee-v1",
+      "source_id": "tcf-ee-s01-t3"
+    }
+  ]
+}

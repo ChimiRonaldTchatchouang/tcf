@@ -44,13 +44,13 @@ it('planifie un examen blanc à J-4 la dernière semaine', function () {
     expect($last['mock_exams'][0]['due_on'])->toBe('2027-01-21');
 });
 
-it('numérote les examens blancs dans l’ordre (1 à 10 puis 21 à 30), jamais une session d’entraînement', function () {
+it('numérote les examens blancs dans l’ordre (1 à 10 puis 21 à 50), jamais une session d’entraînement', function () {
     $p = plan(40, ['co' => 4, 'ce' => 4, 'ee' => 4], 10);
     $sessions = collect($p['schedule'])->flatMap(fn ($w) => $w['mock_exams'])->groupBy('skill');
 
     foreach ($sessions as $list) {
         $numbers = $list->pluck('session')->all();
-        expect($numbers)->toBe(array_slice(array_merge(range(1, 10), range(21, 30)), 0, count($numbers)));
+        expect($numbers)->toBe(array_slice(array_merge(range(1, 10), range(21, 50)), 0, count($numbers)));
     }
 });
 

@@ -1,9 +1,10 @@
 """Recompose des sessions d'examen blanc à partir des questions et sujets existants.
 
-Chaque nouvelle session (21 à 30 par défaut) reprend, position par position, une question
+Chaque nouvelle session (21 à 50, en 3 tours de 10) reprend, position par position, une question
 (CO/CE) ou une tâche (EE/EO) des examens blancs 1 à 10. Chaque question source sert une seule
-fois : les 10 nouvelles sessions utilisent toutes les questions des sessions 1 à 10, dans des
-combinaisons nouvelles. Les sessions d'entraînement (11 à 20) ne sont jamais utilisées, pour
+fois par tour : chaque tour de 10 sessions utilise toutes les questions des sessions 1 à 10, dans des
+combinaisons nouvelles ; deux sessions recomposées ne partagent jamais plus de 6 questions (ni plus
+d'une tâche EE/EO). Les sessions d'entraînement (11 à 20) ne sont jamais utilisées, pour
 qu'une question d'examen blanc ne soit jamais vue avant en entraînement.
 
 Contrôles : pas deux documents au thème très proche dans une session, 4/6/9/10/6/4 niveaux par session (repris des positions), chaque lettre bonne
@@ -19,6 +20,8 @@ import json
 import random
 import re
 import sys
+
+import numpy as np
 from collections import Counter
 from pathlib import Path
 
@@ -30,6 +33,11 @@ SOURCES = range(1, 11)
 FIRST_NEW = 21
 SEED = 2026_12_19
 MAX_FROM_ONE_SOURCE = 6
+# Tours de recomposition : 3 tours de 10 sessions = sessions 21 à 50 (chaque question source sert une fois par tour).
+ROUNDS = 3
+SEED_MORE = SEED + 1
+MAX_SHARED_ITEMS = 6
+MAX_SHARED_TASKS = 1
 
 
 def load(skill, n):
@@ -61,6 +69,46 @@ def permutations_for(positions, rng, cost):
             else:
                 perm[p][a], perm[p][b] = perm[p][b], perm[p][a]
     raise SystemExit("aucune combinaison ne respecte les contrôles")
+
+
+def more_rounds(positions, rng, cost, picks, max_shared):
+    """Ajoute ROUNDS - 1 tours de 10 sessions (une permutation des sources par position et par tour).
+
+    En plus des contrôles de chaque session, deux sessions recomposées (tous tours confondus)
+    ne partagent jamais plus de max_shared questions ou tâches identiques."""
+    n = len(SOURCES)
+    picks = list(picks)
+    for _ in range(ROUNDS - 1):
+        for _attempt in range(50):
+            perm = {p: rng.sample(list(SOURCES), n) for p in positions}
+            prev = np.array([[c[p] for p in positions] for c in picks], dtype=np.int16).reshape(-1, len(positions))
+            cur = np.array([[perm[p][k] for p in positions] for k in range(n)], dtype=np.int16)
+
+            def local(k):
+                return cost(k, dict(zip(positions, cur[k].tolist())))
+
+            def shared(k):
+                others = np.vstack([prev, np.delete(cur, k, axis=0)])
+                return int(np.maximum(0, (others == cur[k]).sum(1) - max_shared).sum())
+
+            costs = [local(k) + shared(k) for k in range(n)]
+            for _ in range(20000):
+                if sum(costs) == 0:
+                    break
+                i = rng.randrange(len(positions))
+                a, b = rng.sample(range(n), 2)
+                cur[[a, b], i] = cur[[b, a], i]
+                new = [local(k) + shared(k) for k in range(n)]
+                if sum(new) <= sum(costs):
+                    costs = new
+                else:
+                    cur[[a, b], i] = cur[[b, a], i]
+            if sum(costs) == 0:
+                picks += [dict(zip(positions, row.tolist())) for row in cur]
+                break
+        else:
+            raise SystemExit("aucune combinaison ne respecte les contrôles (tours suivants)")
+    return picks
 
 
 def lexicon(item):
@@ -95,7 +143,7 @@ def header(src, skill, number):
     return data
 
 
-def mcq(skill, rng, manifest):
+def mcq(skill, rng, rng_more, manifest):
     src = {n: load(skill, n) for n in SOURCES}
     by_pos = {n: {it["position"]: it for it in src[n]["items"]} for n in SOURCES}
     positions = sorted(by_pos[1])
@@ -109,26 +157,31 @@ def mcq(skill, rng, manifest):
         return bad + sum((a, b) in close for i, a in enumerate(picked) for b in picked[i + 1:])
 
     perm = permutations_for(positions, rng, cost)
+    picks = [{p: perm[p][k] for p in positions} for k in range(len(SOURCES))]
+    return lambda: build_mcq(skill, src, by_pos, positions, more_rounds(positions, rng_more, cost, picks, MAX_SHARED_ITEMS), manifest)
+
+
+def build_mcq(skill, src, by_pos, positions, picks, manifest):
     out = {}
-    for k in range(len(SOURCES)):
+    for k, choice in enumerate(picks):
         number = FIRST_NEW + k
         data = header(src[1], skill, number)
         items = []
         for p in positions:
-            item = copy.deepcopy(by_pos[perm[p][k]][p])
+            item = copy.deepcopy(by_pos[choice[p]][p])
             old = item["id"]
             item["id"] = f"tcf-{skill}-s{number:02d}-q{p:02d}"
             item["source_id"] = old
             items.append(item)
             if skill == "co" and old in manifest["items"]:
                 manifest["items"][item["id"]] = dict(manifest["items"][old], source=old)
-        data["recomposed_from"] = sorted({perm[p][k] for p in positions})
+        data["recomposed_from"] = sorted(set(choice.values()))
         data["items"] = items
         out[number] = data
     return out
 
 
-def tasks(skill, rng):
+def tasks(skill, rng, rng_more):
     src = {n: load(skill, n) for n in SOURCES}
     nos = [1, 2, 3]
 
@@ -136,18 +189,23 @@ def tasks(skill, rng):
         return 3 - len(set(choice.values()))
 
     perm = permutations_for(nos, rng, cost)
+    picks = [{t: perm[t][k] for t in nos} for k in range(len(SOURCES))]
+    return lambda: build_tasks(skill, src, nos, more_rounds(nos, rng_more, cost, picks, MAX_SHARED_TASKS))
+
+
+def build_tasks(skill, src, nos, picks):
     out = {}
-    for k in range(len(SOURCES)):
+    for k, choice in enumerate(picks):
         number = FIRST_NEW + k
         data = header(src[1], skill, number)
-        data["rubric"] = copy.deepcopy(src[perm[1][k]]["rubric"])
+        data["rubric"] = copy.deepcopy(src[choice[1]]["rubric"])
         lst = []
         for t in nos:
-            task = copy.deepcopy(next(x for x in src[perm[t][k]]["tasks"] if x["task_no"] == t))
+            task = copy.deepcopy(next(x for x in src[choice[t]]["tasks"] if x["task_no"] == t))
             task["source_id"] = task["id"]
             task["id"] = f"tcf-{skill}-s{number:02d}-t{t}"
             lst.append(task)
-        data["recomposed_from"] = [perm[t][k] for t in nos]
+        data["recomposed_from"] = [choice[t] for t in nos]
         data["tasks"] = lst
         out[number] = data
     return out
@@ -161,21 +219,21 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--check", action="store_true")
     args = ap.parse_args()
-    rng = random.Random(SEED)
+    # Premier tour avec la graine d'origine (sessions 21 à 30 inchangées), tours suivants avec SEED_MORE.
+    rng, rng_more = random.Random(SEED), random.Random(SEED_MORE)
     manifest = json.loads(MANIFEST.read_text())
+    builders = {skill: mcq(skill, rng, rng_more, manifest) for skill in ("ce", "co")}
+    builders |= {skill: tasks(skill, rng, rng_more) for skill in ("ee", "eo")}
     files = {}
-    for skill in ("ce", "co"):
-        for n, data in mcq(skill, rng, manifest).items():
-            files[SESSIONS / skill / f"session-{n:02d}.json"] = dump(data)
-    for skill in ("ee", "eo"):
-        for n, data in tasks(skill, rng).items():
+    for skill, build in builders.items():
+        for n, data in build().items():
             files[SESSIONS / skill / f"session-{n:02d}.json"] = dump(data)
     manifest["items"] = dict(sorted(manifest["items"].items()))
     files[MANIFEST] = json.dumps(manifest, ensure_ascii=False, indent=1) + "\n"
     index_path = SESSIONS / "index.json"
     index = json.loads(index_path.read_text())
     for skill in ("CE", "CO", "EE", "EO"):
-        names = sorted({*index["epreuves"][skill], *(f"{skill.lower()}/session-{FIRST_NEW + k:02d}.json" for k in range(len(SOURCES)))})
+        names = sorted({*index["epreuves"][skill], *(f"{skill.lower()}/session-{FIRST_NEW + k:02d}.json" for k in range(ROUNDS * len(SOURCES)))})
         index["epreuves"][skill] = names
     files[index_path] = json.dumps(index, ensure_ascii=False, indent=2) + "\n"
 
