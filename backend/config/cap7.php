@@ -119,13 +119,15 @@ return [
         // Progression jugée réaliste : au plus 1 NCLC par mois.
         'max_nclc_per_month' => 1.0,
         'focus_skills_per_week' => 2,
-        // Sessions 1 à 10 de chaque épreuve : réservées aux examens blancs (jamais vues en entraînement).
-        'sessions_per_skill' => 10,
+        // Sessions réservées aux examens blancs (jamais vues en entraînement) : 1 à 10, puis 21 à 30
+        // (recomposées à partir des questions des sessions 1 à 10, voir tools/content/recompose.py).
+        'mock_sessions' => array_merge(range(1, 10), range(21, 30)),
     ],
 
     'practice' => [
         // L'entraînement puise dans les sessions 11 à 20.
         'first_session' => 11,
+        'last_session' => 20,
         // Questions par séance selon le temps choisi par jour.
         'items_by_minutes' => [10 => 8, 20 => 12, 30 => 16],
         // Part maximale de révisions (erreurs à revoir) dans une séance du plan.

@@ -2,6 +2,7 @@
 
 use App\Mail\ScoreMail;
 use App\Models\ExamAttempt;
+use App\Models\ExamSession;
 use App\Models\NclcEstimate;
 use App\Models\Question;
 use App\Models\ReviewItem;
@@ -110,4 +111,28 @@ it('sert les vrais audios et images de la CO, sans script ni propositions écrit
     expect($first['document']['image']['url'])->toEndWith('/media/images/co/tcf-co-s01-q01.webp')
         ->and(collect($first['choices'])->pluck('text')->filter()->all())->toBe([])
         ->and(collect($questions->firstWhere('item', 'tcf-co-s01-q11')['choices'])->pluck('text')->filter())->toHaveCount(4);
+});
+
+it('propose les sessions recomposées 21 à 30 comme examens blancs, avec les audios des questions d’origine', function () {
+    $this->artisan('content:import')->assertSuccessful();
+
+    $sessions = collect($this->getJson('/api/v1/exams')->assertOk()->json('sessions'));
+    expect($sessions->pluck('id'))->toContain('tcf-co-s21', 'tcf-ce-s30', 'tcf-ee-s25', 'tcf-eo-s21')
+        ->not->toContain('tcf-ce-s11', 'tcf-ce-s20')
+        // Liste continue pour l'apprenant : la session 21 s'affiche « Session 11 ».
+        ->and($sessions->where('skill', 'co')->pluck('number')->all())->toBe(range(1, 20));
+
+    $questions = collect($this->postJson('/api/v1/exams/tcf-co-s21/start')->assertCreated()->json('questions'));
+    expect($questions)->toHaveCount(39);
+    $questions->each(function ($q) {
+        expect($q['audio']['url'])->toMatch('#/media/audio/co/tcf-co-s(0[1-9]|10)-q\d{2}\.m4a$#')
+            ->and($q['audio']['seconds'])->toBeGreaterThan(5);
+    });
+});
+
+it('ne met jamais une session recomposée dans l’entraînement', function () {
+    $this->artisan('content:import')->assertSuccessful();
+
+    expect(ExamSession::query()->practice()->pluck('number')->unique()->sort()->values()->all())->toBe(range(11, 20))
+        ->and(ExamSession::query()->mockExam()->where('skill_code', 'co')->count())->toBe(20);
 });

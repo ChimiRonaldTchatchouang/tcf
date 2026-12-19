@@ -1,0 +1,172 @@
+{
+  "id": "tcf-ee-s27",
+  "exam": "tcf_canada",
+  "skill": "ee",
+  "number": 27,
+  "title": "Session 27",
+  "duration_seconds": 3600,
+  "content_version": 1,
+  "status": "draft",
+  "modes": [
+    "examen_blanc"
+  ],
+  "nclc_bands": [
+    {
+      "nclc": 10,
+      "min": 16,
+      "max": 20
+    },
+    {
+      "nclc": 9,
+      "min": 14,
+      "max": 15
+    },
+    {
+      "nclc": 8,
+      "min": 12,
+      "max": 13
+    },
+    {
+      "nclc": 7,
+      "min": 10,
+      "max": 11
+    },
+    {
+      "nclc": 6,
+      "min": 7,
+      "max": 9
+    },
+    {
+      "nclc": 5,
+      "min": 6,
+      "max": 6
+    },
+    {
+      "nclc": 4,
+      "min": 4,
+      "max": 5
+    }
+  ],
+  "rubric": {
+    "id": "ee-v1",
+    "criteria": [
+      {
+        "critere": "Réalisation de la tâche",
+        "description": "Respect de la consigne, du type de texte, du destinataire et du nombre de mots."
+      },
+      {
+        "critere": "Cohérence et cohésion",
+        "description": "Organisation des idées, paragraphes, connecteurs logiques."
+      },
+      {
+        "critere": "Étendue lexicale",
+        "description": "Richesse et précision du vocabulaire."
+      },
+      {
+        "critere": "Correction grammaticale",
+        "description": "Morphosyntaxe, conjugaison, accords, orthographe."
+      },
+      {
+        "critere": "Argumentation (tâche 3)",
+        "description": "Synthèse fidèle des deux documents puis point de vue argumenté."
+      }
+    ]
+  },
+  "recomposed_from": [
+    10,
+    6,
+    4
+  ],
+  "tasks": [
+    {
+      "id": "tcf-ee-s27-t1",
+      "task_no": 1,
+      "genre": "courriel professionnel court",
+      "prompt_fr": "Vous aviez un rendez-vous avec un conseiller de votre banque jeudi, mais vous ne pouvez plus y aller. Écrivez-lui un courriel pour vous excuser, expliquer pourquoi et proposer un autre moment. (60 à 120 mots)",
+      "documents": [],
+      "min_words": 60,
+      "max_words": 120,
+      "cefr_target": "A2-B1",
+      "split_hint_fr": null,
+      "expected_points_fr": [
+        "Rappel du rendez-vous",
+        "Excuse et justification",
+        "Deux propositions de créneaux",
+        "Formules de politesse"
+      ],
+      "useful_expressions_fr": [
+        "Je devais vous rencontrer...",
+        "Je suis au regret de...",
+        "Serait-il possible de...",
+        "Je reste disponible..."
+      ],
+      "model_answer_fr": "Bonjour Monsieur Lavoie,\n\nNous avions rendez-vous ce jeudi 14 novembre à 10 heures pour discuter de mon projet de prêt automobile. Malheureusement, je suis au regret de devoir annuler : mon employeur m'a demandé de participer à une formation obligatoire ce jour-là, à l'extérieur de la ville.\n\nSerait-il possible de reporter notre rencontre ? Je serais disponible le lundi 18 novembre en fin d'après-midi, ou le mercredi 20 novembre à l'heure qui vous conviendra.\n\nJe vous prie de m'excuser pour ce contretemps et vous remercie de votre compréhension.\n\nCordialement,\nSandrine Abena",
+      "model_answer_words": 91,
+      "rubric_id": "ee-v1",
+      "source_id": "tcf-ee-s10-t1"
+    },
+    {
+      "id": "tcf-ee-s27-t2",
+      "task_no": 2,
+      "genre": "avis en ligne (récit + critique)",
+      "prompt_fr": "Vous avez dîné dans un restaurant très recommandé, mais vous avez été déçu. Vous écrivez un avis sur un site spécialisé pour raconter votre soirée et expliquer les raisons de votre déception. (120 à 150 mots)",
+      "documents": [],
+      "min_words": 120,
+      "max_words": 150,
+      "cefr_target": "B1-B2",
+      "split_hint_fr": null,
+      "expected_points_fr": [
+        "Contexte (occasion, réservation)",
+        "Récit des problèmes rencontrés",
+        "Critique argumentée et mesurée",
+        "Conseil aux lecteurs ou au restaurant"
+      ],
+      "useful_expressions_fr": [
+        "Nous avions réservé pour...",
+        "Malheureusement...",
+        "Pour le prix demandé...",
+        "Je ne recommande pas / je donne une seconde chance si..."
+      ],
+      "model_answer_fr": "Pour fêter nos dix ans de mariage, mon mari et moi avions réservé une table au Jardin d'Hiver, attirés par les excellents commentaires. Malheureusement, la soirée n'a pas été à la hauteur.\n\nÀ notre arrivée, notre table n'était pas prête et nous avons attendu vingt minutes debout près de l'entrée. Le serveur, visiblement débordé, a ensuite oublié notre commande de vin. Quant aux plats, mon poisson était trop cuit et la sauce de mon mari était froide. Lorsque nous l'avons signalé, on nous a simplement répondu que la cuisine était « en sous-effectif ».\n\nPour quatre-vingts dollars par personne, nous attendions bien mieux. Le décor est charmant et le dessert était délicieux, mais le service doit absolument être amélioré. Je déconseille ce restaurant pour une occasion spéciale.",
+      "model_answer_words": 127,
+      "rubric_id": "ee-v1",
+      "source_id": "tcf-ee-s06-t2"
+    },
+    {
+      "id": "tcf-ee-s27-t3",
+      "task_no": 3,
+      "genre": "texte argumentatif (synthèse + opinion)",
+      "prompt_fr": "L'uniforme à l'école : une bonne idée ? Lisez les deux documents. Présentez brièvement les deux points de vue (40 à 60 mots), puis donnez votre opinion argumentée (80 à 120 mots). (120 à 180 mots au total)",
+      "documents": [
+        {
+          "titre": "Document 1",
+          "texte": "L'uniforme efface les différences sociales : plus personne n'est jugé sur la marque de ses baskets. Il renforce aussi le sentiment d'appartenance à l'établissement et fait gagner du temps aux familles le matin. Dans les écoles qui l'ont adopté, les enseignants observent un meilleur climat de classe. — Directrice d'école"
+        },
+        {
+          "titre": "Document 2",
+          "texte": "Imposer la même tenue à tous, c'est nier la personnalité des adolescents, qui construisent leur identité notamment par leurs vêtements. De plus, l'uniforme coûte cher aux familles modestes, qui doivent l'acheter en plus des habits ordinaires. Les inégalités ne disparaissent pas : elles se déplacent vers les téléphones et les cartables. — Représentant de parents d'élèves"
+        }
+      ],
+      "min_words": 120,
+      "max_words": 180,
+      "cefr_target": "B2-C1",
+      "split_hint_fr": "Partie 1 : synthèse des deux documents (40 à 60 mots). Partie 2 : point de vue argumenté (80 à 120 mots).",
+      "expected_points_fr": [
+        "Synthèse : égalité et appartenance vs liberté et coût",
+        "Opinion personnelle",
+        "Exemple tiré de l'expérience (ex. école au Cameroun)",
+        "Conclusion"
+      ],
+      "useful_expressions_fr": [
+        "Les partisans de l'uniforme...",
+        "Ses opposants estiment...",
+        "Ayant moi-même...",
+        "Il me paraît essentiel de..."
+      ],
+      "model_answer_fr": "Ces documents présentent deux visions de l'uniforme scolaire. Pour la directrice, il réduit les différences sociales, crée un esprit d'appartenance et améliore le climat de classe. Le représentant des parents considère au contraire qu'il brime l'identité des adolescents, pèse sur le budget des familles modestes et ne supprime pas vraiment les inégalités.\n\nAyant moi-même porté l'uniforme pendant toute ma scolarité au Cameroun, j'y suis plutôt favorable. D'abord, il évite la compétition vestimentaire, qui peut être cruelle à l'adolescence. Ensuite, il rappelle aux élèves qu'ils sont dans un lieu de travail, ce qui aide à se concentrer. Certes, l'argument du coût est sérieux, mais un uniforme simple, porté tous les jours, revient souvent moins cher que des vêtements à la mode. L'école pourrait aussi aider les familles en difficulté. Quant à la personnalité, elle s'exprime bien davantage par les idées et les talents que par les vêtements.",
+      "model_answer_words": 146,
+      "rubric_id": "ee-v1",
+      "source_id": "tcf-ee-s04-t3"
+    }
+  ]
+}

@@ -40,7 +40,8 @@ class PlanGenerator
         }
 
         $phases = $this->phases($weeks, $cfg['phases']);
-        $mockLeft = array_fill_keys(array_keys($targets), $cfg['sessions_per_skill']);
+        $mockSessions = array_values($cfg['mock_sessions']);
+        $mockUsed = array_fill_keys(array_keys($targets), 0);
         $plan = [];
         $focusCount = $cfg['focus_skills_per_week'];
         $rotating = array_keys($gaps);
@@ -55,11 +56,10 @@ class PlanGenerator
             $perWeek = $cfg['mock_exams_per_week'][$phase];
             for ($m = 0; $m < $perWeek; $m++) {
                 $skill = $focus[$m % count($focus)];
-                if ($mockLeft[$skill] <= 0) {
+                if ($mockUsed[$skill] >= count($mockSessions)) {
                     continue;
                 }
-                $number = $cfg['sessions_per_skill'] - $mockLeft[$skill] + 1;
-                $mockLeft[$skill]--;
+                $number = $mockSessions[$mockUsed[$skill]++];
                 $due = $phase === 'final'
                     ? CarbonImmutable::parse(max($today->toDateString(), $examDate->subDays(4)->toDateString()))
                     : $start->addDays(min(6, 2 + 3 * $m));

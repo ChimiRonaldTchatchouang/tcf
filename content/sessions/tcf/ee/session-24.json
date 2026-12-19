@@ -1,0 +1,171 @@
+{
+  "id": "tcf-ee-s24",
+  "exam": "tcf_canada",
+  "skill": "ee",
+  "number": 24,
+  "title": "Session 24",
+  "duration_seconds": 3600,
+  "content_version": 1,
+  "status": "draft",
+  "modes": [
+    "examen_blanc"
+  ],
+  "nclc_bands": [
+    {
+      "nclc": 10,
+      "min": 16,
+      "max": 20
+    },
+    {
+      "nclc": 9,
+      "min": 14,
+      "max": 15
+    },
+    {
+      "nclc": 8,
+      "min": 12,
+      "max": 13
+    },
+    {
+      "nclc": 7,
+      "min": 10,
+      "max": 11
+    },
+    {
+      "nclc": 6,
+      "min": 7,
+      "max": 9
+    },
+    {
+      "nclc": 5,
+      "min": 6,
+      "max": 6
+    },
+    {
+      "nclc": 4,
+      "min": 4,
+      "max": 5
+    }
+  ],
+  "rubric": {
+    "id": "ee-v1",
+    "criteria": [
+      {
+        "critere": "Réalisation de la tâche",
+        "description": "Respect de la consigne, du type de texte, du destinataire et du nombre de mots."
+      },
+      {
+        "critere": "Cohérence et cohésion",
+        "description": "Organisation des idées, paragraphes, connecteurs logiques."
+      },
+      {
+        "critere": "Étendue lexicale",
+        "description": "Richesse et précision du vocabulaire."
+      },
+      {
+        "critere": "Correction grammaticale",
+        "description": "Morphosyntaxe, conjugaison, accords, orthographe."
+      },
+      {
+        "critere": "Argumentation (tâche 3)",
+        "description": "Synthèse fidèle des deux documents puis point de vue argumenté."
+      }
+    ]
+  },
+  "recomposed_from": [
+    5,
+    10,
+    6
+  ],
+  "tasks": [
+    {
+      "id": "tcf-ee-s24-t1",
+      "task_no": 1,
+      "genre": "courriel de demande d'information",
+      "prompt_fr": "Vous voulez faire du camping cet été et vous avez vu qu'une boutique loue du matériel. Écrivez un courriel à la boutique pour demander des informations sur les prix, la durée de location et les conditions. (60 à 120 mots)",
+      "documents": [],
+      "min_words": 60,
+      "max_words": 120,
+      "cefr_target": "A2-B1",
+      "split_hint_fr": null,
+      "expected_points_fr": [
+        "Formules de politesse formelles",
+        "Présentation du projet (dates, nombre de personnes)",
+        "Questions précises (prix, caution, durée, réservation)",
+        "Remerciement et attente d'une réponse"
+      ],
+      "useful_expressions_fr": [
+        "Je souhaiterais obtenir des renseignements sur...",
+        "Pourriez-vous m'indiquer...",
+        "Dans l'attente de votre réponse..."
+      ],
+      "model_answer_fr": "Madame, Monsieur,\n\nJ'ai vu sur votre site que vous louez du matériel de camping et je souhaiterais obtenir quelques renseignements. Avec trois amis, nous prévoyons de camper au parc national de la Mauricie du 12 au 18 juillet. Nous aurions besoin de deux tentes, de quatre sacs de couchage et d'un réchaud.\n\nPourriez-vous m'indiquer le prix de la location pour une semaine ? Faut-il verser une caution ? Enfin, est-il possible de réserver dès maintenant en ligne et de récupérer le matériel la veille du départ ?\n\nJe vous remercie par avance de votre réponse.\n\nCordialement,\nYannick Fotso",
+      "model_answer_words": 98,
+      "rubric_id": "ee-v1",
+      "source_id": "tcf-ee-s05-t1"
+    },
+    {
+      "id": "tcf-ee-s24-t2",
+      "task_no": 2,
+      "genre": "article pour un magazine culturel",
+      "prompt_fr": "Vous avez assisté à un festival de musique ou de cinéma. Écrivez un article pour le magazine culturel de votre université : décrivez l'événement, racontez ce que vous avez vu et donnez votre appréciation. (120 à 150 mots)",
+      "documents": [],
+      "min_words": 120,
+      "max_words": 150,
+      "cefr_target": "B1-B2",
+      "split_hint_fr": null,
+      "expected_points_fr": [
+        "Titre accrocheur",
+        "Présentation du festival (lieu, durée, public)",
+        "Récit de moments précis",
+        "Appréciation argumentée"
+      ],
+      "useful_expressions_fr": [
+        "Du... au..., la ville a accueilli...",
+        "Le moment fort fut...",
+        "On regrettera seulement...",
+        "Un rendez-vous à ne pas manquer"
+      ],
+      "model_answer_fr": "Une semaine sous le signe du rythme\n\nDu 8 au 15 juillet, notre ville a vibré au son des musiques africaines et caribéennes. Concerts gratuits en plein air, ateliers de percussion, marché d'artisanat : le festival a attiré des milliers de spectateurs de toutes origines.\n\nJ'ai assisté à trois concerts. Le moment fort fut la performance d'une chanteuse malienne qui, accompagnée d'une simple kora, a captivé la foule dans un silence impressionnant. Le lendemain, un groupe de makossa a fait danser petits et grands jusqu'à minuit.\n\nL'organisation était efficace et les bénévoles très accueillants. On regrettera seulement le prix élevé de la nourriture et le manque de places assises.\n\nMalgré ces détails, ce festival reste une magnifique célébration de la diversité. Un rendez-vous à ne pas manquer l'été prochain !",
+      "model_answer_words": 130,
+      "rubric_id": "ee-v1",
+      "source_id": "tcf-ee-s10-t2"
+    },
+    {
+      "id": "tcf-ee-s24-t3",
+      "task_no": 3,
+      "genre": "texte argumentatif (synthèse + opinion)",
+      "prompt_fr": "Les réseaux sociaux rapprochent-ils ou éloignent-ils les gens ? Lisez les deux documents. Présentez brièvement les deux points de vue (40 à 60 mots), puis donnez votre opinion argumentée (80 à 120 mots). (120 à 180 mots au total)",
+      "documents": [
+        {
+          "titre": "Document 1",
+          "texte": "Grâce aux réseaux sociaux, je partage le quotidien de ma famille restée à Douala : je vois grandir mes neveux, je participe aux fêtes en vidéo. J'ai aussi trouvé mon premier logement au Canada grâce à un groupe d'entraide. Sans ces plateformes, l'exil serait beaucoup plus solitaire. — Message d'un internaute"
+        },
+        {
+          "titre": "Document 2",
+          "texte": "Selon une étude récente, les jeunes adultes passent en moyenne trois heures par jour sur les réseaux sociaux, mais déclarent se sentir plus seuls qu'il y a dix ans. Les relations virtuelles remplacent les rencontres réelles, et la comparaison permanente avec la vie « parfaite » des autres augmente l'anxiété. — Article de presse"
+        }
+      ],
+      "min_words": 120,
+      "max_words": 180,
+      "cefr_target": "B2-C1",
+      "split_hint_fr": "Partie 1 : synthèse des deux documents (40 à 60 mots). Partie 2 : point de vue argumenté (80 à 120 mots).",
+      "expected_points_fr": [
+        "Synthèse : lien avec les proches vs solitude et anxiété",
+        "Prise de position",
+        "Arguments illustrés",
+        "Conclusion nuancée"
+      ],
+      "useful_expressions_fr": [
+        "Le premier témoignage montre que...",
+        "Le second document, en revanche...",
+        "Je partage en partie...",
+        "Tout dépend de..."
+      ],
+      "model_answer_fr": "Ces deux documents portent un regard opposé sur les réseaux sociaux. L'internaute explique qu'ils lui permettent de garder le lien avec sa famille et de trouver de l'aide à l'étranger. L'article s'appuie sur une étude pour montrer que les jeunes se sentent plus seuls et plus anxieux malgré leur temps passé en ligne.\n\nÀ mon sens, les réseaux sociaux rapprochent ceux qui sont loin, mais peuvent éloigner ceux qui sont proches. Pour les immigrants, ils sont précieux : appeler sa mère en vidéo ou rejoindre un groupe de compatriotes aide vraiment à surmonter l'éloignement. En revanche, quand on reste sur son téléphone pendant un repas entre amis, on rate de vrais moments de partage. De plus, les images retouchées donnent une vision faussée de la réalité. Tout dépend donc de l'usage : utilisés comme un pont vers les autres, ils sont utiles ; utilisés comme un refuge, ils isolent.",
+      "model_answer_words": 149,
+      "rubric_id": "ee-v1",
+      "source_id": "tcf-ee-s06-t3"
+    }
+  ]
+}

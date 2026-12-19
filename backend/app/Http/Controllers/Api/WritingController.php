@@ -93,7 +93,7 @@ class WritingController extends Controller
     private function practiceTasks()
     {
         return EeTask::query()->where('context', 'session')
-            ->whereHas('examSession', fn ($q) => $q->where('number', '>=', config('cap7.practice.first_session')))
+            ->whereHas('examSession', fn ($q) => $q->practice())
             ->orderBy('exam_session_id')->orderBy('task_no');
     }
 }
