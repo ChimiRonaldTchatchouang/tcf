@@ -4,9 +4,9 @@ import { Button } from '../../components/Button';
 import { Skeleton } from '../../components/Skeleton';
 import { StatusBanner } from '../../components/StatusBanner';
 import { api } from '../../lib/api';
-import { cx } from '../../lib/cx';
 import { playFeedback } from '../../lib/feedback';
 import { countWords } from '../../lib/words';
+import { Editor } from '../writing/Editor';
 import { getDiagnostic, updateDiagnostic, useDiagnostic } from './store';
 import type { DiagnosticResult } from './types';
 
@@ -50,7 +50,6 @@ export function WritingStep({ onDone }: { onDone: () => void }) {
   if (!task.data) return <Skeleton className="h-48 w-full" />;
 
   const { min_words: min, max_words: max } = task.data;
-  const inRange = words >= min && words <= max;
 
   return (
     <div className="flex flex-col gap-4">
@@ -58,29 +57,15 @@ export function WritingStep({ onDone }: { onDone: () => void }) {
       <p lang="fr" className="rounded-md bg-surface p-4 text-body text-ink">
         {task.data.prompt}
       </p>
-      <label htmlFor="writing" className="text-headline text-ink">
-        {t('diagnostic.writing.label', { min, max })}
-      </label>
-      <textarea
+      <Editor
         id="writing"
-        lang="fr"
-        rows={10}
         value={state.writing}
-        onChange={(e) => updateDiagnostic({ writing: e.target.value })}
-        className="rounded-sm border-2 border-line bg-bg p-4 text-body text-ink focus:border-accent"
-        aria-describedby="word-count"
+        min={min}
+        max={max}
+        rows={10}
+        label={t('diagnostic.writing.label', { min, max })}
+        onChange={(writing) => updateDiagnostic({ writing })}
       />
-      <p
-        id="word-count"
-        aria-live="polite"
-        className={cx(
-          'text-caption tabular',
-          inRange ? 'text-success' : 'text-ink-muted',
-          words > max && 'text-warning',
-        )}
-      >
-        {t('diagnostic.writing.count', { count: words, min, max })}
-      </p>
       <p className="text-caption text-ink-muted">{t('diagnostic.writing.note')}</p>
       {finish.isError && <StatusBanner kind="error" onRetry={() => finish.mutate(words > 0)} />}
       <div className="sticky bottom-0 -mx-5 flex flex-col gap-2 border-t border-line bg-bg px-5 pt-3 pb-3">

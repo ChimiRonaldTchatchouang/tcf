@@ -149,6 +149,37 @@ describe('Expression écrite', () => {
     expect(getDraft('tcf-ee-s11-t1').text).toBe(''); // brouillon effacé après l'envoi
   }, 10000);
 
+  it('insère les caractères spéciaux et bloque la saisie au-delà du maximum', async () => {
+    mockApi({ ...signedIn, 'GET /ee/tasks/tcf-ee-s11-t1': () => ({ json: { task: task(1) } }) });
+    renderAt('/ee/tcf-ee-s11-t1');
+    const box = await screen.findByLabelText('Ton texte (3 à 10 mots)');
+    expect(screen.getByRole('toolbar', { name: 'Caractères spéciaux' })).toBeInTheDocument();
+    await userEvent.type(box, 'Il ');
+    await userEvent.click(screen.getByRole('button', { name: 'Insérer é' }));
+    await userEvent.type(box, 'tait');
+    expect(box).toHaveValue('Il était');
+    await userEvent.click(screen.getByRole('button', { name: 'Majuscules' }));
+    expect(screen.getByRole('button', { name: 'Majuscules' })).toHaveAttribute(
+      'aria-pressed',
+      'true',
+    );
+    await userEvent.click(screen.getByRole('button', { name: 'Insérer É' }));
+    expect(box).toHaveValue('Il étaitÉ');
+    await userEvent.clear(box);
+
+    // Un collage trop long est coupé à la limite, puis la frappe d'un mot de plus est refusée.
+    await userEvent.click(box);
+    await userEvent.paste('un deux trois quatre cinq six sept huit neuf dix onze douze');
+    expect(box).toHaveValue('un deux trois quatre cinq six sept huit neuf dix ');
+    expect(
+      screen.getByText('10 mots · objectif 3 à 10 · limite de 10 mots atteinte'),
+    ).toBeInTheDocument();
+    await userEvent.type(box, 'x');
+    expect(box).toHaveValue('un deux trois quatre cinq six sept huit neuf dix ');
+    await userEvent.type(box, '{Backspace}{Backspace}');
+    expect(box).toHaveValue('un deux trois quatre cinq six sept huit neuf di');
+    expect(screen.getByText('10 mots · objectif 3 à 10')).toBeInTheDocument();
+  });
   it('explique un échec de correction sans perdre le texte', async () => {
     mockApi({
       ...signedIn,
