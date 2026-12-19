@@ -1,0 +1,172 @@
+{
+  "id": "tcf-ee-s50",
+  "exam": "tcf_canada",
+  "skill": "ee",
+  "number": 50,
+  "title": "Session 50",
+  "duration_seconds": 3600,
+  "content_version": 1,
+  "status": "draft",
+  "modes": [
+    "examen_blanc"
+  ],
+  "nclc_bands": [
+    {
+      "nclc": 10,
+      "min": 16,
+      "max": 20
+    },
+    {
+      "nclc": 9,
+      "min": 14,
+      "max": 15
+    },
+    {
+      "nclc": 8,
+      "min": 12,
+      "max": 13
+    },
+    {
+      "nclc": 7,
+      "min": 10,
+      "max": 11
+    },
+    {
+      "nclc": 6,
+      "min": 7,
+      "max": 9
+    },
+    {
+      "nclc": 5,
+      "min": 6,
+      "max": 6
+    },
+    {
+      "nclc": 4,
+      "min": 4,
+      "max": 5
+    }
+  ],
+  "rubric": {
+    "id": "ee-v1",
+    "criteria": [
+      {
+        "critere": "Réalisation de la tâche",
+        "description": "Respect de la consigne, du type de texte, du destinataire et du nombre de mots."
+      },
+      {
+        "critere": "Cohérence et cohésion",
+        "description": "Organisation des idées, paragraphes, connecteurs logiques."
+      },
+      {
+        "critere": "Étendue lexicale",
+        "description": "Richesse et précision du vocabulaire."
+      },
+      {
+        "critere": "Correction grammaticale",
+        "description": "Morphosyntaxe, conjugaison, accords, orthographe."
+      },
+      {
+        "critere": "Argumentation (tâche 3)",
+        "description": "Synthèse fidèle des deux documents puis point de vue argumenté."
+      }
+    ]
+  },
+  "recomposed_from": [
+    10,
+    2,
+    3
+  ],
+  "tasks": [
+    {
+      "id": "tcf-ee-s50-t1",
+      "task_no": 1,
+      "genre": "courriel professionnel court",
+      "prompt_fr": "Vous aviez un rendez-vous avec un conseiller de votre banque jeudi, mais vous ne pouvez plus y aller. Écrivez-lui un courriel pour vous excuser, expliquer pourquoi et proposer un autre moment. (60 à 120 mots)",
+      "documents": [],
+      "min_words": 60,
+      "max_words": 120,
+      "cefr_target": "A2-B1",
+      "split_hint_fr": null,
+      "expected_points_fr": [
+        "Rappel du rendez-vous",
+        "Excuse et justification",
+        "Deux propositions de créneaux",
+        "Formules de politesse"
+      ],
+      "useful_expressions_fr": [
+        "Je devais vous rencontrer...",
+        "Je suis au regret de...",
+        "Serait-il possible de...",
+        "Je reste disponible..."
+      ],
+      "model_answer_fr": "Bonjour Monsieur Lavoie,\n\nNous avions rendez-vous ce jeudi 14 novembre à 10 heures pour discuter de mon projet de prêt automobile. Malheureusement, je suis au regret de devoir annuler : mon employeur m'a demandé de participer à une formation obligatoire ce jour-là, à l'extérieur de la ville.\n\nSerait-il possible de reporter notre rencontre ? Je serais disponible le lundi 18 novembre en fin d'après-midi, ou le mercredi 20 novembre à l'heure qui vous conviendra.\n\nJe vous prie de m'excuser pour ce contretemps et vous remercie de votre compréhension.\n\nCordialement,\nSandrine Abena",
+      "model_answer_words": 91,
+      "rubric_id": "ee-v1",
+      "source_id": "tcf-ee-s10-t1"
+    },
+    {
+      "id": "tcf-ee-s50-t2",
+      "task_no": 2,
+      "genre": "lettre au courrier des lecteurs",
+      "prompt_fr": "Le journal de votre ville cherche des témoignages sur le bénévolat. Vous écrivez une lettre pour raconter une expérience de bénévolat que vous avez vécue et expliquer ce qu'elle vous a apporté. (120 à 150 mots)",
+      "documents": [],
+      "min_words": 120,
+      "max_words": 150,
+      "cefr_target": "B1-B2",
+      "split_hint_fr": null,
+      "expected_points_fr": [
+        "Présentation de l'expérience (où, quand, quelle association)",
+        "Récit des activités au passé",
+        "Apports personnels (compétences, rencontres, valeurs)",
+        "Formules de lettre adaptées"
+      ],
+      "useful_expressions_fr": [
+        "J'ai eu l'occasion de...",
+        "Cette expérience m'a permis de...",
+        "J'en garde un souvenir...",
+        "Je recommande à tous..."
+      ],
+      "model_answer_fr": "Madame, Monsieur,\n\nEn réponse à votre appel à témoignages, je souhaite partager mon expérience de bénévolat. L'an dernier, pendant six mois, j'ai aidé une banque alimentaire de mon quartier tous les samedis matin. Je triais les dons, je préparais des colis et j'accueillais les familles.\n\nAu début, j'étais intimidé, car je ne connaissais personne. Pourtant, très vite, l'équipe m'a fait confiance et j'ai même appris à gérer les stocks avec un logiciel. Mais ce qui m'a le plus touché, ce sont les rencontres : une mère de famille m'a confié que ces colis lui permettaient de tenir jusqu'à la fin du mois.\n\nCette expérience m'a rendu plus patient et plus attentif aux autres. Je recommande à chacun de donner quelques heures de son temps.\n\nVeuillez agréer, Madame, Monsieur, mes salutations distinguées.\n\nDavid Ngono",
+      "model_answer_words": 133,
+      "rubric_id": "ee-v1",
+      "source_id": "tcf-ee-s02-t2"
+    },
+    {
+      "id": "tcf-ee-s50-t3",
+      "task_no": 3,
+      "genre": "texte argumentatif (synthèse + opinion)",
+      "prompt_fr": "Faut-il interdire les voitures dans le centre des villes ? Lisez les deux documents. Présentez brièvement les deux points de vue (40 à 60 mots), puis donnez votre opinion argumentée (80 à 120 mots). (120 à 180 mots au total)",
+      "documents": [
+        {
+          "titre": "Document 1",
+          "texte": "Depuis que le centre-ville est piéton, les terrasses se sont multipliées, le bruit a diminué et les familles reviennent se promener le week-end. La qualité de l'air s'est nettement améliorée. Les villes doivent appartenir à leurs habitants, pas aux automobiles. — Adjointe au maire chargée de l'environnement"
+        },
+        {
+          "titre": "Document 2",
+          "texte": "Pour les personnes âgées, les artisans ou les parents avec de jeunes enfants, la voiture reste indispensable. Depuis la fermeture du centre, mon chiffre d'affaires a baissé de 20 % : mes clients des banlieues vont désormais au centre commercial, où le stationnement est gratuit. — Commerçant du centre-ville"
+        }
+      ],
+      "min_words": 120,
+      "max_words": 180,
+      "cefr_target": "B2-C1",
+      "split_hint_fr": "Partie 1 : synthèse des deux documents (40 à 60 mots). Partie 2 : point de vue argumenté (80 à 120 mots).",
+      "expected_points_fr": [
+        "Synthèse : qualité de vie et environnement vs accessibilité et commerce",
+        "Opinion argumentée",
+        "Propositions concrètes possibles",
+        "Cohérence et connecteurs"
+      ],
+      "useful_expressions_fr": [
+        "Le premier document met en avant...",
+        "Le second, quant à lui...",
+        "Je suis plutôt favorable à...",
+        "À condition que..."
+      ],
+      "model_answer_fr": "Les deux documents débattent de la fermeture des centres-villes aux voitures. L'élue y voit un progrès : moins de bruit, un air plus sain et des rues rendues aux habitants. Le commerçant, lui, rappelle que certaines personnes dépendent de leur voiture et que cette mesure a fait fuir ses clients vers les centres commerciaux.\n\nJe suis favorable à des centres-villes sans voitures, mais pas à n'importe quelles conditions. Respirer un air pur et marcher en sécurité sont des enjeux de santé publique, surtout pour les enfants. Cependant, l'inquiétude des commerçants est légitime. Pour qu'une telle mesure réussisse, la ville doit d'abord développer des transports en commun fréquents et bon marché, ainsi que des parkings gratuits aux entrées du centre. Il faudrait aussi autoriser les livraisons, les taxis et les véhicules des personnes handicapées. Avec ces aménagements, le centre deviendrait plus agréable et attirerait finalement davantage de clients.",
+      "model_answer_words": 147,
+      "rubric_id": "ee-v1",
+      "source_id": "tcf-ee-s03-t3"
+    }
+  ]
+}

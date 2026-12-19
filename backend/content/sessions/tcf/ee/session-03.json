@@ -1,0 +1,165 @@
+{
+  "id": "tcf-ee-s03",
+  "exam": "tcf_canada",
+  "skill": "ee",
+  "number": 3,
+  "title": "Covoiturage, premier emploi et villes sans voiture",
+  "duration_seconds": 3600,
+  "content_version": 1,
+  "status": "draft",
+  "modes": [
+    "entrainement",
+    "examen_blanc"
+  ],
+  "nclc_bands": [
+    {
+      "nclc": 10,
+      "min": 16,
+      "max": 20
+    },
+    {
+      "nclc": 9,
+      "min": 14,
+      "max": 15
+    },
+    {
+      "nclc": 8,
+      "min": 12,
+      "max": 13
+    },
+    {
+      "nclc": 7,
+      "min": 10,
+      "max": 11
+    },
+    {
+      "nclc": 6,
+      "min": 7,
+      "max": 9
+    },
+    {
+      "nclc": 5,
+      "min": 6,
+      "max": 6
+    },
+    {
+      "nclc": 4,
+      "min": 4,
+      "max": 5
+    }
+  ],
+  "rubric": {
+    "id": "ee-v1",
+    "criteria": [
+      {
+        "critere": "Réalisation de la tâche",
+        "description": "Respect de la consigne, du type de texte, du destinataire et du nombre de mots."
+      },
+      {
+        "critere": "Cohérence et cohésion",
+        "description": "Organisation des idées, paragraphes, connecteurs logiques."
+      },
+      {
+        "critere": "Étendue lexicale",
+        "description": "Richesse et précision du vocabulaire."
+      },
+      {
+        "critere": "Correction grammaticale",
+        "description": "Morphosyntaxe, conjugaison, accords, orthographe."
+      },
+      {
+        "critere": "Argumentation (tâche 3)",
+        "description": "Synthèse fidèle des deux documents puis point de vue argumenté."
+      }
+    ]
+  },
+  "tasks": [
+    {
+      "id": "tcf-ee-s03-t1",
+      "task_no": 1,
+      "genre": "annonce",
+      "prompt_fr": "Vous allez tous les jours au travail en voiture et vous cherchez des personnes pour partager le trajet. Rédigez une annonce pour le site de covoiturage de votre ville : présentez-vous, indiquez votre trajet, vos horaires et vos conditions. (60 à 120 mots)",
+      "documents": [],
+      "min_words": 60,
+      "max_words": 120,
+      "cefr_target": "A2-B1",
+      "split_hint_fr": null,
+      "expected_points_fr": [
+        "Titre ou accroche",
+        "Trajet et horaires précis",
+        "Présentation de soi",
+        "Conditions (prix, règles) et moyen de contact"
+      ],
+      "useful_expressions_fr": [
+        "Je propose...",
+        "Départ à... retour vers...",
+        "Participation aux frais :",
+        "N'hésitez pas à me contacter"
+      ],
+      "model_answer_fr": "Covoiturage Laval – centre-ville de Montréal, du lundi au vendredi\n\nBonjour ! Je m'appelle Estelle, j'ai 32 ans et je travaille dans une banque au centre-ville. Je propose deux places dans ma voiture, une petite berline confortable. Je pars de la station Montmorency à 7 h 15 et je repars du centre-ville vers 17 h 30. Je suis ponctuelle et j'aime discuter, mais je respecte aussi ceux qui préfèrent dormir ! La participation aux frais est de cinq dollars par trajet. Seule condition : on ne fume pas dans la voiture.\n\nSi vous êtes intéressé, écrivez-moi par la messagerie du site.",
+      "model_answer_words": 101,
+      "rubric_id": "ee-v1"
+    },
+    {
+      "id": "tcf-ee-s03-t2",
+      "task_no": 2,
+      "genre": "courriel à un ancien professeur (récit)",
+      "prompt_fr": "Vous avez commencé votre premier emploi il y a un mois. Vous écrivez à un ancien professeur pour lui raconter vos débuts, décrire vos tâches et lui dire en quoi ses cours vous ont été utiles. (120 à 150 mots)",
+      "documents": [],
+      "min_words": 120,
+      "max_words": 150,
+      "cefr_target": "B1-B2",
+      "split_hint_fr": null,
+      "expected_points_fr": [
+        "Registre poli adapté à un professeur",
+        "Récit des premières semaines",
+        "Description du poste et des tâches",
+        "Remerciement lié à ses cours"
+      ],
+      "useful_expressions_fr": [
+        "Je me permets de vous écrire...",
+        "Depuis un mois, je...",
+        "Vos cours m'ont permis de...",
+        "Je tenais à vous remercier"
+      ],
+      "model_answer_fr": "Bonjour Madame Tchoffo,\n\nJe me permets de vous écrire pour vous donner de mes nouvelles. Il y a un mois, j'ai été embauché comme assistant comptable dans une entreprise de transport à Yaoundé.\n\nLes premiers jours ont été intenses : j'ai découvert le logiciel de gestion, rencontré une vingtaine de collègues et participé à ma première clôture mensuelle. Aujourd'hui, je saisis les factures, je vérifie les paiements des clients et je prépare des tableaux pour mon responsable.\n\nJ'ai souvent repensé à vos cours. Votre exigence sur la rigueur des écritures m'a évité plusieurs erreurs, et les études de cas que vous nous donniez ressemblent beaucoup aux situations que je rencontre. Mon chef m'a d'ailleurs félicité pour la clarté de mes tableaux.\n\nJe tenais donc à vous remercier sincèrement.\n\nRespectueusement,\nArnaud Mballa",
+      "model_answer_words": 131,
+      "rubric_id": "ee-v1"
+    },
+    {
+      "id": "tcf-ee-s03-t3",
+      "task_no": 3,
+      "genre": "texte argumentatif (synthèse + opinion)",
+      "prompt_fr": "Faut-il interdire les voitures dans le centre des villes ? Lisez les deux documents. Présentez brièvement les deux points de vue (40 à 60 mots), puis donnez votre opinion argumentée (80 à 120 mots). (120 à 180 mots au total)",
+      "documents": [
+        {
+          "titre": "Document 1",
+          "texte": "Depuis que le centre-ville est piéton, les terrasses se sont multipliées, le bruit a diminué et les familles reviennent se promener le week-end. La qualité de l'air s'est nettement améliorée. Les villes doivent appartenir à leurs habitants, pas aux automobiles. — Adjointe au maire chargée de l'environnement"
+        },
+        {
+          "titre": "Document 2",
+          "texte": "Pour les personnes âgées, les artisans ou les parents avec de jeunes enfants, la voiture reste indispensable. Depuis la fermeture du centre, mon chiffre d'affaires a baissé de 20 % : mes clients des banlieues vont désormais au centre commercial, où le stationnement est gratuit. — Commerçant du centre-ville"
+        }
+      ],
+      "min_words": 120,
+      "max_words": 180,
+      "cefr_target": "B2-C1",
+      "split_hint_fr": "Partie 1 : synthèse des deux documents (40 à 60 mots). Partie 2 : point de vue argumenté (80 à 120 mots).",
+      "expected_points_fr": [
+        "Synthèse : qualité de vie et environnement vs accessibilité et commerce",
+        "Opinion argumentée",
+        "Propositions concrètes possibles",
+        "Cohérence et connecteurs"
+      ],
+      "useful_expressions_fr": [
+        "Le premier document met en avant...",
+        "Le second, quant à lui...",
+        "Je suis plutôt favorable à...",
+        "À condition que..."
+      ],
+      "model_answer_fr": "Les deux documents débattent de la fermeture des centres-villes aux voitures. L'élue y voit un progrès : moins de bruit, un air plus sain et des rues rendues aux habitants. Le commerçant, lui, rappelle que certaines personnes dépendent de leur voiture et que cette mesure a fait fuir ses clients vers les centres commerciaux.\n\nJe suis favorable à des centres-villes sans voitures, mais pas à n'importe quelles conditions. Respirer un air pur et marcher en sécurité sont des enjeux de santé publique, surtout pour les enfants. Cependant, l'inquiétude des commerçants est légitime. Pour qu'une telle mesure réussisse, la ville doit d'abord développer des transports en commun fréquents et bon marché, ainsi que des parkings gratuits aux entrées du centre. Il faudrait aussi autoriser les livraisons, les taxis et les véhicules des personnes handicapées. Avec ces aménagements, le centre deviendrait plus agréable et attirerait finalement davantage de clients.",
+      "model_answer_words": 147,
+      "rubric_id": "ee-v1"
+    }
+  ]
+}

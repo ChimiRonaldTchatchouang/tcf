@@ -1,0 +1,165 @@
+{
+  "id": "tcf-ee-s08",
+  "exam": "tcf_canada",
+  "skill": "ee",
+  "number": 8,
+  "title": "Remerciement, panne et transports gratuits",
+  "duration_seconds": 3600,
+  "content_version": 1,
+  "status": "draft",
+  "modes": [
+    "entrainement",
+    "examen_blanc"
+  ],
+  "nclc_bands": [
+    {
+      "nclc": 10,
+      "min": 16,
+      "max": 20
+    },
+    {
+      "nclc": 9,
+      "min": 14,
+      "max": 15
+    },
+    {
+      "nclc": 8,
+      "min": 12,
+      "max": 13
+    },
+    {
+      "nclc": 7,
+      "min": 10,
+      "max": 11
+    },
+    {
+      "nclc": 6,
+      "min": 7,
+      "max": 9
+    },
+    {
+      "nclc": 5,
+      "min": 6,
+      "max": 6
+    },
+    {
+      "nclc": 4,
+      "min": 4,
+      "max": 5
+    }
+  ],
+  "rubric": {
+    "id": "ee-v1",
+    "criteria": [
+      {
+        "critere": "Réalisation de la tâche",
+        "description": "Respect de la consigne, du type de texte, du destinataire et du nombre de mots."
+      },
+      {
+        "critere": "Cohérence et cohésion",
+        "description": "Organisation des idées, paragraphes, connecteurs logiques."
+      },
+      {
+        "critere": "Étendue lexicale",
+        "description": "Richesse et précision du vocabulaire."
+      },
+      {
+        "critere": "Correction grammaticale",
+        "description": "Morphosyntaxe, conjugaison, accords, orthographe."
+      },
+      {
+        "critere": "Argumentation (tâche 3)",
+        "description": "Synthèse fidèle des deux documents puis point de vue argumenté."
+      }
+    ]
+  },
+  "tasks": [
+    {
+      "id": "tcf-ee-s08-t1",
+      "task_no": 1,
+      "genre": "message de remerciement",
+      "prompt_fr": "Des amis vous ont aidé à déménager le week-end dernier. Écrivez-leur un message pour les remercier, raconter comment vous vous êtes installé et les inviter à un repas. (60 à 120 mots)",
+      "documents": [],
+      "min_words": 60,
+      "max_words": 120,
+      "cefr_target": "A2-B1",
+      "split_hint_fr": null,
+      "expected_points_fr": [
+        "Remerciement chaleureux",
+        "Nouvelles de l'installation",
+        "Invitation (date, lieu)",
+        "Ton amical"
+      ],
+      "useful_expressions_fr": [
+        "Un immense merci pour...",
+        "Sans vous, je...",
+        "Ça y est, je suis...",
+        "Pour vous remercier, je vous invite..."
+      ],
+      "model_answer_fr": "Chers amis,\n\nUn immense merci pour votre aide samedi dernier ! Sans vous, je serais encore en train de porter des cartons dans l'escalier. Depuis, j'ai tout déballé : les livres sont rangés, les rideaux sont posés et le canapé a enfin trouvé sa place près de la fenêtre, comme Kevin l'avait suggéré. Je me sens vraiment chez moi.\n\nPour vous remercier, je vous invite à dîner le samedi 22 à 19 heures. Je vous prépare mon fameux poulet DG ! Dites-moi si vous avez des allergies ou des préférences.\n\nAvec toute mon amitié,\nCédric",
+      "model_answer_words": 95,
+      "rubric_id": "ee-v1"
+    },
+    {
+      "id": "tcf-ee-s08-t2",
+      "task_no": 2,
+      "genre": "lettre de réclamation",
+      "prompt_fr": "Vous avez acheté un appareil électroménager qui est tombé en panne au bout de deux semaines. Le service client ne vous a pas aidé. Vous écrivez une lettre au directeur du magasin pour raconter ce qui s'est passé et demander une solution. (120 à 150 mots)",
+      "documents": [],
+      "min_words": 120,
+      "max_words": 150,
+      "cefr_target": "B1-B2",
+      "split_hint_fr": null,
+      "expected_points_fr": [
+        "Registre formel",
+        "Faits datés (achat, panne, démarches)",
+        "Expression du mécontentement mesurée",
+        "Demande précise (remboursement, échange)"
+      ],
+      "useful_expressions_fr": [
+        "J'ai acheté le... dans votre magasin",
+        "Or, dès le...",
+        "J'ai contacté à plusieurs reprises...",
+        "Je vous demande donc de..."
+      ],
+      "model_answer_fr": "Monsieur le Directeur,\n\nLe 2 octobre, j'ai acheté dans votre magasin un lave-linge Lavix au prix de 749 dollars. Or, dès le 16 octobre, l'appareil s'est arrêté en plein cycle et affiche depuis un code d'erreur.\n\nJ'ai immédiatement contacté votre service client. On m'a promis la visite d'un technicien sous quarante-huit heures, mais personne n'est venu. Lors de mon deuxième appel, on m'a expliqué que je devais m'adresser au fabricant. Cette réponse est inacceptable, puisque l'appareil est sous garantie et que c'est vous qui me l'avez vendu.\n\nDepuis trois semaines, je dois me rendre à la laverie avec mes enfants. Je vous demande donc de procéder rapidement à l'échange de l'appareil ou à son remboursement intégral.\n\nVeuillez agréer, Monsieur le Directeur, mes salutations distinguées.\n\nPaul Ewane",
+      "model_answer_words": 126,
+      "rubric_id": "ee-v1"
+    },
+    {
+      "id": "tcf-ee-s08-t3",
+      "task_no": 3,
+      "genre": "texte argumentatif (synthèse + opinion)",
+      "prompt_fr": "Les transports en commun devraient-ils être gratuits ? Lisez les deux documents. Présentez brièvement les deux points de vue (40 à 60 mots), puis donnez votre opinion argumentée (80 à 120 mots). (120 à 180 mots au total)",
+      "documents": [
+        {
+          "titre": "Document 1",
+          "texte": "Dans plusieurs villes européennes, la gratuité des bus a fait augmenter la fréquentation de 30 à 60 %. Elle profite d'abord aux ménages modestes, aux étudiants et aux personnes âgées, et elle encourage à laisser la voiture au garage. C'est une mesure sociale et écologique. — Association d'usagers"
+        },
+        {
+          "titre": "Document 2",
+          "texte": "Rien n'est gratuit : si les usagers ne paient plus, ce sont les contribuables qui financent le réseau. Or, l'argent des billets sert à acheter des bus et à augmenter les fréquences. Les études montrent aussi que les nouveaux passagers sont souvent d'anciens piétons ou cyclistes, et non des automobilistes. — Expert en finances publiques"
+        }
+      ],
+      "min_words": 120,
+      "max_words": 180,
+      "cefr_target": "B2-C1",
+      "split_hint_fr": "Partie 1 : synthèse des deux documents (40 à 60 mots). Partie 2 : point de vue argumenté (80 à 120 mots).",
+      "expected_points_fr": [
+        "Synthèse : mesure sociale et écologique vs coût et efficacité discutable",
+        "Opinion",
+        "Arguments et alternatives (tarifs sociaux...)",
+        "Conclusion"
+      ],
+      "useful_expressions_fr": [
+        "Selon l'association...",
+        "L'expert objecte que...",
+        "Je suis partagé(e) : ...",
+        "Une solution intermédiaire serait..."
+      ],
+      "model_answer_fr": "L'association d'usagers défend la gratuité des transports en commun : elle augmenterait fortement leur fréquentation, aiderait les ménages modestes et réduirait l'usage de la voiture. L'expert rappelle que ce sont alors les contribuables qui paient, que les recettes servent à améliorer le réseau et que la gratuité attire surtout des piétons et des cyclistes.\n\nJe suis partagé sur cette question. D'un côté, se déplacer est un droit, et le prix du billet pèse lourd dans le budget d'un étudiant ou d'un travailleur précaire. De l'autre, un réseau gratuit mais saturé, avec des bus rares, ne convaincra aucun automobiliste. Ce qui pousse à abandonner la voiture, c'est d'abord la qualité du service. Une solution intermédiaire me semble donc préférable : des tarifs très réduits pour ceux qui en ont besoin, et des recettes réinvesties dans des lignes plus nombreuses et plus rapides.",
+      "model_answer_words": 141,
+      "rubric_id": "ee-v1"
+    }
+  ]
+}

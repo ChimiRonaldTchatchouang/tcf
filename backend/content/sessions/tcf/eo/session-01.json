@@ -1,0 +1,210 @@
+{
+  "id": "tcf-eo-s01",
+  "exam": "tcf_canada",
+  "skill": "eo",
+  "number": 1,
+  "title": "Logement, salle de sport et argent des jeunes",
+  "duration_seconds": 720,
+  "content_version": 1,
+  "status": "draft",
+  "modes": [
+    "entrainement",
+    "examen_blanc"
+  ],
+  "nclc_bands": [
+    {
+      "nclc": 10,
+      "min": 16,
+      "max": 20
+    },
+    {
+      "nclc": 9,
+      "min": 14,
+      "max": 15
+    },
+    {
+      "nclc": 8,
+      "min": 12,
+      "max": 13
+    },
+    {
+      "nclc": 7,
+      "min": 10,
+      "max": 11
+    },
+    {
+      "nclc": 6,
+      "min": 7,
+      "max": 9
+    },
+    {
+      "nclc": 5,
+      "min": 6,
+      "max": 6
+    },
+    {
+      "nclc": 4,
+      "min": 4,
+      "max": 5
+    }
+  ],
+  "rubric": {
+    "id": "eo-v1",
+    "criteria": [
+      {
+        "critere": "Réalisation de la tâche",
+        "description": "Répond à la consigne, durée tenue, interaction ou argumentation pertinente."
+      },
+      {
+        "critere": "Aisance et débit",
+        "description": "Fluidité, peu d'hésitations, capacité à relancer."
+      },
+      {
+        "critere": "Étendue lexicale",
+        "description": "Vocabulaire varié et adapté à la situation."
+      },
+      {
+        "critere": "Correction grammaticale",
+        "description": "Structures maîtrisées, temps verbaux, accords."
+      },
+      {
+        "critere": "Phonologie",
+        "description": "Prononciation et intonation compréhensibles."
+      }
+    ]
+  },
+  "tasks": [
+    {
+      "id": "tcf-eo-s01-t1",
+      "task_no": 1,
+      "kind": "entretien_dirige",
+      "name_fr": "Entretien dirigé",
+      "prep_seconds": 0,
+      "speak_seconds": 120,
+      "prompt_fr": "Tâche 1 — Entretien dirigé (2 minutes, sans préparation). L'examinateur vous pose des questions sur vous, votre vie quotidienne, vos goûts et vos projets. Répondez de façon développée.",
+      "examiner": {
+        "opening_fr": "Bonjour. Je vais vous poser quelques questions sur vous. Pouvez-vous vous présenter ?",
+        "role_card_fr": null,
+        "follow_ups_fr": [
+          "Où habitez-vous actuellement ? Décrivez votre logement.",
+          "Avec qui vivez-vous ?",
+          "Qu'est-ce que vous aimez dans votre quartier ?",
+          "Que faites-vous le week-end en général ?",
+          "Pourquoi voulez-vous partir au Canada ?",
+          "Quel est votre plat préféré ? Pourquoi ?"
+        ],
+        "audio_files": [
+          "audio/eo/tcf-eo-s01-t1-00.m4a",
+          "audio/eo/tcf-eo-s01-t1-01.m4a",
+          "audio/eo/tcf-eo-s01-t1-02.m4a",
+          "audio/eo/tcf-eo-s01-t1-03.m4a",
+          "audio/eo/tcf-eo-s01-t1-04.m4a",
+          "audio/eo/tcf-eo-s01-t1-05.m4a",
+          "audio/eo/tcf-eo-s01-t1-06.m4a"
+        ]
+      },
+      "expected_points_fr": [
+        "Se présenter (nom, origine, situation familiale et professionnelle)",
+        "Répondre par des phrases complètes et développées, pas par oui / non",
+        "Parler de ses habitudes au présent, de son passé et de ses projets au futur",
+        "Garder un registre poli (vouvoiement)"
+      ],
+      "useful_expressions_fr": [
+        "Je m'appelle... je viens de...",
+        "Dans la vie, je suis...",
+        "Ce qui me plaît, c'est...",
+        "Quand j'étais plus jeune...",
+        "Plus tard, j'aimerais..."
+      ],
+      "cefr_target": "A1-A2",
+      "rubric_id": "eo-v1"
+    },
+    {
+      "id": "tcf-eo-s01-t2",
+      "task_no": 2,
+      "kind": "interaction",
+      "name_fr": "Exercice en interaction",
+      "prep_seconds": 120,
+      "speak_seconds": 330,
+      "prompt_fr": "Tâche 2 — Exercice en interaction (5 min 30, 2 minutes de préparation). Vous voulez vous inscrire dans une salle de sport près de chez vous. L'examinateur joue le rôle de l'employé de la salle de sport. Posez-lui des questions pour obtenir toutes les informations utiles.",
+      "examiner": {
+        "opening_fr": "Vous avez deux minutes pour préparer vos questions. [...] Allez-y, je vous écoute.",
+        "role_card_fr": "Salle « Forme Plus », ouverte de 6 h à 22 h en semaine, de 8 h à 20 h le week-end. Abonnement mensuel : 45 $ ; annuel : 420 $ ; étudiants : -20 % sur présentation de la carte. Frais d'inscription : 30 $, offerts ce mois-ci. Cours collectifs inclus : yoga, zumba, cardio-boxe (planning affiché, réservation par l'application). Coach personnel : 50 $ la séance. Piscine : non. Vestiaires avec casiers (cadenas à apporter). Séance d'essai gratuite. Résiliation : préavis d'un mois.",
+        "follow_ups_fr": [
+          "Avez-vous d'autres questions ?",
+          "Vous préférez un abonnement mensuel ou annuel ?",
+          "Voulez-vous savoir quelque chose sur les cours ?",
+          "Souhaitez-vous faire une séance d'essai ?"
+        ],
+        "audio_files": [
+          "audio/eo/tcf-eo-s01-t2-00.m4a",
+          "audio/eo/tcf-eo-s01-t2-01.m4a",
+          "audio/eo/tcf-eo-s01-t2-02.m4a",
+          "audio/eo/tcf-eo-s01-t2-03.m4a",
+          "audio/eo/tcf-eo-s01-t2-04.m4a"
+        ]
+      },
+      "expected_points_fr": [
+        "Saluer et présenter la situation",
+        "Poser des questions variées et pertinentes (au moins 8 à 10)",
+        "Utiliser différentes formes interrogatives (est-ce que, inversion, mots interrogatifs)",
+        "Réagir aux réponses, reformuler, demander des précisions",
+        "Conclure l'échange (décision, remerciement)"
+      ],
+      "useful_expressions_fr": [
+        "Bonjour, je vous appelle au sujet de...",
+        "Pourriez-vous me dire...?",
+        "Est-ce qu'il est possible de...?",
+        "Combien coûte...? Quels sont les horaires...?",
+        "D'accord, et si jamais...?",
+        "Très bien, je vais réfléchir / je réserve."
+      ],
+      "cefr_target": "B1-B2",
+      "rubric_id": "eo-v1"
+    },
+    {
+      "id": "tcf-eo-s01-t3",
+      "task_no": 3,
+      "kind": "point_de_vue",
+      "name_fr": "Expression d'un point de vue",
+      "prep_seconds": 0,
+      "speak_seconds": 270,
+      "prompt_fr": "Tâche 3 — Expression d'un point de vue (4 min 30, sans préparation). Lisez le sujet, donnez votre opinion et défendez-la avec des arguments et des exemples. Sujet : « Faut-il donner de l'argent de poche aux enfants ? »",
+      "examiner": {
+        "opening_fr": "Voici votre sujet : Faut-il donner de l'argent de poche aux enfants ? Qu'en pensez-vous ?",
+        "role_card_fr": null,
+        "follow_ups_fr": [
+          "Mais un enfant de huit ans peut-il vraiment gérer de l'argent ?",
+          "Est-ce que ça ne risque pas de rendre les enfants matérialistes ?",
+          "Et dans votre pays, comment cela se passe-t-il ?",
+          "À quel âge faudrait-il commencer, selon vous ?"
+        ],
+        "audio_files": [
+          "audio/eo/tcf-eo-s01-t3-00.m4a",
+          "audio/eo/tcf-eo-s01-t3-01.m4a",
+          "audio/eo/tcf-eo-s01-t3-02.m4a",
+          "audio/eo/tcf-eo-s01-t3-03.m4a",
+          "audio/eo/tcf-eo-s01-t3-04.m4a"
+        ]
+      },
+      "expected_points_fr": [
+        "Reformuler la question et annoncer sa position",
+        "Développer deux ou trois arguments structurés",
+        "Illustrer par des exemples personnels ou de société",
+        "Prendre en compte un point de vue opposé (concession)",
+        "Conclure clairement ; défendre sa position face aux relances",
+        "Pistes possibles : apprentissage de la valeur de l'argent, autonomie, risque de consommation, montant adapté à l'âge, argent lié aux tâches ou non"
+      ],
+      "useful_expressions_fr": [
+        "Il s'agit de savoir si...",
+        "Personnellement, je suis convaincu(e) que...",
+        "D'abord... ensuite... enfin...",
+        "Prenons l'exemple de...",
+        "Certes..., mais...",
+        "Pour conclure, ..."
+      ],
+      "cefr_target": "B2-C2",
+      "rubric_id": "eo-v1"
+    }
+  ]
+}

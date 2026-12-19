@@ -1,0 +1,165 @@
+{
+  "id": "tcf-ee-s17",
+  "exam": "tcf_canada",
+  "skill": "ee",
+  "number": 17,
+  "title": "Demande de conseil, panne de courant et âge de la retraite",
+  "duration_seconds": 3600,
+  "content_version": 1,
+  "status": "draft",
+  "modes": [
+    "entrainement",
+    "examen_blanc"
+  ],
+  "nclc_bands": [
+    {
+      "nclc": 10,
+      "min": 16,
+      "max": 20
+    },
+    {
+      "nclc": 9,
+      "min": 14,
+      "max": 15
+    },
+    {
+      "nclc": 8,
+      "min": 12,
+      "max": 13
+    },
+    {
+      "nclc": 7,
+      "min": 10,
+      "max": 11
+    },
+    {
+      "nclc": 6,
+      "min": 7,
+      "max": 9
+    },
+    {
+      "nclc": 5,
+      "min": 6,
+      "max": 6
+    },
+    {
+      "nclc": 4,
+      "min": 4,
+      "max": 5
+    }
+  ],
+  "rubric": {
+    "id": "ee-v1",
+    "criteria": [
+      {
+        "critere": "Réalisation de la tâche",
+        "description": "Respect de la consigne, du type de texte, du destinataire et du nombre de mots."
+      },
+      {
+        "critere": "Cohérence et cohésion",
+        "description": "Organisation des idées, paragraphes, connecteurs logiques."
+      },
+      {
+        "critere": "Étendue lexicale",
+        "description": "Richesse et précision du vocabulaire."
+      },
+      {
+        "critere": "Correction grammaticale",
+        "description": "Morphosyntaxe, conjugaison, accords, orthographe."
+      },
+      {
+        "critere": "Argumentation (tâche 3)",
+        "description": "Synthèse fidèle des deux documents puis point de vue argumenté."
+      }
+    ]
+  },
+  "tasks": [
+    {
+      "id": "tcf-ee-s17-t1",
+      "task_no": 1,
+      "genre": "message à un ami (demande de conseil)",
+      "prompt_fr": "Vous voulez acheter un ordinateur portable mais vous ne savez pas lequel choisir. Écrivez un message à un ami qui s'y connaît en informatique pour lui expliquer vos besoins et lui demander conseil. (60 à 120 mots)",
+      "documents": [],
+      "min_words": 60,
+      "max_words": 120,
+      "cefr_target": "A2-B1",
+      "split_hint_fr": null,
+      "expected_points_fr": [
+        "Contexte du besoin",
+        "Usages prévus",
+        "Budget et contraintes",
+        "Demande de conseil et remerciement"
+      ],
+      "useful_expressions_fr": [
+        "J'ai besoin de tes lumières...",
+        "Je l'utiliserais surtout pour...",
+        "Mon budget est de...",
+        "Qu'est-ce que tu me conseilles ?"
+      ],
+      "model_answer_fr": "Salut Rodrigue,\n\nJ'ai besoin de tes lumières ! Mon vieil ordinateur ne démarre plus et je dois en acheter un nouveau rapidement. Je l'utiliserais surtout pour mes cours en ligne, des visioconférences et un peu de retouche photo pour ma petite boutique sur Internet. Il doit être léger, parce que je le transporte tous les jours dans le bus, et avoir une batterie qui tient au moins huit heures.\n\nMon budget est de 900 dollars maximum. Est-ce que je dois privilégier la mémoire ou le processeur ? Et vaut-il mieux acheter en magasin ou en ligne ?\n\nMerci d'avance, je t'offre un café en échange !\n\nBéatrice",
+      "model_answer_words": 107,
+      "rubric_id": "ee-v1"
+    },
+    {
+      "id": "tcf-ee-s17-t2",
+      "task_no": 2,
+      "genre": "récit pour le blog d'une association de quartier",
+      "prompt_fr": "Une grande panne d'électricité a touché votre quartier pendant deux jours. Pour le blog de l'association du quartier, racontez comment vous et vos voisins avez vécu ces journées. (120 à 150 mots)",
+      "documents": [],
+      "min_words": 120,
+      "max_words": 150,
+      "cefr_target": "B1-B2",
+      "split_hint_fr": null,
+      "expected_points_fr": [
+        "Contexte (date, cause, durée)",
+        "Difficultés concrètes",
+        "Solidarité entre voisins",
+        "Bilan ou leçon tirée"
+      ],
+      "useful_expressions_fr": [
+        "Mardi soir, vers...",
+        "Très vite, nous avons compris que...",
+        "Heureusement, ...",
+        "Cette expérience nous a appris..."
+      ],
+      "model_answer_fr": "Mardi soir, vers 19 heures, une tempête de verglas a fait tomber plusieurs poteaux électriques. Notre quartier a été plongé dans le noir pendant quarante-huit heures.\n\nTrès vite, nous avons compris que la situation serait difficile : plus de chauffage, alors qu'il faisait moins quinze dehors, plus de cuisinière et des téléphones qui se déchargeaient. Les familles avec de jeunes enfants et les personnes âgées étaient particulièrement inquiètes.\n\nHeureusement, la solidarité s'est organisée. Monsieur Roy, qui possède un poêle à bois, a accueilli trois familles dans son salon. Les jeunes du troisième ont fait du porte-à-porte pour vérifier que personne n'avait besoin d'aide, et l'église a ouvert sa salle chauffée par un générateur.\n\nCette expérience nous a appris à mieux nous connaître. Nous proposons d'ailleurs de créer une liste de voisins à contacter en cas d'urgence. Inscrivez-vous !",
+      "model_answer_words": 138,
+      "rubric_id": "ee-v1"
+    },
+    {
+      "id": "tcf-ee-s17-t3",
+      "task_no": 3,
+      "genre": "texte argumentatif (synthèse + opinion)",
+      "prompt_fr": "Faut-il reculer l'âge de la retraite ? Lisez les deux documents. Présentez brièvement les deux points de vue (40 à 60 mots), puis donnez votre opinion argumentée (80 à 120 mots). (120 à 180 mots au total)",
+      "documents": [
+        {
+          "titre": "Document 1",
+          "texte": "Nous vivons plus longtemps et en meilleure santé. Avec de moins en moins d'actifs pour financer les pensions d'un nombre croissant de retraités, le système ne peut tenir que si chacun travaille quelques années de plus. C'est une question de justice envers les jeunes générations. — Économiste"
+        },
+        {
+          "titre": "Document 2",
+          "texte": "Un cadre de bureau peut sans doute travailler jusqu'à 67 ans. Mais un maçon, une aide-soignante ou un chauffeur de camion ? Leur corps est usé bien avant. Reculer l'âge de départ pour tous, c'est pénaliser ceux qui ont les métiers les plus pénibles et l'espérance de vie la plus courte. — Responsable syndical"
+        }
+      ],
+      "min_words": 120,
+      "max_words": 180,
+      "cefr_target": "B2-C1",
+      "split_hint_fr": "Partie 1 : synthèse des deux documents (40 à 60 mots). Partie 2 : point de vue argumenté (80 à 120 mots).",
+      "expected_points_fr": [
+        "Synthèse : démographie et financement vs pénibilité et inégalités",
+        "Opinion",
+        "Arguments",
+        "Proposition nuancée"
+      ],
+      "useful_expressions_fr": [
+        "L'économiste justifie...",
+        "Le syndicaliste fait valoir que...",
+        "Il me semble juste de...",
+        "En tenant compte de..."
+      ],
+      "model_answer_fr": "L'économiste estime qu'il faut reculer l'âge de la retraite, car l'espérance de vie augmente et le nombre d'actifs ne suffit plus à financer les pensions. Le responsable syndical rappelle que les métiers physiques usent le corps et qu'un recul uniforme pénaliserait les travailleurs qui vivent le moins longtemps.\n\nIl me semble juste de faire évoluer l'âge de la retraite, mais pas de la même manière pour tous. L'argument démographique est difficile à contester : si personne ne fait d'effort, ce sont nos enfants qui paieront. Cependant, demander à un ouvrier du bâtiment de porter des charges jusqu'à soixante-sept ans serait injuste et même dangereux. La solution serait de tenir compte de la pénibilité : ceux qui ont commencé tôt ou exercé un métier difficile partiraient plus tôt, tandis que ceux qui le souhaitent pourraient prolonger leur activité, par exemple à temps partiel. Une réforme acceptée doit être une réforme juste.",
+      "model_answer_words": 150,
+      "rubric_id": "ee-v1"
+    }
+  ]
+}

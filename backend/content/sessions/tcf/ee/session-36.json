@@ -1,0 +1,173 @@
+{
+  "id": "tcf-ee-s36",
+  "exam": "tcf_canada",
+  "skill": "ee",
+  "number": 36,
+  "title": "Session 36",
+  "duration_seconds": 3600,
+  "content_version": 1,
+  "status": "draft",
+  "modes": [
+    "examen_blanc"
+  ],
+  "nclc_bands": [
+    {
+      "nclc": 10,
+      "min": 16,
+      "max": 20
+    },
+    {
+      "nclc": 9,
+      "min": 14,
+      "max": 15
+    },
+    {
+      "nclc": 8,
+      "min": 12,
+      "max": 13
+    },
+    {
+      "nclc": 7,
+      "min": 10,
+      "max": 11
+    },
+    {
+      "nclc": 6,
+      "min": 7,
+      "max": 9
+    },
+    {
+      "nclc": 5,
+      "min": 6,
+      "max": 6
+    },
+    {
+      "nclc": 4,
+      "min": 4,
+      "max": 5
+    }
+  ],
+  "rubric": {
+    "id": "ee-v1",
+    "criteria": [
+      {
+        "critere": "Réalisation de la tâche",
+        "description": "Respect de la consigne, du type de texte, du destinataire et du nombre de mots."
+      },
+      {
+        "critere": "Cohérence et cohésion",
+        "description": "Organisation des idées, paragraphes, connecteurs logiques."
+      },
+      {
+        "critere": "Étendue lexicale",
+        "description": "Richesse et précision du vocabulaire."
+      },
+      {
+        "critere": "Correction grammaticale",
+        "description": "Morphosyntaxe, conjugaison, accords, orthographe."
+      },
+      {
+        "critere": "Argumentation (tâche 3)",
+        "description": "Synthèse fidèle des deux documents puis point de vue argumenté."
+      }
+    ]
+  },
+  "recomposed_from": [
+    2,
+    6,
+    5
+  ],
+  "tasks": [
+    {
+      "id": "tcf-ee-s36-t1",
+      "task_no": 1,
+      "genre": "message d'invitation",
+      "prompt_fr": "Vous organisez une fête pour l'anniversaire de votre sœur. Écrivez un message à vos amis pour les inviter. Précisez la date, le lieu, le programme et ce que chacun doit apporter. (60 à 120 mots)",
+      "documents": [],
+      "min_words": 60,
+      "max_words": 120,
+      "cefr_target": "A2-B1",
+      "split_hint_fr": null,
+      "expected_points_fr": [
+        "Salutation collective",
+        "Date, heure et lieu précis",
+        "Programme de la soirée",
+        "Demande de participation (apporter quelque chose, confirmer)"
+      ],
+      "useful_expressions_fr": [
+        "Je vous invite à...",
+        "Rendez-vous à...",
+        "Pourriez-vous apporter...",
+        "Merci de me confirmer avant..."
+      ],
+      "model_answer_fr": "Bonjour à tous,\n\nLe 14 juin, ma sœur Clarisse fête ses trente ans et je lui prépare une surprise ! Je vous invite à nous rejoindre le samedi 15 juin à partir de 19 heures, dans la salle commune de mon immeuble, au 22 rue des Érables. Au programme : un repas partagé, de la musique camerounaise et, bien sûr, un gâteau géant. Pour le repas, chacun peut apporter un plat salé ou une boisson. Surtout, ne dites rien à Clarisse : elle pense qu'on va simplement dîner en famille !\n\nMerci de me confirmer votre présence avant mercredi.\n\nÀ samedi,\nJunior",
+      "model_answer_words": 102,
+      "rubric_id": "ee-v1",
+      "source_id": "tcf-ee-s02-t1"
+    },
+    {
+      "id": "tcf-ee-s36-t2",
+      "task_no": 2,
+      "genre": "avis en ligne (récit + critique)",
+      "prompt_fr": "Vous avez dîné dans un restaurant très recommandé, mais vous avez été déçu. Vous écrivez un avis sur un site spécialisé pour raconter votre soirée et expliquer les raisons de votre déception. (120 à 150 mots)",
+      "documents": [],
+      "min_words": 120,
+      "max_words": 150,
+      "cefr_target": "B1-B2",
+      "split_hint_fr": null,
+      "expected_points_fr": [
+        "Contexte (occasion, réservation)",
+        "Récit des problèmes rencontrés",
+        "Critique argumentée et mesurée",
+        "Conseil aux lecteurs ou au restaurant"
+      ],
+      "useful_expressions_fr": [
+        "Nous avions réservé pour...",
+        "Malheureusement...",
+        "Pour le prix demandé...",
+        "Je ne recommande pas / je donne une seconde chance si..."
+      ],
+      "model_answer_fr": "Pour fêter nos dix ans de mariage, mon mari et moi avions réservé une table au Jardin d'Hiver, attirés par les excellents commentaires. Malheureusement, la soirée n'a pas été à la hauteur.\n\nÀ notre arrivée, notre table n'était pas prête et nous avons attendu vingt minutes debout près de l'entrée. Le serveur, visiblement débordé, a ensuite oublié notre commande de vin. Quant aux plats, mon poisson était trop cuit et la sauce de mon mari était froide. Lorsque nous l'avons signalé, on nous a simplement répondu que la cuisine était « en sous-effectif ».\n\nPour quatre-vingts dollars par personne, nous attendions bien mieux. Le décor est charmant et le dessert était délicieux, mais le service doit absolument être amélioré. Je déconseille ce restaurant pour une occasion spéciale.",
+      "model_answer_words": 127,
+      "rubric_id": "ee-v1",
+      "source_id": "tcf-ee-s06-t2"
+    },
+    {
+      "id": "tcf-ee-s36-t3",
+      "task_no": 3,
+      "genre": "texte argumentatif (synthèse + opinion)",
+      "prompt_fr": "Peut-on vraiment apprendre une langue grâce aux applications ? Lisez les deux documents. Présentez brièvement les deux points de vue (40 à 60 mots), puis donnez votre opinion argumentée (80 à 120 mots). (120 à 180 mots au total)",
+      "documents": [
+        {
+          "titre": "Document 1",
+          "texte": "Les applications rendent l'apprentissage accessible à tous : quelques minutes par jour, n'importe où, pour un prix modique. Les exercices courts et les récompenses entretiennent la motivation. Des millions d'utilisateurs ont ainsi acquis les bases d'une langue étrangère sans jamais mettre les pieds dans une école. — Article d'un site technologique"
+        },
+        {
+          "titre": "Document 2",
+          "texte": "Une application peut enseigner du vocabulaire, mais pas à converser. Parler une langue, c'est savoir improviser, comprendre un accent, oser se tromper devant quelqu'un. Rien ne remplace un professeur qui corrige et une vraie conversation. Les élèves qui n'utilisent que leur téléphone plafonnent rapidement. — Professeure de langue"
+        }
+      ],
+      "min_words": 120,
+      "max_words": 180,
+      "cefr_target": "B2-C1",
+      "split_hint_fr": "Partie 1 : synthèse des deux documents (40 à 60 mots). Partie 2 : point de vue argumenté (80 à 120 mots).",
+      "expected_points_fr": [
+        "Synthèse : accessibilité et motivation vs limites pour l'oral",
+        "Position argumentée",
+        "Exemple (préparation au TCF par exemple)",
+        "Conclusion"
+      ],
+      "useful_expressions_fr": [
+        "Le premier texte vante...",
+        "La seconde auteure nuance...",
+        "Selon moi, ...",
+        "En effet...",
+        "Pour conclure..."
+      ],
+      "model_answer_fr": "Le premier document vante les applications d'apprentissage : accessibles, peu chères et motivantes, elles permettent d'acquérir les bases d'une langue. La professeure, dans le second document, estime au contraire qu'elles n'apprennent pas à converser et que rien ne remplace un enseignant et de vrais échanges.\n\nSelon moi, les applications sont un excellent point de départ, mais elles ne suffisent pas. En effet, elles permettent de pratiquer chaque jour, même dans les transports, ce qui est essentiel pour mémoriser le vocabulaire. Cependant, comme le souligne la professeure, l'oral demande de l'interaction. Quand je me suis préparé à un examen de français, les exercices en ligne m'ont aidé pour la compréhension, mais c'est en discutant avec des collègues que j'ai vraiment progressé en expression. L'idéal est donc de combiner les deux : l'application pour la régularité, la conversation pour la confiance et la spontanéité.",
+      "model_answer_words": 142,
+      "rubric_id": "ee-v1",
+      "source_id": "tcf-ee-s05-t3"
+    }
+  ]
+}

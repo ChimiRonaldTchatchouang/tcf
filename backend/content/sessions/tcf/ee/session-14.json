@@ -1,0 +1,165 @@
+{
+  "id": "tcf-ee-s14",
+  "exam": "tcf_canada",
+  "skill": "ee",
+  "number": 14,
+  "title": "Bibliothèque, rencontre marquante et devoirs à la maison",
+  "duration_seconds": 3600,
+  "content_version": 1,
+  "status": "draft",
+  "modes": [
+    "entrainement",
+    "examen_blanc"
+  ],
+  "nclc_bands": [
+    {
+      "nclc": 10,
+      "min": 16,
+      "max": 20
+    },
+    {
+      "nclc": 9,
+      "min": 14,
+      "max": 15
+    },
+    {
+      "nclc": 8,
+      "min": 12,
+      "max": 13
+    },
+    {
+      "nclc": 7,
+      "min": 10,
+      "max": 11
+    },
+    {
+      "nclc": 6,
+      "min": 7,
+      "max": 9
+    },
+    {
+      "nclc": 5,
+      "min": 6,
+      "max": 6
+    },
+    {
+      "nclc": 4,
+      "min": 4,
+      "max": 5
+    }
+  ],
+  "rubric": {
+    "id": "ee-v1",
+    "criteria": [
+      {
+        "critere": "Réalisation de la tâche",
+        "description": "Respect de la consigne, du type de texte, du destinataire et du nombre de mots."
+      },
+      {
+        "critere": "Cohérence et cohésion",
+        "description": "Organisation des idées, paragraphes, connecteurs logiques."
+      },
+      {
+        "critere": "Étendue lexicale",
+        "description": "Richesse et précision du vocabulaire."
+      },
+      {
+        "critere": "Correction grammaticale",
+        "description": "Morphosyntaxe, conjugaison, accords, orthographe."
+      },
+      {
+        "critere": "Argumentation (tâche 3)",
+        "description": "Synthèse fidèle des deux documents puis point de vue argumenté."
+      }
+    ]
+  },
+  "tasks": [
+    {
+      "id": "tcf-ee-s14-t1",
+      "task_no": 1,
+      "genre": "courriel à un service public",
+      "prompt_fr": "Vous avez emprunté un livre à la bibliothèque municipale et vous l'avez abîmé par accident. Écrivez un courriel à la bibliothèque pour expliquer ce qui s'est passé et demander ce que vous devez faire. (60 à 120 mots)",
+      "documents": [],
+      "min_words": 60,
+      "max_words": 120,
+      "cefr_target": "A2-B1",
+      "split_hint_fr": null,
+      "expected_points_fr": [
+        "Identification (nom, numéro d'abonné, titre)",
+        "Explication de l'incident",
+        "Excuses",
+        "Question sur la marche à suivre"
+      ],
+      "useful_expressions_fr": [
+        "Je suis abonné(e) sous le numéro...",
+        "Par mégarde, ...",
+        "Je suis sincèrement désolé(e)",
+        "Que dois-je faire pour..."
+      ],
+      "model_answer_fr": "Madame, Monsieur,\n\nJe suis abonnée à la bibliothèque sous le numéro 20 4471. Le 5 mars, j'ai emprunté le roman « Les Saisons du fleuve ». Malheureusement, hier soir, mon fils a renversé un verre de jus sur mon sac, et la couverture ainsi que plusieurs pages du livre ont été tachées. Le texte reste lisible, mais certaines pages sont collées.\n\nJe suis sincèrement désolée de cet incident. Que dois-je faire ? Dois-je rapporter le livre abîmé, le remplacer par un exemplaire neuf ou payer des frais ?\n\nJe vous remercie de votre réponse.\n\nCordialement,\nChantal Biyong",
+      "model_answer_words": 97,
+      "rubric_id": "ee-v1"
+    },
+    {
+      "id": "tcf-ee-s14-t2",
+      "task_no": 2,
+      "genre": "texte pour un concours d'écriture",
+      "prompt_fr": "Une revue lance un concours sur le thème « Une rencontre qui a changé ma vie ». Racontez une rencontre importante et expliquez son influence sur votre vie. (120 à 150 mots)",
+      "documents": [],
+      "min_words": 120,
+      "max_words": 150,
+      "cefr_target": "B1-B2",
+      "split_hint_fr": null,
+      "expected_points_fr": [
+        "Circonstances de la rencontre",
+        "Portrait de la personne",
+        "Moment clé raconté",
+        "Influence sur la vie actuelle"
+      ],
+      "useful_expressions_fr": [
+        "J'ai rencontré... alors que...",
+        "Il/elle avait cette façon de...",
+        "Un jour, il/elle m'a dit...",
+        "Grâce à lui/elle..."
+      ],
+      "model_answer_fr": "J'ai rencontré Monsieur Kamga alors que je réparais des téléphones dans un petit kiosque du marché central. J'avais vingt ans, j'avais abandonné l'école et je pensais que mon avenir s'arrêtait là.\n\nC'était un ingénieur à la retraite, toujours vêtu d'une chemise impeccable. Il venait chaque semaine faire réparer son vieux poste de radio, et il restait discuter avec moi. Un jour, après m'avoir regardé travailler, il m'a dit : « Tu as des mains intelligentes. Il te manque seulement les diplômes. »\n\nIl m'a aidé à m'inscrire aux cours du soir et m'a prêté ses livres d'électronique. Trois ans plus tard, j'obtenais mon diplôme de technicien. Aujourd'hui, je dirige une petite entreprise de maintenance informatique et j'emploie quatre jeunes.\n\nGrâce à lui, j'ai compris qu'une seule personne qui croit en vous peut tout changer. À mon tour, j'essaie de transmettre cette confiance.",
+      "model_answer_words": 142,
+      "rubric_id": "ee-v1"
+    },
+    {
+      "id": "tcf-ee-s14-t3",
+      "task_no": 3,
+      "genre": "texte argumentatif (synthèse + opinion)",
+      "prompt_fr": "Faut-il supprimer les devoirs à la maison ? Lisez les deux documents. Présentez brièvement les deux points de vue (40 à 60 mots), puis donnez votre opinion argumentée (80 à 120 mots). (120 à 180 mots au total)",
+      "documents": [
+        {
+          "titre": "Document 1",
+          "texte": "Les devoirs creusent les inégalités : l'enfant dont les parents sont disponibles et instruits sera aidé, tandis que celui dont les parents travaillent tard ou ne maîtrisent pas la langue restera seul face à ses exercices. Le travail doit se faire en classe, avec l'enseignant. — Chercheuse en sciences de l'éducation"
+        },
+        {
+          "titre": "Document 2",
+          "texte": "Sans devoirs, comment les élèves apprendraient-ils l'autonomie et la régularité ? Quelques exercices le soir permettent de consolider ce qui a été vu en classe. C'est aussi pour les parents l'occasion de suivre la scolarité de leurs enfants. — Président d'une association de parents"
+        }
+      ],
+      "min_words": 120,
+      "max_words": 180,
+      "cefr_target": "B2-C1",
+      "split_hint_fr": "Partie 1 : synthèse des deux documents (40 à 60 mots). Partie 2 : point de vue argumenté (80 à 120 mots).",
+      "expected_points_fr": [
+        "Synthèse : inégalités vs autonomie et suivi parental",
+        "Opinion",
+        "Arguments, exemple personnel",
+        "Solution intermédiaire possible"
+      ],
+      "useful_expressions_fr": [
+        "Pour la chercheuse...",
+        "À l'inverse, le président...",
+        "Je suis d'avis que...",
+        "Une piste serait de..."
+      ],
+      "model_answer_fr": "La chercheuse en éducation souhaite supprimer les devoirs, car ils avantagent les enfants dont les parents peuvent les aider et pénalisent les autres. Le président de l'association de parents les défend au contraire : ils développeraient l'autonomie, consolideraient les apprentissages et permettraient aux familles de suivre la scolarité.\n\nJe suis d'avis qu'il ne faut pas supprimer les devoirs, mais les transformer. L'argument des inégalités est très juste : quand je suis arrivé au Canada, je ne pouvais pas aider ma fille en français, et elle se sentait perdue. Cependant, apprendre à travailler seul reste indispensable, surtout avant les études supérieures. Une piste serait de proposer des devoirs courts, que l'enfant peut faire sans aide, comme relire une leçon ou lire un livre. Les exercices plus difficiles se feraient en classe ou dans des ateliers d'aide aux devoirs gratuits, organisés à l'école. Ainsi, chaque élève aurait les mêmes chances.",
+      "model_answer_words": 148,
+      "rubric_id": "ee-v1"
+    }
+  ]
+}

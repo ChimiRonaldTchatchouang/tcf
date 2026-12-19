@@ -1,0 +1,165 @@
+{
+  "id": "tcf-ee-s07",
+  "exam": "tcf_canada",
+  "skill": "ee",
+  "number": 7,
+  "title": "Inscription à un cours, journée au travail et semaine de quatre jours",
+  "duration_seconds": 3600,
+  "content_version": 1,
+  "status": "draft",
+  "modes": [
+    "entrainement",
+    "examen_blanc"
+  ],
+  "nclc_bands": [
+    {
+      "nclc": 10,
+      "min": 16,
+      "max": 20
+    },
+    {
+      "nclc": 9,
+      "min": 14,
+      "max": 15
+    },
+    {
+      "nclc": 8,
+      "min": 12,
+      "max": 13
+    },
+    {
+      "nclc": 7,
+      "min": 10,
+      "max": 11
+    },
+    {
+      "nclc": 6,
+      "min": 7,
+      "max": 9
+    },
+    {
+      "nclc": 5,
+      "min": 6,
+      "max": 6
+    },
+    {
+      "nclc": 4,
+      "min": 4,
+      "max": 5
+    }
+  ],
+  "rubric": {
+    "id": "ee-v1",
+    "criteria": [
+      {
+        "critere": "Réalisation de la tâche",
+        "description": "Respect de la consigne, du type de texte, du destinataire et du nombre de mots."
+      },
+      {
+        "critere": "Cohérence et cohésion",
+        "description": "Organisation des idées, paragraphes, connecteurs logiques."
+      },
+      {
+        "critere": "Étendue lexicale",
+        "description": "Richesse et précision du vocabulaire."
+      },
+      {
+        "critere": "Correction grammaticale",
+        "description": "Morphosyntaxe, conjugaison, accords, orthographe."
+      },
+      {
+        "critere": "Argumentation (tâche 3)",
+        "description": "Synthèse fidèle des deux documents puis point de vue argumenté."
+      }
+    ]
+  },
+  "tasks": [
+    {
+      "id": "tcf-ee-s07-t1",
+      "task_no": 1,
+      "genre": "courriel formel",
+      "prompt_fr": "Vous souhaitez vous inscrire à un cours de cuisine organisé par le centre communautaire de votre ville. Écrivez un courriel au responsable pour vous présenter, expliquer votre motivation et demander les modalités d'inscription. (60 à 120 mots)",
+      "documents": [],
+      "min_words": 60,
+      "max_words": 120,
+      "cefr_target": "A2-B1",
+      "split_hint_fr": null,
+      "expected_points_fr": [
+        "Registre formel",
+        "Brève présentation",
+        "Motivation",
+        "Questions sur les horaires, le prix et l'inscription"
+      ],
+      "useful_expressions_fr": [
+        "Je me permets de vous contacter...",
+        "Je suis très intéressé(e) par...",
+        "Pourriez-vous me préciser...",
+        "Je vous prie d'agréer..."
+      ],
+      "model_answer_fr": "Monsieur,\n\nJe me permets de vous contacter au sujet du cours de cuisine québécoise annoncé sur le site du centre communautaire. Arrivée à Québec il y a quatre mois, je souhaite découvrir la cuisine locale et rencontrer des habitants du quartier. Je cuisine beaucoup de plats africains, mais je ne connais pas encore les recettes d'ici !\n\nPourriez-vous me préciser les jours et les horaires du cours, ainsi que son prix ? Faut-il apporter son propre matériel ? Enfin, comment puis-je m'inscrire ?\n\nJe vous remercie par avance pour votre réponse.\n\nVeuillez agréer, Monsieur, mes salutations distinguées.\n\nGrâce Eyenga",
+      "model_answer_words": 99,
+      "rubric_id": "ee-v1"
+    },
+    {
+      "id": "tcf-ee-s07-t2",
+      "task_no": 2,
+      "genre": "portrait pour le journal interne de l'entreprise",
+      "prompt_fr": "Le journal interne de votre entreprise publie chaque mois le portrait d'un employé. Racontez une journée typique de votre travail et ce que vous aimez dans votre métier. (120 à 150 mots)",
+      "documents": [],
+      "min_words": 120,
+      "max_words": 150,
+      "cefr_target": "B1-B2",
+      "split_hint_fr": null,
+      "expected_points_fr": [
+        "Présentation du poste",
+        "Déroulement chronologique de la journée",
+        "Description des tâches et collègues",
+        "Ce qui motive dans le métier"
+      ],
+      "useful_expressions_fr": [
+        "Ma journée commence...",
+        "Ensuite / puis / en fin de journée...",
+        "Ce que j'apprécie particulièrement...",
+        "Le plus difficile, c'est..."
+      ],
+      "model_answer_fr": "Je suis technicienne de maintenance à l'usine depuis trois ans. Ma journée commence à 6 h 30 par une réunion rapide avec l'équipe de nuit, qui me signale les machines qui ont posé problème. Ensuite, je fais le tour de la chaîne de production pour vérifier les capteurs et les niveaux d'huile.\n\nEn milieu de matinée, il y a souvent une urgence : une machine s'arrête et il faut trouver la panne vite, car chaque minute d'arrêt coûte cher. L'après-midi, je travaille sur la maintenance préventive et je forme parfois les nouveaux employés.\n\nCe que j'apprécie le plus, c'est la satisfaction de réparer quelque chose qui semblait perdu. J'aime aussi l'ambiance de l'équipe : on se serre les coudes. Le plus difficile, ce sont les horaires matinaux, mais je profite de mes soirées en famille.",
+      "model_answer_words": 135,
+      "rubric_id": "ee-v1"
+    },
+    {
+      "id": "tcf-ee-s07-t3",
+      "task_no": 3,
+      "genre": "texte argumentatif (synthèse + opinion)",
+      "prompt_fr": "La semaine de quatre jours est-elle l'avenir du travail ? Lisez les deux documents. Présentez brièvement les deux points de vue (40 à 60 mots), puis donnez votre opinion argumentée (80 à 120 mots). (120 à 180 mots au total)",
+      "documents": [
+        {
+          "titre": "Document 1",
+          "texte": "Dans notre entreprise, nous sommes passés à la semaine de quatre jours sans baisse de salaire. Résultat : moins d'absences, des employés reposés et une productivité stable. Nous recrutons aussi plus facilement : les candidats sont attirés par ce mode d'organisation. — Dirigeante d'une PME"
+        },
+        {
+          "titre": "Document 2",
+          "texte": "La semaine de quatre jours ne convient pas à tous les secteurs. Dans un hôpital, un commerce ou une école, il faut assurer un service cinq ou six jours sur sept. Concentrer les heures sur quatre jours entraîne aussi des journées très longues et une fatigue accrue. — Économiste spécialiste du travail"
+        }
+      ],
+      "min_words": 120,
+      "max_words": 180,
+      "cefr_target": "B2-C1",
+      "split_hint_fr": "Partie 1 : synthèse des deux documents (40 à 60 mots). Partie 2 : point de vue argumenté (80 à 120 mots).",
+      "expected_points_fr": [
+        "Synthèse : bien-être et attractivité vs contraintes sectorielles et fatigue",
+        "Opinion argumentée",
+        "Exemples concrets",
+        "Conclusion"
+      ],
+      "useful_expressions_fr": [
+        "La première auteure se félicite de...",
+        "L'économiste rappelle cependant que...",
+        "Pour ma part...",
+        "Cela dit..."
+      ],
+      "model_answer_fr": "La dirigeante d'entreprise présente la semaine de quatre jours comme une réussite : moins d'absentéisme, des salariés reposés, une productivité maintenue et un recrutement facilité. L'économiste nuance cet enthousiasme : selon lui, de nombreux secteurs doivent fonctionner tous les jours et des journées plus longues peuvent épuiser les employés.\n\nPour ma part, je pense que la semaine de quatre jours est une piste d'avenir, mais pas une solution universelle. Dans les bureaux, elle peut améliorer la qualité de vie : un jour libre de plus permet de se reposer, de s'occuper de sa famille ou de se former. Cela dit, l'économiste a raison : une infirmière ne peut pas fermer son service le vendredi. Dans ces métiers, il faudrait plutôt des horaires tournants et davantage de personnel. Chaque secteur devrait donc pouvoir expérimenter la formule qui lui convient, en consultant les salariés avant de décider.",
+      "model_answer_words": 145,
+      "rubric_id": "ee-v1"
+    }
+  ]
+}

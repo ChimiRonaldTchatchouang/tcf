@@ -1,0 +1,1 @@
+function e(e){return e===`done`||e===`failed`}export{e as t};

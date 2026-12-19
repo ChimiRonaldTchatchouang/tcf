@@ -1,0 +1,165 @@
+{
+  "id": "tcf-ee-s11",
+  "exam": "tcf_canada",
+  "skill": "ee",
+  "number": 11,
+  "title": "Colocation, première neige et alimentation locale",
+  "duration_seconds": 3600,
+  "content_version": 1,
+  "status": "draft",
+  "modes": [
+    "entrainement",
+    "examen_blanc"
+  ],
+  "nclc_bands": [
+    {
+      "nclc": 10,
+      "min": 16,
+      "max": 20
+    },
+    {
+      "nclc": 9,
+      "min": 14,
+      "max": 15
+    },
+    {
+      "nclc": 8,
+      "min": 12,
+      "max": 13
+    },
+    {
+      "nclc": 7,
+      "min": 10,
+      "max": 11
+    },
+    {
+      "nclc": 6,
+      "min": 7,
+      "max": 9
+    },
+    {
+      "nclc": 5,
+      "min": 6,
+      "max": 6
+    },
+    {
+      "nclc": 4,
+      "min": 4,
+      "max": 5
+    }
+  ],
+  "rubric": {
+    "id": "ee-v1",
+    "criteria": [
+      {
+        "critere": "Réalisation de la tâche",
+        "description": "Respect de la consigne, du type de texte, du destinataire et du nombre de mots."
+      },
+      {
+        "critere": "Cohérence et cohésion",
+        "description": "Organisation des idées, paragraphes, connecteurs logiques."
+      },
+      {
+        "critere": "Étendue lexicale",
+        "description": "Richesse et précision du vocabulaire."
+      },
+      {
+        "critere": "Correction grammaticale",
+        "description": "Morphosyntaxe, conjugaison, accords, orthographe."
+      },
+      {
+        "critere": "Argumentation (tâche 3)",
+        "description": "Synthèse fidèle des deux documents puis point de vue argumenté."
+      }
+    ]
+  },
+  "tasks": [
+    {
+      "id": "tcf-ee-s11-t1",
+      "task_no": 1,
+      "genre": "annonce de colocation",
+      "prompt_fr": "Vous cherchez un colocataire pour partager votre appartement. Rédigez une annonce pour le tableau d'affichage de votre université : décrivez l'appartement, le loyer et le type de personne que vous recherchez. (60 à 120 mots)",
+      "documents": [],
+      "min_words": 60,
+      "max_words": 120,
+      "cefr_target": "A2-B1",
+      "split_hint_fr": null,
+      "expected_points_fr": [
+        "Titre clair",
+        "Description du logement et de sa situation",
+        "Loyer et charges",
+        "Profil recherché et contact"
+      ],
+      "useful_expressions_fr": [
+        "Cherche colocataire...",
+        "Chambre disponible à partir du...",
+        "Loyer :",
+        "Idéalement, tu es..."
+      ],
+      "model_answer_fr": "Chambre à louer en colocation, quartier Côte-des-Neiges\n\nJe suis étudiante en pharmacie et je cherche un ou une colocataire pour partager mon appartement de quatre pièces à partir du 1er septembre. La chambre est meublée, lumineuse et donne sur un jardin. L'appartement se trouve à dix minutes à pied de l'université et à deux minutes du métro.\n\nLe loyer est de 550 dollars par mois, chauffage et Internet compris. Idéalement, tu es étudiant, non-fumeur, calme pendant la semaine mais partant pour un repas partagé le dimanche !\n\nPour visiter, écris-moi à l'adresse coloc.cdn@exemple.ca.",
+      "model_answer_words": 93,
+      "rubric_id": "ee-v1"
+    },
+    {
+      "id": "tcf-ee-s11-t2",
+      "task_no": 2,
+      "genre": "courriel à la famille (récit et description)",
+      "prompt_fr": "Vous vivez au Canada depuis quelques mois et vous venez de vivre votre première tempête de neige. Écrivez un courriel à votre famille restée au pays pour raconter cette journée et décrire vos impressions. (120 à 150 mots)",
+      "documents": [],
+      "min_words": 120,
+      "max_words": 150,
+      "cefr_target": "B1-B2",
+      "split_hint_fr": null,
+      "expected_points_fr": [
+        "Formules familiales",
+        "Récit de la journée au passé",
+        "Descriptions sensorielles (froid, paysage)",
+        "Sentiments et anecdote"
+      ],
+      "useful_expressions_fr": [
+        "Vous n'allez pas me croire...",
+        "En ouvrant les rideaux, j'ai découvert...",
+        "Il faisait si froid que...",
+        "Finalement..."
+      ],
+      "model_answer_fr": "Chère maman, cher papa,\n\nVous n'allez pas me croire : hier, j'ai vécu ma première vraie tempête de neige ! En ouvrant les rideaux le matin, j'ai découvert une ville entièrement blanche. Les voitures avaient disparu sous près de quarante centimètres de neige et tout était étrangement silencieux.\n\nJ'ai voulu aller travailler comme d'habitude, mais le vent était si fort que je ne voyais presque rien. Il faisait moins vingt-cinq degrés : mes cils ont gelé en quelques minutes ! Heureusement, mon voisin m'a prêté une pelle et m'a montré comment dégager l'entrée. Ensuite, mon patron a annoncé que le bureau était fermé.\n\nL'après-midi, des enfants faisaient de la luge dans le parc et j'ai même essayé, en riant comme un gamin. C'était magique, mais je comprends maintenant pourquoi tout le monde parle de l'hiver ici !\n\nJe vous embrasse fort,\nSerge",
+      "model_answer_words": 142,
+      "rubric_id": "ee-v1"
+    },
+    {
+      "id": "tcf-ee-s11-t3",
+      "task_no": 3,
+      "genre": "texte argumentatif (synthèse + opinion)",
+      "prompt_fr": "Faut-il manger uniquement des produits locaux ? Lisez les deux documents. Présentez brièvement les deux points de vue (40 à 60 mots), puis donnez votre opinion argumentée (80 à 120 mots). (120 à 180 mots au total)",
+      "documents": [
+        {
+          "titre": "Document 1",
+          "texte": "Acheter local, c'est soutenir les agriculteurs de sa région, réduire les émissions liées au transport et manger des produits plus frais, cueillis à maturité. Chaque panier acheté au marché fermier est un geste pour l'économie locale et pour la planète. — Coopérative agricole"
+        },
+        {
+          "titre": "Document 2",
+          "texte": "Dans un pays où l'hiver dure six mois, manger uniquement local signifierait renoncer aux fruits frais pendant une grande partie de l'année. De plus, les produits locaux sont souvent plus chers, ce qui exclut les familles modestes. Et une tomate cultivée sous serre chauffée peut polluer davantage qu'une tomate importée. — Chercheur en agroalimentaire"
+        }
+      ],
+      "min_words": 120,
+      "max_words": 180,
+      "cefr_target": "B2-C1",
+      "split_hint_fr": "Partie 1 : synthèse des deux documents (40 à 60 mots). Partie 2 : point de vue argumenté (80 à 120 mots).",
+      "expected_points_fr": [
+        "Synthèse : avantages économiques et écologiques vs climat, prix, bilan carbone réel",
+        "Opinion",
+        "Exemples",
+        "Conclusion nuancée"
+      ],
+      "useful_expressions_fr": [
+        "La coopérative défend...",
+        "Le chercheur rappelle toutefois...",
+        "Il me semble raisonnable de...",
+        "Plutôt que de..., mieux vaut..."
+      ],
+      "model_answer_fr": "La coopérative agricole encourage à acheter local pour soutenir les producteurs, réduire la pollution liée au transport et profiter de produits plus frais. Le chercheur souligne au contraire les limites de cette démarche : climat rigoureux, prix plus élevés pour les familles modestes et bilan écologique parfois défavorable des cultures sous serre.\n\nIl me semble raisonnable de privilégier les produits locaux, sans en faire une règle absolue. En été et en automne, les marchés offrent des légumes excellents à des prix corrects : ce serait dommage de leur préférer des produits venus de l'autre bout du monde. En revanche, en plein hiver, se priver d'oranges ou de bananes n'a guère de sens. De plus, beaucoup d'immigrants, comme moi, aiment cuisiner les plats de leur pays avec des ingrédients importés. Plutôt que de tout interdire, mieux vaut consommer de saison et réduire le gaspillage, qui reste le vrai problème.",
+      "model_answer_words": 148,
+      "rubric_id": "ee-v1"
+    }
+  ]
+}

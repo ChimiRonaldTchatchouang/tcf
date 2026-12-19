@@ -1,0 +1,165 @@
+{
+  "id": "tcf-ee-s04",
+  "exam": "tcf_canada",
+  "skill": "ee",
+  "number": 4,
+  "title": "Objet perdu, voyage marquant et uniforme scolaire",
+  "duration_seconds": 3600,
+  "content_version": 1,
+  "status": "draft",
+  "modes": [
+    "entrainement",
+    "examen_blanc"
+  ],
+  "nclc_bands": [
+    {
+      "nclc": 10,
+      "min": 16,
+      "max": 20
+    },
+    {
+      "nclc": 9,
+      "min": 14,
+      "max": 15
+    },
+    {
+      "nclc": 8,
+      "min": 12,
+      "max": 13
+    },
+    {
+      "nclc": 7,
+      "min": 10,
+      "max": 11
+    },
+    {
+      "nclc": 6,
+      "min": 7,
+      "max": 9
+    },
+    {
+      "nclc": 5,
+      "min": 6,
+      "max": 6
+    },
+    {
+      "nclc": 4,
+      "min": 4,
+      "max": 5
+    }
+  ],
+  "rubric": {
+    "id": "ee-v1",
+    "criteria": [
+      {
+        "critere": "Réalisation de la tâche",
+        "description": "Respect de la consigne, du type de texte, du destinataire et du nombre de mots."
+      },
+      {
+        "critere": "Cohérence et cohésion",
+        "description": "Organisation des idées, paragraphes, connecteurs logiques."
+      },
+      {
+        "critere": "Étendue lexicale",
+        "description": "Richesse et précision du vocabulaire."
+      },
+      {
+        "critere": "Correction grammaticale",
+        "description": "Morphosyntaxe, conjugaison, accords, orthographe."
+      },
+      {
+        "critere": "Argumentation (tâche 3)",
+        "description": "Synthèse fidèle des deux documents puis point de vue argumenté."
+      }
+    ]
+  },
+  "tasks": [
+    {
+      "id": "tcf-ee-s04-t1",
+      "task_no": 1,
+      "genre": "message sur un groupe de discussion",
+      "prompt_fr": "Vous avez oublié votre sac dans la salle de sport de votre quartier. Écrivez un message sur le groupe des membres du club pour décrire votre sac, son contenu, et demander de l'aide. (60 à 120 mots)",
+      "documents": [],
+      "min_words": 60,
+      "max_words": 120,
+      "cefr_target": "A2-B1",
+      "split_hint_fr": null,
+      "expected_points_fr": [
+        "Explication de la situation (quand, où)",
+        "Description précise du sac et du contenu",
+        "Demande d'aide polie",
+        "Coordonnées ou proposition de récompense"
+      ],
+      "useful_expressions_fr": [
+        "J'ai oublié...",
+        "Il s'agit d'un sac...",
+        "Si quelqu'un l'a trouvé...",
+        "Merci d'avance"
+      ],
+      "model_answer_fr": "Bonjour à tous,\n\nHier soir, après le cours de zumba de 19 heures, j'ai oublié mon sac dans le vestiaire des femmes. C'est un sac de sport bleu marine avec une bande orange et un porte-clés en forme de tortue. À l'intérieur, il y a une serviette blanche, une gourde rose, mes écouteurs et, surtout, mes lunettes de vue dans un étui noir. Je ne vois presque rien sans elles !\n\nSi l'un d'entre vous l'a trouvé ou l'a remis à l'accueil, pourriez-vous me prévenir ici ou m'appeler au 514 555 0198 ?\n\nMerci beaucoup d'avance,\nNadège",
+      "model_answer_words": 97,
+      "rubric_id": "ee-v1"
+    },
+    {
+      "id": "tcf-ee-s04-t2",
+      "task_no": 2,
+      "genre": "récit pour un concours d'écriture",
+      "prompt_fr": "Un magazine organise un concours sur le thème « Le voyage qui m'a changé ». Racontez un voyage qui vous a marqué et expliquez pourquoi il a été important pour vous. (120 à 150 mots)",
+      "documents": [],
+      "min_words": 120,
+      "max_words": 150,
+      "cefr_target": "B1-B2",
+      "split_hint_fr": null,
+      "expected_points_fr": [
+        "Contexte du voyage",
+        "Événements racontés au passé avec descriptions",
+        "Émotions et réflexion personnelle",
+        "Lien explicite avec le changement vécu"
+      ],
+      "useful_expressions_fr": [
+        "C'était en...",
+        "Je n'oublierai jamais...",
+        "À ce moment-là, j'ai compris que...",
+        "Depuis ce voyage..."
+      ],
+      "model_answer_fr": "C'était en août, j'avais dix-neuf ans et je n'avais jamais quitté Bafoussam. Mon oncle m'a proposé de l'accompagner dans le Nord du Cameroun, où il installait des panneaux solaires dans des villages.\n\nLe voyage en bus a duré presque deux jours. À l'arrivée, la chaleur était écrasante et je ne comprenais pas la langue des habitants. Pourtant, on nous a accueillis comme des princes : chaque soir, une famille différente nous invitait à partager son repas.\n\nUn soir, quand la lumière s'est allumée pour la première fois dans l'école du village, les enfants ont crié de joie. À ce moment-là, j'ai compris qu'une technique simple pouvait changer des vies.\n\nDepuis ce voyage, j'ai choisi d'étudier le génie électrique. Je voyage moins loin aujourd'hui, mais je sais pourquoi je travaille.",
+      "model_answer_words": 129,
+      "rubric_id": "ee-v1"
+    },
+    {
+      "id": "tcf-ee-s04-t3",
+      "task_no": 3,
+      "genre": "texte argumentatif (synthèse + opinion)",
+      "prompt_fr": "L'uniforme à l'école : une bonne idée ? Lisez les deux documents. Présentez brièvement les deux points de vue (40 à 60 mots), puis donnez votre opinion argumentée (80 à 120 mots). (120 à 180 mots au total)",
+      "documents": [
+        {
+          "titre": "Document 1",
+          "texte": "L'uniforme efface les différences sociales : plus personne n'est jugé sur la marque de ses baskets. Il renforce aussi le sentiment d'appartenance à l'établissement et fait gagner du temps aux familles le matin. Dans les écoles qui l'ont adopté, les enseignants observent un meilleur climat de classe. — Directrice d'école"
+        },
+        {
+          "titre": "Document 2",
+          "texte": "Imposer la même tenue à tous, c'est nier la personnalité des adolescents, qui construisent leur identité notamment par leurs vêtements. De plus, l'uniforme coûte cher aux familles modestes, qui doivent l'acheter en plus des habits ordinaires. Les inégalités ne disparaissent pas : elles se déplacent vers les téléphones et les cartables. — Représentant de parents d'élèves"
+        }
+      ],
+      "min_words": 120,
+      "max_words": 180,
+      "cefr_target": "B2-C1",
+      "split_hint_fr": "Partie 1 : synthèse des deux documents (40 à 60 mots). Partie 2 : point de vue argumenté (80 à 120 mots).",
+      "expected_points_fr": [
+        "Synthèse : égalité et appartenance vs liberté et coût",
+        "Opinion personnelle",
+        "Exemple tiré de l'expérience (ex. école au Cameroun)",
+        "Conclusion"
+      ],
+      "useful_expressions_fr": [
+        "Les partisans de l'uniforme...",
+        "Ses opposants estiment...",
+        "Ayant moi-même...",
+        "Il me paraît essentiel de..."
+      ],
+      "model_answer_fr": "Ces documents présentent deux visions de l'uniforme scolaire. Pour la directrice, il réduit les différences sociales, crée un esprit d'appartenance et améliore le climat de classe. Le représentant des parents considère au contraire qu'il brime l'identité des adolescents, pèse sur le budget des familles modestes et ne supprime pas vraiment les inégalités.\n\nAyant moi-même porté l'uniforme pendant toute ma scolarité au Cameroun, j'y suis plutôt favorable. D'abord, il évite la compétition vestimentaire, qui peut être cruelle à l'adolescence. Ensuite, il rappelle aux élèves qu'ils sont dans un lieu de travail, ce qui aide à se concentrer. Certes, l'argument du coût est sérieux, mais un uniforme simple, porté tous les jours, revient souvent moins cher que des vêtements à la mode. L'école pourrait aussi aider les familles en difficulté. Quant à la personnalité, elle s'exprime bien davantage par les idées et les talents que par les vêtements.",
+      "model_answer_words": 146,
+      "rubric_id": "ee-v1"
+    }
+  ]
+}
