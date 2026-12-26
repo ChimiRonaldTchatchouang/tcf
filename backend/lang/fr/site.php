@@ -1,18 +1,18 @@
 <?php
 
 /*
- * Textes du site public (accueil, conseils et FAQ, contact). Conseils rédigés pour Cap7 à partir des fiches
+ * Textes du site public (accueil, conseils et FAQ, contact). Conseils rédigés pour Trust Learning à partir des fiches
  * fournies par chimi, reformulés (aucune reprise de texte de tiers). Résultats : vrais résultats d'élèves,
  * anonymisés (scores, ville et mois seulement).
  */
 return [
     'meta' => [
-        'title' => 'Cap7 : prépare le TCF Canada et vise le NCLC 7',
+        'title' => 'Trust Learning : prépare le TCF Canada et vise le NCLC 7',
         'description' => 'Diagnostic gratuit, entraînement quotidien et 20 examens blancs par épreuve en conditions réelles. Préparation au TCF Canada pensée pour les candidats camerounais.',
-        'tips_title' => 'Conseils et FAQ pour réussir le TCF Canada · Cap7',
+        'tips_title' => 'Conseils et FAQ pour réussir le TCF Canada · Trust Learning',
         'tips_description' => 'Format des 4 épreuves, méthodes pour la compréhension et l’expression, connecteurs logiques, ponctuation et réponses à tes questions.',
-        'contact_title' => 'Contact et paiement · Cap7',
-        'contact_description' => 'Débloque l’accès complet à Cap7 par Orange Money, ou pose-nous ta question sur WhatsApp.',
+        'contact_title' => 'Contact et paiement · Trust Learning',
+        'contact_description' => 'Débloque l’accès complet à Trust Learning par Orange Money, ou pose-nous ta question sur WhatsApp.',
     ],
 
     'period' => [
@@ -61,7 +61,7 @@ return [
         'photo_steps' => 'Un conseiller accompagne une candidate à son bureau.',
         'photo_final' => 'Deux jeunes adultes souriants, prêts pour la suite.',
         'stats' => [
-            'label' => 'Cap7 en chiffres',
+            'label' => 'Trust Learning en chiffres',
             'exams' => ['value' => '20', 'text' => 'examens blancs par épreuve, en conditions réelles'],
             'audios' => ['value' => '780', 'text' => 'audios originaux pour la compréhension orale'],
             'free' => ['value' => '0 FCFA', 'text' => 'pour le diagnostic et l’entraînement quotidien'],
@@ -359,7 +359,7 @@ return [
         ['q' => 'Que puis-je faire gratuitement ?', 'a' => 'Dès ton inscription : le diagnostic complet, ton programme personnalisé, l’entraînement quotidien dans les 4 épreuves et tous les conseils. Seuls les examens blancs sont réservés à l’accès complet.'],
         ['q' => 'Combien coûte l’accès complet ?', 'a' => ':price pour :period d’accès à tous les examens blancs, avec correction de l’écrit et de l’oral. Aucun prélèvement automatique : à la fin, tu choisis de renouveler ou non.'],
         ['q' => 'Comment payer ?', 'a' => 'Envoie :price par Orange Money au :om, puis envoie la preuve (capture ou référence du SMS) sur WhatsApp ou par le formulaire de contact. Nous activons ton compte sous 24 heures et tu reçois un e-mail.'],
-        ['q' => 'Le score affiché est-il officiel ?', 'a' => 'Non. Cap7 donne un NCLC estimé, avec une fourchette, pour suivre tes progrès. Seul le vrai TCF Canada, passé dans un centre agréé, donne un score officiel.'],
+        ['q' => 'Le score affiché est-il officiel ?', 'a' => 'Non. Trust Learning donne un NCLC estimé, avec une fourchette, pour suivre tes progrès. Seul le vrai TCF Canada, passé dans un centre agréé, donne un score officiel.'],
         ['q' => 'Les sujets sont-ils ceux du vrai test ?', 'a' => 'Non, et c’est voulu. Tous nos sujets sont originaux et calibrés sur le format et le niveau du TCF Canada. Copier de vrais sujets est interdit, et ce sont les méthodes qui te font progresser.'],
         ['q' => 'Puis-je travailler sans connexion ?', 'a' => 'Oui pour l’entraînement : tes réponses sont gardées sur ton téléphone et envoyées au retour du réseau. Les examens blancs et l’expression orale demandent une connexion.'],
         ['q' => 'Et le TEF Canada ?', 'a' => 'La préparation au TEF Canada arrive après le TCF Canada. Laisse-nous ton contact sur WhatsApp pour être prévenu.'],
@@ -393,13 +393,13 @@ return [
         'om_name' => 'Au nom de :name',
         'amount_label' => 'Montant',
         'whatsapp_proof' => 'Envoyer ma preuve sur WhatsApp',
-        'whatsapp_proof_text' => 'Bonjour Cap7, je viens de payer l’accès complet par Orange Money. Voici ma preuve. Mon e-mail de compte : ',
+        'whatsapp_proof_text' => 'Bonjour Trust Learning, je viens de payer l’accès complet par Orange Money. Voici ma preuve. Mon e-mail de compte : ',
         'form' => [
             'title' => 'Écris-nous',
             'kind_label' => 'C’est pour…',
             'kinds' => ['payment' => 'Envoyer une preuve de paiement', 'question' => 'Poser une question'],
             'name' => 'Ton nom',
-            'email' => 'L’e-mail de ton compte Cap7',
+            'email' => 'L’e-mail de ton compte Trust Learning',
             'email_hint' => 'Nous activons le compte qui a cette adresse.',
             'email_question' => 'Ton e-mail',
             'phone' => 'Ton numéro WhatsApp',
@@ -437,11 +437,11 @@ return [
         'need' => 'Ton besoin',
         'needs' => [
             'pay' => 'Payer mon accès complet',
-            'question' => 'Poser une question sur Cap7',
+            'question' => 'Poser une question sur Trust Learning',
             'advice' => 'Un conseil pour mon TCF',
         ],
         'submit' => 'Continuer sur WhatsApp',
-        'prefill' => 'Bonjour Cap7, je suis :name. Je voudrais :need.',
+        'prefill' => 'Bonjour Trust Learning, je suis :name. Je voudrais :need.',
         'attributes' => ['name' => 'prénom', 'phone' => 'numéro', 'need' => 'besoin'],
     ],
 
@@ -456,9 +456,9 @@ return [
         'cta_lead' => 'Laisse ton prénom et ton numéro : WhatsApp s’ouvre avec ton message déjà écrit, et l’équipe te répond vite.',
         'cta_hint' => 'Ton numéro sert seulement à te répondre.',
         'cta_submit' => 'Écrire',
-        'photos' => 'Photos d’illustration : les personnes photographiées ne sont pas des élèves de Cap7.',
-        'disclaimer' => 'Cap7 est un service indépendant de préparation. Il n’est lié ni à France Éducation international, qui organise le TCF Canada, ni au gouvernement du Canada. Les scores affichés dans l’application sont des estimations.',
-        'rights' => '© :year Cap7 · tcfacile.com',
+        'photos' => 'Photos d’illustration : les personnes photographiées ne sont pas des élèves de Trust Learning.',
+        'disclaimer' => 'Trust Learning est un service indépendant de préparation. Il n’est lié ni à France Éducation international, qui organise le TCF Canada, ni au gouvernement du Canada. Les scores affichés dans l’application sont des estimations.',
+        'rights' => '© :year Trust Learning · tcfacile.com',
     ],
 
     // Vrais résultats d'élèves (attestations fournies par chimi), anonymisés : aucun nom, numéro ni centre précis.

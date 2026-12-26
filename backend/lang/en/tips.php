@@ -1,6 +1,6 @@
 <?php
 
-// Tips for daily emails and reminders. Original Cap7 writing, by skill.
+// Tips for daily emails and reminders. Original Trust Learning writing, by skill.
 return [
     'co' => [
         'Before listening, read the question and the four answers: you will know what to look for in the audio.',

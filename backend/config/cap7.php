@@ -26,7 +26,7 @@ return [
         // Couleurs du thème clair de la charte (docs/design/tokens.json) : les e-mails n'ont pas de CSS partagé.
         'theme' => [
             'bg' => '#FFFFFF', 'surface' => '#F5F5F7', 'line' => '#E5E5EA', 'ink' => '#1D1D1F',
-            'ink_muted' => '#6E6E73', 'accent' => '#2350E6', 'on_accent' => '#FFFFFF', 'accent_soft' => '#EAF0FF',
+            'ink_muted' => '#6E6E73', 'accent' => '#0D5B82', 'on_accent' => '#FFFFFF', 'accent_soft' => '#E6F1F7',
         ],
     ],
 

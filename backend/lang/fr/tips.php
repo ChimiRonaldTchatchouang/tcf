@@ -1,6 +1,6 @@
 <?php
 
-// Conseils des e-mails quotidiens et des relances. Rédaction originale Cap7, par épreuve.
+// Conseils des e-mails quotidiens et des relances. Rédaction originale Trust Learning, par épreuve.
 return [
     'co' => [
         'Avant d’écouter, lis la question et les quatre réponses : tu sauras quoi chercher dans l’audio.',

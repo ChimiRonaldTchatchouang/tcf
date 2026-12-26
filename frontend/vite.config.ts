@@ -15,15 +15,15 @@ export default defineConfig({
       injectRegister: 'auto',
       includeAssets: ['icon.svg'],
       manifest: {
-        name: 'Cap7',
-        short_name: 'Cap7',
+        name: 'Trust Learning',
+        short_name: 'Trust Learning',
         description: 'Préparation au TCF Canada, objectif NCLC 7',
         lang: 'fr',
         start_url: '/app/',
         scope: '/app/',
         display: 'standalone',
         background_color: '#FFFFFF',
-        theme_color: '#2350E6',
+        theme_color: '#0D5B82',
         icons: [{ src: 'icon.svg', sizes: 'any', type: 'image/svg+xml', purpose: 'any' }],
       },
       workbox: {

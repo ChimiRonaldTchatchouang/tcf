@@ -30,7 +30,7 @@ grep -vE '^(MAIL_MAILER|RESEND_API_KEY|MAIL_FROM_ADDRESS|MAIL_FROM_NAME|MAIL_REP
   echo "MAIL_MAILER=resend"
   printf 'RESEND_API_KEY=%s\n' "$KEY"
   echo "MAIL_FROM_ADDRESS=$FROM"
-  echo 'MAIL_FROM_NAME="Cap7"'
+  echo 'MAIL_FROM_NAME="Trust Learning"'
   [ -n "$REPLY_TO" ] && echo "MAIL_REPLY_TO=$REPLY_TO"
 } >>"$tmp"
 mv "$tmp" "$ENV_FILE"

@@ -97,7 +97,7 @@ class Calendar
     {
         $host = parse_url((string) config('app.url'), PHP_URL_HOST) ?: 'tcfacile.com';
         $stamp = CarbonImmutable::now('UTC')->format('Ymd\THis\Z');
-        $lines = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Cap7//Programme//FR', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH'];
+        $lines = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Trust Learning//Programme//FR', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH'];
 
         foreach ($events as $e) {
             $lines[] = 'BEGIN:VEVENT';

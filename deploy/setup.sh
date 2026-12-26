@@ -108,7 +108,7 @@ else
   cp_api Mysql set_privileges_on_database "user=${DB}" "database=${DB}" "privileges=ALL PRIVILEGES" >/dev/null
   umask 077
   cat >"$APP_DIR/.env" <<ENV
-APP_NAME=Cap7
+APP_NAME="Trust Learning"
 APP_ENV=${APP_ENV_VALUE}
 APP_KEY=base64:$(openssl rand -base64 32)
 APP_DEBUG=false
@@ -129,7 +129,7 @@ QUEUE_CONNECTION=database
 CACHE_STORE=database
 MAIL_MAILER=log
 MAIL_FROM_ADDRESS=bonjour@tcfacile.com
-MAIL_FROM_NAME="Cap7"
+MAIL_FROM_NAME="Trust Learning"
 ENV
   # Production : reprend la configuration e-mail (Resend), contact et paiement du staging, sans rien afficher.
   staging_env=$HOME/apps/staging/.env
