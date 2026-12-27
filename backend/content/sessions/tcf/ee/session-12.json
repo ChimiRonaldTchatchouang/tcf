@@ -1,0 +1,165 @@
+{
+  "id": "tcf-ee-s12",
+  "exam": "tcf_canada",
+  "skill": "ee",
+  "number": 12,
+  "title": "Absence au travail, entretien d'embauche et culture gratuite",
+  "duration_seconds": 3600,
+  "content_version": 1,
+  "status": "draft",
+  "modes": [
+    "entrainement",
+    "examen_blanc"
+  ],
+  "nclc_bands": [
+    {
+      "nclc": 10,
+      "min": 16,
+      "max": 20
+    },
+    {
+      "nclc": 9,
+      "min": 14,
+      "max": 15
+    },
+    {
+      "nclc": 8,
+      "min": 12,
+      "max": 13
+    },
+    {
+      "nclc": 7,
+      "min": 10,
+      "max": 11
+    },
+    {
+      "nclc": 6,
+      "min": 7,
+      "max": 9
+    },
+    {
+      "nclc": 5,
+      "min": 6,
+      "max": 6
+    },
+    {
+      "nclc": 4,
+      "min": 4,
+      "max": 5
+    }
+  ],
+  "rubric": {
+    "id": "ee-v1",
+    "criteria": [
+      {
+        "critere": "Réalisation de la tâche",
+        "description": "Respect de la consigne, du type de texte, du destinataire et du nombre de mots."
+      },
+      {
+        "critere": "Cohérence et cohésion",
+        "description": "Organisation des idées, paragraphes, connecteurs logiques."
+      },
+      {
+        "critere": "Étendue lexicale",
+        "description": "Richesse et précision du vocabulaire."
+      },
+      {
+        "critere": "Correction grammaticale",
+        "description": "Morphosyntaxe, conjugaison, accords, orthographe."
+      },
+      {
+        "critere": "Argumentation (tâche 3)",
+        "description": "Synthèse fidèle des deux documents puis point de vue argumenté."
+      }
+    ]
+  },
+  "tasks": [
+    {
+      "id": "tcf-ee-s12-t1",
+      "task_no": 1,
+      "genre": "courriel à un supérieur",
+      "prompt_fr": "Vous êtes malade et ne pouvez pas aller travailler aujourd'hui. Écrivez un courriel à votre responsable pour le prévenir, expliquer la situation et indiquer comment votre travail sera organisé. (60 à 120 mots)",
+      "documents": [],
+      "min_words": 60,
+      "max_words": 120,
+      "cefr_target": "A2-B1",
+      "split_hint_fr": null,
+      "expected_points_fr": [
+        "Objet ou annonce claire",
+        "Raison de l'absence et durée probable",
+        "Organisation du travail (collègue, dossiers urgents)",
+        "Politesse professionnelle"
+      ],
+      "useful_expressions_fr": [
+        "Je vous informe que...",
+        "Mon médecin m'a prescrit...",
+        "En mon absence, ...",
+        "Je reste joignable par courriel"
+      ],
+      "model_answer_fr": "Bonjour Madame Gagnon,\n\nJe vous informe que je ne pourrai pas venir au bureau aujourd'hui. J'ai une forte fièvre depuis hier soir et mon médecin m'a prescrit deux jours de repos. Je vous transmettrai le certificat médical dès mon retour, prévu jeudi.\n\nPour ne pas retarder les dossiers, j'ai demandé à Karim de répondre aux appels des clients. Le rapport mensuel est presque terminé : il se trouve dans le dossier partagé, et il ne manque que les chiffres de la semaine dernière.\n\nJe reste joignable par courriel en cas d'urgence.\n\nCordialement,\nFlorence Ndzié",
+      "model_answer_words": 94,
+      "rubric_id": "ee-v1"
+    },
+    {
+      "id": "tcf-ee-s12-t2",
+      "task_no": 2,
+      "genre": "témoignage sur un forum",
+      "prompt_fr": "Sur un forum consacré à l'emploi, un internaute demande des conseils avant son premier entretien d'embauche. Vous racontez votre propre expérience d'entretien et vous donnez des conseils. (120 à 150 mots)",
+      "documents": [],
+      "min_words": 120,
+      "max_words": 150,
+      "cefr_target": "B1-B2",
+      "split_hint_fr": null,
+      "expected_points_fr": [
+        "Adresse au lecteur",
+        "Récit de l'entretien (préparation, déroulement, résultat)",
+        "Erreurs ou réussites",
+        "Conseils pratiques à l'impératif"
+      ],
+      "useful_expressions_fr": [
+        "Je me souviens très bien de...",
+        "J'avais préparé...",
+        "Mon erreur a été de...",
+        "Mon conseil : ..."
+      ],
+      "model_answer_fr": "Bonjour Mehdi,\n\nJe me souviens très bien de mon premier entretien, pour un poste d'agent administratif dans une mairie. J'avais beaucoup préparé ma présentation, mais j'étais si stressé que je suis arrivé quarante minutes en avance et j'ai attendu en tremblant dans le hall !\n\nL'entretien a duré une demi-heure devant trois personnes. Les questions sur mon parcours se sont bien passées. En revanche, quand on m'a demandé ce que je savais de la mairie, je n'ai rien su répondre : je ne m'étais pas renseigné. Je n'ai pas été retenu.\n\nMon conseil : renseigne-toi sérieusement sur l'employeur, entraîne-toi à voix haute avec un ami et prépare deux ou trois questions à poser à la fin. Arrive dix minutes avant, pas plus. Et surtout, souris : ils cherchent aussi un futur collègue !\n\nBonne chance !",
+      "model_answer_words": 136,
+      "rubric_id": "ee-v1"
+    },
+    {
+      "id": "tcf-ee-s12-t3",
+      "task_no": 3,
+      "genre": "texte argumentatif (synthèse + opinion)",
+      "prompt_fr": "Les musées devraient-ils être gratuits pour tous ? Lisez les deux documents. Présentez brièvement les deux points de vue (40 à 60 mots), puis donnez votre opinion argumentée (80 à 120 mots). (120 à 180 mots au total)",
+      "documents": [
+        {
+          "titre": "Document 1",
+          "texte": "Lorsque le Royaume-Uni a rendu ses grands musées nationaux gratuits, leur fréquentation a presque doublé. La culture est un bien commun : personne ne devrait renoncer à découvrir l'art ou l'histoire faute d'argent. La gratuité attire aussi des publics qui n'osaient pas franchir la porte. — Historienne de l'art"
+        },
+        {
+          "titre": "Document 2",
+          "texte": "Un musée coûte cher : conservation des œuvres, sécurité, expositions temporaires. Sans billetterie, il faut soit augmenter les impôts, soit réduire la qualité. Par ailleurs, les études montrent que la gratuité profite surtout aux habitués déjà cultivés, et beaucoup moins aux publics éloignés de la culture. — Directeur administratif d'un musée"
+        }
+      ],
+      "min_words": 120,
+      "max_words": 180,
+      "cefr_target": "B2-C1",
+      "split_hint_fr": "Partie 1 : synthèse des deux documents (40 à 60 mots). Partie 2 : point de vue argumenté (80 à 120 mots).",
+      "expected_points_fr": [
+        "Synthèse : accès démocratique vs financement et efficacité",
+        "Opinion",
+        "Arguments et propositions",
+        "Conclusion"
+      ],
+      "useful_expressions_fr": [
+        "L'historienne affirme que...",
+        "Le directeur objecte...",
+        "Je rejoins plutôt...",
+        "Il faudrait également..."
+      ],
+      "model_answer_fr": "L'historienne de l'art défend la gratuité des musées : l'exemple britannique montre qu'elle augmente fortement la fréquentation et permet à tous d'accéder à la culture. Le directeur administratif rappelle le coût élevé du fonctionnement d'un musée et affirme que la gratuité profite surtout à ceux qui le fréquentaient déjà.\n\nJe rejoins plutôt l'historienne, tout en reconnaissant que la gratuité ne suffit pas. Un billet à vingt dollars représente une vraie barrière pour une famille de quatre personnes : supprimer ce coût envoie le message que la culture appartient à tous. Cependant, le directeur a raison sur un point : beaucoup de gens ne vont pas au musée parce qu'ils pensent que ce n'est pas pour eux. Il faudrait donc accompagner la gratuité d'actions de médiation, par exemple des visites dans plusieurs langues ou des partenariats avec les écoles et les associations d'immigrants. Les grandes expositions temporaires pourraient rester payantes pour équilibrer le budget.",
+      "model_answer_words": 153,
+      "rubric_id": "ee-v1"
+    }
+  ]
+}

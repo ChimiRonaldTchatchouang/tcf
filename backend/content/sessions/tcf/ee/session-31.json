@@ -1,0 +1,172 @@
+{
+  "id": "tcf-ee-s31",
+  "exam": "tcf_canada",
+  "skill": "ee",
+  "number": 31,
+  "title": "Session 31",
+  "duration_seconds": 3600,
+  "content_version": 1,
+  "status": "draft",
+  "modes": [
+    "examen_blanc"
+  ],
+  "nclc_bands": [
+    {
+      "nclc": 10,
+      "min": 16,
+      "max": 20
+    },
+    {
+      "nclc": 9,
+      "min": 14,
+      "max": 15
+    },
+    {
+      "nclc": 8,
+      "min": 12,
+      "max": 13
+    },
+    {
+      "nclc": 7,
+      "min": 10,
+      "max": 11
+    },
+    {
+      "nclc": 6,
+      "min": 7,
+      "max": 9
+    },
+    {
+      "nclc": 5,
+      "min": 6,
+      "max": 6
+    },
+    {
+      "nclc": 4,
+      "min": 4,
+      "max": 5
+    }
+  ],
+  "rubric": {
+    "id": "ee-v1",
+    "criteria": [
+      {
+        "critere": "Réalisation de la tâche",
+        "description": "Respect de la consigne, du type de texte, du destinataire et du nombre de mots."
+      },
+      {
+        "critere": "Cohérence et cohésion",
+        "description": "Organisation des idées, paragraphes, connecteurs logiques."
+      },
+      {
+        "critere": "Étendue lexicale",
+        "description": "Richesse et précision du vocabulaire."
+      },
+      {
+        "critere": "Correction grammaticale",
+        "description": "Morphosyntaxe, conjugaison, accords, orthographe."
+      },
+      {
+        "critere": "Argumentation (tâche 3)",
+        "description": "Synthèse fidèle des deux documents puis point de vue argumenté."
+      }
+    ]
+  },
+  "recomposed_from": [
+    3,
+    9,
+    4
+  ],
+  "tasks": [
+    {
+      "id": "tcf-ee-s31-t1",
+      "task_no": 1,
+      "genre": "annonce",
+      "prompt_fr": "Vous allez tous les jours au travail en voiture et vous cherchez des personnes pour partager le trajet. Rédigez une annonce pour le site de covoiturage de votre ville : présentez-vous, indiquez votre trajet, vos horaires et vos conditions. (60 à 120 mots)",
+      "documents": [],
+      "min_words": 60,
+      "max_words": 120,
+      "cefr_target": "A2-B1",
+      "split_hint_fr": null,
+      "expected_points_fr": [
+        "Titre ou accroche",
+        "Trajet et horaires précis",
+        "Présentation de soi",
+        "Conditions (prix, règles) et moyen de contact"
+      ],
+      "useful_expressions_fr": [
+        "Je propose...",
+        "Départ à... retour vers...",
+        "Participation aux frais :",
+        "N'hésitez pas à me contacter"
+      ],
+      "model_answer_fr": "Covoiturage Laval – centre-ville de Montréal, du lundi au vendredi\n\nBonjour ! Je m'appelle Estelle, j'ai 32 ans et je travaille dans une banque au centre-ville. Je propose deux places dans ma voiture, une petite berline confortable. Je pars de la station Montmorency à 7 h 15 et je repars du centre-ville vers 17 h 30. Je suis ponctuelle et j'aime discuter, mais je respecte aussi ceux qui préfèrent dormir ! La participation aux frais est de cinq dollars par trajet. Seule condition : on ne fume pas dans la voiture.\n\nSi vous êtes intéressé, écrivez-moi par la messagerie du site.",
+      "model_answer_words": 101,
+      "rubric_id": "ee-v1",
+      "source_id": "tcf-ee-s03-t1"
+    },
+    {
+      "id": "tcf-ee-s31-t2",
+      "task_no": 2,
+      "genre": "texte pour un recueil de souvenirs",
+      "prompt_fr": "Votre association de quartier prépare un livret intitulé « Souvenirs d'enfance ». Racontez un souvenir d'enfance heureux et décrivez les personnes et le lieu associés à ce souvenir. (120 à 150 mots)",
+      "documents": [],
+      "min_words": 120,
+      "max_words": 150,
+      "cefr_target": "B1-B2",
+      "split_hint_fr": null,
+      "expected_points_fr": [
+        "Cadre (âge, lieu, époque) à l'imparfait",
+        "Événement au passé composé",
+        "Description des personnes et du lieu",
+        "Ce que ce souvenir représente aujourd'hui"
+      ],
+      "useful_expressions_fr": [
+        "Quand j'avais... ans...",
+        "Chaque dimanche, nous...",
+        "Ce jour-là...",
+        "Aujourd'hui encore, quand je..."
+      ],
+      "model_answer_fr": "Quand j'avais huit ans, je passais mes grandes vacances chez ma grand-mère, dans un petit village près de Dschang. Sa maison en terre rouge était entourée de caféiers, et le soir, toute la famille se réunissait dans la cour autour du feu.\n\nMa grand-mère était une petite femme énergique, qui riait fort et connaissait mille contes. Un soir d'orage, l'électricité a été coupée. Au lieu de nous coucher, elle a allumé une lampe à pétrole et nous a raconté l'histoire de la tortue qui voulait voler. Mes cousins et moi l'écoutions, la bouche ouverte, pendant que la pluie tambourinait sur le toit de tôle.\n\nAujourd'hui encore, quand j'entends la pluie, je pense à sa voix. C'est elle qui m'a donné le goût des histoires, et c'est peut-être pour cela que je suis devenu enseignant.",
+      "model_answer_words": 134,
+      "rubric_id": "ee-v1",
+      "source_id": "tcf-ee-s09-t2"
+    },
+    {
+      "id": "tcf-ee-s31-t3",
+      "task_no": 3,
+      "genre": "texte argumentatif (synthèse + opinion)",
+      "prompt_fr": "L'uniforme à l'école : une bonne idée ? Lisez les deux documents. Présentez brièvement les deux points de vue (40 à 60 mots), puis donnez votre opinion argumentée (80 à 120 mots). (120 à 180 mots au total)",
+      "documents": [
+        {
+          "titre": "Document 1",
+          "texte": "L'uniforme efface les différences sociales : plus personne n'est jugé sur la marque de ses baskets. Il renforce aussi le sentiment d'appartenance à l'établissement et fait gagner du temps aux familles le matin. Dans les écoles qui l'ont adopté, les enseignants observent un meilleur climat de classe. — Directrice d'école"
+        },
+        {
+          "titre": "Document 2",
+          "texte": "Imposer la même tenue à tous, c'est nier la personnalité des adolescents, qui construisent leur identité notamment par leurs vêtements. De plus, l'uniforme coûte cher aux familles modestes, qui doivent l'acheter en plus des habits ordinaires. Les inégalités ne disparaissent pas : elles se déplacent vers les téléphones et les cartables. — Représentant de parents d'élèves"
+        }
+      ],
+      "min_words": 120,
+      "max_words": 180,
+      "cefr_target": "B2-C1",
+      "split_hint_fr": "Partie 1 : synthèse des deux documents (40 à 60 mots). Partie 2 : point de vue argumenté (80 à 120 mots).",
+      "expected_points_fr": [
+        "Synthèse : égalité et appartenance vs liberté et coût",
+        "Opinion personnelle",
+        "Exemple tiré de l'expérience (ex. école au Cameroun)",
+        "Conclusion"
+      ],
+      "useful_expressions_fr": [
+        "Les partisans de l'uniforme...",
+        "Ses opposants estiment...",
+        "Ayant moi-même...",
+        "Il me paraît essentiel de..."
+      ],
+      "model_answer_fr": "Ces documents présentent deux visions de l'uniforme scolaire. Pour la directrice, il réduit les différences sociales, crée un esprit d'appartenance et améliore le climat de classe. Le représentant des parents considère au contraire qu'il brime l'identité des adolescents, pèse sur le budget des familles modestes et ne supprime pas vraiment les inégalités.\n\nAyant moi-même porté l'uniforme pendant toute ma scolarité au Cameroun, j'y suis plutôt favorable. D'abord, il évite la compétition vestimentaire, qui peut être cruelle à l'adolescence. Ensuite, il rappelle aux élèves qu'ils sont dans un lieu de travail, ce qui aide à se concentrer. Certes, l'argument du coût est sérieux, mais un uniforme simple, porté tous les jours, revient souvent moins cher que des vêtements à la mode. L'école pourrait aussi aider les familles en difficulté. Quant à la personnalité, elle s'exprime bien davantage par les idées et les talents que par les vêtements.",
+      "model_answer_words": 146,
+      "rubric_id": "ee-v1",
+      "source_id": "tcf-ee-s04-t3"
+    }
+  ]
+}

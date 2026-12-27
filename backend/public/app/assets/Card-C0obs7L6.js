@@ -1,0 +1,1 @@
+import{$ as e,N as t}from"./index-xr0_jKr7.js";import{t as n}from"./tone-C2atusw4.js";var r=e();function i({className:e,tone:i,hover:a=!0,...o}){return(0,r.jsx)(`div`,{className:t(`p-4`,i?t(`rounded-lg`,n(i,{hover:a})):`rounded-md bg-surface`,e),...o})}export{i as t};

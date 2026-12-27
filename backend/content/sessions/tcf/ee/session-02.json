@@ -1,0 +1,165 @@
+{
+  "id": "tcf-ee-s02",
+  "exam": "tcf_canada",
+  "skill": "ee",
+  "number": 2,
+  "title": "Fête d'anniversaire, bénévolat et écrans",
+  "duration_seconds": 3600,
+  "content_version": 1,
+  "status": "draft",
+  "modes": [
+    "entrainement",
+    "examen_blanc"
+  ],
+  "nclc_bands": [
+    {
+      "nclc": 10,
+      "min": 16,
+      "max": 20
+    },
+    {
+      "nclc": 9,
+      "min": 14,
+      "max": 15
+    },
+    {
+      "nclc": 8,
+      "min": 12,
+      "max": 13
+    },
+    {
+      "nclc": 7,
+      "min": 10,
+      "max": 11
+    },
+    {
+      "nclc": 6,
+      "min": 7,
+      "max": 9
+    },
+    {
+      "nclc": 5,
+      "min": 6,
+      "max": 6
+    },
+    {
+      "nclc": 4,
+      "min": 4,
+      "max": 5
+    }
+  ],
+  "rubric": {
+    "id": "ee-v1",
+    "criteria": [
+      {
+        "critere": "Réalisation de la tâche",
+        "description": "Respect de la consigne, du type de texte, du destinataire et du nombre de mots."
+      },
+      {
+        "critere": "Cohérence et cohésion",
+        "description": "Organisation des idées, paragraphes, connecteurs logiques."
+      },
+      {
+        "critere": "Étendue lexicale",
+        "description": "Richesse et précision du vocabulaire."
+      },
+      {
+        "critere": "Correction grammaticale",
+        "description": "Morphosyntaxe, conjugaison, accords, orthographe."
+      },
+      {
+        "critere": "Argumentation (tâche 3)",
+        "description": "Synthèse fidèle des deux documents puis point de vue argumenté."
+      }
+    ]
+  },
+  "tasks": [
+    {
+      "id": "tcf-ee-s02-t1",
+      "task_no": 1,
+      "genre": "message d'invitation",
+      "prompt_fr": "Vous organisez une fête pour l'anniversaire de votre sœur. Écrivez un message à vos amis pour les inviter. Précisez la date, le lieu, le programme et ce que chacun doit apporter. (60 à 120 mots)",
+      "documents": [],
+      "min_words": 60,
+      "max_words": 120,
+      "cefr_target": "A2-B1",
+      "split_hint_fr": null,
+      "expected_points_fr": [
+        "Salutation collective",
+        "Date, heure et lieu précis",
+        "Programme de la soirée",
+        "Demande de participation (apporter quelque chose, confirmer)"
+      ],
+      "useful_expressions_fr": [
+        "Je vous invite à...",
+        "Rendez-vous à...",
+        "Pourriez-vous apporter...",
+        "Merci de me confirmer avant..."
+      ],
+      "model_answer_fr": "Bonjour à tous,\n\nLe 14 juin, ma sœur Clarisse fête ses trente ans et je lui prépare une surprise ! Je vous invite à nous rejoindre le samedi 15 juin à partir de 19 heures, dans la salle commune de mon immeuble, au 22 rue des Érables. Au programme : un repas partagé, de la musique camerounaise et, bien sûr, un gâteau géant. Pour le repas, chacun peut apporter un plat salé ou une boisson. Surtout, ne dites rien à Clarisse : elle pense qu'on va simplement dîner en famille !\n\nMerci de me confirmer votre présence avant mercredi.\n\nÀ samedi,\nJunior",
+      "model_answer_words": 102,
+      "rubric_id": "ee-v1"
+    },
+    {
+      "id": "tcf-ee-s02-t2",
+      "task_no": 2,
+      "genre": "lettre au courrier des lecteurs",
+      "prompt_fr": "Le journal de votre ville cherche des témoignages sur le bénévolat. Vous écrivez une lettre pour raconter une expérience de bénévolat que vous avez vécue et expliquer ce qu'elle vous a apporté. (120 à 150 mots)",
+      "documents": [],
+      "min_words": 120,
+      "max_words": 150,
+      "cefr_target": "B1-B2",
+      "split_hint_fr": null,
+      "expected_points_fr": [
+        "Présentation de l'expérience (où, quand, quelle association)",
+        "Récit des activités au passé",
+        "Apports personnels (compétences, rencontres, valeurs)",
+        "Formules de lettre adaptées"
+      ],
+      "useful_expressions_fr": [
+        "J'ai eu l'occasion de...",
+        "Cette expérience m'a permis de...",
+        "J'en garde un souvenir...",
+        "Je recommande à tous..."
+      ],
+      "model_answer_fr": "Madame, Monsieur,\n\nEn réponse à votre appel à témoignages, je souhaite partager mon expérience de bénévolat. L'an dernier, pendant six mois, j'ai aidé une banque alimentaire de mon quartier tous les samedis matin. Je triais les dons, je préparais des colis et j'accueillais les familles.\n\nAu début, j'étais intimidé, car je ne connaissais personne. Pourtant, très vite, l'équipe m'a fait confiance et j'ai même appris à gérer les stocks avec un logiciel. Mais ce qui m'a le plus touché, ce sont les rencontres : une mère de famille m'a confié que ces colis lui permettaient de tenir jusqu'à la fin du mois.\n\nCette expérience m'a rendu plus patient et plus attentif aux autres. Je recommande à chacun de donner quelques heures de son temps.\n\nVeuillez agréer, Madame, Monsieur, mes salutations distinguées.\n\nDavid Ngono",
+      "model_answer_words": 133,
+      "rubric_id": "ee-v1"
+    },
+    {
+      "id": "tcf-ee-s02-t3",
+      "task_no": 3,
+      "genre": "texte argumentatif (synthèse + opinion)",
+      "prompt_fr": "Faut-il limiter le temps d'écran des enfants ? Lisez les deux documents. Présentez brièvement les deux points de vue (40 à 60 mots), puis donnez votre opinion argumentée (80 à 120 mots). (120 à 180 mots au total)",
+      "documents": [
+        {
+          "titre": "Document 1",
+          "texte": "Les pédiatres sont formels : avant six ans, les écrans nuisent au développement du langage et au sommeil. Les enfants qui passent plus de deux heures par jour devant une tablette bougent moins et ont plus de difficultés à se concentrer en classe. Les parents doivent fixer des règles strictes. — Extrait d'un magazine de santé"
+        },
+        {
+          "titre": "Document 2",
+          "texte": "Interdire les écrans n'a pas de sens : nos enfants vivront dans un monde numérique. Bien utilisée, une tablette permet d'apprendre une langue, de créer de la musique ou de parler avec ses grands-parents restés au pays. Plutôt que de compter les minutes, il faut accompagner les enfants et choisir les contenus avec eux. — Témoignage d'un père de famille"
+        }
+      ],
+      "min_words": 120,
+      "max_words": 180,
+      "cefr_target": "B2-C1",
+      "split_hint_fr": "Partie 1 : synthèse des deux documents (40 à 60 mots). Partie 2 : point de vue argumenté (80 à 120 mots).",
+      "expected_points_fr": [
+        "Synthèse : risques pour la santé vs utilité éducative",
+        "Prise de position nette",
+        "Arguments et exemples personnels",
+        "Conclusion nuancée ou tranchée"
+      ],
+      "useful_expressions_fr": [
+        "D'un côté..., de l'autre...",
+        "Il me semble que...",
+        "Par exemple...",
+        "C'est pourquoi..."
+      ],
+      "model_answer_fr": "Ces deux documents s'opposent sur la place des écrans dans la vie des enfants. Le premier, s'appuyant sur l'avis des pédiatres, affirme qu'ils nuisent au langage, au sommeil et à la concentration, et réclame des règles strictes. Le second estime qu'il faut plutôt accompagner les enfants, car les écrans peuvent aussi être éducatifs.\n\nPersonnellement, je pense qu'il faut à la fois limiter et accompagner. Pour les tout-petits, une limite claire est nécessaire : à cet âge, jouer dehors, manipuler des objets et parler avec les adultes est irremplaçable. En revanche, pour un enfant de dix ans, interdire la tablette serait contre-productif. Mon neveu, par exemple, a appris l'anglais grâce à une application et appelle sa grand-mère à Douala chaque dimanche. L'essentiel est donc que les parents choisissent les contenus et restent présents. Ainsi, l'écran devient un outil, et non une nounou.",
+      "model_answer_words": 141,
+      "rubric_id": "ee-v1"
+    }
+  ]
+}

@@ -1,0 +1,1 @@
+function e(e){return e.trim().split(/\s+/).filter(e=>/[\p{L}\p{N}]/u.test(e)).length}export{e as t};

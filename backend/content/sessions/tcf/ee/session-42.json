@@ -1,0 +1,172 @@
+{
+  "id": "tcf-ee-s42",
+  "exam": "tcf_canada",
+  "skill": "ee",
+  "number": 42,
+  "title": "Session 42",
+  "duration_seconds": 3600,
+  "content_version": 1,
+  "status": "draft",
+  "modes": [
+    "examen_blanc"
+  ],
+  "nclc_bands": [
+    {
+      "nclc": 10,
+      "min": 16,
+      "max": 20
+    },
+    {
+      "nclc": 9,
+      "min": 14,
+      "max": 15
+    },
+    {
+      "nclc": 8,
+      "min": 12,
+      "max": 13
+    },
+    {
+      "nclc": 7,
+      "min": 10,
+      "max": 11
+    },
+    {
+      "nclc": 6,
+      "min": 7,
+      "max": 9
+    },
+    {
+      "nclc": 5,
+      "min": 6,
+      "max": 6
+    },
+    {
+      "nclc": 4,
+      "min": 4,
+      "max": 5
+    }
+  ],
+  "rubric": {
+    "id": "ee-v1",
+    "criteria": [
+      {
+        "critere": "Réalisation de la tâche",
+        "description": "Respect de la consigne, du type de texte, du destinataire et du nombre de mots."
+      },
+      {
+        "critere": "Cohérence et cohésion",
+        "description": "Organisation des idées, paragraphes, connecteurs logiques."
+      },
+      {
+        "critere": "Étendue lexicale",
+        "description": "Richesse et précision du vocabulaire."
+      },
+      {
+        "critere": "Correction grammaticale",
+        "description": "Morphosyntaxe, conjugaison, accords, orthographe."
+      },
+      {
+        "critere": "Argumentation (tâche 3)",
+        "description": "Synthèse fidèle des deux documents puis point de vue argumenté."
+      }
+    ]
+  },
+  "recomposed_from": [
+    8,
+    6,
+    2
+  ],
+  "tasks": [
+    {
+      "id": "tcf-ee-s42-t1",
+      "task_no": 1,
+      "genre": "message de remerciement",
+      "prompt_fr": "Des amis vous ont aidé à déménager le week-end dernier. Écrivez-leur un message pour les remercier, raconter comment vous vous êtes installé et les inviter à un repas. (60 à 120 mots)",
+      "documents": [],
+      "min_words": 60,
+      "max_words": 120,
+      "cefr_target": "A2-B1",
+      "split_hint_fr": null,
+      "expected_points_fr": [
+        "Remerciement chaleureux",
+        "Nouvelles de l'installation",
+        "Invitation (date, lieu)",
+        "Ton amical"
+      ],
+      "useful_expressions_fr": [
+        "Un immense merci pour...",
+        "Sans vous, je...",
+        "Ça y est, je suis...",
+        "Pour vous remercier, je vous invite..."
+      ],
+      "model_answer_fr": "Chers amis,\n\nUn immense merci pour votre aide samedi dernier ! Sans vous, je serais encore en train de porter des cartons dans l'escalier. Depuis, j'ai tout déballé : les livres sont rangés, les rideaux sont posés et le canapé a enfin trouvé sa place près de la fenêtre, comme Kevin l'avait suggéré. Je me sens vraiment chez moi.\n\nPour vous remercier, je vous invite à dîner le samedi 22 à 19 heures. Je vous prépare mon fameux poulet DG ! Dites-moi si vous avez des allergies ou des préférences.\n\nAvec toute mon amitié,\nCédric",
+      "model_answer_words": 95,
+      "rubric_id": "ee-v1",
+      "source_id": "tcf-ee-s08-t1"
+    },
+    {
+      "id": "tcf-ee-s42-t2",
+      "task_no": 2,
+      "genre": "avis en ligne (récit + critique)",
+      "prompt_fr": "Vous avez dîné dans un restaurant très recommandé, mais vous avez été déçu. Vous écrivez un avis sur un site spécialisé pour raconter votre soirée et expliquer les raisons de votre déception. (120 à 150 mots)",
+      "documents": [],
+      "min_words": 120,
+      "max_words": 150,
+      "cefr_target": "B1-B2",
+      "split_hint_fr": null,
+      "expected_points_fr": [
+        "Contexte (occasion, réservation)",
+        "Récit des problèmes rencontrés",
+        "Critique argumentée et mesurée",
+        "Conseil aux lecteurs ou au restaurant"
+      ],
+      "useful_expressions_fr": [
+        "Nous avions réservé pour...",
+        "Malheureusement...",
+        "Pour le prix demandé...",
+        "Je ne recommande pas / je donne une seconde chance si..."
+      ],
+      "model_answer_fr": "Pour fêter nos dix ans de mariage, mon mari et moi avions réservé une table au Jardin d'Hiver, attirés par les excellents commentaires. Malheureusement, la soirée n'a pas été à la hauteur.\n\nÀ notre arrivée, notre table n'était pas prête et nous avons attendu vingt minutes debout près de l'entrée. Le serveur, visiblement débordé, a ensuite oublié notre commande de vin. Quant aux plats, mon poisson était trop cuit et la sauce de mon mari était froide. Lorsque nous l'avons signalé, on nous a simplement répondu que la cuisine était « en sous-effectif ».\n\nPour quatre-vingts dollars par personne, nous attendions bien mieux. Le décor est charmant et le dessert était délicieux, mais le service doit absolument être amélioré. Je déconseille ce restaurant pour une occasion spéciale.",
+      "model_answer_words": 127,
+      "rubric_id": "ee-v1",
+      "source_id": "tcf-ee-s06-t2"
+    },
+    {
+      "id": "tcf-ee-s42-t3",
+      "task_no": 3,
+      "genre": "texte argumentatif (synthèse + opinion)",
+      "prompt_fr": "Faut-il limiter le temps d'écran des enfants ? Lisez les deux documents. Présentez brièvement les deux points de vue (40 à 60 mots), puis donnez votre opinion argumentée (80 à 120 mots). (120 à 180 mots au total)",
+      "documents": [
+        {
+          "titre": "Document 1",
+          "texte": "Les pédiatres sont formels : avant six ans, les écrans nuisent au développement du langage et au sommeil. Les enfants qui passent plus de deux heures par jour devant une tablette bougent moins et ont plus de difficultés à se concentrer en classe. Les parents doivent fixer des règles strictes. — Extrait d'un magazine de santé"
+        },
+        {
+          "titre": "Document 2",
+          "texte": "Interdire les écrans n'a pas de sens : nos enfants vivront dans un monde numérique. Bien utilisée, une tablette permet d'apprendre une langue, de créer de la musique ou de parler avec ses grands-parents restés au pays. Plutôt que de compter les minutes, il faut accompagner les enfants et choisir les contenus avec eux. — Témoignage d'un père de famille"
+        }
+      ],
+      "min_words": 120,
+      "max_words": 180,
+      "cefr_target": "B2-C1",
+      "split_hint_fr": "Partie 1 : synthèse des deux documents (40 à 60 mots). Partie 2 : point de vue argumenté (80 à 120 mots).",
+      "expected_points_fr": [
+        "Synthèse : risques pour la santé vs utilité éducative",
+        "Prise de position nette",
+        "Arguments et exemples personnels",
+        "Conclusion nuancée ou tranchée"
+      ],
+      "useful_expressions_fr": [
+        "D'un côté..., de l'autre...",
+        "Il me semble que...",
+        "Par exemple...",
+        "C'est pourquoi..."
+      ],
+      "model_answer_fr": "Ces deux documents s'opposent sur la place des écrans dans la vie des enfants. Le premier, s'appuyant sur l'avis des pédiatres, affirme qu'ils nuisent au langage, au sommeil et à la concentration, et réclame des règles strictes. Le second estime qu'il faut plutôt accompagner les enfants, car les écrans peuvent aussi être éducatifs.\n\nPersonnellement, je pense qu'il faut à la fois limiter et accompagner. Pour les tout-petits, une limite claire est nécessaire : à cet âge, jouer dehors, manipuler des objets et parler avec les adultes est irremplaçable. En revanche, pour un enfant de dix ans, interdire la tablette serait contre-productif. Mon neveu, par exemple, a appris l'anglais grâce à une application et appelle sa grand-mère à Douala chaque dimanche. L'essentiel est donc que les parents choisissent les contenus et restent présents. Ainsi, l'écran devient un outil, et non une nounou.",
+      "model_answer_words": 141,
+      "rubric_id": "ee-v1",
+      "source_id": "tcf-ee-s02-t3"
+    }
+  ]
+}
