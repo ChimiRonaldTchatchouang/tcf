@@ -8,27 +8,27 @@ return [
         'simulation' => 'mock exams',
         'final' => 'the final stretch',
     ],
-    'footer' => 'You get this email because you are preparing the TCF Canada with Cap7.',
+    'footer' => 'You get this email because you are preparing the TCF Canada with Trust Learning.',
     'unsubscribe' => 'Stop these emails',
-    'open_app' => 'Open Cap7',
+    'open_app' => 'Open Trust Learning',
     'hello' => 'Hello :name,',
     'tip_title' => 'Tip of the day',
 
     'otp' => [
-        'subject' => 'Your Cap7 code: :code',
-        'intro' => 'Here is your code to create your Cap7 account:',
-        'intro_admin' => 'Here is your code to open the Cap7 admin area:',
+        'subject' => 'Your Trust Learning code: :code',
+        'intro' => 'Here is your code to create your Trust Learning account:',
+        'intro_admin' => 'Here is your code to open the Trust Learning admin area:',
         'expires' => 'It expires in 10 minutes. Never share it.',
         'ignore' => 'If you did not ask for it, just ignore this email.',
     ],
 
     'plan' => [
         'subject_welcome' => 'Your plan until :date',
-        'subject_welcome_nodate' => 'Welcome to Cap7',
-        'intro_welcome_nodate' => 'Welcome to Cap7! Your account is ready. To start, take your level test (about 20 minutes) and enter your exam date: we will then build a day-by-day plan for you.',
+        'subject_welcome_nodate' => 'Welcome to Trust Learning',
+        'intro_welcome_nodate' => 'Welcome to Trust Learning! Your account is ready. To start, take your level test (about 20 minutes) and enter your exam date: we will then build a day-by-day plan for you.',
         'cta_test' => 'Take my level test',
         'subject_updated' => 'Your plan has been recalculated',
-        'intro_welcome' => 'Welcome to Cap7. Here is your plan to reach NCLC :target on :date.',
+        'intro_welcome' => 'Welcome to Trust Learning. Here is your plan to reach NCLC :target on :date.',
         'intro_updated' => 'You changed your goal or date: here is your new plan to reach NCLC :target on :date.',
         'scores' => 'Your estimated NCLC from the diagnostic',
         'below4' => 'below 4',
@@ -71,7 +71,7 @@ return [
         'below' => 'You are still below NCLC 4: your plan focuses on the basics of this skill.',
         'correct' => ':correct right answers out of :total',
         'cta' => 'Review my answers',
-        'disclaimer' => 'Cap7 estimate on an approximate scale: only the real TCF Canada gives an official score.',
+        'disclaimer' => 'Trust Learning estimate on an approximate scale: only the real TCF Canada gives an official score.',
     ],
 
     'ee' => [
@@ -93,25 +93,25 @@ return [
     ],
 
     'calendar' => [
-        'daily_title' => 'Cap7: TCF session (:minutes min)',
-        'daily_details' => 'Your daily session on Cap7: :url',
-        'mock_title' => 'Cap7: :skill mock exam',
+        'daily_title' => 'Trust Learning: TCF session (:minutes min)',
+        'daily_details' => 'Your daily session on Trust Learning: :url',
+        'mock_title' => 'Trust Learning: :skill mock exam',
         'mock_details' => 'Real conditions: official timer, no pause. :url',
         'exam_title' => ':exam exam',
         'exam_details' => 'ID, notice of attendance, arrive early. Good luck!',
     ],
 
-    'test' => ['subject' => 'Cap7: test email sent', 'body' => 'If you read this, Cap7 emails are leaving tcfacile.com correctly.'],
+    'test' => ['subject' => 'Trust Learning: test email sent', 'body' => 'If you read this, Trust Learning emails are leaving tcfacile.com correctly.'],
 
     'unsubscribed' => [
         'title' => 'Done',
         'daily' => 'You will no longer get the daily email. You can turn it back on in your profile.',
         'reminders' => 'You will no longer get reminders. You can turn them back on in your profile.',
-        'news' => 'You will no longer get news from the Cap7 team. Emails about your account will still arrive.',
+        'news' => 'You will no longer get news from the Trust Learning team. Emails about your account will still arrive.',
     ],
 
     'signature' => [
-        'team' => 'The Cap7 team',
+        'team' => 'The Trust Learning team',
         'tagline' => 'TCF Canada preparation, aiming for CLB 7',
         'phone' => 'Phone',
         'whatsapp' => 'Message us on WhatsApp',
@@ -125,7 +125,7 @@ return [
     ],
 
     'access' => [
-        'subject' => 'Your Cap7 full access is active',
+        'subject' => 'Your Trust Learning full access is active',
         'intro' => 'Good news: your full access is active. The 20 mock exams per skill are open, in real conditions.',
         'until' => 'Your access is valid until :date.',
         'unlimited' => 'Your access has no time limit.',
@@ -154,7 +154,7 @@ return [
 
     'message' => [
         'cta' => [
-            'app' => 'Open Cap7',
+            'app' => 'Open Trust Learning',
             'offer' => 'See the offer',
             'exams' => 'Take a mock exam',
         ],

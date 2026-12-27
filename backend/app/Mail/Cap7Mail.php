@@ -64,8 +64,8 @@ abstract class Cap7Mail extends Mailable
         $words = is_array($words) && $words !== [] ? $words : [''];
 
         return [
-            'logo' => $base.'/brand/cap7-mark-96.png',
-            'wordmark' => $base.'/brand/cap7-wordmark-400.png',
+            'logo' => $base.'/brand/trust-learning-mark-96.png',
+            'wordmark' => $base.'/brand/trust-learning-logo-400.png',
             'site' => $base,
             'phone' => Contact::phone(),
             'phone_href' => Contact::phoneHref(),

@@ -13,14 +13,15 @@
     <meta name="description" content="@yield('description', __('site.meta.description'))">
     <link rel="canonical" href="{{ url()->current() }}">
     <meta property="og:type" content="website">
-    <meta property="og:site_name" content="Cap7">
+    <meta property="og:site_name" content="Trust Learning">
     <meta property="og:title" content="@yield('title', __('site.meta.title'))">
     <meta property="og:description" content="@yield('description', __('site.meta.description'))">
     <meta property="og:url" content="{{ url()->current() }}">
-    <meta property="og:image" content="{{ url('/brand/cap7-wordmark-400.png') }}">
-    <meta name="theme-color" content="#2350E6">
-    <link rel="icon" href="/brand/cap7-mark.svg" type="image/svg+xml">
-    <link rel="apple-touch-icon" href="/brand/cap7-mark-96.png">
+    <meta property="og:image" content="{{ url('/brand/trust-learning-og.png') }}">
+    <meta name="theme-color" content="#0D5B82">
+    <link rel="icon" href="/favicon.ico" sizes="32x32">
+    <link rel="icon" href="/brand/trust-learning-mark.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/brand/trust-learning-touch-180.png">
     @if ($css = SiteAssets::css())
     <link rel="stylesheet" href="{{ $css }}">
     @endif
@@ -37,9 +38,9 @@
 {{-- Barre de navigation flottante : pilule sombre, collée en haut au défilement --}}
 <header class="sticky top-0 z-30 px-3 pt-3 md:px-8">
     <div class="relative mx-auto flex min-h-16 w-full max-w-admin items-center justify-between gap-2 rounded-full bg-ink py-2 pr-2 pl-2 text-bg shadow-float md:pl-3">
-        <a href="{{ route('home') }}" class="flex min-h-12 items-center gap-2 rounded-full pr-3 text-title-2" aria-label="Cap7, {{ __('site.nav.home') }}">
-            <img src="/brand/cap7-mark.svg" alt="" width="40" height="40" class="rounded-full">
-            <span>Cap7</span>
+        <a href="{{ route('home') }}" class="flex min-h-12 items-center gap-2 rounded-full pr-3 text-title-2" aria-label="Trust Learning, {{ __('site.nav.home') }}">
+            <img src="/brand/trust-learning-mark.svg" alt="" width="40" height="40" class="rounded-full">
+            <span class="text-headline whitespace-nowrap md:text-title-2">Trust Learning</span>
         </a>
 
         <nav aria-label="{{ __('site.nav.label') }}" class="hidden items-center gap-1 md:flex">
@@ -115,8 +116,8 @@
     <div class="mx-auto grid w-full max-w-admin gap-8 px-5 pt-12 md:px-8 lg:grid-cols-12">
         <div class="flex flex-col gap-3 lg:col-span-4">
             <a href="{{ route('home') }}" class="flex w-fit items-center gap-2 text-title-2 text-ink">
-                <img src="/brand/cap7-mark.svg" alt="" width="32" height="32" class="rounded-sm">
-                <span>Cap7</span>
+                <img src="/brand/trust-learning-mark.svg" alt="" width="32" height="32" class="rounded-sm">
+                <span>Trust Learning</span>
             </a>
             <p class="max-w-xs text-callout text-ink-muted">{{ __('site.footer.tagline') }}</p>
         </div>

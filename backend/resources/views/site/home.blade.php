@@ -47,7 +47,7 @@
     </div>
 </section>
 
-{{-- Cap7 en chiffres : cartes pleines à gros chiffres (chiffres réels du produit, jamais d'avis ni de score sur une photo) --}}
+{{-- Trust Learning en chiffres : cartes pleines à gros chiffres (chiffres réels du produit, jamais d'avis ni de score sur une photo) --}}
 <section class="mx-auto w-full max-w-admin px-5 pb-14 md:px-8" aria-label="{{ __('site.home.stats.label') }}">
     <div class="grid gap-4 md:grid-cols-2 lg:grid-cols-12">
         <figure class="relative min-h-72 overflow-hidden rounded-lg bg-surface md:row-span-2 lg:col-span-5">

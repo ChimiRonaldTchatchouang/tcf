@@ -1,4 +1,4 @@
-# Cap7 · tcfacile.com
+# Trust Learning · tcfacile.com
 
 Plateforme de préparation au TCF Canada (puis au TEF Canada) pour les candidats qui visent le NCLC 7.
 

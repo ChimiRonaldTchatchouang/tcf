@@ -1,6 +1,6 @@
-# Cap7 : instructions pour Claude Code
+# Trust Learning : instructions pour Claude Code
 
-Plateforme PWA (domaine : tcfacile.com ; marque et charte : Cap7) de préparation au TCF Canada (puis TEF Canada) pour candidats camerounais visant le NCLC 7. Lis `docs/CONCEPTION.md` avant toute tâche : il fait foi sur le périmètre, les écrans, les données, l'API et le déploiement. La charte graphique est dans `docs/design/tokens.json` (et l'artifact « Cap7 »).
+Plateforme PWA (domaine : tcfacile.com ; marque : Trust Learning, ex-Cap7, voir docs/decisions/0014) de préparation au TCF Canada (puis TEF Canada) pour candidats camerounais visant le NCLC 7. Lis `docs/CONCEPTION.md` avant toute tâche : il fait foi sur le périmètre, les écrans, les données, l'API et le déploiement. La charte graphique est dans `docs/design/tokens.json`.
 
 ## Stack (ne pas en changer sans note dans docs/decisions/)
 
