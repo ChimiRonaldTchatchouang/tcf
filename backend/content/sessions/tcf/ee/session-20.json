@@ -1,0 +1,165 @@
+{
+  "id": "tcf-ee-s20",
+  "exam": "tcf_canada",
+  "skill": "ee",
+  "number": 20,
+  "title": "Remplacement d'un collègue, première année au Canada et télémédecine",
+  "duration_seconds": 3600,
+  "content_version": 1,
+  "status": "draft",
+  "modes": [
+    "entrainement",
+    "examen_blanc"
+  ],
+  "nclc_bands": [
+    {
+      "nclc": 10,
+      "min": 16,
+      "max": 20
+    },
+    {
+      "nclc": 9,
+      "min": 14,
+      "max": 15
+    },
+    {
+      "nclc": 8,
+      "min": 12,
+      "max": 13
+    },
+    {
+      "nclc": 7,
+      "min": 10,
+      "max": 11
+    },
+    {
+      "nclc": 6,
+      "min": 7,
+      "max": 9
+    },
+    {
+      "nclc": 5,
+      "min": 6,
+      "max": 6
+    },
+    {
+      "nclc": 4,
+      "min": 4,
+      "max": 5
+    }
+  ],
+  "rubric": {
+    "id": "ee-v1",
+    "criteria": [
+      {
+        "critere": "Réalisation de la tâche",
+        "description": "Respect de la consigne, du type de texte, du destinataire et du nombre de mots."
+      },
+      {
+        "critere": "Cohérence et cohésion",
+        "description": "Organisation des idées, paragraphes, connecteurs logiques."
+      },
+      {
+        "critere": "Étendue lexicale",
+        "description": "Richesse et précision du vocabulaire."
+      },
+      {
+        "critere": "Correction grammaticale",
+        "description": "Morphosyntaxe, conjugaison, accords, orthographe."
+      },
+      {
+        "critere": "Argumentation (tâche 3)",
+        "description": "Synthèse fidèle des deux documents puis point de vue argumenté."
+      }
+    ]
+  },
+  "tasks": [
+    {
+      "id": "tcf-ee-s20-t1",
+      "task_no": 1,
+      "genre": "courriel à un collègue",
+      "prompt_fr": "Vous partez en congé deux semaines et un collègue va vous remplacer. Écrivez-lui un courriel pour lui expliquer les tâches urgentes et lui donner les informations nécessaires. (60 à 120 mots)",
+      "documents": [],
+      "min_words": 60,
+      "max_words": 120,
+      "cefr_target": "A2-B1",
+      "split_hint_fr": null,
+      "expected_points_fr": [
+        "Dates du congé",
+        "Liste des tâches urgentes",
+        "Où trouver les documents, contacts utiles",
+        "Remerciement"
+      ],
+      "useful_expressions_fr": [
+        "Comme convenu, ...",
+        "Les dossiers prioritaires sont...",
+        "Tu trouveras... dans...",
+        "Merci beaucoup de prendre le relais"
+      ],
+      "model_answer_fr": "Bonjour Samuel,\n\nComme convenu, tu me remplaceras pendant mon congé, du 2 au 16 août. Voici les points urgents.\n\nD'abord, la commande de fournitures pour la rentrée doit être envoyée avant le 5 août : le bon de commande est prêt, il suffit de le faire signer par Madame Côté. Ensuite, le client Bérubé attend une réponse sur sa facture contestée ; tout le dossier est dans le répertoire partagé « Clients 2026 ». Enfin, pense à valider les feuilles de temps des stagiaires chaque vendredi.\n\nEn cas de problème, Nathalie connaît bien ces dossiers.\n\nMerci beaucoup de prendre le relais !\n\nÉlodie",
+      "model_answer_words": 103,
+      "rubric_id": "ee-v1"
+    },
+    {
+      "id": "tcf-ee-s20-t2",
+      "task_no": 2,
+      "genre": "lettre à un futur immigrant",
+      "prompt_fr": "Un cousin va bientôt s'installer au Canada. Vous lui écrivez une lettre pour raconter votre première année d'installation et lui donner des conseils pour réussir son arrivée. (120 à 150 mots)",
+      "documents": [],
+      "min_words": 120,
+      "max_words": 150,
+      "cefr_target": "B1-B2",
+      "split_hint_fr": null,
+      "expected_points_fr": [
+        "Ton familial",
+        "Récit des étapes de la première année",
+        "Difficultés et réussites",
+        "Conseils concrets"
+      ],
+      "useful_expressions_fr": [
+        "Je me souviens de mes premiers jours...",
+        "Le plus dur a été...",
+        "Ce qui m'a aidé, c'est...",
+        "Je te conseille de..."
+      ],
+      "model_answer_fr": "Cher Fabrice,\n\nQuelle joie d'apprendre que ton visa est arrivé ! Je me souviens de mes premiers jours ici comme si c'était hier. J'ai passé ma première semaine à faire des démarches : numéro d'assurance sociale, compte bancaire, carte d'assurance maladie.\n\nLe plus dur a été de trouver un emploi dans mon domaine. Les employeurs demandaient une « expérience canadienne » que je n'avais pas. Pendant six mois, j'ai travaillé dans un entrepôt, tout en suivant une formation du soir. Ce qui m'a aidé, c'est un organisme d'aide aux immigrants, qui m'a appris à adapter mon CV et m'a mis en contact avec des professionnels.\n\nJe te conseille d'arriver au printemps plutôt qu'en hiver, de garder des économies pour trois mois et de créer ton réseau très vite : bénévolat, associations, église. Et surtout, sois patient : la deuxième année est beaucoup plus facile !\n\nÀ très bientôt,\nRaoul",
+      "model_answer_words": 149,
+      "rubric_id": "ee-v1"
+    },
+    {
+      "id": "tcf-ee-s20-t3",
+      "task_no": 3,
+      "genre": "texte argumentatif (synthèse + opinion)",
+      "prompt_fr": "La consultation médicale à distance peut-elle remplacer la visite chez le médecin ? Lisez les deux documents. Présentez brièvement les deux points de vue (40 à 60 mots), puis donnez votre opinion argumentée (80 à 120 mots). (120 à 180 mots au total)",
+      "documents": [
+        {
+          "titre": "Document 1",
+          "texte": "Dans les régions éloignées, il faut parfois rouler trois heures pour voir un spécialiste. La téléconsultation permet d'obtenir un avis médical en quelques jours, sans déplacement ni perte de salaire. Pour un renouvellement d'ordonnance ou un suivi simple, elle est rapide, économique et efficace. — Médecin de famille en région"
+        },
+        {
+          "titre": "Document 2",
+          "texte": "Un écran ne permet ni de palper un ventre, ni d'écouter des poumons, ni de remarquer certains signes que l'on perçoit dans le cabinet. Des diagnostics importants risquent d'être manqués. Par ailleurs, les personnes âgées ou mal équipées en Internet sont exclues de ce mode de consultation. — Présidente d'une association de patients"
+        }
+      ],
+      "min_words": 120,
+      "max_words": 180,
+      "cefr_target": "B2-C1",
+      "split_hint_fr": "Partie 1 : synthèse des deux documents (40 à 60 mots). Partie 2 : point de vue argumenté (80 à 120 mots).",
+      "expected_points_fr": [
+        "Synthèse : accès et rapidité vs limites cliniques et fracture numérique",
+        "Opinion",
+        "Arguments et exemples",
+        "Conclusion"
+      ],
+      "useful_expressions_fr": [
+        "Le médecin de famille vante...",
+        "La présidente de l'association rappelle...",
+        "J'estime que la téléconsultation...",
+        "en complément de..."
+      ],
+      "model_answer_fr": "Le médecin de famille vante la téléconsultation, qui permet aux habitants des régions éloignées d'obtenir rapidement un avis médical sans se déplacer, en particulier pour les suivis simples. La présidente de l'association de patients en souligne les limites : impossible d'examiner physiquement le patient, risque d'erreurs de diagnostic et exclusion des personnes peu familières d'Internet.\n\nJ'estime que la téléconsultation ne peut pas remplacer la visite chez le médecin, mais qu'elle constitue un excellent complément. Quand mon fils a eu une simple éruption cutanée, une consultation en vidéo nous a évité quatre heures d'attente aux urgences. En revanche, pour des douleurs inexpliquées ou un premier rendez-vous, rien ne vaut un examen en personne. Il faudrait donc que les médecins orientent eux-mêmes les patients vers le mode de consultation adapté. Enfin, les pouvoirs publics devraient aider les personnes âgées à s'équiper et à se former, pour que ce progrès profite à tous.",
+      "model_answer_words": 150,
+      "rubric_id": "ee-v1"
+    }
+  ]
+}

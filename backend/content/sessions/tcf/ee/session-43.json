@@ -1,0 +1,172 @@
+{
+  "id": "tcf-ee-s43",
+  "exam": "tcf_canada",
+  "skill": "ee",
+  "number": 43,
+  "title": "Session 43",
+  "duration_seconds": 3600,
+  "content_version": 1,
+  "status": "draft",
+  "modes": [
+    "examen_blanc"
+  ],
+  "nclc_bands": [
+    {
+      "nclc": 10,
+      "min": 16,
+      "max": 20
+    },
+    {
+      "nclc": 9,
+      "min": 14,
+      "max": 15
+    },
+    {
+      "nclc": 8,
+      "min": 12,
+      "max": 13
+    },
+    {
+      "nclc": 7,
+      "min": 10,
+      "max": 11
+    },
+    {
+      "nclc": 6,
+      "min": 7,
+      "max": 9
+    },
+    {
+      "nclc": 5,
+      "min": 6,
+      "max": 6
+    },
+    {
+      "nclc": 4,
+      "min": 4,
+      "max": 5
+    }
+  ],
+  "rubric": {
+    "id": "ee-v1",
+    "criteria": [
+      {
+        "critere": "Réalisation de la tâche",
+        "description": "Respect de la consigne, du type de texte, du destinataire et du nombre de mots."
+      },
+      {
+        "critere": "Cohérence et cohésion",
+        "description": "Organisation des idées, paragraphes, connecteurs logiques."
+      },
+      {
+        "critere": "Étendue lexicale",
+        "description": "Richesse et précision du vocabulaire."
+      },
+      {
+        "critere": "Correction grammaticale",
+        "description": "Morphosyntaxe, conjugaison, accords, orthographe."
+      },
+      {
+        "critere": "Argumentation (tâche 3)",
+        "description": "Synthèse fidèle des deux documents puis point de vue argumenté."
+      }
+    ]
+  },
+  "recomposed_from": [
+    4,
+    9,
+    6
+  ],
+  "tasks": [
+    {
+      "id": "tcf-ee-s43-t1",
+      "task_no": 1,
+      "genre": "message sur un groupe de discussion",
+      "prompt_fr": "Vous avez oublié votre sac dans la salle de sport de votre quartier. Écrivez un message sur le groupe des membres du club pour décrire votre sac, son contenu, et demander de l'aide. (60 à 120 mots)",
+      "documents": [],
+      "min_words": 60,
+      "max_words": 120,
+      "cefr_target": "A2-B1",
+      "split_hint_fr": null,
+      "expected_points_fr": [
+        "Explication de la situation (quand, où)",
+        "Description précise du sac et du contenu",
+        "Demande d'aide polie",
+        "Coordonnées ou proposition de récompense"
+      ],
+      "useful_expressions_fr": [
+        "J'ai oublié...",
+        "Il s'agit d'un sac...",
+        "Si quelqu'un l'a trouvé...",
+        "Merci d'avance"
+      ],
+      "model_answer_fr": "Bonjour à tous,\n\nHier soir, après le cours de zumba de 19 heures, j'ai oublié mon sac dans le vestiaire des femmes. C'est un sac de sport bleu marine avec une bande orange et un porte-clés en forme de tortue. À l'intérieur, il y a une serviette blanche, une gourde rose, mes écouteurs et, surtout, mes lunettes de vue dans un étui noir. Je ne vois presque rien sans elles !\n\nSi l'un d'entre vous l'a trouvé ou l'a remis à l'accueil, pourriez-vous me prévenir ici ou m'appeler au 514 555 0198 ?\n\nMerci beaucoup d'avance,\nNadège",
+      "model_answer_words": 97,
+      "rubric_id": "ee-v1",
+      "source_id": "tcf-ee-s04-t1"
+    },
+    {
+      "id": "tcf-ee-s43-t2",
+      "task_no": 2,
+      "genre": "texte pour un recueil de souvenirs",
+      "prompt_fr": "Votre association de quartier prépare un livret intitulé « Souvenirs d'enfance ». Racontez un souvenir d'enfance heureux et décrivez les personnes et le lieu associés à ce souvenir. (120 à 150 mots)",
+      "documents": [],
+      "min_words": 120,
+      "max_words": 150,
+      "cefr_target": "B1-B2",
+      "split_hint_fr": null,
+      "expected_points_fr": [
+        "Cadre (âge, lieu, époque) à l'imparfait",
+        "Événement au passé composé",
+        "Description des personnes et du lieu",
+        "Ce que ce souvenir représente aujourd'hui"
+      ],
+      "useful_expressions_fr": [
+        "Quand j'avais... ans...",
+        "Chaque dimanche, nous...",
+        "Ce jour-là...",
+        "Aujourd'hui encore, quand je..."
+      ],
+      "model_answer_fr": "Quand j'avais huit ans, je passais mes grandes vacances chez ma grand-mère, dans un petit village près de Dschang. Sa maison en terre rouge était entourée de caféiers, et le soir, toute la famille se réunissait dans la cour autour du feu.\n\nMa grand-mère était une petite femme énergique, qui riait fort et connaissait mille contes. Un soir d'orage, l'électricité a été coupée. Au lieu de nous coucher, elle a allumé une lampe à pétrole et nous a raconté l'histoire de la tortue qui voulait voler. Mes cousins et moi l'écoutions, la bouche ouverte, pendant que la pluie tambourinait sur le toit de tôle.\n\nAujourd'hui encore, quand j'entends la pluie, je pense à sa voix. C'est elle qui m'a donné le goût des histoires, et c'est peut-être pour cela que je suis devenu enseignant.",
+      "model_answer_words": 134,
+      "rubric_id": "ee-v1",
+      "source_id": "tcf-ee-s09-t2"
+    },
+    {
+      "id": "tcf-ee-s43-t3",
+      "task_no": 3,
+      "genre": "texte argumentatif (synthèse + opinion)",
+      "prompt_fr": "Les réseaux sociaux rapprochent-ils ou éloignent-ils les gens ? Lisez les deux documents. Présentez brièvement les deux points de vue (40 à 60 mots), puis donnez votre opinion argumentée (80 à 120 mots). (120 à 180 mots au total)",
+      "documents": [
+        {
+          "titre": "Document 1",
+          "texte": "Grâce aux réseaux sociaux, je partage le quotidien de ma famille restée à Douala : je vois grandir mes neveux, je participe aux fêtes en vidéo. J'ai aussi trouvé mon premier logement au Canada grâce à un groupe d'entraide. Sans ces plateformes, l'exil serait beaucoup plus solitaire. — Message d'un internaute"
+        },
+        {
+          "titre": "Document 2",
+          "texte": "Selon une étude récente, les jeunes adultes passent en moyenne trois heures par jour sur les réseaux sociaux, mais déclarent se sentir plus seuls qu'il y a dix ans. Les relations virtuelles remplacent les rencontres réelles, et la comparaison permanente avec la vie « parfaite » des autres augmente l'anxiété. — Article de presse"
+        }
+      ],
+      "min_words": 120,
+      "max_words": 180,
+      "cefr_target": "B2-C1",
+      "split_hint_fr": "Partie 1 : synthèse des deux documents (40 à 60 mots). Partie 2 : point de vue argumenté (80 à 120 mots).",
+      "expected_points_fr": [
+        "Synthèse : lien avec les proches vs solitude et anxiété",
+        "Prise de position",
+        "Arguments illustrés",
+        "Conclusion nuancée"
+      ],
+      "useful_expressions_fr": [
+        "Le premier témoignage montre que...",
+        "Le second document, en revanche...",
+        "Je partage en partie...",
+        "Tout dépend de..."
+      ],
+      "model_answer_fr": "Ces deux documents portent un regard opposé sur les réseaux sociaux. L'internaute explique qu'ils lui permettent de garder le lien avec sa famille et de trouver de l'aide à l'étranger. L'article s'appuie sur une étude pour montrer que les jeunes se sentent plus seuls et plus anxieux malgré leur temps passé en ligne.\n\nÀ mon sens, les réseaux sociaux rapprochent ceux qui sont loin, mais peuvent éloigner ceux qui sont proches. Pour les immigrants, ils sont précieux : appeler sa mère en vidéo ou rejoindre un groupe de compatriotes aide vraiment à surmonter l'éloignement. En revanche, quand on reste sur son téléphone pendant un repas entre amis, on rate de vrais moments de partage. De plus, les images retouchées donnent une vision faussée de la réalité. Tout dépend donc de l'usage : utilisés comme un pont vers les autres, ils sont utiles ; utilisés comme un refuge, ils isolent.",
+      "model_answer_words": 149,
+      "rubric_id": "ee-v1",
+      "source_id": "tcf-ee-s06-t3"
+    }
+  ]
+}

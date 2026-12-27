@@ -1,0 +1,1 @@
+function e(){return document.documentElement.dataset.theme===`dark`?`dark`:`light`}function t(e){let t=document.documentElement;e===`dark`?t.dataset.theme=`dark`:delete t.dataset.theme;try{localStorage.setItem(`cap7.theme`,e)}catch{}}export{t as n,e as t};

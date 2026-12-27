@@ -1,0 +1,172 @@
+{
+  "id": "tcf-ee-s45",
+  "exam": "tcf_canada",
+  "skill": "ee",
+  "number": 45,
+  "title": "Session 45",
+  "duration_seconds": 3600,
+  "content_version": 1,
+  "status": "draft",
+  "modes": [
+    "examen_blanc"
+  ],
+  "nclc_bands": [
+    {
+      "nclc": 10,
+      "min": 16,
+      "max": 20
+    },
+    {
+      "nclc": 9,
+      "min": 14,
+      "max": 15
+    },
+    {
+      "nclc": 8,
+      "min": 12,
+      "max": 13
+    },
+    {
+      "nclc": 7,
+      "min": 10,
+      "max": 11
+    },
+    {
+      "nclc": 6,
+      "min": 7,
+      "max": 9
+    },
+    {
+      "nclc": 5,
+      "min": 6,
+      "max": 6
+    },
+    {
+      "nclc": 4,
+      "min": 4,
+      "max": 5
+    }
+  ],
+  "rubric": {
+    "id": "ee-v1",
+    "criteria": [
+      {
+        "critere": "Réalisation de la tâche",
+        "description": "Respect de la consigne, du type de texte, du destinataire et du nombre de mots."
+      },
+      {
+        "critere": "Cohérence et cohésion",
+        "description": "Organisation des idées, paragraphes, connecteurs logiques."
+      },
+      {
+        "critere": "Étendue lexicale",
+        "description": "Richesse et précision du vocabulaire."
+      },
+      {
+        "critere": "Correction grammaticale",
+        "description": "Morphosyntaxe, conjugaison, accords, orthographe."
+      },
+      {
+        "critere": "Argumentation (tâche 3)",
+        "description": "Synthèse fidèle des deux documents puis point de vue argumenté."
+      }
+    ]
+  },
+  "recomposed_from": [
+    7,
+    5,
+    9
+  ],
+  "tasks": [
+    {
+      "id": "tcf-ee-s45-t1",
+      "task_no": 1,
+      "genre": "courriel formel",
+      "prompt_fr": "Vous souhaitez vous inscrire à un cours de cuisine organisé par le centre communautaire de votre ville. Écrivez un courriel au responsable pour vous présenter, expliquer votre motivation et demander les modalités d'inscription. (60 à 120 mots)",
+      "documents": [],
+      "min_words": 60,
+      "max_words": 120,
+      "cefr_target": "A2-B1",
+      "split_hint_fr": null,
+      "expected_points_fr": [
+        "Registre formel",
+        "Brève présentation",
+        "Motivation",
+        "Questions sur les horaires, le prix et l'inscription"
+      ],
+      "useful_expressions_fr": [
+        "Je me permets de vous contacter...",
+        "Je suis très intéressé(e) par...",
+        "Pourriez-vous me préciser...",
+        "Je vous prie d'agréer..."
+      ],
+      "model_answer_fr": "Monsieur,\n\nJe me permets de vous contacter au sujet du cours de cuisine québécoise annoncé sur le site du centre communautaire. Arrivée à Québec il y a quatre mois, je souhaite découvrir la cuisine locale et rencontrer des habitants du quartier. Je cuisine beaucoup de plats africains, mais je ne connais pas encore les recettes d'ici !\n\nPourriez-vous me préciser les jours et les horaires du cours, ainsi que son prix ? Faut-il apporter son propre matériel ? Enfin, comment puis-je m'inscrire ?\n\nJe vous remercie par avance pour votre réponse.\n\nVeuillez agréer, Monsieur, mes salutations distinguées.\n\nGrâce Eyenga",
+      "model_answer_words": 99,
+      "rubric_id": "ee-v1",
+      "source_id": "tcf-ee-s07-t1"
+    },
+    {
+      "id": "tcf-ee-s45-t2",
+      "task_no": 2,
+      "genre": "compte rendu pour le bulletin d'une association",
+      "prompt_fr": "Vous avez participé à l'organisation de la fête annuelle de votre quartier. Pour le bulletin de l'association des résidents, vous racontez comment s'est déroulée la fête et vous donnez votre avis sur ce qui pourrait être amélioré l'an prochain. (120 à 150 mots)",
+      "documents": [],
+      "min_words": 120,
+      "max_words": 150,
+      "cefr_target": "B1-B2",
+      "split_hint_fr": null,
+      "expected_points_fr": [
+        "Récit structuré de la journée",
+        "Faits concrets (activités, participation)",
+        "Points positifs et négatifs",
+        "Propositions d'amélioration au conditionnel"
+      ],
+      "useful_expressions_fr": [
+        "La journée a commencé par...",
+        "Parmi les moments forts...",
+        "Nous regrettons que...",
+        "L'an prochain, il serait souhaitable de..."
+      ],
+      "model_answer_fr": "Samedi dernier, notre fête de quartier a réuni près de trois cents résidents dans le parc Saint-Joseph. La journée a commencé par un vide-grenier qui a connu un grand succès. À midi, chaque communauté avait préparé des spécialités : on pouvait goûter du ndolé, des pupusas ou une tourtière ! L'après-midi, les enfants ont profité des jeux gonflables pendant que les adultes participaient au tournoi de pétanque.\n\nParmi les moments forts, je retiens le concert de la chorale de l'école, très applaudi. En revanche, nous regrettons le manque d'ombre : beaucoup de personnes âgées sont parties tôt à cause de la chaleur. Les files d'attente au stand des boissons étaient aussi trop longues.\n\nL'an prochain, il serait souhaitable d'installer des tentes et de prévoir deux stands de boissons. Merci encore à tous les bénévoles !",
+      "model_answer_words": 135,
+      "rubric_id": "ee-v1",
+      "source_id": "tcf-ee-s05-t2"
+    },
+    {
+      "id": "tcf-ee-s45-t3",
+      "task_no": 3,
+      "genre": "texte argumentatif (synthèse + opinion)",
+      "prompt_fr": "Faut-il augmenter les heures de sport à l'école ? Lisez les deux documents. Présentez brièvement les deux points de vue (40 à 60 mots), puis donnez votre opinion argumentée (80 à 120 mots). (120 à 180 mots au total)",
+      "documents": [
+        {
+          "titre": "Document 1",
+          "texte": "Le manque d'activité physique chez les jeunes est devenu un problème de santé publique : surpoids, troubles du sommeil, difficultés de concentration. Une heure de sport par jour à l'école améliorerait non seulement leur santé, mais aussi leurs résultats scolaires, comme le montrent plusieurs études. — Médecin du sport"
+        },
+        {
+          "titre": "Document 2",
+          "texte": "Les programmes sont déjà surchargés et les élèves ont du mal à maîtriser le français et les mathématiques. Ajouter des heures de sport, c'est en retirer à d'autres matières. Par ailleurs, beaucoup d'écoles n'ont ni gymnase ni terrain. L'activité physique peut se pratiquer en dehors de l'école, dans les clubs. — Enseignant de mathématiques"
+        }
+      ],
+      "min_words": 120,
+      "max_words": 180,
+      "cefr_target": "B2-C1",
+      "split_hint_fr": "Partie 1 : synthèse des deux documents (40 à 60 mots). Partie 2 : point de vue argumenté (80 à 120 mots).",
+      "expected_points_fr": [
+        "Synthèse : santé et réussite vs programmes et infrastructures",
+        "Opinion",
+        "Arguments et exemples",
+        "Proposition éventuelle"
+      ],
+      "useful_expressions_fr": [
+        "Le médecin estime que...",
+        "L'enseignant, pour sa part...",
+        "J'estime que...",
+        "D'autant plus que..."
+      ],
+      "model_answer_fr": "Le médecin du sport plaide pour une heure de sport quotidienne à l'école, car le manque d'activité nuit à la santé des jeunes et à leur concentration. L'enseignant de mathématiques s'y oppose : selon lui, les programmes sont déjà trop chargés, les infrastructures manquent et le sport peut se pratiquer en club.\n\nJ'estime qu'il faut augmenter la place du sport à l'école. D'abord, tous les enfants n'ont pas accès à un club : l'inscription coûte cher et les parents n'ont pas toujours le temps de les accompagner. L'école est donc le seul lieu où le sport est garanti pour tous. Ensuite, bouger aide réellement à apprendre : après une récréation active, les élèves sont plus attentifs. Certes, le manque de gymnases est un vrai problème, mais on peut organiser des activités simples dans la cour, comme la course ou la danse. Investir dans le sport, c'est investir dans la réussite.",
+      "model_answer_words": 150,
+      "rubric_id": "ee-v1",
+      "source_id": "tcf-ee-s09-t3"
+    }
+  ]
+}

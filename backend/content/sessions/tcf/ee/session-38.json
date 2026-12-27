@@ -1,0 +1,172 @@
+{
+  "id": "tcf-ee-s38",
+  "exam": "tcf_canada",
+  "skill": "ee",
+  "number": 38,
+  "title": "Session 38",
+  "duration_seconds": 3600,
+  "content_version": 1,
+  "status": "draft",
+  "modes": [
+    "examen_blanc"
+  ],
+  "nclc_bands": [
+    {
+      "nclc": 10,
+      "min": 16,
+      "max": 20
+    },
+    {
+      "nclc": 9,
+      "min": 14,
+      "max": 15
+    },
+    {
+      "nclc": 8,
+      "min": 12,
+      "max": 13
+    },
+    {
+      "nclc": 7,
+      "min": 10,
+      "max": 11
+    },
+    {
+      "nclc": 6,
+      "min": 7,
+      "max": 9
+    },
+    {
+      "nclc": 5,
+      "min": 6,
+      "max": 6
+    },
+    {
+      "nclc": 4,
+      "min": 4,
+      "max": 5
+    }
+  ],
+  "rubric": {
+    "id": "ee-v1",
+    "criteria": [
+      {
+        "critere": "Réalisation de la tâche",
+        "description": "Respect de la consigne, du type de texte, du destinataire et du nombre de mots."
+      },
+      {
+        "critere": "Cohérence et cohésion",
+        "description": "Organisation des idées, paragraphes, connecteurs logiques."
+      },
+      {
+        "critere": "Étendue lexicale",
+        "description": "Richesse et précision du vocabulaire."
+      },
+      {
+        "critere": "Correction grammaticale",
+        "description": "Morphosyntaxe, conjugaison, accords, orthographe."
+      },
+      {
+        "critere": "Argumentation (tâche 3)",
+        "description": "Synthèse fidèle des deux documents puis point de vue argumenté."
+      }
+    ]
+  },
+  "recomposed_from": [
+    7,
+    1,
+    8
+  ],
+  "tasks": [
+    {
+      "id": "tcf-ee-s38-t1",
+      "task_no": 1,
+      "genre": "courriel formel",
+      "prompt_fr": "Vous souhaitez vous inscrire à un cours de cuisine organisé par le centre communautaire de votre ville. Écrivez un courriel au responsable pour vous présenter, expliquer votre motivation et demander les modalités d'inscription. (60 à 120 mots)",
+      "documents": [],
+      "min_words": 60,
+      "max_words": 120,
+      "cefr_target": "A2-B1",
+      "split_hint_fr": null,
+      "expected_points_fr": [
+        "Registre formel",
+        "Brève présentation",
+        "Motivation",
+        "Questions sur les horaires, le prix et l'inscription"
+      ],
+      "useful_expressions_fr": [
+        "Je me permets de vous contacter...",
+        "Je suis très intéressé(e) par...",
+        "Pourriez-vous me préciser...",
+        "Je vous prie d'agréer..."
+      ],
+      "model_answer_fr": "Monsieur,\n\nJe me permets de vous contacter au sujet du cours de cuisine québécoise annoncé sur le site du centre communautaire. Arrivée à Québec il y a quatre mois, je souhaite découvrir la cuisine locale et rencontrer des habitants du quartier. Je cuisine beaucoup de plats africains, mais je ne connais pas encore les recettes d'ici !\n\nPourriez-vous me préciser les jours et les horaires du cours, ainsi que son prix ? Faut-il apporter son propre matériel ? Enfin, comment puis-je m'inscrire ?\n\nJe vous remercie par avance pour votre réponse.\n\nVeuillez agréer, Monsieur, mes salutations distinguées.\n\nGrâce Eyenga",
+      "model_answer_words": 99,
+      "rubric_id": "ee-v1",
+      "source_id": "tcf-ee-s07-t1"
+    },
+    {
+      "id": "tcf-ee-s38-t2",
+      "task_no": 2,
+      "genre": "article de blog (récit d'expérience)",
+      "prompt_fr": "Vous avez participé à une course solidaire organisée dans votre ville. Vous écrivez un article sur votre blog pour raconter cette journée, ce que vous avez ressenti et encourager vos lecteurs à participer l'année prochaine. (120 à 150 mots)",
+      "documents": [],
+      "min_words": 120,
+      "max_words": 150,
+      "cefr_target": "B1-B2",
+      "split_hint_fr": null,
+      "expected_points_fr": [
+        "Récit chronologique au passé (passé composé / imparfait)",
+        "Expression des sentiments",
+        "Détails concrets (lieu, nombre de participants, cause soutenue)",
+        "Conclusion incitative adressée aux lecteurs"
+      ],
+      "useful_expressions_fr": [
+        "Dès le départ...",
+        "J'étais à la fois...",
+        "Ce qui m'a le plus marqué...",
+        "Je vous encourage vivement à..."
+      ],
+      "model_answer_fr": "Dimanche dernier, j'ai couru ma première course solidaire, au profit d'une association qui aide les enfants hospitalisés. Nous étions plus de deux mille coureurs sur la ligne de départ, au bord du fleuve. Il faisait frais, mais l'ambiance était chaleureuse : des musiciens jouaient tout au long du parcours et les habitants nous applaudissaient depuis leurs balcons.\n\nJe n'avais jamais couru dix kilomètres. Vers le septième kilomètre, j'étais épuisé et j'ai pensé abandonner. Puis une petite fille m'a tendu un verre d'eau en criant « Courage ! ». Ce geste m'a redonné de l'énergie et j'ai terminé en un peu plus d'une heure.\n\nAu final, la course a permis de récolter quarante mille dollars. Je suis fier d'avoir contribué à ce résultat. L'année prochaine, rejoignez-nous : même en marchant, chaque participant compte !",
+      "model_answer_words": 133,
+      "rubric_id": "ee-v1",
+      "source_id": "tcf-ee-s01-t2"
+    },
+    {
+      "id": "tcf-ee-s38-t3",
+      "task_no": 3,
+      "genre": "texte argumentatif (synthèse + opinion)",
+      "prompt_fr": "Les transports en commun devraient-ils être gratuits ? Lisez les deux documents. Présentez brièvement les deux points de vue (40 à 60 mots), puis donnez votre opinion argumentée (80 à 120 mots). (120 à 180 mots au total)",
+      "documents": [
+        {
+          "titre": "Document 1",
+          "texte": "Dans plusieurs villes européennes, la gratuité des bus a fait augmenter la fréquentation de 30 à 60 %. Elle profite d'abord aux ménages modestes, aux étudiants et aux personnes âgées, et elle encourage à laisser la voiture au garage. C'est une mesure sociale et écologique. — Association d'usagers"
+        },
+        {
+          "titre": "Document 2",
+          "texte": "Rien n'est gratuit : si les usagers ne paient plus, ce sont les contribuables qui financent le réseau. Or, l'argent des billets sert à acheter des bus et à augmenter les fréquences. Les études montrent aussi que les nouveaux passagers sont souvent d'anciens piétons ou cyclistes, et non des automobilistes. — Expert en finances publiques"
+        }
+      ],
+      "min_words": 120,
+      "max_words": 180,
+      "cefr_target": "B2-C1",
+      "split_hint_fr": "Partie 1 : synthèse des deux documents (40 à 60 mots). Partie 2 : point de vue argumenté (80 à 120 mots).",
+      "expected_points_fr": [
+        "Synthèse : mesure sociale et écologique vs coût et efficacité discutable",
+        "Opinion",
+        "Arguments et alternatives (tarifs sociaux...)",
+        "Conclusion"
+      ],
+      "useful_expressions_fr": [
+        "Selon l'association...",
+        "L'expert objecte que...",
+        "Je suis partagé(e) : ...",
+        "Une solution intermédiaire serait..."
+      ],
+      "model_answer_fr": "L'association d'usagers défend la gratuité des transports en commun : elle augmenterait fortement leur fréquentation, aiderait les ménages modestes et réduirait l'usage de la voiture. L'expert rappelle que ce sont alors les contribuables qui paient, que les recettes servent à améliorer le réseau et que la gratuité attire surtout des piétons et des cyclistes.\n\nJe suis partagé sur cette question. D'un côté, se déplacer est un droit, et le prix du billet pèse lourd dans le budget d'un étudiant ou d'un travailleur précaire. De l'autre, un réseau gratuit mais saturé, avec des bus rares, ne convaincra aucun automobiliste. Ce qui pousse à abandonner la voiture, c'est d'abord la qualité du service. Une solution intermédiaire me semble donc préférable : des tarifs très réduits pour ceux qui en ont besoin, et des recettes réinvesties dans des lignes plus nombreuses et plus rapides.",
+      "model_answer_words": 141,
+      "rubric_id": "ee-v1",
+      "source_id": "tcf-ee-s08-t3"
+    }
+  ]
+}

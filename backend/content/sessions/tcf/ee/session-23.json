@@ -1,0 +1,173 @@
+{
+  "id": "tcf-ee-s23",
+  "exam": "tcf_canada",
+  "skill": "ee",
+  "number": 23,
+  "title": "Session 23",
+  "duration_seconds": 3600,
+  "content_version": 1,
+  "status": "draft",
+  "modes": [
+    "examen_blanc"
+  ],
+  "nclc_bands": [
+    {
+      "nclc": 10,
+      "min": 16,
+      "max": 20
+    },
+    {
+      "nclc": 9,
+      "min": 14,
+      "max": 15
+    },
+    {
+      "nclc": 8,
+      "min": 12,
+      "max": 13
+    },
+    {
+      "nclc": 7,
+      "min": 10,
+      "max": 11
+    },
+    {
+      "nclc": 6,
+      "min": 7,
+      "max": 9
+    },
+    {
+      "nclc": 5,
+      "min": 6,
+      "max": 6
+    },
+    {
+      "nclc": 4,
+      "min": 4,
+      "max": 5
+    }
+  ],
+  "rubric": {
+    "id": "ee-v1",
+    "criteria": [
+      {
+        "critere": "Réalisation de la tâche",
+        "description": "Respect de la consigne, du type de texte, du destinataire et du nombre de mots."
+      },
+      {
+        "critere": "Cohérence et cohésion",
+        "description": "Organisation des idées, paragraphes, connecteurs logiques."
+      },
+      {
+        "critere": "Étendue lexicale",
+        "description": "Richesse et précision du vocabulaire."
+      },
+      {
+        "critere": "Correction grammaticale",
+        "description": "Morphosyntaxe, conjugaison, accords, orthographe."
+      },
+      {
+        "critere": "Argumentation (tâche 3)",
+        "description": "Synthèse fidèle des deux documents puis point de vue argumenté."
+      }
+    ]
+  },
+  "recomposed_from": [
+    8,
+    7,
+    1
+  ],
+  "tasks": [
+    {
+      "id": "tcf-ee-s23-t1",
+      "task_no": 1,
+      "genre": "message de remerciement",
+      "prompt_fr": "Des amis vous ont aidé à déménager le week-end dernier. Écrivez-leur un message pour les remercier, raconter comment vous vous êtes installé et les inviter à un repas. (60 à 120 mots)",
+      "documents": [],
+      "min_words": 60,
+      "max_words": 120,
+      "cefr_target": "A2-B1",
+      "split_hint_fr": null,
+      "expected_points_fr": [
+        "Remerciement chaleureux",
+        "Nouvelles de l'installation",
+        "Invitation (date, lieu)",
+        "Ton amical"
+      ],
+      "useful_expressions_fr": [
+        "Un immense merci pour...",
+        "Sans vous, je...",
+        "Ça y est, je suis...",
+        "Pour vous remercier, je vous invite..."
+      ],
+      "model_answer_fr": "Chers amis,\n\nUn immense merci pour votre aide samedi dernier ! Sans vous, je serais encore en train de porter des cartons dans l'escalier. Depuis, j'ai tout déballé : les livres sont rangés, les rideaux sont posés et le canapé a enfin trouvé sa place près de la fenêtre, comme Kevin l'avait suggéré. Je me sens vraiment chez moi.\n\nPour vous remercier, je vous invite à dîner le samedi 22 à 19 heures. Je vous prépare mon fameux poulet DG ! Dites-moi si vous avez des allergies ou des préférences.\n\nAvec toute mon amitié,\nCédric",
+      "model_answer_words": 95,
+      "rubric_id": "ee-v1",
+      "source_id": "tcf-ee-s08-t1"
+    },
+    {
+      "id": "tcf-ee-s23-t2",
+      "task_no": 2,
+      "genre": "portrait pour le journal interne de l'entreprise",
+      "prompt_fr": "Le journal interne de votre entreprise publie chaque mois le portrait d'un employé. Racontez une journée typique de votre travail et ce que vous aimez dans votre métier. (120 à 150 mots)",
+      "documents": [],
+      "min_words": 120,
+      "max_words": 150,
+      "cefr_target": "B1-B2",
+      "split_hint_fr": null,
+      "expected_points_fr": [
+        "Présentation du poste",
+        "Déroulement chronologique de la journée",
+        "Description des tâches et collègues",
+        "Ce qui motive dans le métier"
+      ],
+      "useful_expressions_fr": [
+        "Ma journée commence...",
+        "Ensuite / puis / en fin de journée...",
+        "Ce que j'apprécie particulièrement...",
+        "Le plus difficile, c'est..."
+      ],
+      "model_answer_fr": "Je suis technicienne de maintenance à l'usine depuis trois ans. Ma journée commence à 6 h 30 par une réunion rapide avec l'équipe de nuit, qui me signale les machines qui ont posé problème. Ensuite, je fais le tour de la chaîne de production pour vérifier les capteurs et les niveaux d'huile.\n\nEn milieu de matinée, il y a souvent une urgence : une machine s'arrête et il faut trouver la panne vite, car chaque minute d'arrêt coûte cher. L'après-midi, je travaille sur la maintenance préventive et je forme parfois les nouveaux employés.\n\nCe que j'apprécie le plus, c'est la satisfaction de réparer quelque chose qui semblait perdu. J'aime aussi l'ambiance de l'équipe : on se serre les coudes. Le plus difficile, ce sont les horaires matinaux, mais je profite de mes soirées en famille.",
+      "model_answer_words": 135,
+      "rubric_id": "ee-v1",
+      "source_id": "tcf-ee-s07-t2"
+    },
+    {
+      "id": "tcf-ee-s23-t3",
+      "task_no": 3,
+      "genre": "texte argumentatif (synthèse + opinion)",
+      "prompt_fr": "Le télétravail : progrès ou isolement ? Lisez les deux documents. Dans une première partie, présentez brièvement les deux points de vue (40 à 60 mots). Dans une seconde partie, donnez votre opinion en l'argumentant (80 à 120 mots). (120 à 180 mots au total)",
+      "documents": [
+        {
+          "titre": "Document 1",
+          "texte": "Depuis que je travaille de chez moi trois jours par semaine, je gagne près de deux heures par jour de transport. Je suis plus concentrée, je dors mieux et je peux aller chercher mes enfants à l'école. Mon employeur, lui, constate que l'équipe est plus productive. Pour moi, revenir en arrière serait absurde. — Julie, comptable"
+        },
+        {
+          "titre": "Document 2",
+          "texte": "Le télétravail a ses limites. Les échanges informels à la machine à café, qui font naître de nombreuses idées, disparaissent. Les nouveaux employés ont du mal à apprendre leur métier à distance. Et beaucoup de salariés ne savent plus quand s'arrêter de travailler : la frontière entre vie professionnelle et vie privée s'efface. — Marc, directeur des ressources humaines"
+        }
+      ],
+      "min_words": 120,
+      "max_words": 180,
+      "cefr_target": "B2-C1",
+      "split_hint_fr": "Partie 1 : synthèse des deux documents (40 à 60 mots). Partie 2 : point de vue argumenté (80 à 120 mots).",
+      "expected_points_fr": [
+        "Synthèse neutre des deux positions sans recopier",
+        "Opinion claire annoncée",
+        "Au moins deux arguments illustrés d'exemples",
+        "Connecteurs logiques et conclusion"
+      ],
+      "useful_expressions_fr": [
+        "Selon le premier document...",
+        "En revanche, l'auteur du second...",
+        "À mon avis...",
+        "Certes..., mais...",
+        "En définitive..."
+      ],
+      "model_answer_fr": "Les deux documents présentent des avis opposés sur le télétravail. Pour Julie, il permet de gagner du temps, d'être plus concentrée et de mieux concilier travail et famille. Marc, au contraire, souligne qu'il supprime les échanges spontanés, complique la formation des nouveaux et brouille la frontière entre vie privée et professionnelle.\n\nÀ mon avis, le télétravail est un progrès, à condition de ne pas en abuser. D'abord, éviter des heures de transport améliore la qualité de vie et réduit la pollution. Ensuite, de nombreuses tâches demandent du calme, ce qu'un bureau partagé offre rarement. Certes, le contact humain reste indispensable, surtout pour intégrer les nouveaux collègues. C'est pourquoi une formule mixte, avec deux ou trois jours au bureau, me semble idéale. Enfin, les entreprises devraient fixer des horaires clairs pour protéger le droit à la déconnexion. Ainsi, chacun profiterait des avantages du télétravail sans en subir les inconvénients.",
+      "model_answer_words": 148,
+      "rubric_id": "ee-v1",
+      "source_id": "tcf-ee-s01-t3"
+    }
+  ]
+}
