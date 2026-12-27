@@ -19,8 +19,9 @@
     <meta property="og:url" content="{{ url()->current() }}">
     <meta property="og:image" content="{{ url('/brand/trust-learning-og.png') }}">
     <meta name="theme-color" content="#0D5B82">
+    <link rel="icon" href="/favicon.ico" sizes="32x32">
     <link rel="icon" href="/brand/trust-learning-mark.svg" type="image/svg+xml">
-    <link rel="apple-touch-icon" href="/brand/trust-learning-mark-96.png">
+    <link rel="apple-touch-icon" href="/brand/trust-learning-touch-180.png">
     @if ($css = SiteAssets::css())
     <link rel="stylesheet" href="{{ $css }}">
     @endif

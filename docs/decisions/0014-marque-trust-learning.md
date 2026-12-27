@@ -15,7 +15,7 @@ Date : 2026-12-26 · Statut : accepté (demande de chimi). Remplace la marque Ca
 
 - Les identifiants internes : `config/cap7.php`, commandes `cap7:*`, classe `Cap7Mail`, variables CSS `--cap-*`, base de données, journaux.
 - Les clés `cap7.*` du navigateur, le cookie de session et le préfixe du cache : les renommer déconnecterait les apprenants et effacerait leurs brouillons.
-- `cap7-mark-96.png` et `cap7-wordmark-400.png` dans `public/brand` : les e-mails déjà envoyés les affichent encore.
+- `cap7-mark-96.png` et `cap7-wordmark-400.png` dans `public/brand` : les e-mails déjà envoyés pointent vers ces noms ; les images montrent désormais le nouveau logo.
 
 ## Déploiement
 
