@@ -458,7 +458,7 @@ return [
         'cta_submit' => 'Écrire',
         'photos' => 'Photos d’illustration : les personnes photographiées ne sont pas des élèves de Cap7.',
         'disclaimer' => 'Cap7 est un service indépendant de préparation. Il n’est lié ni à France Éducation international, qui organise le TCF Canada, ni au gouvernement du Canada. Les scores affichés dans l’application sont des estimations.',
-        'rights' => '© :year Cap7 · tcfacile.com',
+        'rights' => '© :year Cap7',
     ],
 
     // Vrais résultats d'élèves (attestations fournies par chimi), anonymisés : aucun nom, numéro ni centre précis.

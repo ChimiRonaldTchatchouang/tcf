@@ -10,6 +10,7 @@ BRANCH=$(git -C "$REPO_DIR" rev-parse --abbrev-ref HEAD)
 # deploy-production → ~/apps/production ; toute autre branche → ~/apps/staging.
 case "$BRANCH" in
   deploy-production) default_dir=$HOME/apps/production ;;
+  deploy-demo) default_dir=$HOME/apps/demo ;;
   *) default_dir=$HOME/apps/staging ;;
 esac
 export APP_DIR=${APP_DIR:-$default_dir}

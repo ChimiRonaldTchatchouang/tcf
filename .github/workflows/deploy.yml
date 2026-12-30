@@ -1,6 +1,7 @@
 name: Déploiement
 
 # main → branche compilée deploy-staging (automatique) ; le serveur o2switch la récupère seul (cron + deploy/pull.sh).
+# Démo Cap7 : Run workflow depuis la branche Cap7 (cible demo) → branche deploy-demo → demo.tcfacile.com (ADR 0015).
 # Production : bouton « Run workflow » (cible production) → branche deploy-production → tcfacile.com (ADR 0010).
 on:
   push:
@@ -10,7 +11,7 @@ on:
       target:
         description: Environnement
         type: choice
-        options: [staging, production]
+        options: [staging, production, demo]
         default: staging
 
 concurrency:
@@ -23,7 +24,7 @@ permissions:
 env:
   TARGET: ${{ inputs.target || 'staging' }}
   DEPLOY_BRANCH: deploy-${{ inputs.target || 'staging' }}
-  SITE_URL: ${{ (inputs.target || 'staging') == 'production' && 'https://tcfacile.com' || (vars.STAGING_URL || 'https://staging.tcfacile.com') }}
+  SITE_URL: ${{ (inputs.target || 'staging') == 'production' && 'https://tcfacile.com' || inputs.target == 'demo' && (vars.DEMO_URL || 'https://demo.tcfacile.com') || (vars.STAGING_URL || 'https://staging.tcfacile.com') }}
 
 jobs:
   build:
