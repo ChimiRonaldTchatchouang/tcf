@@ -1,0 +1,172 @@
+{
+  "id": "tcf-ee-s28",
+  "exam": "tcf_canada",
+  "skill": "ee",
+  "number": 28,
+  "title": "Session 28",
+  "duration_seconds": 3600,
+  "content_version": 1,
+  "status": "draft",
+  "modes": [
+    "examen_blanc"
+  ],
+  "nclc_bands": [
+    {
+      "nclc": 10,
+      "min": 16,
+      "max": 20
+    },
+    {
+      "nclc": 9,
+      "min": 14,
+      "max": 15
+    },
+    {
+      "nclc": 8,
+      "min": 12,
+      "max": 13
+    },
+    {
+      "nclc": 7,
+      "min": 10,
+      "max": 11
+    },
+    {
+      "nclc": 6,
+      "min": 7,
+      "max": 9
+    },
+    {
+      "nclc": 5,
+      "min": 6,
+      "max": 6
+    },
+    {
+      "nclc": 4,
+      "min": 4,
+      "max": 5
+    }
+  ],
+  "rubric": {
+    "id": "ee-v1",
+    "criteria": [
+      {
+        "critere": "Réalisation de la tâche",
+        "description": "Respect de la consigne, du type de texte, du destinataire et du nombre de mots."
+      },
+      {
+        "critere": "Cohérence et cohésion",
+        "description": "Organisation des idées, paragraphes, connecteurs logiques."
+      },
+      {
+        "critere": "Étendue lexicale",
+        "description": "Richesse et précision du vocabulaire."
+      },
+      {
+        "critere": "Correction grammaticale",
+        "description": "Morphosyntaxe, conjugaison, accords, orthographe."
+      },
+      {
+        "critere": "Argumentation (tâche 3)",
+        "description": "Synthèse fidèle des deux documents puis point de vue argumenté."
+      }
+    ]
+  },
+  "recomposed_from": [
+    3,
+    1,
+    9
+  ],
+  "tasks": [
+    {
+      "id": "tcf-ee-s28-t1",
+      "task_no": 1,
+      "genre": "annonce",
+      "prompt_fr": "Vous allez tous les jours au travail en voiture et vous cherchez des personnes pour partager le trajet. Rédigez une annonce pour le site de covoiturage de votre ville : présentez-vous, indiquez votre trajet, vos horaires et vos conditions. (60 à 120 mots)",
+      "documents": [],
+      "min_words": 60,
+      "max_words": 120,
+      "cefr_target": "A2-B1",
+      "split_hint_fr": null,
+      "expected_points_fr": [
+        "Titre ou accroche",
+        "Trajet et horaires précis",
+        "Présentation de soi",
+        "Conditions (prix, règles) et moyen de contact"
+      ],
+      "useful_expressions_fr": [
+        "Je propose...",
+        "Départ à... retour vers...",
+        "Participation aux frais :",
+        "N'hésitez pas à me contacter"
+      ],
+      "model_answer_fr": "Covoiturage Laval – centre-ville de Montréal, du lundi au vendredi\n\nBonjour ! Je m'appelle Estelle, j'ai 32 ans et je travaille dans une banque au centre-ville. Je propose deux places dans ma voiture, une petite berline confortable. Je pars de la station Montmorency à 7 h 15 et je repars du centre-ville vers 17 h 30. Je suis ponctuelle et j'aime discuter, mais je respecte aussi ceux qui préfèrent dormir ! La participation aux frais est de cinq dollars par trajet. Seule condition : on ne fume pas dans la voiture.\n\nSi vous êtes intéressé, écrivez-moi par la messagerie du site.",
+      "model_answer_words": 101,
+      "rubric_id": "ee-v1",
+      "source_id": "tcf-ee-s03-t1"
+    },
+    {
+      "id": "tcf-ee-s28-t2",
+      "task_no": 2,
+      "genre": "article de blog (récit d'expérience)",
+      "prompt_fr": "Vous avez participé à une course solidaire organisée dans votre ville. Vous écrivez un article sur votre blog pour raconter cette journée, ce que vous avez ressenti et encourager vos lecteurs à participer l'année prochaine. (120 à 150 mots)",
+      "documents": [],
+      "min_words": 120,
+      "max_words": 150,
+      "cefr_target": "B1-B2",
+      "split_hint_fr": null,
+      "expected_points_fr": [
+        "Récit chronologique au passé (passé composé / imparfait)",
+        "Expression des sentiments",
+        "Détails concrets (lieu, nombre de participants, cause soutenue)",
+        "Conclusion incitative adressée aux lecteurs"
+      ],
+      "useful_expressions_fr": [
+        "Dès le départ...",
+        "J'étais à la fois...",
+        "Ce qui m'a le plus marqué...",
+        "Je vous encourage vivement à..."
+      ],
+      "model_answer_fr": "Dimanche dernier, j'ai couru ma première course solidaire, au profit d'une association qui aide les enfants hospitalisés. Nous étions plus de deux mille coureurs sur la ligne de départ, au bord du fleuve. Il faisait frais, mais l'ambiance était chaleureuse : des musiciens jouaient tout au long du parcours et les habitants nous applaudissaient depuis leurs balcons.\n\nJe n'avais jamais couru dix kilomètres. Vers le septième kilomètre, j'étais épuisé et j'ai pensé abandonner. Puis une petite fille m'a tendu un verre d'eau en criant « Courage ! ». Ce geste m'a redonné de l'énergie et j'ai terminé en un peu plus d'une heure.\n\nAu final, la course a permis de récolter quarante mille dollars. Je suis fier d'avoir contribué à ce résultat. L'année prochaine, rejoignez-nous : même en marchant, chaque participant compte !",
+      "model_answer_words": 133,
+      "rubric_id": "ee-v1",
+      "source_id": "tcf-ee-s01-t2"
+    },
+    {
+      "id": "tcf-ee-s28-t3",
+      "task_no": 3,
+      "genre": "texte argumentatif (synthèse + opinion)",
+      "prompt_fr": "Faut-il augmenter les heures de sport à l'école ? Lisez les deux documents. Présentez brièvement les deux points de vue (40 à 60 mots), puis donnez votre opinion argumentée (80 à 120 mots). (120 à 180 mots au total)",
+      "documents": [
+        {
+          "titre": "Document 1",
+          "texte": "Le manque d'activité physique chez les jeunes est devenu un problème de santé publique : surpoids, troubles du sommeil, difficultés de concentration. Une heure de sport par jour à l'école améliorerait non seulement leur santé, mais aussi leurs résultats scolaires, comme le montrent plusieurs études. — Médecin du sport"
+        },
+        {
+          "titre": "Document 2",
+          "texte": "Les programmes sont déjà surchargés et les élèves ont du mal à maîtriser le français et les mathématiques. Ajouter des heures de sport, c'est en retirer à d'autres matières. Par ailleurs, beaucoup d'écoles n'ont ni gymnase ni terrain. L'activité physique peut se pratiquer en dehors de l'école, dans les clubs. — Enseignant de mathématiques"
+        }
+      ],
+      "min_words": 120,
+      "max_words": 180,
+      "cefr_target": "B2-C1",
+      "split_hint_fr": "Partie 1 : synthèse des deux documents (40 à 60 mots). Partie 2 : point de vue argumenté (80 à 120 mots).",
+      "expected_points_fr": [
+        "Synthèse : santé et réussite vs programmes et infrastructures",
+        "Opinion",
+        "Arguments et exemples",
+        "Proposition éventuelle"
+      ],
+      "useful_expressions_fr": [
+        "Le médecin estime que...",
+        "L'enseignant, pour sa part...",
+        "J'estime que...",
+        "D'autant plus que..."
+      ],
+      "model_answer_fr": "Le médecin du sport plaide pour une heure de sport quotidienne à l'école, car le manque d'activité nuit à la santé des jeunes et à leur concentration. L'enseignant de mathématiques s'y oppose : selon lui, les programmes sont déjà trop chargés, les infrastructures manquent et le sport peut se pratiquer en club.\n\nJ'estime qu'il faut augmenter la place du sport à l'école. D'abord, tous les enfants n'ont pas accès à un club : l'inscription coûte cher et les parents n'ont pas toujours le temps de les accompagner. L'école est donc le seul lieu où le sport est garanti pour tous. Ensuite, bouger aide réellement à apprendre : après une récréation active, les élèves sont plus attentifs. Certes, le manque de gymnases est un vrai problème, mais on peut organiser des activités simples dans la cour, comme la course ou la danse. Investir dans le sport, c'est investir dans la réussite.",
+      "model_answer_words": 150,
+      "rubric_id": "ee-v1",
+      "source_id": "tcf-ee-s09-t3"
+    }
+  ]
+}

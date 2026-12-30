@@ -1,0 +1,173 @@
+{
+  "id": "tcf-ee-s25",
+  "exam": "tcf_canada",
+  "skill": "ee",
+  "number": 25,
+  "title": "Session 25",
+  "duration_seconds": 3600,
+  "content_version": 1,
+  "status": "draft",
+  "modes": [
+    "examen_blanc"
+  ],
+  "nclc_bands": [
+    {
+      "nclc": 10,
+      "min": 16,
+      "max": 20
+    },
+    {
+      "nclc": 9,
+      "min": 14,
+      "max": 15
+    },
+    {
+      "nclc": 8,
+      "min": 12,
+      "max": 13
+    },
+    {
+      "nclc": 7,
+      "min": 10,
+      "max": 11
+    },
+    {
+      "nclc": 6,
+      "min": 7,
+      "max": 9
+    },
+    {
+      "nclc": 5,
+      "min": 6,
+      "max": 6
+    },
+    {
+      "nclc": 4,
+      "min": 4,
+      "max": 5
+    }
+  ],
+  "rubric": {
+    "id": "ee-v1",
+    "criteria": [
+      {
+        "critere": "Réalisation de la tâche",
+        "description": "Respect de la consigne, du type de texte, du destinataire et du nombre de mots."
+      },
+      {
+        "critere": "Cohérence et cohésion",
+        "description": "Organisation des idées, paragraphes, connecteurs logiques."
+      },
+      {
+        "critere": "Étendue lexicale",
+        "description": "Richesse et précision du vocabulaire."
+      },
+      {
+        "critere": "Correction grammaticale",
+        "description": "Morphosyntaxe, conjugaison, accords, orthographe."
+      },
+      {
+        "critere": "Argumentation (tâche 3)",
+        "description": "Synthèse fidèle des deux documents puis point de vue argumenté."
+      }
+    ]
+  },
+  "recomposed_from": [
+    9,
+    3,
+    5
+  ],
+  "tasks": [
+    {
+      "id": "tcf-ee-s25-t1",
+      "task_no": 1,
+      "genre": "message amical (recommandation)",
+      "prompt_fr": "Vous avez vu un film qui vous a beaucoup plu. Écrivez un message à un ami pour lui raconter rapidement l'histoire et lui conseiller d'aller le voir. (60 à 120 mots)",
+      "documents": [],
+      "min_words": 60,
+      "max_words": 120,
+      "cefr_target": "A2-B1",
+      "split_hint_fr": null,
+      "expected_points_fr": [
+        "Titre et genre du film",
+        "Résumé bref sans tout dévoiler",
+        "Raisons de l'enthousiasme",
+        "Conseil ou proposition d'y aller ensemble"
+      ],
+      "useful_expressions_fr": [
+        "Je viens de voir...",
+        "Ça raconte l'histoire de...",
+        "Ce qui m'a plu, c'est...",
+        "Il faut absolument que tu..."
+      ],
+      "model_answer_fr": "Salut Ibrahim,\n\nHier soir, je suis allée voir « Le Dernier Train pour Kribi » et j'ai adoré ! Ça raconte l'histoire d'un vieux conducteur de train qui doit faire son dernier voyage avant la fermeture de la ligne. Pendant le trajet, il rencontre une jeune fille qui fuit sa famille, et une belle amitié naît entre eux. Je ne te dis pas la fin !\n\nLes paysages sont magnifiques, les acteurs sont très justes et la musique m'a donné des frissons. J'ai ri et pleuré dans la même heure.\n\nIl faut absolument que tu le voies. Je veux bien y retourner avec toi samedi !\n\nBisous,\nLaure",
+      "model_answer_words": 108,
+      "rubric_id": "ee-v1",
+      "source_id": "tcf-ee-s09-t1"
+    },
+    {
+      "id": "tcf-ee-s25-t2",
+      "task_no": 2,
+      "genre": "courriel à un ancien professeur (récit)",
+      "prompt_fr": "Vous avez commencé votre premier emploi il y a un mois. Vous écrivez à un ancien professeur pour lui raconter vos débuts, décrire vos tâches et lui dire en quoi ses cours vous ont été utiles. (120 à 150 mots)",
+      "documents": [],
+      "min_words": 120,
+      "max_words": 150,
+      "cefr_target": "B1-B2",
+      "split_hint_fr": null,
+      "expected_points_fr": [
+        "Registre poli adapté à un professeur",
+        "Récit des premières semaines",
+        "Description du poste et des tâches",
+        "Remerciement lié à ses cours"
+      ],
+      "useful_expressions_fr": [
+        "Je me permets de vous écrire...",
+        "Depuis un mois, je...",
+        "Vos cours m'ont permis de...",
+        "Je tenais à vous remercier"
+      ],
+      "model_answer_fr": "Bonjour Madame Tchoffo,\n\nJe me permets de vous écrire pour vous donner de mes nouvelles. Il y a un mois, j'ai été embauché comme assistant comptable dans une entreprise de transport à Yaoundé.\n\nLes premiers jours ont été intenses : j'ai découvert le logiciel de gestion, rencontré une vingtaine de collègues et participé à ma première clôture mensuelle. Aujourd'hui, je saisis les factures, je vérifie les paiements des clients et je prépare des tableaux pour mon responsable.\n\nJ'ai souvent repensé à vos cours. Votre exigence sur la rigueur des écritures m'a évité plusieurs erreurs, et les études de cas que vous nous donniez ressemblent beaucoup aux situations que je rencontre. Mon chef m'a d'ailleurs félicité pour la clarté de mes tableaux.\n\nJe tenais donc à vous remercier sincèrement.\n\nRespectueusement,\nArnaud Mballa",
+      "model_answer_words": 131,
+      "rubric_id": "ee-v1",
+      "source_id": "tcf-ee-s03-t2"
+    },
+    {
+      "id": "tcf-ee-s25-t3",
+      "task_no": 3,
+      "genre": "texte argumentatif (synthèse + opinion)",
+      "prompt_fr": "Peut-on vraiment apprendre une langue grâce aux applications ? Lisez les deux documents. Présentez brièvement les deux points de vue (40 à 60 mots), puis donnez votre opinion argumentée (80 à 120 mots). (120 à 180 mots au total)",
+      "documents": [
+        {
+          "titre": "Document 1",
+          "texte": "Les applications rendent l'apprentissage accessible à tous : quelques minutes par jour, n'importe où, pour un prix modique. Les exercices courts et les récompenses entretiennent la motivation. Des millions d'utilisateurs ont ainsi acquis les bases d'une langue étrangère sans jamais mettre les pieds dans une école. — Article d'un site technologique"
+        },
+        {
+          "titre": "Document 2",
+          "texte": "Une application peut enseigner du vocabulaire, mais pas à converser. Parler une langue, c'est savoir improviser, comprendre un accent, oser se tromper devant quelqu'un. Rien ne remplace un professeur qui corrige et une vraie conversation. Les élèves qui n'utilisent que leur téléphone plafonnent rapidement. — Professeure de langue"
+        }
+      ],
+      "min_words": 120,
+      "max_words": 180,
+      "cefr_target": "B2-C1",
+      "split_hint_fr": "Partie 1 : synthèse des deux documents (40 à 60 mots). Partie 2 : point de vue argumenté (80 à 120 mots).",
+      "expected_points_fr": [
+        "Synthèse : accessibilité et motivation vs limites pour l'oral",
+        "Position argumentée",
+        "Exemple (préparation au TCF par exemple)",
+        "Conclusion"
+      ],
+      "useful_expressions_fr": [
+        "Le premier texte vante...",
+        "La seconde auteure nuance...",
+        "Selon moi, ...",
+        "En effet...",
+        "Pour conclure..."
+      ],
+      "model_answer_fr": "Le premier document vante les applications d'apprentissage : accessibles, peu chères et motivantes, elles permettent d'acquérir les bases d'une langue. La professeure, dans le second document, estime au contraire qu'elles n'apprennent pas à converser et que rien ne remplace un enseignant et de vrais échanges.\n\nSelon moi, les applications sont un excellent point de départ, mais elles ne suffisent pas. En effet, elles permettent de pratiquer chaque jour, même dans les transports, ce qui est essentiel pour mémoriser le vocabulaire. Cependant, comme le souligne la professeure, l'oral demande de l'interaction. Quand je me suis préparé à un examen de français, les exercices en ligne m'ont aidé pour la compréhension, mais c'est en discutant avec des collègues que j'ai vraiment progressé en expression. L'idéal est donc de combiner les deux : l'application pour la régularité, la conversation pour la confiance et la spontanéité.",
+      "model_answer_words": 142,
+      "rubric_id": "ee-v1",
+      "source_id": "tcf-ee-s05-t3"
+    }
+  ]
+}

@@ -1,0 +1,1 @@
+import{N as e}from"./index-D7HIEwd9.js";var t={accent:`tone-accent`,sun:`tone-sun`,co:`tone-co`,ce:`tone-ce`,ee:`tone-ee`,eo:`tone-eo`};function n(n,{hover:r=!0,press:i=!1,row:a=!1}={}){return e(`tone`,t[n],r&&`tone-hover`,i&&`tone-press`,a&&`tone-row`)}export{n as t};

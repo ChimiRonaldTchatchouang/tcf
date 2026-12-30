@@ -1,0 +1,173 @@
+{
+  "id": "tcf-ee-s48",
+  "exam": "tcf_canada",
+  "skill": "ee",
+  "number": 48,
+  "title": "Session 48",
+  "duration_seconds": 3600,
+  "content_version": 1,
+  "status": "draft",
+  "modes": [
+    "examen_blanc"
+  ],
+  "nclc_bands": [
+    {
+      "nclc": 10,
+      "min": 16,
+      "max": 20
+    },
+    {
+      "nclc": 9,
+      "min": 14,
+      "max": 15
+    },
+    {
+      "nclc": 8,
+      "min": 12,
+      "max": 13
+    },
+    {
+      "nclc": 7,
+      "min": 10,
+      "max": 11
+    },
+    {
+      "nclc": 6,
+      "min": 7,
+      "max": 9
+    },
+    {
+      "nclc": 5,
+      "min": 6,
+      "max": 6
+    },
+    {
+      "nclc": 4,
+      "min": 4,
+      "max": 5
+    }
+  ],
+  "rubric": {
+    "id": "ee-v1",
+    "criteria": [
+      {
+        "critere": "Réalisation de la tâche",
+        "description": "Respect de la consigne, du type de texte, du destinataire et du nombre de mots."
+      },
+      {
+        "critere": "Cohérence et cohésion",
+        "description": "Organisation des idées, paragraphes, connecteurs logiques."
+      },
+      {
+        "critere": "Étendue lexicale",
+        "description": "Richesse et précision du vocabulaire."
+      },
+      {
+        "critere": "Correction grammaticale",
+        "description": "Morphosyntaxe, conjugaison, accords, orthographe."
+      },
+      {
+        "critere": "Argumentation (tâche 3)",
+        "description": "Synthèse fidèle des deux documents puis point de vue argumenté."
+      }
+    ]
+  },
+  "recomposed_from": [
+    3,
+    7,
+    5
+  ],
+  "tasks": [
+    {
+      "id": "tcf-ee-s48-t1",
+      "task_no": 1,
+      "genre": "annonce",
+      "prompt_fr": "Vous allez tous les jours au travail en voiture et vous cherchez des personnes pour partager le trajet. Rédigez une annonce pour le site de covoiturage de votre ville : présentez-vous, indiquez votre trajet, vos horaires et vos conditions. (60 à 120 mots)",
+      "documents": [],
+      "min_words": 60,
+      "max_words": 120,
+      "cefr_target": "A2-B1",
+      "split_hint_fr": null,
+      "expected_points_fr": [
+        "Titre ou accroche",
+        "Trajet et horaires précis",
+        "Présentation de soi",
+        "Conditions (prix, règles) et moyen de contact"
+      ],
+      "useful_expressions_fr": [
+        "Je propose...",
+        "Départ à... retour vers...",
+        "Participation aux frais :",
+        "N'hésitez pas à me contacter"
+      ],
+      "model_answer_fr": "Covoiturage Laval – centre-ville de Montréal, du lundi au vendredi\n\nBonjour ! Je m'appelle Estelle, j'ai 32 ans et je travaille dans une banque au centre-ville. Je propose deux places dans ma voiture, une petite berline confortable. Je pars de la station Montmorency à 7 h 15 et je repars du centre-ville vers 17 h 30. Je suis ponctuelle et j'aime discuter, mais je respecte aussi ceux qui préfèrent dormir ! La participation aux frais est de cinq dollars par trajet. Seule condition : on ne fume pas dans la voiture.\n\nSi vous êtes intéressé, écrivez-moi par la messagerie du site.",
+      "model_answer_words": 101,
+      "rubric_id": "ee-v1",
+      "source_id": "tcf-ee-s03-t1"
+    },
+    {
+      "id": "tcf-ee-s48-t2",
+      "task_no": 2,
+      "genre": "portrait pour le journal interne de l'entreprise",
+      "prompt_fr": "Le journal interne de votre entreprise publie chaque mois le portrait d'un employé. Racontez une journée typique de votre travail et ce que vous aimez dans votre métier. (120 à 150 mots)",
+      "documents": [],
+      "min_words": 120,
+      "max_words": 150,
+      "cefr_target": "B1-B2",
+      "split_hint_fr": null,
+      "expected_points_fr": [
+        "Présentation du poste",
+        "Déroulement chronologique de la journée",
+        "Description des tâches et collègues",
+        "Ce qui motive dans le métier"
+      ],
+      "useful_expressions_fr": [
+        "Ma journée commence...",
+        "Ensuite / puis / en fin de journée...",
+        "Ce que j'apprécie particulièrement...",
+        "Le plus difficile, c'est..."
+      ],
+      "model_answer_fr": "Je suis technicienne de maintenance à l'usine depuis trois ans. Ma journée commence à 6 h 30 par une réunion rapide avec l'équipe de nuit, qui me signale les machines qui ont posé problème. Ensuite, je fais le tour de la chaîne de production pour vérifier les capteurs et les niveaux d'huile.\n\nEn milieu de matinée, il y a souvent une urgence : une machine s'arrête et il faut trouver la panne vite, car chaque minute d'arrêt coûte cher. L'après-midi, je travaille sur la maintenance préventive et je forme parfois les nouveaux employés.\n\nCe que j'apprécie le plus, c'est la satisfaction de réparer quelque chose qui semblait perdu. J'aime aussi l'ambiance de l'équipe : on se serre les coudes. Le plus difficile, ce sont les horaires matinaux, mais je profite de mes soirées en famille.",
+      "model_answer_words": 135,
+      "rubric_id": "ee-v1",
+      "source_id": "tcf-ee-s07-t2"
+    },
+    {
+      "id": "tcf-ee-s48-t3",
+      "task_no": 3,
+      "genre": "texte argumentatif (synthèse + opinion)",
+      "prompt_fr": "Peut-on vraiment apprendre une langue grâce aux applications ? Lisez les deux documents. Présentez brièvement les deux points de vue (40 à 60 mots), puis donnez votre opinion argumentée (80 à 120 mots). (120 à 180 mots au total)",
+      "documents": [
+        {
+          "titre": "Document 1",
+          "texte": "Les applications rendent l'apprentissage accessible à tous : quelques minutes par jour, n'importe où, pour un prix modique. Les exercices courts et les récompenses entretiennent la motivation. Des millions d'utilisateurs ont ainsi acquis les bases d'une langue étrangère sans jamais mettre les pieds dans une école. — Article d'un site technologique"
+        },
+        {
+          "titre": "Document 2",
+          "texte": "Une application peut enseigner du vocabulaire, mais pas à converser. Parler une langue, c'est savoir improviser, comprendre un accent, oser se tromper devant quelqu'un. Rien ne remplace un professeur qui corrige et une vraie conversation. Les élèves qui n'utilisent que leur téléphone plafonnent rapidement. — Professeure de langue"
+        }
+      ],
+      "min_words": 120,
+      "max_words": 180,
+      "cefr_target": "B2-C1",
+      "split_hint_fr": "Partie 1 : synthèse des deux documents (40 à 60 mots). Partie 2 : point de vue argumenté (80 à 120 mots).",
+      "expected_points_fr": [
+        "Synthèse : accessibilité et motivation vs limites pour l'oral",
+        "Position argumentée",
+        "Exemple (préparation au TCF par exemple)",
+        "Conclusion"
+      ],
+      "useful_expressions_fr": [
+        "Le premier texte vante...",
+        "La seconde auteure nuance...",
+        "Selon moi, ...",
+        "En effet...",
+        "Pour conclure..."
+      ],
+      "model_answer_fr": "Le premier document vante les applications d'apprentissage : accessibles, peu chères et motivantes, elles permettent d'acquérir les bases d'une langue. La professeure, dans le second document, estime au contraire qu'elles n'apprennent pas à converser et que rien ne remplace un enseignant et de vrais échanges.\n\nSelon moi, les applications sont un excellent point de départ, mais elles ne suffisent pas. En effet, elles permettent de pratiquer chaque jour, même dans les transports, ce qui est essentiel pour mémoriser le vocabulaire. Cependant, comme le souligne la professeure, l'oral demande de l'interaction. Quand je me suis préparé à un examen de français, les exercices en ligne m'ont aidé pour la compréhension, mais c'est en discutant avec des collègues que j'ai vraiment progressé en expression. L'idéal est donc de combiner les deux : l'application pour la régularité, la conversation pour la confiance et la spontanéité.",
+      "model_answer_words": 142,
+      "rubric_id": "ee-v1",
+      "source_id": "tcf-ee-s05-t3"
+    }
+  ]
+}
