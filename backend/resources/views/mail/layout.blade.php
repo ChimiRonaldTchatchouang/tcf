@@ -5,14 +5,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light">
-<title>Trust Learning</title>
+<title>Cap7</title>
 </head>
 <body style="margin:0;padding:0;background:{{ $t['surface'] }};font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;color:{{ $t['ink'] }};">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:{{ $t['surface'] }};">
 <tr><td align="center" style="padding:24px 12px;">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;background:{{ $t['bg'] }};border-radius:16px;">
 <tr><td style="padding:28px 28px 8px;">
-<a href="{{ $appUrl }}" style="text-decoration:none;"><img src="{{ $signature['wordmark'] }}" width="135" height="52" alt="Trust Learning" style="display:block;border:0;"></a>
+<a href="{{ $appUrl }}" style="text-decoration:none;"><img src="{{ $signature['wordmark'] }}" width="125" height="40" alt="Cap7" style="display:block;border:0;"></a>
 </td></tr>
 <tr><td style="padding:8px 28px 28px;font-size:17px;line-height:1.5;">
 @yield('body')
@@ -23,7 +23,7 @@
 </table>
 <table role="presentation" cellpadding="0" cellspacing="0" style="margin-top:20px;">
 <tr>
-<td style="vertical-align:top;padding-right:12px;"><img src="{{ $signature['logo'] }}" width="48" height="48" alt="Trust Learning" style="display:block;border:0;border-radius:12px;"></td>
+<td style="vertical-align:top;padding-right:12px;"><img src="{{ $signature['logo'] }}" width="48" height="48" alt="Cap7" style="display:block;border:0;border-radius:12px;"></td>
 <td style="vertical-align:top;font-size:15px;line-height:1.5;color:{{ $t['ink_muted'] }};">
 <span style="font-weight:600;color:{{ $t['ink'] }};">{{ __('mail.signature.team') }}</span><br>
 {{ __('mail.signature.tagline') }}<br>

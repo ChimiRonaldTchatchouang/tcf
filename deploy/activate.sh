@@ -27,8 +27,6 @@ rsync -a --ignore-existing backend/storage/ "$APP_DIR/storage/"
 cp REVISION "$APP_DIR/REVISION"
 # Chemin du PHP retenu, réutilisé par la tâche cron.
 echo "$PHP" > "$APP_DIR/.php-bin"
-# Changement de marque (ADR 0014) : le nom écrit dans le .env à l'installation suit, sans toucher au reste.
-sed -i -E 's/^(APP_NAME|MAIL_FROM_NAME)="?Cap7"?$/\1="Trust Learning"/' "$APP_DIR/.env"
 
 cd "$APP_DIR"
 # Seule la production est indexée par les moteurs de recherche.

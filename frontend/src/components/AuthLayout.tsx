@@ -30,14 +30,8 @@ export function AuthLayout({ title, lead, children, actions, footer }: Props) {
         className="sticky top-4 m-4 hidden h-[calc(100dvh-32px)] flex-col gap-6 overflow-hidden rounded-lg bg-ink p-8 text-bg lg:flex"
       >
         <a href="/" className="flex min-h-12 w-fit items-center gap-2 text-title-2">
-          <img
-            src="/brand/trust-learning-mark.svg"
-            alt=""
-            width={36}
-            height={36}
-            className="rounded-sm"
-          />
-          <span>Trust Learning</span>
+          <img src="/brand/cap7-mark.svg" alt="" width={36} height={36} className="rounded-sm" />
+          <span>Cap7</span>
         </a>
         <div className="min-h-0 flex-1 overflow-hidden rounded-lg">
           <picture>
@@ -87,14 +81,14 @@ export function AuthLayout({ title, lead, children, actions, footer }: Props) {
           >
             <span className="flex size-11 items-center justify-center rounded-md bg-bg">
               <img
-                src="/brand/trust-learning-mark.svg"
+                src="/brand/cap7-mark.svg"
                 alt=""
                 width={36}
                 height={36}
                 className="rounded-sm"
               />
             </span>
-            <span>Trust Learning</span>
+            <span>Cap7</span>
           </a>
           <h1 className="relative text-display">{title}</h1>
           {lead && (

@@ -13,7 +13,7 @@ return [
     |
     */
 
-    'name' => env('APP_NAME', 'Trust Learning'),
+    'name' => env('APP_NAME', 'Cap7'),
 
     'version' => env('APP_VERSION', 'dev'),
 

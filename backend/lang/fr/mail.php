@@ -8,27 +8,27 @@ return [
         'simulation' => 'les examens blancs',
         'final' => 'la dernière ligne droite',
     ],
-    'footer' => 'Tu reçois cet e-mail parce que tu prépares le TCF Canada avec Trust Learning.',
+    'footer' => 'Tu reçois cet e-mail parce que tu prépares le TCF Canada avec Cap7.',
     'unsubscribe' => 'Ne plus recevoir ces e-mails',
-    'open_app' => 'Ouvrir Trust Learning',
+    'open_app' => 'Ouvrir Cap7',
     'hello' => 'Bonjour :name,',
     'tip_title' => 'Le conseil du jour',
 
     'otp' => [
-        'subject' => 'Ton code Trust Learning : :code',
-        'intro' => 'Voici ton code pour créer ton compte Trust Learning :',
-        'intro_admin' => 'Voici ton code pour ouvrir l’espace administrateur de Trust Learning :',
+        'subject' => 'Ton code Cap7 : :code',
+        'intro' => 'Voici ton code pour créer ton compte Cap7 :',
+        'intro_admin' => 'Voici ton code pour ouvrir l’espace administrateur de Cap7 :',
         'expires' => 'Il expire dans 10 minutes. Ne le partage avec personne.',
         'ignore' => 'Si tu n’as rien demandé, ignore simplement cet e-mail.',
     ],
 
     'plan' => [
         'subject_welcome' => 'Ton programme jusqu’au :date',
-        'subject_welcome_nodate' => 'Bienvenue sur Trust Learning',
-        'intro_welcome_nodate' => 'Bienvenue sur Trust Learning ! Ton compte est prêt. Pour commencer, fais ton test de niveau (environ 20 minutes) et indique la date de ton examen : on te prépare ensuite un programme jour par jour.',
+        'subject_welcome_nodate' => 'Bienvenue sur Cap7',
+        'intro_welcome_nodate' => 'Bienvenue sur Cap7 ! Ton compte est prêt. Pour commencer, fais ton test de niveau (environ 20 minutes) et indique la date de ton examen : on te prépare ensuite un programme jour par jour.',
         'cta_test' => 'Faire mon test de niveau',
         'subject_updated' => 'Ton programme a été recalculé',
-        'intro_welcome' => 'Bienvenue sur Trust Learning. Voici ton programme pour viser le NCLC :target le :date.',
+        'intro_welcome' => 'Bienvenue sur Cap7. Voici ton programme pour viser le NCLC :target le :date.',
         'intro_updated' => 'Tu as changé ton objectif ou ta date : voici ton nouveau programme pour viser le NCLC :target le :date.',
         'scores' => 'Ton NCLC estimé au diagnostic',
         'below4' => 'sous 4',
@@ -71,7 +71,7 @@ return [
         'below' => 'Tu es encore sous le NCLC 4 : ton plan insiste sur les bases de cette épreuve.',
         'correct' => ':correct bonnes réponses sur :total',
         'cta' => 'Revoir mes réponses',
-        'disclaimer' => 'Estimation Trust Learning sur un barème approché : seul le vrai TCF Canada donne un score officiel.',
+        'disclaimer' => 'Estimation Cap7 sur un barème approché : seul le vrai TCF Canada donne un score officiel.',
     ],
 
     'ee' => [
@@ -93,25 +93,25 @@ return [
     ],
 
     'calendar' => [
-        'daily_title' => 'Trust Learning : séance TCF (:minutes min)',
-        'daily_details' => 'Ta séance du jour sur Trust Learning : :url',
-        'mock_title' => 'Trust Learning : examen blanc de :skill',
+        'daily_title' => 'Cap7 : séance TCF (:minutes min)',
+        'daily_details' => 'Ta séance du jour sur Cap7 : :url',
+        'mock_title' => 'Cap7 : examen blanc de :skill',
         'mock_details' => 'Conditions réelles : chrono officiel, sans pause. :url',
         'exam_title' => 'Examen :exam',
         'exam_details' => 'Pièce d’identité, convocation, arrive en avance. Bonne chance !',
     ],
 
-    'test' => ['subject' => 'Trust Learning : test d’envoi réussi', 'body' => 'Si tu lis ceci, les e-mails de Trust Learning partent bien depuis tcfacile.com.'],
+    'test' => ['subject' => 'Cap7 : test d’envoi réussi', 'body' => 'Si tu lis ceci, les e-mails de Cap7 partent bien depuis tcfacile.com.'],
 
     'unsubscribed' => [
         'title' => 'C’est noté',
         'daily' => 'Tu ne recevras plus l’e-mail quotidien. Tu peux le réactiver dans ton profil.',
         'reminders' => 'Tu ne recevras plus de relances. Tu peux les réactiver dans ton profil.',
-        'news' => 'Tu ne recevras plus les nouvelles de l’équipe Trust Learning. Les e-mails liés à ton compte continuent d’arriver.',
+        'news' => 'Tu ne recevras plus les nouvelles de l’équipe Cap7. Les e-mails liés à ton compte continuent d’arriver.',
     ],
 
     'signature' => [
-        'team' => 'L’équipe Trust Learning',
+        'team' => 'L’équipe Cap7',
         'tagline' => 'Préparation au TCF Canada, objectif NCLC 7',
         'phone' => 'Tél.',
         'whatsapp' => 'Écrire sur WhatsApp',
@@ -125,7 +125,7 @@ return [
     ],
 
     'access' => [
-        'subject' => 'Ton accès complet Trust Learning est activé',
+        'subject' => 'Ton accès complet Cap7 est activé',
         'intro' => 'Bonne nouvelle : ton accès complet est activé. Les 20 examens blancs par épreuve sont ouverts, en conditions réelles.',
         'until' => 'Ton accès est valable jusqu’au :date.',
         'unlimited' => 'Ton accès est valable sans limite de durée.',
@@ -154,7 +154,7 @@ return [
 
     'message' => [
         'cta' => [
-            'app' => 'Ouvrir Trust Learning',
+            'app' => 'Ouvrir Cap7',
             'offer' => 'Voir l’offre',
             'exams' => 'Passer un examen blanc',
         ],

@@ -1,5 +1,7 @@
 <?php
 
+use Illuminate\Support\Str;
+
 return [
 
     /*
@@ -125,8 +127,10 @@ return [
     |
     */
 
-    // Nom figé (il ne suit plus APP_NAME) : un changement de marque ne déconnecte personne.
-    'cookie' => env('SESSION_COOKIE', 'cap7-session'),
+    'cookie' => env(
+        'SESSION_COOKIE',
+        Str::slug((string) env('APP_NAME', 'laravel')).'-session'
+    ),
 
     /*
     |--------------------------------------------------------------------------

@@ -1,6 +1,4 @@
-# Trust Learning (ex-Cap7) : document de conception (V1)
-
-> Depuis le 26/12/2026, la marque est « Trust Learning » (docs/decisions/0014) : lire « Trust Learning » là où ce document dit « Cap7 ».
+# Cap7 : document de conception (V1)
 
 > Brief de construction pour Claude Code. Ce fichier va dans le dépôt sous `docs/CONCEPTION.md`.
 > Statut : proposition du 11/12/2026, à valider par chimi. « Cap7 » est un nom de travail.

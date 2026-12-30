@@ -224,7 +224,7 @@ function Learners() {
       const url = URL.createObjectURL(await res.blob());
       const a = document.createElement('a');
       a.href = url;
-      a.download = `trust-learning-recettes-${new Date().toISOString().slice(0, 10)}.csv`;
+      a.download = `cap7-recettes-${new Date().toISOString().slice(0, 10)}.csv`;
       a.click();
       URL.revokeObjectURL(url);
       setExporting('idle');

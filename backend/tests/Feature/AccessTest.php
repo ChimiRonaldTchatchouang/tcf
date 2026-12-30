@@ -84,10 +84,10 @@ it('active l’accès d’un mois depuis l’admin, prolonge, envoie l’e-mail 
 it('rend l’e-mail d’activation avec la signature (logo, téléphone, encouragement)', function () {
     $pass = grantAccess($this->awa);
     $html = (new AccessGrantedMail($this->awa, $pass))->render();
-    expect($html)->toContain('/brand/trust-learning-mark-96.png')
+    expect($html)->toContain('/brand/cap7-mark-96.png')
         ->toContain('6 88 86 27 07')
         ->toContain('https://wa.me/237688862707')
-        ->toContain('L’équipe Trust Learning')
+        ->toContain('L’équipe Cap7')
         ->toContain('/app/examens');
     expect(collect(__('mail.signature.encouragements'))->contains(fn ($w) => str_contains($html, e($w))))->toBeTrue();
 });
